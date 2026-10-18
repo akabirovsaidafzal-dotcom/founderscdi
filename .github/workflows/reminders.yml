@@ -1,0 +1,15 @@
+# Sends Sunday mock reminders and the registration lists on time.
+# Runs every hour; the site decides what (if anything) is due.
+name: Sunday mock reminders
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 90 "${SITE_URL:-https://founderscdi.vercel.app}/api/cron/reminders"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
