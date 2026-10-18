@@ -46,6 +46,10 @@ const translit = (s: string) =>
     .join(".");
 
 async function main() {
+  if (process.env.VERCEL && !process.env.DATABASE_URL) {
+    console.warn("DATABASE_URL is not set yet - skipping this step. Connect a Postgres database in Vercel, then redeploy.");
+    process.exit(0);
+  }
   const db = await getDb();
   const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "seed_v1"));
   if (done) {

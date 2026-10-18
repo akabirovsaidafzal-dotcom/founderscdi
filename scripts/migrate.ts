@@ -2,6 +2,10 @@
 import path from "node:path";
 
 async function main() {
+  if (process.env.VERCEL && !process.env.DATABASE_URL) {
+    console.warn("DATABASE_URL is not set yet - skipping this step. Connect a Postgres database in Vercel, then redeploy.");
+    process.exit(0);
+  }
   const url = process.env.DATABASE_URL;
   if (!url) {
     const { getDb } = await import("../src/lib/db");
