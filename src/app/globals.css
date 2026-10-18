@@ -186,3 +186,6 @@ mark.ev-wrong.active-ev { background: rgb(237 21 21 / 0.16); }
   .no-print { display: none !important; }
   body { background: #fff; }
 }
+
+/* no rubber-band gap above full-height pages */
+html, body { overscroll-behavior-y: none; }

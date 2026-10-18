@@ -29,7 +29,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const u = await getUser();
   if (u) redirect(u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role));
   const portal = ((await headers()).get("x-portal") ?? "student") as "student" | "admin" | "teacher" | "studio";
-  if (portal !== "student") return <StaffLogin portal={portal} images={loginImages()} />;
+  if (portal !== "student") return <StaffLogin portal={portal} showBack={false} />;
 
   const { tab } = await searchParams;
   const db = await getDb();

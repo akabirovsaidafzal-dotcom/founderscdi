@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useActionState, useState } from "react";
-import { Eye, EyeOff, Loader2, Phone, ShieldCheck, UserRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BriefcaseBusiness, Eye, EyeOff, Loader2, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { register, signIn, type AuthState } from "../actions";
 import { cx, inputClass } from "@/components/ui";
 
@@ -39,7 +40,21 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
         </motion.div>
       </AnimatePresence>
 
-      <p className="mt-8 text-center text-[12.5px] text-muted lg:text-left">
+      <Link
+        href="/staff"
+        className="group mt-7 flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 transition hover:border-ink/25 hover:shadow-card"
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink text-white">
+          <BriefcaseBusiness size={16} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13.5px] font-semibold">Staff sign-in</span>
+          <span className="block text-[12px] text-muted">Admin, teachers and content creators</span>
+        </span>
+        <ArrowRight size={16} className="text-muted transition group-hover:translate-x-0.5 group-hover:text-ink" />
+      </Link>
+
+      <p className="mt-6 text-center text-[12.5px] text-muted lg:text-left">
         Need help? Call <a className="font-semibold text-ink hover:text-red" href="tel:+998712050333">+998 71 205 03 33</a> or{" "}
         <a className="font-semibold text-ink hover:text-red" href="tel:+998712055333">+998 71 205 53 33</a>
       </p>
@@ -58,7 +73,7 @@ function SignInForm({ teachers }: { teachers: Teacher[] }) {
           Founders student
         </Pill>
         <Pill active={mode === "id"} onClick={() => setMode("id")}>
-          Student ID / phone / staff
+          Student ID / phone
         </Pill>
       </div>
 
@@ -72,7 +87,7 @@ function SignInForm({ teachers }: { teachers: Teacher[] }) {
           </Labeled>
         </>
       ) : (
-        <Labeled label="Student ID, username or phone" error={state?.field === "identifier" ? state.error : undefined}>
+        <Labeled label="Student ID or phone" error={state?.field === "identifier" ? state.error : undefined}>
           <IconInput icon={<UserRound size={16} />} name="identifier" autoComplete="username" placeholder="FC10023 or +998 90 123 45 67" required />
         </Labeled>
       )}

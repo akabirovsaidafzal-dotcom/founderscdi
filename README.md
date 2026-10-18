@@ -35,7 +35,7 @@ npm run setup     # creates the local database (embedded PGlite in ./.data) and 
 npm run dev       # http://localhost:3000
 ```
 
-`.env.local` holds the local passwords for the seeded accounts (`admin`, all teachers, `content`, and the demo student `aziza` / FC10001).
+Staff accounts: see *Staff sign-in* below. The demo student is `aziza` / FC10001.
 No Postgres install is needed locally.
 
 ---
@@ -56,6 +56,17 @@ No Postgres install is needed locally.
 6. Point **founderscdi.uz** at the Vercel project (Settings → Domains).
 
 The daily cron (`vercel.json`) runs at 08:00 Tashkent: auto-submits abandoned attempts, retries Telegram, creates Sunday sessions, sends reminders and weekly/monthly reports.
+
+### Staff sign-in
+Staff open **/staff** (or the “Staff sign-in” link under the student form), choose **Administrator / Teacher / Content creator**, and sign in on that role’s own page:
+
+| Role | Page | Login | First password |
+|---|---|---|---|
+| Admin | `/staff/admin` | `superadmin` | `superadmin123` |
+| Teacher | `/staff/teacher` | first name + `01`, e.g. `madina01`, `abdulloh01` | `teacher123` |
+| Creator | `/staff/creator` | `creator01` | `creator123` |
+
+These are set once on deploy (override with `STAFF_ADMIN_PASSWORD`, `STAFF_TEACHER_PASSWORD`, `STAFF_CREATOR_PASSWORD` before the first deploy). Change them after the first sign-in. The student form only accepts student accounts.
 
 ### Separate sites for staff
 One deployment serves four websites — each with its own sign-in and look:

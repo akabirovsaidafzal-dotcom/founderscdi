@@ -81,7 +81,7 @@ export const homeFor = (role: Role) =>
 /** Server-side guard for pages and actions. */
 export async function requireUser(roles?: Role[]): Promise<SessionUser> {
   const u = await getUser();
-  if (!u) redirect("/login");
+  if (!u) redirect(roles && !roles.includes("student") ? "/staff" : "/login");
   if (roles && !roles.includes(u.role)) redirect(homeFor(u.role));
   return u;
 }

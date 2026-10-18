@@ -59,6 +59,7 @@ async function main() {
     await db.insert(schema.settings).values({ key: "seed_v1", value: { at: new Date().toISOString() } });
     console.log("Base seed applied.");
   }
+  await staffLoginsV2();
   await ensureSundays();
   if (process.env.SEED_DEMO === "1") {
     const { seedDemo } = await import("./seed-demo");
@@ -141,6 +142,29 @@ async function seedBase() {
     { id: newId("rw"), title: "Free Sunday mock (priority seat)", description: "A guaranteed seat at the next offline CDI mock, even when it shows full.", cost: 300, sort: 2 },
     { id: newId("rw"), title: "Founders merch pack", description: "Notebook, pen and tote bag.", cost: 200, stock: 50, sort: 3 },
   ]);
+}
+
+/*
+ * Staff logins requested by the school (applied once):
+ *   admin → superadmin, content → creator01, each teacher → <first name>01
+ * Passwords can be overridden with STAFF_ADMIN_PASSWORD / STAFF_TEACHER_PASSWORD / STAFF_CREATOR_PASSWORD.
+ */
+async function staffLoginsV2() {
+  const db = await getDb();
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "staff_v2"));
+  if (done) return;
+  const adminHash = await hashPasswordRaw(process.env.STAFF_ADMIN_PASSWORD || "superadmin123");
+  const teacherHash = await hashPasswordRaw(process.env.STAFF_TEACHER_PASSWORD || "teacher123");
+  const creatorHash = await hashPasswordRaw(process.env.STAFF_CREATOR_PASSWORD || "creator123");
+  await db.update(schema.users).set({ username: "superadmin", passwordHash: adminHash }).where(eq(schema.users.username, "admin"));
+  await db.update(schema.users).set({ username: "creator01", fullName: "Creator 01", fullNameKey: nameKey("Creator 01"), passwordHash: creatorHash }).where(eq(schema.users.username, "content"));
+  for (const [name] of TEACHERS)
+    await db
+      .update(schema.users)
+      .set({ username: `${translit(name).split(".")[0]}01`, passwordHash: teacherHash })
+      .where(eq(schema.users.username, translit(name)));
+  await db.insert(schema.settings).values({ key: "staff_v2", value: { at: new Date().toISOString() } });
+  console.log("Staff logins updated (superadmin, creator01, <teacher>01).");
 }
 
 async function ensureSundays() {

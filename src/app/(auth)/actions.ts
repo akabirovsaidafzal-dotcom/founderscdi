@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { getDb, nextStudentPublicId, schema } from "@/lib/db";
-import { endSession, hashPassword, homeFor, startSession, verifyPassword } from "@/lib/auth";
+import { endSession, getUser, hashPassword, homeFor, startSession, verifyPassword } from "@/lib/auth";
 import { nameKey, newId } from "@/lib/ids";
 import { award } from "@/lib/points";
 import { audit, notify } from "@/lib/audit";
@@ -65,13 +65,17 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
     user = u;
   }
 
-  if (!user || !(await verifyPassword(password, user.passwordHash))) return { error: "Name/ID or password is not correct.", field: "password" };
+  if (!user || !(await verifyPassword(password, user.passwordHash)))
+    return { error: form.get("portal") ? "Login or password is not correct." : "Name/ID or password is not correct.", field: "password" };
   if (user.status !== "active") return { error: "This account is suspended. Please contact Founders reception." };
-  const portal = (await headers()).get("x-portal") ?? "student";
-  const allowed: Record<string, string[]> = { admin: ["admin"], teacher: ["teacher", "admin"], studio: ["content_manager", "admin"] };
-  if (portal !== "student" && !allowed[portal]?.includes(user.role)) {
-    const where = user.role === "student" ? "founderscdi.uz" : user.role === "teacher" ? "teacher.founderscdi.uz" : user.role === "content_manager" ? "studio.founderscdi.uz" : "admin.founderscdi.uz";
-    return { error: `This sign-in is for ${portal === "studio" ? "creators" : portal + "s"}. Please use ${where}.` };
+  // which sign-in page was used: the staff pages send it in the form, subdomains in a header
+  const fromForm = String(form.get("portal") ?? "");
+  const portal = ["admin", "teacher", "studio"].includes(fromForm) ? fromForm : ((await headers()).get("x-portal") ?? "student");
+  const allowed: Record<string, string[]> = { student: ["student"], admin: ["admin"], teacher: ["teacher", "admin"], studio: ["content_manager", "admin"] };
+  if (!allowed[portal]?.includes(user.role)) {
+    const page: Record<string, string> = { student: "the student sign-in", teacher: "Staff sign-in → Teacher", content_manager: "Staff sign-in → Creator", admin: "Staff sign-in → Admin" };
+    if (portal === "student") return { error: "This is a staff account. Please use “Staff sign-in” below.", field: "password" };
+    return { error: `This account can’t open the ${portal === "studio" ? "Creator" : portal === "admin" ? "Admin" : "Teacher"} portal. Please use ${page[user.role]}.` };
   }
   await startSession(user);
   await audit(user.id, "auth.sign_in", "user", user.id);
@@ -148,6 +152,8 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
 }
 
 export async function signOut() {
+  const u = await getUser();
   await endSession();
-  redirect("/login");
+  const onPortalSite = ((await headers()).get("x-portal") ?? "student") !== "student";
+  redirect(u && u.role !== "student" && !onPortalSite ? "/staff" : "/login");
 }
