@@ -1,0 +1,157 @@
+/*
+ * Idempotent seed. Safe to run on every deploy:
+ *   - base data (settings, staff, 60 tests + speaking drafts, drills, vocabulary, typing texts,
+ *     rewards, upcoming Sunday mock sessions) is inserted only once
+ *   - demo data (a sample student with history) only when SEED_DEMO=1
+ *
+ * Passwords come from env: SEED_ADMIN_PASSWORD, SEED_STAFF_PASSWORD, SEED_DEMO_PASSWORD.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { eq, sql } from "drizzle-orm";
+import { getDb, schema } from "../src/lib/db";
+import { newId, nameKey } from "../src/lib/ids";
+import { hashPassword as hashPasswordRaw } from "../src/lib/password";
+import { createTest } from "../src/lib/testbank";
+import type { TestContent } from "../src/lib/tests/types";
+import { VOCAB_UNITS } from "../content/vocab";
+import { TYPING_TEXTS } from "../content/typing";
+import { DRILLS, drillToContent } from "../content/drills";
+import { nextSundays } from "../src/lib/dates";
+import { DEFAULT_SETTINGS } from "../src/lib/settings";
+
+const TEACHERS = [
+  ["Madina Rahimova", "IELTS 8.0 · 23+ yrs"],
+  ["Abdulloh Muhamedov", "IELTS 8.5 · Webster MA TESOL"],
+  ["Gavharshodbegim Rahmatullaeva", "IELTS 8.0 · 4+ yrs"],
+  ["Abdugʻaffor Shukurov", "IELTS 8.5 · 4+ yrs"],
+  ["Mubina Erkinova", "IELTS 7.5 · 2+ yrs"],
+  ["Sarvinoz Zikrullayeva", "IELTS 7.5 · 3+ yrs"],
+  ["Parizoda Abdumalikova", "TESOL · 8+ yrs"],
+  ["Dilnavoz Qutliboyeva", "IELTS 8.0 · 3+ yrs"],
+  ["Muhayyo Odiljonova", "IELTS 7.5 · 3+ yrs"],
+  ["Zeboxon Hayitboyeva", "IELTS 8.5 · 3+ yrs"],
+  ["Muhabbat Tadjibaeva", "IELTS 8.0 · 24 yrs"],
+  ["Aslamxon Jamolov", "IELTS 7.0 · 2+ yrs"],
+  ["Leyla Yusupova", "TESOL · 8+ yrs"],
+];
+
+const translit = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[ʻʼ'’`]/g, "")
+    .replace(/[^a-z\s]/g, "")
+    .trim()
+    .split(/\s+/)
+    .join(".");
+
+async function main() {
+  const db = await getDb();
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "seed_v1"));
+  if (done) {
+    console.log("Base seed already applied.");
+  } else {
+    await seedBase();
+    await db.insert(schema.settings).values({ key: "seed_v1", value: { at: new Date().toISOString() } });
+    console.log("Base seed applied.");
+  }
+  await ensureSundays();
+  if (process.env.SEED_DEMO === "1") {
+    const { seedDemo } = await import("./seed-demo");
+    await seedDemo();
+  }
+  process.exit(0);
+}
+
+async function seedBase() {
+  const db = await getDb();
+  const adminPw = process.env.SEED_ADMIN_PASSWORD;
+  const staffPw = process.env.SEED_STAFF_PASSWORD;
+  if (!adminPw || !staffPw) throw new Error("Set SEED_ADMIN_PASSWORD and SEED_STAFF_PASSWORD before seeding.");
+
+  for (const [k, v] of Object.entries(DEFAULT_SETTINGS))
+    await db.insert(schema.settings).values({ key: k, value: v }).onConflictDoNothing();
+
+  const adminHash = await hashPasswordRaw(adminPw);
+  const staffHash = await hashPasswordRaw(staffPw);
+  await db
+    .insert(schema.users)
+    .values([
+      { id: newId("usr"), publicId: "ADM-1", role: "admin", fullName: "Founders Admin", fullNameKey: nameKey("Founders Admin"), username: "admin", passwordHash: adminHash, onboarded: true },
+      { id: newId("usr"), publicId: "CM-1", role: "content_manager", fullName: "Content Manager", fullNameKey: nameKey("Content Manager"), username: "content", passwordHash: staffHash, onboarded: true },
+    ])
+    .onConflictDoNothing();
+  let i = 1;
+  for (const [name, bio] of TEACHERS) {
+    await db
+      .insert(schema.users)
+      .values({
+        id: newId("usr"),
+        publicId: `T-${String(i++).padStart(2, "0")}`,
+        role: "teacher",
+        fullName: name,
+        fullNameKey: nameKey(name),
+        username: translit(name),
+        passwordHash: staffHash,
+        bio,
+        onboarded: true,
+      })
+      .onConflictDoNothing();
+  }
+
+  // Tests: content/tests/<skill>-NN.json (converted from the old platform export)
+  const dir = path.join(process.cwd(), "content", "tests");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+  for (const f of files) {
+    const [skill, num] = f.replace(".json", "").split("-");
+    const content = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as TestContent;
+    content.title = `${skill[0].toUpperCase()}${skill.slice(1)} Test ${Number(num)}`;
+    await createTest(db, {
+      content,
+      number: Number(num),
+      slug: `${skill}-${Number(num)}`,
+      publish: skill !== "speaking", // speaking kept as drafts for later
+    });
+  }
+  console.log(`Imported ${files.length} tests.`);
+
+  for (const d of DRILLS)
+    await createTest(db, { content: drillToContent(d), kind: "drill", slug: d.slug, tags: [d.category], publish: true });
+  console.log(`Imported ${DRILLS.length} focus drills.`);
+
+  let u = 0;
+  for (const unit of VOCAB_UNITS) {
+    const unitId = newId("vu");
+    await db.insert(schema.vocabUnits).values({ id: unitId, slug: unit.slug, title: unit.title, topic: unit.topic, description: unit.description, icon: unit.icon, sort: u++ });
+    await db.insert(schema.vocabWords).values(
+      unit.words.map((w, j) => ({ id: newId("vw"), unitId, sort: j, ...w, forms: [] as string[] })),
+    );
+  }
+  console.log(`Imported ${VOCAB_UNITS.length} vocabulary units.`);
+
+  await db.insert(schema.typingTexts).values(TYPING_TEXTS.map((t, j) => ({ id: newId("tt"), sort: j, ...t })));
+
+  await db.insert(schema.rewards).values([
+    { id: newId("rw"), title: "Free IELTS exam seat", description: "A fully paid official IELTS test registration through Founders.", cost: 1000, perStudentLimit: 1, sort: 0 },
+    { id: newId("rw"), title: "1-to-1 speaking session", description: "45 minutes with a Founders examiner-trained teacher, with written feedback.", cost: 400, sort: 1 },
+    { id: newId("rw"), title: "Free Sunday mock (priority seat)", description: "A guaranteed seat at the next offline CDI mock, even when it shows full.", cost: 300, sort: 2 },
+    { id: newId("rw"), title: "Founders merch pack", description: "Notebook, pen and tote bag.", cost: 200, stock: 50, sort: 3 },
+  ]);
+}
+
+async function ensureSundays() {
+  const db = await getDb();
+  const s = DEFAULT_SETTINGS.mock;
+  for (const date of nextSundays(s.weeksAhead))
+    await db
+      .insert(schema.mockSessions)
+      .values({ id: newId("ms"), date, startTime: s.startTime, location: s.location, capacity: s.capacity })
+      .onConflictDoNothing();
+  const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.mockSessions);
+  console.log(`Mock sessions: ${n}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

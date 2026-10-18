@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 18",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 18",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The charts and table below show the percentage of customers choosing different kinds of websites when shopping online and the percentage of customers shopping online for different reasons in two countries in 2012.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w18.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "It is more important for schoolchildren to learn about local history than world history.\n\nTo what extent do you agree or disagree?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

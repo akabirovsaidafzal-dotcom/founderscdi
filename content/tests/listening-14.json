@@ -1,0 +1,573 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 14",
+ "description": "Listening test covering family presents, historical sites, work experience, and theories of intelligence.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test14.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Family presents",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "Company specialises in educational toys\nPresents for Peter\nA wooden [BLANK] (a model)",
+       "answer": "truck",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "includes a sheet of stickers\nhelps children to understand basic [BLANK]\nprice: £17.50",
+       "answer": "technology",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "A [BLANK] feeder\nincludes paints and brush",
+       "answer": "bird",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "price: £[BLANK]",
+       "answer": "8.99",
+       "alternatives": [
+        "£8.99"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "Present for Natalie\nA chocolate pack\nkit includes chocolate, moulds and some small [BLANK]\ndevelops artistic skills",
+       "answer": "boxes",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "helps children to understand effects of [BLANK]\nprice: £6.00",
+       "answer": "temperature",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "Ordering toys\nweb address - www.[BLANK].com",
+       "answer": "rimona",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "order before Friday to get free [BLANK]",
+       "answer": "postage",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "under Packaging options choose [BLANK]",
+       "answer": "gift",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "possible to include a [BLANK]",
+       "answer": "message",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What information is given about each of the following historical sites? Choose **FIVE** answers from the box and write the correct letter, **A-G**, next to Questions 11-15.",
+     "title": "Historical sites",
+     "options": [
+      {
+       "id": "A",
+       "text": "limited viewing space"
+      },
+      {
+       "id": "B",
+       "text": "free movie"
+      },
+      {
+       "id": "C",
+       "text": "limited touring time"
+      },
+      {
+       "id": "D",
+       "text": "advance reservations only"
+      },
+      {
+       "id": "E",
+       "text": "old paintings"
+      },
+      {
+       "id": "F",
+       "text": "best seen at night"
+      },
+      {
+       "id": "G",
+       "text": "unusual architectural details"
+      }
+     ],
+     "optionsLabel": "Information",
+     "questionsLabel": "Historical sites",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Chamber Museum",
+       "answer": "B"
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Harris Park",
+       "answer": "F"
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "State Building",
+       "answer": "C"
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "High Court",
+       "answer": "A"
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Castle Mount",
+       "answer": "E"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "At the King Centre, you can",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "watch a movie."
+        },
+        {
+         "id": "B",
+         "text": "see a live performance."
+        },
+        {
+         "id": "C",
+         "text": "enjoy local food."
+        }
+       ]
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "The 'T Park' attendance has recently improved because of",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "extra summer events."
+        },
+        {
+         "id": "B",
+         "text": "popular activities for kids."
+        },
+        {
+         "id": "C",
+         "text": "better public transport."
+        }
+       ]
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "In Marytown, you may be able to",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "find a discount shop."
+        },
+        {
+         "id": "B",
+         "text": "visit an old house."
+        },
+        {
+         "id": "C",
+         "text": "attend a university lecture."
+        }
+       ]
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "At the canal, you can",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "have a picnic."
+        },
+        {
+         "id": "B",
+         "text": "rent a bicycle."
+        },
+        {
+         "id": "C",
+         "text": "take a guided tour."
+        }
+       ]
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "The speaker concludes by recommending visitors to",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "visit all the sites."
+        },
+        {
+         "id": "B",
+         "text": "carry water."
+        },
+        {
+         "id": "C",
+         "text": "use public transport."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Work experience programme",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "John is unhappy because the work experience programme",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "is very expensive."
+        },
+        {
+         "id": "B",
+         "text": "takes too long."
+        },
+        {
+         "id": "C",
+         "text": "doesn't earn credit."
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "What part of the preparation course do Emma and John agree is unnecessary?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "creating a professional curriculum vitae"
+        },
+        {
+         "id": "B",
+         "text": "attending an interview workshop"
+        },
+        {
+         "id": "C",
+         "text": "setting personal goals"
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "What does Emma say about the work experience role John might take on?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "He will spend the entire time on the help desk."
+        },
+        {
+         "id": "B",
+         "text": "He will get the chance to design computer software."
+        },
+        {
+         "id": "C",
+         "text": "He will be able to do work appropriate to his area of study."
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "According to John, when students are doing work experience after their second year",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "they cannot expect to receive the same wage as recent graduates."
+        },
+        {
+         "id": "B",
+         "text": "their employers are not required to pay them."
+        },
+        {
+         "id": "C",
+         "text": "they are not allowed to work for charity organizations."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "FLOW_CHART",
+     "category": "FLOW_CHART_COMPLETION",
+     "instruction": "Complete the flow-chart below. Choose **SIX** answers from the box and write the correct letter, **A-I**, next to Questions 25-30.",
+     "title": "The process for getting and doing work experience",
+     "options": [
+      {
+       "id": "A",
+       "text": "health and safety"
+      },
+      {
+       "id": "B",
+       "text": "record of work"
+      },
+      {
+       "id": "C",
+       "text": "application"
+      },
+      {
+       "id": "D",
+       "text": "contract"
+      },
+      {
+       "id": "E",
+       "text": "job description"
+      },
+      {
+       "id": "F",
+       "text": "feedback"
+      },
+      {
+       "id": "G",
+       "text": "payment"
+      },
+      {
+       "id": "H",
+       "text": "contact details"
+      },
+      {
+       "id": "I",
+       "text": "permission"
+      }
+     ],
+     "flowchart": {
+      "title": "The process for getting and doing work experience",
+      "steps": [
+       {
+        "text": "The student gets a simple [BLANK] form."
+       },
+       {
+        "text": "The college looks at a short [BLANK] and confirms whether the work is suitable."
+       },
+       {
+        "text": "The college obtains the relevant [BLANK] from the employer."
+       },
+       {
+        "text": "A meeting is arranged to discuss [BLANK] issues."
+       },
+       {
+        "text": "The student must complete a [BLANK] while doing the work experience."
+       },
+       {
+        "text": "Employers are provided with a voluntary [BLANK] form."
+       }
+      ]
+     },
+     "questions": [
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "The student gets a simple [BLANK] form.",
+       "answer": "C"
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "The college looks at a short [BLANK] and confirms whether the work is suitable.",
+       "answer": "E"
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "The college obtains the relevant [BLANK] from the employer.",
+       "answer": "H"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "A meeting is arranged to discuss [BLANK] issues.",
+       "answer": "A"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "The student must complete a [BLANK] while doing the work experience.",
+       "answer": "B"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "Employers are provided with a voluntary [BLANK] form.",
+       "answer": "F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Theories of intelligence",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "1st theory (developed by psychologists such as Spearman, 1920s)\n- There is no change during a person's [BLANK].",
+       "answer": "life",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "- This theory is supported by research into the intelligence of [BLANK].",
+       "answer": "twins",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "2nd theory (based on the same research)\n- Two children from the same family are likely to have similar [BLANK], affecting their intelligence.",
+       "answer": "experiences",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- It found that after moving to a different culture there was an [BLANK] in children's intelligence.",
+       "answer": "improvement",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "3rd theory (Howard Gardner, 1990s)\n- People have multiple intelligences, including traditional ones (e.g. linguistic), and non-traditional (e.g. [BLANK]).",
+       "answer": "musical",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- It is based on research that suggests specific parts of the [BLANK] control specific cognitive abilities.",
+       "answer": "brain",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- It is supported by the fact that some people have problems identifying a [BLANK] but no problems in other related areas.",
+       "answer": "face",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- According to Gardner's theory, there is [BLANK] between the different intelligences.",
+       "answer": "interaction",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "This can be used to improve learning:\n- Surprisingly, improvements in rhythm may affect [BLANK].",
+       "answer": "spelling",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- Scientific facts may be easier to remember if learnt as a [BLANK].",
+       "answer": "song",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

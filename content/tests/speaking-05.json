@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "skill": "speaking",
+ "title": "Speaking Test 5",
+ "description": "IELTS Speaking Test (Full Practice)",
+ "durationMin": 15,
+ "parts": [
+  {
+   "id": "sp1",
+   "number": 1,
+   "title": "Part 1: Introduction and Interview",
+   "speaking": {
+    "prompt": "Part 1: Introduction and Interview.",
+    "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Transport\n- How do you usually travel in your city?\n- Do you prefer public transport or private transport?\n- Has transport in your city improved in recent years?\n\nTopic: Morning Routine\n- What do you usually do in the morning?\n- Is morning an important part of your day?\n- Do you think it is good to plan your morning in advance?"
+   },
+   "groups": []
+  },
+  {
+   "id": "sp2",
+   "number": 2,
+   "title": "Part 2: Describe a journey you made using public transport",
+   "speaking": {
+    "prompt": "Part 2: Describe a journey you made using public transport.",
+    "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- where you went\n- what kind of transport you used\n- who you travelled with\nand explain how you felt about this journey."
+   },
+   "groups": []
+  },
+  {
+   "id": "sp3",
+   "number": 3,
+   "title": "Part 3: Discussion - Transport and Cities",
+   "speaking": {
+    "prompt": "Part 3: Discussion - Transport and Cities.",
+    "instruction": "- Why do many people prefer private cars in big cities?\n- What are the main benefits of public transport?\n- How can governments encourage people to use buses and trains?\n- What transport problems are common in developing cities?\n- Should city centers be car-free in the future?\n- How might transport systems change in the next few decades?"
+   },
+   "groups": []
+  }
+ ]
+}

@@ -1,0 +1,594 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 15",
+ "description": "Listening test about student travel, afternoon tea, forensic linguistics, and Stone Age Japan.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test15.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "FORM_COMPLETION",
+     "instruction": "Complete the form below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+     "title": "International Student Travel Agency",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "Enquiry Form\nName: Sarah Brown\nDate of birth: [BLANK]",
+       "answer": "30th March 1988",
+       "alternatives": [
+        "30 March 1988",
+        "30/3/1988",
+        "30/03/1988"
+       ],
+       "wordLimit": 3
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Address: 21 Waverley Road, Radstone, RD4 6WV\nContact tel. no: [BLANK]",
+       "answer": "0903775115",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Notes:\n- wants to travel in [BLANK] Europe",
+       "answer": "northern",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "- hopes to travel by [BLANK]",
+       "answer": "train",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "- interested in working in a [BLANK]",
+       "answer": "hotel",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "- recommended to consider an alternative e.g. [BLANK] work",
+       "answer": "farm",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "- advised to buy a European [BLANK] for travelling",
+       "answer": "pass",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "- given a [BLANK] with accommodation details",
+       "answer": "booklet",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "- agreed to take out [BLANK] from the Agency",
+       "answer": "insurance",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "- told to use an [BLANK] for contacting people",
+       "answer": "internet cafe",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Afternoon tea",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "According to Claire, what makes the Emperor Hotel attractive to people?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "the chance to see famous people"
+        },
+        {
+         "id": "B",
+         "text": "the friendliness of the staff"
+        },
+        {
+         "id": "C",
+         "text": "the luxury of the surroundings"
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "The Emperor blend of tea is",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "known internationally."
+        },
+        {
+         "id": "B",
+         "text": "made for the hotel"
+        },
+        {
+         "id": "C",
+         "text": "sold in only a few places"
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Why are the tea tables special?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "They are covered with unusual cloths."
+        },
+        {
+         "id": "B",
+         "text": "They exactly match the chairs"
+        },
+        {
+         "id": "C",
+         "text": "They are made from re-used flooring."
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "The cups and saucers that are used at the hotel",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "are from England."
+        },
+        {
+         "id": "B",
+         "text": "can be bought by customers"
+        },
+        {
+         "id": "C",
+         "text": "have pictures of a king and queen"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What is the highlight of each of the following tea parties? Choose six answers from the box and write the correct letter, **A-H**, next to Questions 15-20.",
+     "options": [
+      {
+       "id": "A",
+       "text": "enjoying local fruit"
+      },
+      {
+       "id": "B",
+       "text": "sampling warm foods"
+      },
+      {
+       "id": "C",
+       "text": "feeling like royalty"
+      },
+      {
+       "id": "D",
+       "text": "being in a garden"
+      },
+      {
+       "id": "E",
+       "text": "listening to music"
+      },
+      {
+       "id": "F",
+       "text": "finding out about previous guests"
+      },
+      {
+       "id": "G",
+       "text": "having a special cake"
+      },
+      {
+       "id": "H",
+       "text": "capturing happy memories"
+      }
+     ],
+     "optionsLabel": "Highlight",
+     "questionsLabel": "Tea Parties",
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Playtime Tea",
+       "answer": "C"
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "Bridal Tea",
+       "answer": "H"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Summer Tea",
+       "answer": "D"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Canadian Tea",
+       "answer": "A"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Farmers' Tea",
+       "answer": "B"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Seniors' Tea",
+       "answer": "F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Forensic Linguistics",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "What do the students agree about defining forensic linguistics?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "The dictionary definition was not very useful."
+        },
+        {
+         "id": "B",
+         "text": "They could provide an example of the kind of work involved."
+        },
+        {
+         "id": "C",
+         "text": "They should read about the subject to see how it is described."
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "Jen thinks it will be difficult to analyse the voice recording because",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "it is not of good quality."
+        },
+        {
+         "id": "B",
+         "text": "the accent is difficult to understand."
+        },
+        {
+         "id": "C",
+         "text": "she doesn't know if the speaker is male or female."
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "Why does Jen think that the 'suspect' might vary their voice patterns?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "because they're being recorded"
+        },
+        {
+         "id": "B",
+         "text": "because they've been told to"
+        },
+        {
+         "id": "C",
+         "text": "because they feel uncomfortable about their accent"
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "What does Rob think about Jen's approach to study?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "She worries too much about her ability."
+        },
+        {
+         "id": "B",
+         "text": "She often ignores the most important issues."
+        },
+        {
+         "id": "C",
+         "text": "She has trouble getting started."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Which TWO books do Jen and Rob decide to get from the library?",
+       "answer": [
+        "B",
+        "E"
+       ],
+       "numbers": [
+        25,
+        26
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "Voice Identification"
+        },
+        {
+         "id": "B",
+         "text": "Modern Forensic Techniques"
+        },
+        {
+         "id": "C",
+         "text": "Language and Crime"
+        },
+        {
+         "id": "D",
+         "text": "Forensics Today"
+        },
+        {
+         "id": "E",
+         "text": "Research Methods in Forensic Linguistics"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g6",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "Which TWO practical considerations are both Jen and Rob concerned about?",
+       "answer": [
+        "D",
+        "A"
+       ],
+       "numbers": [
+        27,
+        28
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "how much time they have for writing up the project"
+        },
+        {
+         "id": "B",
+         "text": "being able to do enough research"
+        },
+        {
+         "id": "C",
+         "text": "only speaking to the 'suspect' once"
+        },
+        {
+         "id": "D",
+         "text": "using recording equipment"
+        },
+        {
+         "id": "E",
+         "text": "how easy it will be to contact the 'suspect'"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g7",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "Which TWO sections of the project will Rob write alone?",
+       "answer": [
+        "C",
+        "E"
+       ],
+       "numbers": [
+        29,
+        30
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "Methodology"
+        },
+        {
+         "id": "B",
+         "text": "Literature review"
+        },
+        {
+         "id": "C",
+         "text": "Introduction"
+        },
+        {
+         "id": "D",
+         "text": "Analysis"
+        },
+        {
+         "id": "E",
+         "text": "Discussion and conclusions"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g8",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+     "title": "Stone Age Man in Japan",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Evidence\n1877 Omori\nZoologist found pieces of pottery with an unusual pattern\n1960s Fukui cave\nSame style of pottery dated from about [BLANK] B.C.",
+       "answer": "10,000",
+       "alternatives": [
+        "10000"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "35,000 to 30,000 BC\nPeople used a [BLANK] to get into Japan",
+       "answer": "land bridge",
+       "wordLimit": 2
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "Higher temperatures resulted in:\n- growth of [BLANK]",
+       "answer": "forests",
+       "wordLimit": 2
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- use of [BLANK] as weapons",
+       "answer": "arrows",
+       "wordLimit": 2
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "- availability of plants [BLANK] and fish",
+       "answer": "nuts",
+       "wordLimit": 2
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "8,000 to 5,000 BC (later Jomon period)\nJomon people were:\n- not living in caves but in [BLANK]",
+       "answer": "villages",
+       "wordLimit": 2
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- using pairs of [BLANK]",
+       "answer": "stones",
+       "wordLimit": 2
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "Sedentary lifestyle led to rise in [BLANK]",
+       "answer": "population",
+       "wordLimit": 2
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "End of Jomon period\nMigrants introduced:\n- new traditions for [BLANK] ceremonies",
+       "answer": "marriage",
+       "wordLimit": 2
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "Main crop grown was [BLANK]",
+       "answer": "rice",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

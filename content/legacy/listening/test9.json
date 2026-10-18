@@ -1,0 +1,525 @@
+{
+  "title": "Listening Test 9",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening test populated from user prompt and images (Questions 1-40).",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test9.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "questionRange": "1-10",
+      "title": "Moving to Burnside Accommodation",
+      "type": "FORM_COMPLETION",
+      "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "questionText": "Best to rent a [BLANK]",
+      "points": 1,
+      "correctAnswer": "studio"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "Some are available in a converted [BLANK]",
+      "points": 1,
+      "correctAnswer": "factory"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "Address: [BLANK] Road, Hillbrow",
+      "points": 1,
+      "correctAnswer": "Dexter"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "Bus routes number 23 and [BLANK] go to town centre",
+      "points": 1,
+      "correctAnswer": "79"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "Hillbrow has the only [BLANK] in Burnside",
+      "points": 1,
+      "correctAnswer": "cinema"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "Contact [BLANK] Development",
+      "points": 1,
+      "correctAnswer": "Kohlans"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Way to meet people**\n- Club called Burnside [BLANK]",
+      "points": 1,
+      "correctAnswer": "friends"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Singing practice every [BLANK] evening\n- Singing group  specialises in songs from musicals",
+      "points": 1,
+      "correctAnswer": "Thursday"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Email Dawn Matthews at [BLANK]",
+      "points": 1,
+      "correctAnswer": "info@burnsidesingers.co.uk"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Contact club about [BLANK] classes",
+      "points": 1,
+      "correctAnswer": "pottery"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "MCQ_SINGLE",
+      "questionRange": "11-16",
+      "title": "Market Manager",
+      "questionText": "How did Tracy first get involved in Mahana Market?",
+      "points": 1,
+      "instruction": "Choose the correct answer.",
+      "options": [
+        {
+          "id": "A",
+          "text": "She set up the website."
+        },
+        {
+          "id": "B",
+          "text": "She had a stall there."
+        },
+        {
+          "id": "C",
+          "text": "She made things to be sold there."
+        }
+      ],
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MCQ_SINGLE",
+      "questionText": "Tracy became the market manager when",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the previous managers had an argument."
+        },
+        {
+          "id": "B",
+          "text": "the market was threatened with closure."
+        },
+        {
+          "id": "C",
+          "text": "the existing manager asked her to take the job."
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_SINGLE",
+      "questionText": "What new focus did Tracy give the market?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "locally produced crafts"
+        },
+        {
+          "id": "B",
+          "text": "fresh fruit and vegetables"
+        },
+        {
+          "id": "C",
+          "text": "a greater variety of products"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does Tracy say about entertainment at the market?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Anyone is welcome to provide entertainment."
+        },
+        {
+          "id": "B",
+          "text": "Entertainers need to be able to do a variety of things."
+        },
+        {
+          "id": "C",
+          "text": "Some entertainers have gone on to become famous."
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "MCQ_SINGLE",
+      "questionText": "How did Tracy get the idea of setting up a second market?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "from members of the public"
+        },
+        {
+          "id": "B",
+          "text": "from traders at Mahana Market"
+        },
+        {
+          "id": "C",
+          "text": "from the local authorities"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MCQ_SINGLE",
+      "questionText": "What happens at the Kids' Market?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Children make toys to be sold."
+        },
+        {
+          "id": "B",
+          "text": "Children sell their own possessions."
+        },
+        {
+          "id": "C",
+          "text": "Children raise money for the local school."
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "17-18",
+      "questionText": "Which **TWO** things does Tracy find most difficult about her job?",
+      "points": 2,
+      "instruction": "Choose TWO letters, A - E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "ensuring regulations are followed"
+        },
+        {
+          "id": "B",
+          "text": "the amount of administration involved"
+        },
+        {
+          "id": "C",
+          "text": "dealing with conflict between stallholders"
+        },
+        {
+          "id": "D",
+          "text": "the early start and long hours"
+        },
+        {
+          "id": "E",
+          "text": "introducing changes to existing systems"
+        }
+      ],
+      "correctAnswer": ["A", "D"]
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "19-20",
+      "questionText": "Which TWO pieces of advice does Tracy give people thinking of having a market stall?",
+      "points": 2,
+      "instruction": "Choose TWO letters, A - E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Try to vary your stock regularly."
+        },
+        {
+          "id": "B",
+          "text": "Don’t be discouraged if you don’t sell much at first."
+        },
+        {
+          "id": "C",
+          "text": "Make sure you choose the right type of market."
+        },
+        {
+          "id": "D",
+          "text": "Offer goods at low prices for the first few weeks."
+        },
+        {
+          "id": "E",
+          "text": "Take care with the presentation of objects on the stall."
+        }
+      ],
+      "correctAnswer": ["B", "E"]
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "PLAN_MAP_LABELING",
+      "questionRange": "21-27",
+      "questionText": "Coffee lounge",
+      "points": 1,
+      "instruction": "Label the plan. Write the correct letter, **A - J**, next to questions 21 - 27.",
+      "imageUrl": "https://api.founderscdi.uz/uploads/l9.png",
+      "options": [
+        {
+          "id": "A",
+          "text": "A"
+        },
+        {
+          "id": "B",
+          "text": "B"
+        },
+        {
+          "id": "C",
+          "text": "C"
+        },
+        {
+          "id": "D",
+          "text": "D"
+        },
+        {
+          "id": "E",
+          "text": "E"
+        },
+        {
+          "id": "F",
+          "text": "F"
+        },
+        {
+          "id": "G",
+          "text": "G"
+        },
+        {
+          "id": "H",
+          "text": "H"
+        },
+        {
+          "id": "I",
+          "text": "I"
+        },
+        {
+          "id": "J",
+          "text": "J"
+        }
+      ],
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Technology room",
+      "points": 1,
+      "correctAnswer": "I"
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Music room",
+      "points": 1,
+      "correctAnswer": "J"
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "TV room",
+      "points": 1,
+      "correctAnswer": "D"
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Reading room",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Meeting room",
+      "points": 1,
+      "correctAnswer": "E"
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Office",
+      "points": 1,
+      "correctAnswer": "G"
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "MATCHING",
+      "questionRange": "28-30",
+      "instruction": "Who do Lindy and Baz agree should do each job? \nWrite the correct letter, **A, B or C**, next to questions 28 – 30.",
+      "questionText": "investigate other community centres [BLANK]",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Lindy"
+        },
+        {
+          "id": "B",
+          "text": "Baz"
+        },
+        {
+          "id": "C",
+          "text": "both Lindy and Baz"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MATCHING",
+      "questionText": "find out about planning regulations [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "MATCHING",
+      "questionText": "research the history of the house [BLANK]",
+      "points": 1,
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "questionRange": "31-40",
+      "type": "SUMMARY_COMPLETION",
+      "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+      "title": "The importance of Science Fiction",
+      "questionText": "**Early science fiction**\n- stories were often set in the [BLANK]",
+      "wordLimit": 1,
+      "points": 1,
+      "correctAnswer": "present"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- sometimes used to comment on issues in society such as [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "poverty"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- the concept of travel by [BLANK] first appeared in the mid 1600s",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "rocket"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Successful science fiction**\n- one view is that science fiction must appear [BLANK] to audiences",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "realistic"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**2001 A Space Odyssey (1968)**\n- one of the best science fiction films ever made\n- similar to a [BLANK] in its scientific accuracy and attention to detail",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "documentary"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- gives an accurate preview of the future of space travel\n- shows life on a [BLANK], which was a fantasy at the time",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "spaceship"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- shows the use of a [BLANK] for reading for the first time",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "tablet"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- shows the necessity of [BLANK] in space",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "exercise(s)"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- predictions from the film which haven’t happened yet:\n- a [BLANK] on the moon",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "settlement"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- artificial intelligence capable of experiencing [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "emotions"
+    }
+  ]
+}

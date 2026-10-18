@@ -1,0 +1,127 @@
+/* C1-level verbs with learner definitions — shown after each typing session for the verbs that appeared in the text. */
+export const C1_VERBS: Record<string, string> = {
+  abolish: "to officially end a law, system or institution",
+  accelerate: "to happen or make something happen faster",
+  accompany: "to happen or exist at the same time as something else",
+  acknowledge: "to accept or admit that something is true",
+  acquire: "to gain knowledge, a skill or a possession",
+  address: "to start dealing with a problem",
+  adopt: "to start using a particular method, plan or attitude",
+  allocate: "to give resources or money for a particular purpose",
+  alleviate: "to make a problem or pain less severe",
+  assume: "to believe something is true without proof",
+  automate: "to make a process operate by machines rather than people",
+  channel: "to direct money, energy or feelings towards a particular purpose",
+  commodify: "to treat something such as culture as a product to be bought and sold",
+  compel: "to force someone to do something",
+  complement: "to make something better by adding to it",
+  comprehend: "to understand something fully",
+  confer: "to give an advantage, right or honour",
+  confront: "to face a difficult situation and deal with it",
+  constitute: "to form or be part of something",
+  consume: "to use fuel, energy, time or money",
+  contain: "to keep something harmful within limits",
+  contend: "to argue or state that something is true",
+  culminate: "to end with a particular result or event",
+  demonstrate: "to show clearly that something is true",
+  deposit: "to put something down in a particular place",
+  deteriorate: "to become worse",
+  devote: "to give time, money or effort to something",
+  diminish: "to become or make something smaller or less important",
+  discourage: "to make someone less likely to do something",
+  disregard: "to ignore something or treat it as unimportant",
+  dismiss: "to decide that something is not important or not worth considering",
+  displace: "to force people to leave the place where they live",
+  distinguish: "to recognise the difference between two things",
+  dominate: "to be the most important or largest part of something",
+  eclipse: "to make something seem much less important by comparison",
+  embody: "to represent an idea or quality exactly",
+  emphasise: "to give special importance to something",
+  enact: "to make a proposal into law",
+  encapsulate: "to express the main parts of something briefly and accurately",
+  encroach: "to gradually take more of something, such as someone's time or rights",
+  ensure: "to make certain that something happens",
+  entrust: "to give someone responsibility for something",
+  establish: "to start an organisation or system; to prove a fact",
+  evaluate: "to judge the quality or value of something",
+  exploit: "to use something or someone unfairly for your own advantage",
+  finance: "to provide the money needed for something",
+  fluctuate: "to change frequently in amount or level",
+  fulfil: "to do or achieve what is required or expected",
+  generate: "to produce or create something",
+  hinge: "to depend completely on something",
+  illustrate: "to show the meaning or truth of something with examples",
+  impoverish: "to make someone or something poorer or weaker",
+  incorporate: "to include something as part of a larger whole",
+  inflate: "to make prices or numbers higher than they should be",
+  inflict: "to cause something unpleasant to happen to someone",
+  intertwine: "to be or become closely connected",
+  justify: "to give a good reason for something",
+  liquefy: "to become liquid, or make something become liquid",
+  maintain: "to keep something at the same level; to strongly state an opinion",
+  manipulate: "to influence someone unfairly or cleverly",
+  mitigate: "to make something harmful less severe",
+  navigate: "to find a way through a difficult situation",
+  oblige: "to force someone to do something by law or duty",
+  offset: "to balance one effect against another so that the situation stays the same",
+  outweigh: "to be greater or more important than something else",
+  overlook: "to fail to notice or consider something",
+  overtake: "to become greater in number or importance than something else",
+  persist: "to continue to exist",
+  plummet: "to fall very quickly and suddenly",
+  preserve: "to keep something in its original state",
+  prevail: "to win or be accepted after a struggle",
+  prioritise: "to decide which things are most important and deal with them first",
+  prohibit: "to officially forbid something",
+  prompt: "to cause someone to do or say something",
+  propel: "to push or drive something forward",
+  recommence: "to start again",
+  reconfigure: "to arrange something in a different way",
+  redeploy: "to move people or resources to a different place or task",
+  reinvigorate: "to give new energy or strength to something",
+  render: "to cause something to be in a particular state",
+  replicate: "to copy or repeat something exactly",
+  reshape: "to change the structure or nature of something",
+  revitalise: "to give new life or energy to something",
+  scrutinise: "to examine something very carefully",
+  substitute: "to use something instead of something else",
+  supplant: "to take the place of something older or less effective",
+  surge: "to increase suddenly and strongly",
+  sustain: "to cause something to continue for a long time",
+  transform: "to change something completely",
+  undermine: "to make something weaker gradually",
+  underpin: "to support or form the basis of something",
+  unsettle: "to make someone feel worried or uncomfortable",
+  witness: "to see something happen; (of a period) to be the time when something happens",
+  yield: "to produce a result or profit",
+};
+
+const IRREGULAR: Record<string, string[]> = {
+  overtake: ["overtook", "overtaken"],
+  outweigh: [],
+  underpin: ["underpinned", "underpinning"],
+  propel: ["propelled", "propelling"],
+  compel: ["compelled", "compelling"],
+  fulfil: ["fulfilled", "fulfilling", "fulfils"],
+  confer: ["conferred", "conferring"],
+  offset: ["offsets", "offsetting"],
+  overlook: [],
+};
+
+/** All surface forms of a lemma (enough for matching in a text). */
+export function verbForms(lemma: string): string[] {
+  const out = new Set<string>([lemma, ...(IRREGULAR[lemma] ?? [])]);
+  const e = lemma.endsWith("e");
+  const y = /[^aeiou]y$/.test(lemma);
+  out.add(y ? lemma.slice(0, -1) + "ies" : /(s|sh|ch|x|z)$/.test(lemma) ? lemma + "es" : lemma + "s");
+  out.add(y ? lemma.slice(0, -1) + "ied" : e ? lemma + "d" : lemma + "ed");
+  out.add(e ? lemma.slice(0, -1) + "ing" : lemma + "ing");
+  return [...out];
+}
+
+export function findC1Verbs(text: string) {
+  const words = new Set(text.toLowerCase().match(/[a-z]+/g) ?? []);
+  return Object.entries(C1_VERBS)
+    .filter(([lemma]) => verbForms(lemma).some((f) => words.has(f)))
+    .map(([lemma, definition]) => ({ lemma, definition }));
+}

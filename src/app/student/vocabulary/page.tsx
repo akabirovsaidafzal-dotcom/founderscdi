@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { and, asc, avg, count, eq, gte, sql } from "drizzle-orm";
+import { Download } from "lucide-react";
+import { requireUser } from "@/lib/auth";
+import { getDb, schema } from "@/lib/db";
+import { Card, PageHeader, Ring, Stat, buttonClass } from "@/components/ui";
+import { VocabIcon } from "@/components/vocab/icon";
+
+export const metadata = { title: "Vocabulary" };
+
+export default async function VocabularyPage() {
+  const u = await requireUser(["student"]);
+  const db = await getDb();
+  const units = await db.select().from(schema.vocabUnits).where(eq(schema.vocabUnits.status, "published")).orderBy(asc(schema.vocabUnits.sort));
+  const words = await db.select({ id: schema.vocabWords.id, unitId: schema.vocabWords.unitId }).from(schema.vocabWords);
+  const prog = await db.select().from(schema.vocabProgress).where(eq(schema.vocabProgress.studentId, u.id));
+  const [sent] = await db
+    .select({ n: count(), avg: avg(schema.vocabSentences.band) })
+    .from(schema.vocabSentences)
+    .where(eq(schema.vocabSentences.studentId, u.id));
+  const [due] = await db
+    .select({ n: count() })
+    .from(schema.vocabProgress)
+    .where(and(eq(schema.vocabProgress.studentId, u.id), sql`${schema.vocabProgress.nextDueAt} <= now()`, gte(schema.vocabProgress.box, 0)));
+  const byWord = new Map(prog.map((p) => [p.wordId, p]));
+  const mastered = prog.filter((p) => p.box >= 3).length;
+  const contextAcc = prog.reduce((a, p) => a + p.contextCorrect, 0);
+
+  return (
+    <div>
+      <PageHeader
+        eyebrow="Skills"
+        title="Vocabulary"
+        subtitle="20 IELTS topics. Each has flashcards, definitions with Uzbek & Russian translations, and word-in-context reading practice. Write your own sentences and get an IELTS-style estimate."
+        action={
+          <a href="/api/vocab/pdf" className={buttonClass("outline", "md")}>
+            <Download size={16} /> All units (PDF)
+          </a>
+        }
+      />
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="p-5">
+          <Stat label="Words practised" value={prog.length} hint={`of ${words.length} in the course`} />
+        </Card>
+        <Card className="p-5">
+          <Stat label="Words mastered" value={mastered} hint="reached review level 3+" />
+        </Card>
+        <Card className="p-5">
+          <Stat label="Sentences written" value={Number(sent?.n ?? 0)} hint={sent?.avg ? `average estimate ${Number(sent.avg).toFixed(1)}` : "rate your own usage"} />
+        </Card>
+        <Card className="p-5">
+          <Stat label="Due for review" value={Number(due?.n ?? 0)} hint={`${contextAcc} context questions answered right`} />
+        </Card>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {units.map((unit, i) => {
+          const ws = words.filter((w) => w.unitId === unit.id);
+          const m = ws.filter((w) => (byWord.get(w.id)?.box ?? 0) >= 3).length;
+          const seen = ws.filter((w) => byWord.has(w.id)).length;
+          return (
+            <Link key={unit.id} href={`/student/vocabulary/${unit.slug}`} className="group">
+              <Card className="rise flex h-full items-start gap-4 p-5 transition group-hover:-translate-y-0.5 group-hover:shadow-card" style={{ animationDelay: `${(i % 8) * 30}ms` }}>
+                <Ring value={ws.length ? m / ws.length : 0} size={56} stroke={6} color={m === ws.length && ws.length ? "var(--green)" : "var(--red)"}>
+                  <VocabIcon name={unit.icon} className="h-5 w-5 text-ink" />
+                </Ring>
+                <div className="min-w-0">
+                  <div className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Unit {i + 1}</div>
+                  <div className="font-display text-[16px] font-extrabold leading-tight">{unit.title}</div>
+                  <div className="mt-1 text-[12.5px] text-muted">
+                    {m}/{ws.length} mastered{seen && seen !== m ? ` · ${seen} seen` : ""}
+                  </div>
+                </div>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

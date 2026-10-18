@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "skill": "speaking",
+ "title": "Speaking Test 6",
+ "description": "IELTS Speaking Test (Full Practice)",
+ "durationMin": 15,
+ "parts": [
+  {
+   "id": "sp1",
+   "number": 1,
+   "title": "Part 1: Introduction and Interview",
+   "speaking": {
+    "prompt": "Part 1: Introduction and Interview.",
+    "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Friends\n- Do you spend more time with old friends or new friends?\n- What kind of activities do you enjoy with friends?\n- Is it easy to make friends in your city?\n\nTopic: Communication\n- Do you prefer texting or calling your friends?\n- How often do you use social media to communicate?\n- Do you think face-to-face communication is still important?"
+   },
+   "groups": []
+  },
+  {
+   "id": "sp2",
+   "number": 2,
+   "title": "Part 2: Describe a person who gave you useful advice",
+   "speaking": {
+    "prompt": "Part 2: Describe a person who gave you useful advice.",
+    "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- who this person is\n- what advice he or she gave you\n- when you received this advice\nand explain why this advice was helpful."
+   },
+   "groups": []
+  },
+  {
+   "id": "sp3",
+   "number": 3,
+   "title": "Part 3: Discussion - Advice and Decision-Making",
+   "speaking": {
+    "prompt": "Part 3: Discussion - Advice and Decision-Making.",
+    "instruction": "- Why do young people often ask others for advice?\n- Who usually gives better advice, family members or friends?\n- Is professional advice always more reliable than personal advice?\n- Why do some people ignore good advice?\n- Should schools teach students how to make better decisions?\n- How has the internet changed the way people seek advice?"
+   },
+   "groups": []
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 3",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 3",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The pie charts below show different types of courses, which were followed by students during the years of 1984, 1994, and 2004.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w3.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Advantages of English as a global language will continue to outweigh the disadvantages.\n\nTo what extent do you agree or disagree?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

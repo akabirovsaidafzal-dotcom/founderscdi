@@ -1,0 +1,558 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 8",
+ "description": "Listening paper built from user-provided transcript and images (questions 1-40).",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test8.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "TABLE_COMPLETION",
+     "category": "TABLE_COMPLETION",
+     "instruction": "Complete the table below. Write **NO MORE THAN ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Details of accommodation from Stamford Properties",
+     "table": {
+      "headers": [
+       "House or flat",
+       "Details",
+       "Rent per month",
+       "Address",
+       "Location"
+      ],
+      "rows": [
+       [
+        "house",
+        "- garage has [BLANK]\n- and space for several [BLANK]",
+        "£[BLANK]",
+        "[BLANK] Road",
+        "near the college"
+       ],
+       [
+        "basement flat",
+        "has shared [BLANK], and on-street parking",
+        "£900",
+        "Hartford Street",
+        "in old residential area, close to the centre"
+       ],
+       [
+        "house",
+        "has garage, balcony, and bedroom that can be used as a [BLANK] instead",
+        "£1350",
+        "Marsh Lane",
+        "close to [BLANK]"
+       ]
+      ]
+     },
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "- garage has [BLANK]",
+       "answer": "freezer",
+       "wordLimit": 1
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "- and space for several [BLANK]",
+       "answer": "bikes",
+       "wordLimit": 1
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "£[BLANK]",
+       "answer": "1200",
+       "wordLimit": 1
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "[BLANK] Road",
+       "answer": "Delawarr",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "has shared [BLANK], and on-street parking",
+       "answer": "garden",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "has garage, balcony, and bedroom that can be used as a [BLANK] instead",
+       "answer": "study",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "close to [BLANK]",
+       "answer": "woodland",
+       "wordLimit": 2
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "questions": [
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "Viewing the properties:\n- June [BLANK]",
+       "answer": "15th",
+       "alternatives": [
+        "fifteenth",
+        "15"
+       ]
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "- at [BLANK] a.m.",
+       "answer": "10.30",
+       "wordLimit": 1
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "- Stamford Properties, 61 Oxford Road, Stamford, [BLANK] Park outside",
+       "answer": "sm174au",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g3",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "title": "Clifton Furniture: talk to new staff",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "How did the company begin?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "A young carpenter started selling his work."
+        },
+        {
+         "id": "B",
+         "text": "A young woodcutter decided to change his job."
+        },
+        {
+         "id": "C",
+         "text": "A young furniture salesman decided to switch to manufacturing."
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Why has the company recruited extra staff?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "It has opened a new department."
+        },
+        {
+         "id": "B",
+         "text": "It has moved to a new location."
+        },
+        {
+         "id": "C",
+         "text": "It has had an increase in business."
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "For the first three months all new employees will",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "be supported by a colleague."
+        },
+        {
+         "id": "B",
+         "text": "attend daily training sessions."
+        },
+        {
+         "id": "C",
+         "text": "work in a large team."
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "What does Mike say about the Employee Handbook?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "It should be kept at work."
+        },
+        {
+         "id": "B",
+         "text": "It may need to be changed."
+        },
+        {
+         "id": "C",
+         "text": "It is already available online."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "Which aspect of the orientation programme will be covered by each person?\nChoose **SIX** answers from the box and write the correct letter, A - G, next to questions 15 - 20.",
+     "options": [
+      {
+       "id": "A",
+       "text": "IT"
+      },
+      {
+       "id": "B",
+       "text": "absenteeism"
+      },
+      {
+       "id": "C",
+       "text": "complaints"
+      },
+      {
+       "id": "D",
+       "text": "financial matters"
+      },
+      {
+       "id": "E",
+       "text": "hours of work"
+      },
+      {
+       "id": "F",
+       "text": "travel"
+      },
+      {
+       "id": "G",
+       "text": "workplace safety"
+      }
+     ],
+     "optionsLabel": "Aspects of orientation",
+     "questionsLabel": "People",
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Philip May:",
+       "answer": "E"
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "Sally Graves:",
+       "answer": "F"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Ahmed Al Jefri:",
+       "answer": "D"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Caroline Brewer:",
+       "answer": "G"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Amina Ray:",
+       "answer": "A"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Terry Blaygrove:",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "What is Alex’s plan for his career?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "to work in a variety of fields"
+        },
+        {
+         "id": "B",
+         "text": "to start his own business"
+        },
+        {
+         "id": "C",
+         "text": "to run a major company"
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "On his university course, Alex is learning more than he expected about",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "marketing."
+        },
+        {
+         "id": "B",
+         "text": "human resources."
+        },
+        {
+         "id": "C",
+         "text": "finance."
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "Alex hopes doing a work placement will give him insight into",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "how a business operates."
+        },
+        {
+         "id": "B",
+         "text": "what a particular job involves."
+        },
+        {
+         "id": "C",
+         "text": "the challenges facing a company."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What comment is made about the following businesses?\nChoose **SEVEN** answers from the box and write the correct letter, **A - H**, next to questions 24 - 30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "supports local activities"
+      },
+      {
+       "id": "B",
+       "text": "has good customer service"
+      },
+      {
+       "id": "C",
+       "text": "provides good opportunities for career development"
+      },
+      {
+       "id": "D",
+       "text": "is growing constantly"
+      },
+      {
+       "id": "E",
+       "text": "designs innovative products"
+      },
+      {
+       "id": "F",
+       "text": "does effective marketing"
+      },
+      {
+       "id": "G",
+       "text": "adapts to suit changing conditions"
+      },
+      {
+       "id": "H",
+       "text": "attracts a large number of applicants"
+      }
+     ],
+     "optionsLabel": "Comments",
+     "questionsLabel": "Businesses and Comments",
+     "questions": [
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "clothing chain:",
+       "answer": "H"
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "furniture chain:",
+       "answer": "A"
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "electronics manufacturer:",
+       "answer": "F"
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "machine tool manufacturer:",
+       "answer": "E"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "book retailer:",
+       "answer": "B"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "leisure travel chain:",
+       "answer": "G"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "coffee shop chain:",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "ENVIRONMENTAL ADAPTION: NAKED MOLE RATS",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "**Naked mole rats**\n- are found in East Africa\n- are a type of rodent with two large [BLANK] which can move independently",
+       "answer": "teeth",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "- live entirely [BLANK] in large colonies",
+       "answer": "underground",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "- create complex systems of [BLANK]",
+       "answer": "tunnels",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- eat [BLANK]\n- make a noise similar to a bird",
+       "answer": "roots",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "**Research findings**\n- When first documented, the naked mole rat was thought to have a [BLANK]",
+       "answer": "disease",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- When a group was first established in a laboratory, they did not [BLANK]\n- It was then found they are ‘eusocial’ mammals.",
+       "answer": "breed",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- They live in colonies consisting of a queen, a few sexually active males, and a large number of workers and [BLANK]",
+       "answer": "soldiers",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "**Medical interest**\n- The naked mole rats have a remarkably long life.\n- Their blood vessels and [BLANK] resist ageing",
+       "answer": "muscles",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- They can survive with an amount of [BLANK] that would kill a person",
+       "answer": "oxygen",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- They have a gene which prevents cancer. (Experiments will shortly take place to see if this gene has the same effect in [BLANK] ).",
+       "answer": "mice",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 8",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 8",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The table below shows the total population and the proportion of males and females aged 15 and 75 in the UK from 1911 to 2011.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w8.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Some people believe that children at secondary school should be streamed, i.e. taught in classes according to ability, rather than being taught in mixed-ability classes.\n\nDo you think the advantages of streaming children at secondary school outweigh the disadvantages?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

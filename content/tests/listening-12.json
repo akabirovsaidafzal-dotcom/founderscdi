@@ -1,0 +1,470 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 12",
+ "description": "Listening test covering hotel party-room bookings, a museum tour, an archaeology course, and the After Action Review process.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test12.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "FORM_COMPLETION",
+     "instruction": "Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Rooms to hire for parties",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "The Exchange Hotel\n- number of seated guests possible: 45\n- room on the [BLANK] floor",
+       "answer": "fifth",
+       "alternatives": [
+        "5th"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "- large, bright room with a good [BLANK]",
+       "answer": "view",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "- cost: £32 with buffet per person (minimum number of people: [BLANK])",
+       "answer": "35",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "- available any [BLANK] in April",
+       "answer": "Saturday",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "The [BLANK] Hotel\n- large room (seats 75)",
+       "answer": "Limerick",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "- in the [BLANK] area of the city",
+       "answer": "business",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "- room on ground floor with a small [BLANK] for guests to use\n- cost: £36 with buffet per person\n- available: 13th and 20th April",
+       "answer": "garden",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "Booking information\n- Bookings held for a [BLANK]",
+       "answer": "week",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "- Final payment of [BLANK] % required 10 days before booking",
+       "answer": "65",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "- Need to confirm guests and menu 5 days in advance\n- To book, phone [BLANK] on Monday",
+       "answer": "044298611",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Museum Tour",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "What does the tour guide advise the visitors to do in the museum today?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "see the most popular exhibits first"
+        },
+        {
+         "id": "B",
+         "text": "pay a brief visit to each gallery"
+        },
+        {
+         "id": "C",
+         "text": "go to the photography gallery last"
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "The museum was designed by William Craven, who also designed...",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "a textile factory"
+        },
+        {
+         "id": "B",
+         "text": "the town hall"
+        },
+        {
+         "id": "C",
+         "text": "the railway station"
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "The museum won an award for the preservation of the",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "staircase"
+        },
+        {
+         "id": "B",
+         "text": "floor"
+        },
+        {
+         "id": "C",
+         "text": "windows"
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "Most of the money for the project came from",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "the public"
+        },
+        {
+         "id": "B",
+         "text": "the government"
+        },
+        {
+         "id": "C",
+         "text": "local businesses"
+        }
+       ]
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Over the next five years, the museum will invest mainly in...",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "restoring existing collections"
+        },
+        {
+         "id": "B",
+         "text": "developing education programs"
+        },
+        {
+         "id": "C",
+         "text": "purchasing new objects for display"
+        }
+       ]
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "Visitors who are interested in learning more about the exhibits should",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "visit museum's website"
+        },
+        {
+         "id": "B",
+         "text": "read the leaflets on display"
+        },
+        {
+         "id": "C",
+         "text": "attend the monthly lectures"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What information does the guide give about each of the following collections?\nChoose **FOUR** answers from the box and write the correct letter, **A-F**, next to Questions 17-20.",
+     "options": [
+      {
+       "id": "A",
+       "text": "has been shown in different museums"
+      },
+      {
+       "id": "B",
+       "text": "consists of work by a local resident"
+      },
+      {
+       "id": "C",
+       "text": "has exhibits from various countries"
+      },
+      {
+       "id": "D",
+       "text": "is only on temporary display"
+      },
+      {
+       "id": "E",
+       "text": "shows things that are no longer common"
+      },
+      {
+       "id": "F",
+       "text": "is on loan from foreign museum"
+      }
+     ],
+     "optionsLabel": "Information",
+     "questionsLabel": "Collections",
+     "questions": [
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "18-th century paintings",
+       "answer": "C"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Farnley collection",
+       "answer": "B"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "kitchen appliances",
+       "answer": "E"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "fashion gallery",
+       "answer": "D"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Write **NO MORE THAN THREE WORDS** for each answer.",
+     "title": "Archaeology Course",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Can be combined with any other subject except [BLANK]",
+       "answer": "classical history",
+       "wordLimit": 3
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "Has three [BLANK] modules in first semester",
+       "answer": "compulsory",
+       "wordLimit": 3
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "Module 1\nTitle: [BLANK]",
+       "answer": "object matters",
+       "wordLimit": 3
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "Content: Based on processes\n- recording\n- [BLANK]\n- interpretation\n- display",
+       "answer": "classification",
+       "wordLimit": 3
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Assessment: By [BLANK]",
+       "answer": "coursework",
+       "wordLimit": 3
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "Module 2\nTitle: [BLANK]",
+       "answer": "towns and cities",
+       "wordLimit": 3
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "Content: [BLANK] and development of built environments",
+       "answer": "the origins",
+       "alternatives": [
+        "origins"
+       ],
+       "wordLimit": 3
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "Assessment: By [BLANK] examination",
+       "answer": "oral",
+       "wordLimit": 3
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "Learning method: 50% lab work, 50% [BLANK]",
+       "answer": "seminars",
+       "wordLimit": 3
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "Site survey at end of module (the [BLANK] is to be announced later)",
+       "answer": "location",
+       "wordLimit": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Write **ONE WORD ONLY** for each answer.",
+     "title": "After Action Review Process",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Background\nA way of evaluating during a project in order to make improvements\nDeveloped by the [BLANK]",
+       "answer": "Army",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "Benefits\nNot just for large projects can also be used after:\n- a staff meeting\n- a [BLANK] incident",
+       "answer": "safety",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "Develops better team communication because of the emphasis on [BLANK]",
+       "answer": "learning",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "What is an After Action Review?\nIt's a meeting that:\n- concentrates on results and the [BLANK] for them",
+       "answer": "reasons",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "- encourages participation\n- stresses the need to [BLANK] each other",
+       "answer": "trust",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "Things to remember when conducting an After Action Review\n- To encourage participation, get the group's thoughts in [BLANK]",
+       "answer": "writing",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- Remember to use [BLANK] questions",
+       "answer": "open",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- Give any recommendations to other team [BLANK]",
+       "answer": "leaders",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- Make sure you follow up on ideas and provide [BLANK] for employees",
+       "answer": "training",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- Remember to check the [BLANK] often",
+       "answer": "time",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

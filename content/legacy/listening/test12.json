@@ -1,0 +1,485 @@
+{
+  "title": "Listening Test 12",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening test covering hotel party-room bookings, a museum tour, an archaeology course, and the After Action Review process.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test12.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "Rooms to hire for parties",
+      "questionText": "The Exchange Hotel\n- number of seated guests possible: 45\n- room on the [BLANK] floor",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["fifth", "5th"]
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "- large, bright room with a good [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "view"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "- cost: £32 with buffet per person (minimum number of people: [BLANK])",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "35"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "- available any [BLANK] in April",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "Saturday"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "The [BLANK] Hotel\n- large room (seats 75)",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "Limerick"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "- in the [BLANK] area of the city",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "business"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "- room on ground floor with a small [BLANK] for guests to use\n- cost: £36 with buffet per person\n- available: 13th and 20th April",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "garden"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "Booking information\n- Bookings held for a [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "week"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Final payment of [BLANK] % required 10 days before booking",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "65"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Need to confirm guests and menu 5 days in advance\n- To book, phone [BLANK] on Monday",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "044298611"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "MCQ_SINGLE",
+      "questionRange": "11-16",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "title": "Museum Tour",
+      "questionText": "What does the tour guide advise the visitors to do in the museum today?",
+      "options": [
+        {
+          "id": "A",
+          "text": "see the most popular exhibits first"
+        },
+        {
+          "id": "B",
+          "text": "pay a brief visit to each gallery"
+        },
+        {
+          "id": "C",
+          "text": "go to the photography gallery last"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MCQ_SINGLE",
+      "questionText": "The museum was designed by William Craven, who also designed...",
+      "options": [
+        {
+          "id": "A",
+          "text": "a textile factory"
+        },
+        {
+          "id": "B",
+          "text": "the town hall"
+        },
+        {
+          "id": "C",
+          "text": "the railway station"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_SINGLE",
+      "questionText": "The museum won an award for the preservation of the",
+      "options": [
+        {
+          "id": "A",
+          "text": "staircase"
+        },
+        {
+          "id": "B",
+          "text": "floor"
+        },
+        {
+          "id": "C",
+          "text": "windows"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MCQ_SINGLE",
+      "questionText": "Most of the money for the project came from",
+      "options": [
+        {
+          "id": "A",
+          "text": "the public"
+        },
+        {
+          "id": "B",
+          "text": "the government"
+        },
+        {
+          "id": "C",
+          "text": "local businesses"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "MCQ_SINGLE",
+      "questionText": "Over the next five years, the museum will invest mainly in...",
+      "options": [
+        {
+          "id": "A",
+          "text": "restoring existing collections"
+        },
+        {
+          "id": "B",
+          "text": "developing education programs"
+        },
+        {
+          "id": "C",
+          "text": "purchasing new objects for display"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MCQ_SINGLE",
+      "questionText": "Visitors who are interested in learning more about the exhibits should",
+      "options": [
+        {
+          "id": "A",
+          "text": "visit museum's website"
+        },
+        {
+          "id": "B",
+          "text": "read the leaflets on display"
+        },
+        {
+          "id": "C",
+          "text": "attend the monthly lectures"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MATCHING",
+      "questionRange": "17-20",
+      "instruction": "What information does the guide give about each of the following collections?\nChoose **FOUR** answers from the box and write the correct letter, **A-F**, next to Questions 17-20.",
+      "questionsLabel": "Collections",
+      "optionsLabel": "Information",
+      "questionText": "18-th century paintings [BLANK]",
+      "options": [
+        {
+          "id": "A",
+          "text": "has been shown in different museums"
+        },
+        {
+          "id": "B",
+          "text": "consists of work by a local resident"
+        },
+        {
+          "id": "C",
+          "text": "has exhibits from various countries"
+        },
+        {
+          "id": "D",
+          "text": "is only on temporary display"
+        },
+        {
+          "id": "E",
+          "text": "shows things that are no longer common"
+        },
+        {
+          "id": "F",
+          "text": "is on loan from foreign museum"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MATCHING",
+      "questionText": "Farnley collection [BLANK]",
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MATCHING",
+      "questionText": "kitchen appliances [BLANK]",
+      "correctAnswer": "E",
+      "points": 1
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MATCHING",
+      "questionText": "fashion gallery [BLANK]",
+      "correctAnswer": "D",
+      "points": 1
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "21-30",
+      "instruction": "Write **NO MORE THAN THREE WORDS** for each answer.",
+      "title": "Archaeology Course",
+      "questionText": "Can be combined with any other subject except [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "classical history"
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Has three [BLANK] modules in first semester",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "compulsory"
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Module 1\nTitle: [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "object matters"
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Content: Based on processes\n- recording\n- [BLANK]\n- interpretation\n- display",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "classification"
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Assessment: By [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "coursework"
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Module 2\nTitle: [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "towns and cities"
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Content: [BLANK] and development of built environments",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": ["the origins", "origins"]
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Assessment: By [BLANK] examination",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "oral"
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Learning method: 50% lab work, 50% [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "seminars"
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Site survey at end of module (the [BLANK] is to be announced later)",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "location"
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "instruction": "Write **ONE WORD ONLY** for each answer.",
+      "title": "After Action Review Process",
+      "questionText": "Background\nA way of evaluating during a project in order to make improvements\nDeveloped by the [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "Army"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Benefits\nNot just for large projects can also be used after:\n- a staff meeting\n- a [BLANK] incident",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "safety"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Develops better team communication because of the emphasis on [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "learning"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "What is an After Action Review?\nIt's a meeting that:\n- concentrates on results and the [BLANK] for them",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "reasons"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- encourages participation\n- stresses the need to [BLANK] each other",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "trust"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Things to remember when conducting an After Action Review\n- To encourage participation, get the group's thoughts in [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "writing"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Remember to use [BLANK] questions",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "open"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Give any recommendations to other team [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "leaders"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Make sure you follow up on ideas and provide [BLANK] for employees",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "training"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Remember to check the [BLANK] often",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "time"
+    }
+  ]
+}

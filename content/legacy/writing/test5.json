@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 5",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 5",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The diagram details the process of making smoked fish.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w5.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Some people say that protecting the environment is the government's responsibility. Others believe that every individual should be responsible for it.\n\nDiscuss both views and give your own opinion.",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

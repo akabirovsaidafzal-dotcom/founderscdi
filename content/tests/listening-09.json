@@ -1,0 +1,536 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 9",
+ "description": "Listening test populated from user prompt and images (Questions 1-40).",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test9.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Moving to Burnside Accommodation",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "Best to rent a [BLANK]",
+       "answer": "studio"
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Some are available in a converted [BLANK]",
+       "answer": "factory"
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Address: [BLANK] Road, Hillbrow",
+       "answer": "Dexter"
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "Bus routes number 23 and [BLANK] go to town centre",
+       "answer": "79"
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "Hillbrow has the only [BLANK] in Burnside",
+       "answer": "cinema"
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "Contact [BLANK] Development",
+       "answer": "Kohlans"
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "**Way to meet people**\n- Club called Burnside [BLANK]",
+       "answer": "friends"
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "- Singing practice every [BLANK] evening\n- Singing group  specialises in songs from musicals",
+       "answer": "Thursday"
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "- Email Dawn Matthews at [BLANK]",
+       "answer": "info@burnsidesingers.co.uk"
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "- Contact club about [BLANK] classes",
+       "answer": "pottery"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "title": "Market Manager",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "How did Tracy first get involved in Mahana Market?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "She set up the website."
+        },
+        {
+         "id": "B",
+         "text": "She had a stall there."
+        },
+        {
+         "id": "C",
+         "text": "She made things to be sold there."
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Tracy became the market manager when",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "the previous managers had an argument."
+        },
+        {
+         "id": "B",
+         "text": "the market was threatened with closure."
+        },
+        {
+         "id": "C",
+         "text": "the existing manager asked her to take the job."
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "What new focus did Tracy give the market?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "locally produced crafts"
+        },
+        {
+         "id": "B",
+         "text": "fresh fruit and vegetables"
+        },
+        {
+         "id": "C",
+         "text": "a greater variety of products"
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "What does Tracy say about entertainment at the market?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "Anyone is welcome to provide entertainment."
+        },
+        {
+         "id": "B",
+         "text": "Entertainers need to be able to do a variety of things."
+        },
+        {
+         "id": "C",
+         "text": "Some entertainers have gone on to become famous."
+        }
+       ]
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "How did Tracy get the idea of setting up a second market?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "from members of the public"
+        },
+        {
+         "id": "B",
+         "text": "from traders at Mahana Market"
+        },
+        {
+         "id": "C",
+         "text": "from the local authorities"
+        }
+       ]
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "What happens at the Kids' Market?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Children make toys to be sold."
+        },
+        {
+         "id": "B",
+         "text": "Children sell their own possessions."
+        },
+        {
+         "id": "C",
+         "text": "Children raise money for the local school."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A - E.",
+     "questions": [
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Which **TWO** things does Tracy find most difficult about her job?",
+       "answer": [
+        "A",
+        "D"
+       ],
+       "numbers": [
+        17,
+        18
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "ensuring regulations are followed"
+        },
+        {
+         "id": "B",
+         "text": "the amount of administration involved"
+        },
+        {
+         "id": "C",
+         "text": "dealing with conflict between stallholders"
+        },
+        {
+         "id": "D",
+         "text": "the early start and long hours"
+        },
+        {
+         "id": "E",
+         "text": "introducing changes to existing systems"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g4",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A - E.",
+     "questions": [
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Which TWO pieces of advice does Tracy give people thinking of having a market stall?",
+       "answer": [
+        "B",
+        "E"
+       ],
+       "numbers": [
+        19,
+        20
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "Try to vary your stock regularly."
+        },
+        {
+         "id": "B",
+         "text": "Don’t be discouraged if you don’t sell much at first."
+        },
+        {
+         "id": "C",
+         "text": "Make sure you choose the right type of market."
+        },
+        {
+         "id": "D",
+         "text": "Offer goods at low prices for the first few weeks."
+        },
+        {
+         "id": "E",
+         "text": "Take care with the presentation of objects on the stall."
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MAP_LABELING",
+     "category": "MAP_LABELING",
+     "instruction": "Label the plan. Write the correct letter, **A - J**, next to questions 21 - 27.",
+     "imageUrl": "https://api.founderscdi.uz/uploads/l9.png",
+     "options": [
+      {
+       "id": "A",
+       "text": "A"
+      },
+      {
+       "id": "B",
+       "text": "B"
+      },
+      {
+       "id": "C",
+       "text": "C"
+      },
+      {
+       "id": "D",
+       "text": "D"
+      },
+      {
+       "id": "E",
+       "text": "E"
+      },
+      {
+       "id": "F",
+       "text": "F"
+      },
+      {
+       "id": "G",
+       "text": "G"
+      },
+      {
+       "id": "H",
+       "text": "H"
+      },
+      {
+       "id": "I",
+       "text": "I"
+      },
+      {
+       "id": "J",
+       "text": "J"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Coffee lounge",
+       "answer": "F"
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "Technology room",
+       "answer": "I"
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "Music room",
+       "answer": "J"
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "TV room",
+       "answer": "D"
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Reading room",
+       "answer": "A"
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "Meeting room",
+       "answer": "E"
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "Office",
+       "answer": "G"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "Who do Lindy and Baz agree should do each job? \nWrite the correct letter, **A, B or C**, next to questions 28 – 30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "Lindy"
+      },
+      {
+       "id": "B",
+       "text": "Baz"
+      },
+      {
+       "id": "C",
+       "text": "both Lindy and Baz"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "investigate other community centres",
+       "answer": "B"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "find out about planning regulations",
+       "answer": "A"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "research the history of the house",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "The importance of Science Fiction",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "**Early science fiction**\n- stories were often set in the [BLANK]",
+       "answer": "present",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "- sometimes used to comment on issues in society such as [BLANK]",
+       "answer": "poverty",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "- the concept of travel by [BLANK] first appeared in the mid 1600s",
+       "answer": "rocket",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "**Successful science fiction**\n- one view is that science fiction must appear [BLANK] to audiences",
+       "answer": "realistic",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "**2001 A Space Odyssey (1968)**\n- one of the best science fiction films ever made\n- similar to a [BLANK] in its scientific accuracy and attention to detail",
+       "answer": "documentary",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- gives an accurate preview of the future of space travel\n- shows life on a [BLANK], which was a fantasy at the time",
+       "answer": "spaceship",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- shows the use of a [BLANK] for reading for the first time",
+       "answer": "tablet",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- shows the necessity of [BLANK] in space",
+       "answer": "exercise(s)",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- predictions from the film which haven’t happened yet:\n- a [BLANK] on the moon",
+       "answer": "settlement",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- artificial intelligence capable of experiencing [BLANK]",
+       "answer": "emotions",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

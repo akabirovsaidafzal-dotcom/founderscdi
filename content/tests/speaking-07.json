@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "skill": "speaking",
+ "title": "Speaking Test 7",
+ "description": "IELTS Speaking Test (Full Practice)",
+ "durationMin": 15,
+ "parts": [
+  {
+   "id": "sp1",
+   "number": 1,
+   "title": "Part 1: Introduction and Interview",
+   "speaking": {
+    "prompt": "Part 1: Introduction and Interview.",
+    "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Family\n- Do you spend much time with your family?\n- What activities do you usually do together?\n- In your country, do families often live close to each other?\n\nTopic: Celebrations\n- What kinds of events do people celebrate in your country?\n- Do you prefer big celebrations or small ones?\n- Is it important to celebrate special occasions?"
+   },
+   "groups": []
+  },
+  {
+   "id": "sp2",
+   "number": 2,
+   "title": "Part 2: Describe a celebration you enjoyed recently",
+   "speaking": {
+    "prompt": "Part 2: Describe a celebration you enjoyed recently.",
+    "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- what the celebration was\n- where it took place\n- who was there\nand explain why you enjoyed it."
+   },
+   "groups": []
+  },
+  {
+   "id": "sp3",
+   "number": 3,
+   "title": "Part 3: Discussion - Traditions and Modern Lifestyles",
+   "speaking": {
+    "prompt": "Part 3: Discussion - Traditions and Modern Lifestyles.",
+    "instruction": "- Why do celebrations matter in modern society?\n- Do you think traditional festivals are changing today?\n- What are the advantages of family celebrations?\n- Can celebrations sometimes create financial pressure?\n- Should schools teach children more about cultural traditions?\n- How might celebrations change in the future?"
+   },
+   "groups": []
+  }
+ ]
+}

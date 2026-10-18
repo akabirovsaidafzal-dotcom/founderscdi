@@ -1,0 +1,35 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { requireUser } from "@/lib/auth";
+import { generatePlan, type Questionnaire } from "@/lib/plan";
+import { notify, audit } from "@/lib/audit";
+
+const Q = z.object({
+  targetBand: z.number().min(4).max(9),
+  examDate: z.string().nullable(),
+  goal: z.enum(["university", "work", "immigration", "personal"]),
+  previousIelts: z.object({ listening: z.number(), reading: z.number(), writing: z.number() }).nullable(),
+  selfLevel: z.enum(["beginner", "intermediate", "upper", "advanced"]),
+  struggles: z.array(z.string()).max(20),
+  dailyMinutes: z.number().min(15).max(240),
+  days: z.array(z.number().min(0).max(6)).min(1),
+  focus: z.enum(["balanced", "listening", "reading", "writing"]),
+});
+
+export async function buildPlan(input: Questionnaire) {
+  const u = await requireUser(["student"]);
+  const q = Q.parse(input);
+  await generatePlan(u.id, q, u.id);
+  await notify(u.id, {
+    kind: "plan",
+    title: "Your personal plan is ready",
+    body: `Target ${q.targetBand.toFixed(1)} · ${q.dailyMinutes} min a day. Complete tasks to earn IELTSPoints.`,
+    link: "/student/plan",
+  });
+  if (u.teacherId)
+    await notify(u.teacherId, { kind: "plan", title: `${u.fullName} created a study plan`, body: `Target band ${q.targetBand.toFixed(1)}`, link: `/teacher/students/${u.id}` });
+  await audit(u.id, "plan.generate", "user", u.id, { target: q.targetBand });
+  redirect("/student/plan?new=1");
+}

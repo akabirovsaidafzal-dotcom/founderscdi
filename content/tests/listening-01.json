@@ -1,0 +1,636 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 1",
+ "description": "Listening Test 1",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/fcd9914e105df8af9bc1ecb29991066fec.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+     "title": "Poppy Reserve",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "- Almond Valley Poppy Reserve is a nature reserve.\n- The poppies will be at their best at the end of the [BLANK] .",
+       "answer": "month",
+       "wordLimit": 1
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "- The poppies on the hills are [BLANK] in color.",
+       "answer": "orange",
+       "wordLimit": 1
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "- The reserve is located to the [BLANK] of Lakeside.\n- The best time for photography is mid-afternoon.",
+       "answer": "east",
+       "wordLimit": 1
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "- Wear [BLANK] because of rattlesnakes.",
+       "answer": "trousers",
+       "wordLimit": 1
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "- The reserve is a [BLANK] park.",
+       "answer": "state",
+       "wordLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "TABLE_COMPLETION",
+     "category": "TABLE_COMPLETION",
+     "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+     "table": {
+      "headers": [
+       "Tour",
+       "Start time",
+       "Duration",
+       "Highlights",
+       "Photography"
+      ],
+      "rows": [
+       [
+        "The [BLANK] tour",
+        "every hour from 7:30 a.m.",
+        "30 minutes",
+        "viewpoints, film and the [BLANK]",
+        "panoramic pictures"
+       ],
+       [
+        "The Wildflower tour",
+        "every two hours from 8:00 a.m.",
+        "[BLANK]",
+        "poppy, cream cup, and sage",
+        "close-up tips"
+       ],
+       [
+        "The Wildlife tour",
+        "[BLANK] a.m. or 7:00 p.m.",
+        "1.5 hours",
+        "coyote, quail, roadrunners",
+        "bring tripod and a [BLANK] lens"
+       ]
+      ]
+     },
+     "questions": [
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "The [BLANK] tour",
+       "answer": "general",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "viewpoints, film and the [BLANK]",
+       "answer": "museum",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "[BLANK]",
+       "answer": "1 hour",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "[BLANK] a.m. or 7:00 p.m.",
+       "answer": "5:30",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "bring tripod and a [BLANK] lens",
+       "answer": "zoom",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g3",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "title": "Re-creating life in an Iron Age village",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Jim says that in the Iron Age village",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "he is sometimes cold at night."
+        },
+        {
+         "id": "B",
+         "text": "he always gets up early."
+        },
+        {
+         "id": "C",
+         "text": "he has time to himself."
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "What does Jim say about the food they eat in the village?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "It takes time to prepare."
+        },
+        {
+         "id": "B",
+         "text": "It is difficult to get used to."
+        },
+        {
+         "id": "C",
+         "text": "It has to be eaten quickly."
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Jim says that at the evening meal",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "they are sometimes too tired to eat."
+        },
+        {
+         "id": "B",
+         "text": "they mainly have fruit and berries."
+        },
+        {
+         "id": "C",
+         "text": "they talk about what they’ve done."
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "The most important job for the blacksmiths is",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "to mend broken tools and implements."
+        },
+        {
+         "id": "B",
+         "text": "to maintain a good source of heat."
+        },
+        {
+         "id": "C",
+         "text": "to collect sufficient firewood."
+        }
+       ]
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Jim likes the fact that in the village, people",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "do varied activities."
+        },
+        {
+         "id": "B",
+         "text": "share their knowledge."
+        },
+        {
+         "id": "C",
+         "text": "get a lot of exercise."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "FLOW_CHART",
+     "category": "FLOW_CHART_COMPLETION",
+     "instruction": "Complete the flow-chart below.\n\nChoose **FIVE** answers from the box and write the correct letter, **A–I**, next to questions 16–20.",
+     "options": [
+      {
+       "id": "A",
+       "text": "bone"
+      },
+      {
+       "id": "B",
+       "text": "different"
+      },
+      {
+       "id": "C",
+       "text": "equal"
+      },
+      {
+       "id": "D",
+       "text": "elm"
+      },
+      {
+       "id": "E",
+       "text": "hazel"
+      },
+      {
+       "id": "F",
+       "text": "iron"
+      },
+      {
+       "id": "G",
+       "text": "peg"
+      },
+      {
+       "id": "H",
+       "text": "roof"
+      },
+      {
+       "id": "I",
+       "text": "scaffold"
+      }
+     ],
+     "flowchart": {
+      "title": "MAKING AN IRON AGE ROUNDHOUSE",
+      "steps": [
+       {
+        "text": "Mark centre of planned house with a [BLANK]"
+       },
+       {
+        "text": "Mark out circle for outer boundary"
+       },
+       {
+        "text": "Dig ground using tools made from [BLANK]"
+       },
+       {
+        "text": "Insert wall posts (Iron Age builders preferred wood from oak trees)"
+       },
+       {
+        "text": "Slot more stakes into upright posts"
+       },
+       {
+        "text": "Insert centre post and build a wooden [BLANK] around it"
+       },
+       {
+        "text": "Add main supporting beams and ring beams"
+       },
+       {
+        "text": "Complete roof framework using [BLANK] wood rods"
+       },
+       {
+        "text": "Cover roof with reed bundles of [BLANK] lengths"
+       },
+       {
+        "text": "Daub with mixture of clay, dung and straw"
+       }
+      ]
+     },
+     "questions": [
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "Mark centre of planned house with a [BLANK]",
+       "answer": "G"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Dig ground using tools made from [BLANK]",
+       "answer": "A"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Insert centre post and build a wooden [BLANK] around it",
+       "answer": "I"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Complete roof framework using [BLANK] wood rods",
+       "answer": "E"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Cover roof with reed bundles of [BLANK] lengths",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "title": "Organising a debate",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Why is Fiona keen to organise a debate?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "She has attended debates in other departments."
+        },
+        {
+         "id": "B",
+         "text": "She organised debates while at secondary school."
+        },
+        {
+         "id": "C",
+         "text": "She has talked about debating with a friend."
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "Fiona says that an advantage of debating is that it can",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "help students to form opinions."
+        },
+        {
+         "id": "B",
+         "text": "improve students' listening skills."
+        },
+        {
+         "id": "C",
+         "text": "develop students' self-confidence."
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "How will the debate topic be selected?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Daniel and Fiona will ask the lecturer to choose one from a list."
+        },
+        {
+         "id": "B",
+         "text": "The other students will select one of Daniel and Fiona's suggestions."
+        },
+        {
+         "id": "C",
+         "text": "Daniel and Fiona will collect suggestions from the other students."
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "Daniel and Fiona think one key to a successful debate is for students to",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "have a topic that really involves them."
+        },
+        {
+         "id": "B",
+         "text": "plan their speech carefully."
+        },
+        {
+         "id": "C",
+         "text": "be given positions to defend."
+        }
+       ]
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Daniel thinks it would be good for the students to be in two teams because it would",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "give everyone a chance to speak."
+        },
+        {
+         "id": "B",
+         "text": "help students with less confidence."
+        },
+        {
+         "id": "C",
+         "text": "share out the preparation required."
+        }
+       ]
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "What does the lecturer agree to do after the debate?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "make comments on students' written work."
+        },
+        {
+         "id": "B",
+         "text": "help Daniel and Fiona to write a report."
+        },
+        {
+         "id": "C",
+         "text": "set the students an essay on a different topic."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What will Daniel and Fiona do at the meeting to help students with debate?\nChoose **FOUR** answers from the box and write the correct letter, **A-F** , next to questions 27-30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "ask for suggestion"
+      },
+      {
+       "id": "B",
+       "text": "give a handout of key points"
+      },
+      {
+       "id": "C",
+       "text": "write on the board"
+      },
+      {
+       "id": "D",
+       "text": "provide a photocopy of an article"
+      },
+      {
+       "id": "E",
+       "text": "recommend a textbook"
+      },
+      {
+       "id": "F",
+       "text": "give a demonstration"
+      }
+     ],
+     "optionsLabel": "Actions at the meeting",
+     "questionsLabel": "Aspects of a debate",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "understanding debating procedures",
+       "answer": "B"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "using body language",
+       "answer": "D"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "accessing resources",
+       "answer": "A"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "asking and answering questions",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below.\n Write **ONE WORD ONLY** for each answer.",
+     "title": "Office Design",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Early 20th Century\n- Workers employed to do [BLANK] were arranged in rows.\n",
+       "answer": "typing"
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "1960s to present\nVariations in design of open-plan offices:\n- First, workers had individual [BLANK] .",
+       "answer": "desks"
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "- Later, they had cubicles with high or low [BLANK] .",
+       "answer": "screens"
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- Nowadays, workers may have to [BLANK] a work area.\n",
+       "answer": "share"
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "Survey results\nAttitudes of employees to open-plan designs:\n- There is a lack of [BLANK]",
+       "answer": "privacy"
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "and [BLANK] .",
+       "answer": "security",
+       "sameLine": true
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- They pose a risk to our [BLANK] (staff records support this).\n",
+       "answer": "health"
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "Attitudes of employers to open-plan designs:\n- They significantly reduce rent and [BLANK] costs.\n",
+       "answer": "energy"
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- They improve teamwork and communication.\n- They can make [BLANK] staff easier.\n\n",
+       "answer": "training"
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "In reality, employees are unhappy and they are often distracted by the [BLANK] in the office.",
+       "answer": "noise"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

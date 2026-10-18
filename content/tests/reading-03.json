@@ -1,0 +1,504 @@
+{
+ "schema": 1,
+ "skill": "reading",
+ "title": "Reading Test 3",
+ "description": "IELTS Reading Practice Test 3",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "p1",
+   "number": 1,
+   "title": "Part 1",
+   "passage": {
+    "title": "The Father of English Geology",
+    "content": "William Smith, 1769-1839, has been called the 'Father of English Geology'. His pioneering map of 1815, depicting the geology of England, Wales and part of Scotland, helped to shape the economic and scientific development of Britain, just as the country was experiencing the Industrial Revolution.\n\nWilliam Smith was born in rural Oxfordshire in 1769. The son of the village blacksmith, Smith was the eldest of five children. After elementary education at the village school, where he developed a liking for geometry and drawing, he decided to teach himself the skills of surveying, possibly because there were an increasing number of openings for that profession. At the age of 18 he was employed by Edward Webb, a surveyor in a nearby town, and subsequently, in 1791, he set up in business on his own.\n\nAs a boy, Smith had developed an interest in the exposures of rock and the fossils which were to be found locally. As an adult, his surveys of land that would be suitable for building canals, and for sources of building stone and coal in other parts of England, led to a great increase in his knowledge and awareness of various geological features.\n\nAs he travelled, he found the strata* that he was familiar with in the south of England were repeated in other areas, with some outcrops - the rocks emerging above ground - stretching right across the country. Coal miners were already aware of the occurrences of regular successions of workable coal seams. But on a larger scale, Smith began to recognise that sedimentary rocks could be identified by the fossils they contained, and that these rocks were always arranged in the same order. Smith's discovery that beds of rocks can be distinguished by the fossils found in them was a concept virtually unrecognised by geologists of that period.\n\nWorking on this principle, Smith was able to draw up a table of successive strata which could be applied in any other locality - an early version of the geological column.\n\nBy 1799, Smith was using both his skills as a surveyor and the knowledge gained from his observations in the field to draw up a geological map. This first map was circular in form, covered the area around the city of Bath, and was exhibited at the Bath Agricultural Society. At the same time, Smith continued to plan the publication of a treatise describing his discoveries, but financial support proved difficult to find. In 1801, Smith produced a small geological map of England and Wales which illustrated the outcrops of seven geological formations.\n\nOther maps were produced for exhibition at various meetings, but it was not until 1815 that, with input from the enterprising map publisher John Cary, Smith's first major map actually appeared. It was called 'A delineation of the Strata of England and Wales with part of Scotland; exhibiting the Collieries and Mines, the Marshes and Fen Lands originally overflowed by the Sea, and the varieties of soil according to the variations in the substrata, illustrated by the most descriptive names.'\n\nBased on Cary's new topographical map at the scale of five miles to the inch, Smith's map showed the outcrops of some twenty formations. Other publications on stratigraphy followed, including his major mapping publication 'Geological Atlas', comprising maps of 21 counties. Published between 1819 and 1824, these maps represent a first attempt at systematic sheet mapping of England and Wales.\n\nDespite the importance of his ideas and publications, Smith continued to find recognition elusive and it was not until 1831, when the Geological Society awarded him the first Wollaston Medal, that the importance of his achievements was finally acknowledged. In his citation, the geologist Adam Sedgwick called Smith the 'Founder of English Geology'.\n\nFrom time to time Smith's expertise continued to be drawn upon for major projects. In 1838 he was commissioned to accompany Henry De la Beche and Sir Charles Barry on a tour of the principal stone quarries to recommend the stone to be used in the rebuilding of the Houses of Parliament, which had been destroyed by fire in 1835. The practical nature of the commission provides a link between Smith's work and that of De la Beche and his newly founded Geological Survey.\n\nThe main focus of Smith's work was to apply his observations and ideas to the everyday needs of the canal builders, quarry- and mine-owners, landowners and agriculturists who were underpinning the Industrial Revolution. His understanding of geology enabled him to predict where coal or different types of stone could be found, which was very useful for mining companies. He talked at meetings about geology and its valuable contribution to the national economy.\n\nThe methods involved in map production have developed and the ways in which people access maps have altered radically since Smith's time. However, his conviction that geological mapping is of vital importance at many levels and in many areas of the nation's society, science, and industry is as true today as it was two centuries ago, when he conceived his original geological map. It is as vital for today's industries to be provided with accurate geological map data as it was in Smith's time.\n\n__________________________\n* Strata: layers of rock in the ground"
+   },
+   "groups": [
+    {
+     "id": "g1",
+     "render": "TFNG",
+     "category": "TRUE_FALSE_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the information given in the text?\nIn boxes 1 - 6 below, write:\n**TRUE** if the statement agrees with the information\n**FALSE** if the statement contradicts the information\n**NOT GIVEN** if there is no information on this",
+     "questions": [
+      {
+       "id": "q1",
+       "number": 1,
+       "text": "At the time when Smith left school, there was a growing demand for surveyors.",
+       "answer": "TRUE"
+      },
+      {
+       "id": "q2",
+       "number": 2,
+       "text": "When Smith was 18, he formed a partnership with another surveyor.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q3",
+       "number": 3,
+       "text": "Smith's interest in rocks and fossils was encouraged by his school.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q4",
+       "number": 4,
+       "text": "Smith noticed that the same types of rocks were visible in a number of places.",
+       "answer": "TRUE"
+      },
+      {
+       "id": "q5",
+       "number": 5,
+       "text": "Smith believed that the order of strata in the ground varied from locality to locality.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q6",
+       "number": 6,
+       "text": "Smith's map of Bath was commissioned by the Bath Agricultural Society.",
+       "answer": "NOT GIVEN"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "COMPLETION",
+     "category": "SENTENCE_COMPLETION",
+     "instruction": "Complete the sentences below. Choose **ONE WORD ONLY** from the text for each answer.\nWrite your answers in boxes 7 - 13 below.",
+     "questions": [
+      {
+       "id": "q7",
+       "number": 7,
+       "text": "Around 1799, Smith struggled to raise money for a publication about his [BLANK].",
+       "answer": "discoveries",
+       "wordLimit": 1
+      },
+      {
+       "id": "q8",
+       "number": 8,
+       "text": "Unlike other maps, Smith's 1815 map was produced with help from a [BLANK].",
+       "answer": "publisher",
+       "wordLimit": 1
+      },
+      {
+       "id": "q9",
+       "number": 9,
+       "text": "Smith's 'Geological Atlas' contained maps of a number of the [BLANK] of England and Wales.",
+       "answer": "counties",
+       "wordLimit": 1
+      },
+      {
+       "id": "q10",
+       "number": 10,
+       "text": "Smith did not receive [BLANK] for his work until 1831.",
+       "answer": "recognition",
+       "wordLimit": 1
+      },
+      {
+       "id": "q11",
+       "number": 11,
+       "text": "In 1838 Smith advised on the most suitable [BLANK] for rebuilding the Houses of Parliament.",
+       "answer": "stone",
+       "wordLimit": 1
+      },
+      {
+       "id": "q12",
+       "number": 12,
+       "text": "Smith made speeches about how the country's [BLANK] benefited from geology.",
+       "answer": "economy",
+       "wordLimit": 1
+      },
+      {
+       "id": "q13",
+       "number": 13,
+       "text": "Nowadays, geological maps still have the [BLANK] that Smith believed they had.",
+       "answer": "importance",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": 2,
+   "title": "Part 2",
+   "passage": {
+    "title": "WHAT'S HAPPENING TO OUR FOOD?",
+    "content": "Is the way we produce and process food making it less nourishing than in our grandparents' day?\n**A**\nWe now know a lot about what food does to the body and the importance of a healthy diet. But what if modern intensive farming methods have affected the mineral and vitamin content of what we eat? Donald Davis, at the University of Texas, has found notable declines in nutrients in crops including tomatoes, eggplants and squash. Davis blames agricultural practices that emphasise quantity over quality. High-yielding crops produce more food, more rapidly, but they can't make or absorb nutrients at the same pace, so the nutrition is diluted. 'It's like taking a glass of orange juice and adding water to it. If you do that, the concentration of nutrients that was in the original juice drops,' he says. But the idea that modern farming produces less nourishing crops remains controversial, since nutrient levels can vary widely according to the variety of plant, the year of harvest and the time of harvest.\n**B**\nBut intensive farming has also led to a huge increase in food supply, which has undoubtedly had a positive effect on our diet and health. 'Evidence suggests that some nutrients have fallen, particularly trace elements such as copper in vegetables,' says Paul Finglas, at the Institute of Food Research in Norwich. 'Foods are now bred for yield, and not necessarily nutritional composition. But I don't think that is a problem, because we eat a wider range of foods today than we did 10 years ago, let alone 40 years ago.' Eric Decker, professor of food science at the University of Massachusetts in Amherst, agrees. If nutrients are declining, the losses are insignificant, he says. 'Over the last century, lifespans have got longer, people are bigger and stronger, and a lot of that has to do with the food supply being better.' Even Davis agrees that any differences in nutrient levels are relatively small. 'Despite their declines, fruit and vegetables are still our richest source of many nutrients, and you can make up for it by eating more,' he says. 'But we know that many people don't get the recommended amounts of nutrients such as iron, magnesium, and calcium. They aren't overt deficiencies in the usual sense, but they increase susceptibility to lots of different problems.'\n**C**\nIn addition to changes in its production, food is being transported for ever-increasing distances. Fruit and vegetables in supermarkets might look shiny and fresh, but often they were picked several days earlier. Some nutrients, particularly vitamin C and folic acid, begin to deteriorate as soon as picking happens, but manufacturers can take action to minimise this. 'Lots of these reactions are driven by enzymes,' says Carol Wagstaff, from the University of Reading, UK, who points out that chilling is the best way of slowing down such reactions. That said, if you are choosing between organic fruit or vegetables from a distant country or locally grown, non-organic ones, always opt for home-grown, she says. 'From a nutritional standpoint, go for the shortest possible supply chain rather than the production method.'\nMany kinds of mass-produced fruit and veg - most famously tomatoes - are harvested unripe before being transported to supermarkets. Wagstaff agrees that this may cause some loss of flavour, compared with a tomato that you have grown at home, and left on the plant until it's absolutely ready to eat. 'But there's no way you could do that at a commercial level, because of the bruising and other types of damage that would occur if ripe fruits were transported through a typical supply chain,' she says. In addition, each method of shipping and storing foods has different effects on the compounds they contain. Vitamin C, for example, breaks down in the dark, whereas glucosinolates - found in vegetables like cabbage - deplete in the light.\n**D**\nSurprisingly, frozen fruit and vegetables are often nutritionally better than fresh. 'Frozen peas are much more nutritious than those you buy ready to shell,' says Catherine Collins, principal dietician at St George's Hospital in London. What's more, frozen foods often have fewer additives. 'Freezing is a preservative,' she says. Similarly, processing has become a maligned word in the context of food, but there are some cases where it enhances a food's health benefits. For example, lycopene - a compound tomatoes are rich in, and which has been shown to protect against certain diseases - is much more readily absorbed by humans from tomato paste than fresh tomatoes. A recent trend is the sale of 'fresh-cut' fruit and vegetables - peeled potatoes, ready-chopped carrots and bagged salads. One in five adults in the UK regularly buys fruit and vegetables in this form every week, according to market research firm Mintel. Surely this cutting and peeling speeds up the degradation of nutrients? 'There is a chance that ready-prepared vegetables may have a lower content of some vitamins,' says Judy Buttriss, of the British Nutrition Foundation in London. 'But if their availability means that such vegetables are consumed in greater quantities, then the net effect is beneficial.'\n**E**\nThe bottom line is that although aspects of today's food production, processing and storage might make what we eat a bit less nutritious, they are also making foods more available - and this is far more important. 'The most important thing you can do is eat more fruits, vegetables and wholegrains, and cut down on highly refined, processed foods, vegetable oils and added sugars,' says Davis. He believes this will make a far greater difference to us than worrying about growing methods and transportation."
+   },
+   "groups": [
+    {
+     "id": "g3",
+     "render": "MATCHING",
+     "category": "MATCHING_INFORMATION",
+     "instruction": "Reading Passage 2 has 5 sections, **A–E.**\n\nWhich section contains the following information?\nWrite the correct letter, **A–E,** in boxes 14–18 below.\n**NB** You may use any letter more than once.",
+     "options": [
+      {
+       "id": "A",
+       "text": "Section A"
+      },
+      {
+       "id": "B",
+       "text": "Section B"
+      },
+      {
+       "id": "C",
+       "text": "Section C"
+      },
+      {
+       "id": "D",
+       "text": "Section D"
+      },
+      {
+       "id": "E",
+       "text": "Section E"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q14",
+       "number": 14,
+       "text": "an admission that if one type of food is harvested too soon, its taste may be affected.",
+       "answer": "C"
+      },
+      {
+       "id": "q15",
+       "number": 15,
+       "text": "the view that there is not a great difference between the quantity of nutrients in our food now and in the past",
+       "answer": "B"
+      },
+      {
+       "id": "q16",
+       "number": 16,
+       "text": "a comparison which illustrates why developments in agriculture may reduce the amounts of nutrients in foods.",
+       "answer": "A"
+      },
+      {
+       "id": "q17",
+       "number": 17,
+       "text": "a warning that customers could be deceived by the attractive appearance of a fruit or vegetable.",
+       "answer": "C"
+      },
+      {
+       "id": "q18",
+       "number": 18,
+       "text": "evidence of the popularity of a new development in food processing which aims to save customers trouble.",
+       "answer": "D"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "MATCHING",
+     "category": "MATCHING_FEATURES",
+     "instruction": "Look at the following statements (Questions 19-22) and the list of people below.\nMatch each statement with the correct person, **A–F.**\nWrite the correct letter, **A–F,** in boxes 19–22 below.",
+     "options": [
+      {
+       "id": "A",
+       "text": "Donald Davis"
+      },
+      {
+       "id": "B",
+       "text": "Paul Finglas"
+      },
+      {
+       "id": "C",
+       "text": "Eric Decker"
+      },
+      {
+       "id": "D",
+       "text": "Carol Wagstaff"
+      },
+      {
+       "id": "E",
+       "text": "Catherine Collins"
+      },
+      {
+       "id": "F",
+       "text": "Judy Buttriss"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q19",
+       "number": 19,
+       "text": "People are more likely to become ill if they have low levels of some nutrients.",
+       "answer": "A"
+      },
+      {
+       "id": "q20",
+       "number": 20,
+       "text": "Making healthy foods easy to cook may be more important than their vitamin content.",
+       "answer": "F"
+      },
+      {
+       "id": "q21",
+       "number": 21,
+       "text": "An improved diet has made people nowadays live longer and be healthier than in the past.",
+       "answer": "C"
+      },
+      {
+       "id": "q22",
+       "number": 22,
+       "text": "People's diets are more varied now than they were in the past.",
+       "answer": "B"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Complete the summary below. Choose **ONE WORD ONLY** from the text for each answer.\nWrite your answers in boxes 23 - 26 below.",
+     "title": "Food transportation",
+     "questions": [
+      {
+       "id": "q23",
+       "number": 23,
+       "text": "In order to prevent loss of nutrients when transporting fruit and vegetables, chilling is used to slow down the effect that [BLANK] have on them.",
+       "answer": "enzymes",
+       "wordLimit": 1
+      },
+      {
+       "id": "q24",
+       "number": 24,
+       "text": "Some foods, such as tomatoes, must be picked before they are ripe to avoid problems such as [BLANK] during transportation.",
+       "answer": "bruising",
+       "wordLimit": 1
+      },
+      {
+       "id": "q25",
+       "number": 25,
+       "text": "Other foods, such as cabbage, lose nutrients when kept in the [BLANK].",
+       "answer": "light",
+       "wordLimit": 1
+      },
+      {
+       "id": "q26",
+       "number": 26,
+       "text": "Vegetables such as [BLANK], which are picked fresh and transported to the supermarket, may be less nutritious than those which are frozen.",
+       "answer": "peas",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": 3,
+   "title": "Part 3",
+   "passage": {
+    "title": "The Bug Picture",
+    "content": "Lara Zanarini gives her view on insects\nHow many other species do we share our planet with? The truth is that scientists don't have the slightest idea. Some early guesses of 30 million or even 100 million have been replaced in the last few years with more reliable ones of somewhere between five to ten million species. But despite this massive uncertainty there is one thing which is indisputable: the vast majority of Earth's inhabitants are invertebrate - without a backbone - and most of those are insects.\n\nIt is therefore not very surprising that these creatures have a pre-eminent impact on the functioning of global ecosystems. Creatures like us - and I don't just mean primates (such as apes and monkeys), but all vertebrates (back-boned animals) - make up less than three percent of all species.\n\nYet it is these very animals that most people hold dear, especially those with a passing resemblance to ourselves. I use a slide in my lectures which has images of all sorts of insects along with one face-on image of a female slender loris, a wide- eyed furry primate, with a baby on its back. No prizes for guessing the first, and probably the only, thing audiences look at. It seems we can't help ourselves. Appealing they may be, but in the great ecological scheme of things, they are fairly useless. If you really want to understand the world around you - you need to take a serious look at insects.\n\nPollination, the process by which flying insects transfer grains of pollen from one plant to another and so aid their reproduction, is perhaps one of the most essential partnerships ever to have evolved. This plant-insect version of 'I'll scratch your back if you scratch mine', has been around for 100 million years and it has given the world a rich diversity, and not just of flowering plants. Twenty thousand species of bee are responsible for the continued survival of the angiosperms, which includes a very long list of fruit and vegetables from pumpkins, plums and peas to cherries, cucumbers and cocoa.\n\nWhat about herbivory and carnivory - plant- and meat-eating? Ecology really doesn't get much more basic than this. The light energy from the sun is converted to chemical energy and the plants - the producers - that carry out this astonishing transformation are fed on by primary consumers - the herbivores. They in turn are eaten by secondary consumers - the carnivores. But it may come as a surprise to many that all the herds of grazing ungulates - cows, goats and sheep - are entirely 'out-munched', perhaps by a factor of ten to one, by myriads of tiny insects. What about the meat-eaters? Again, insects consume many times more animal flesh than all vertebrate carnivores put together, and ants alone are the major carnivorous species in any habitat you could mention.\n\nIf this sounds implausible, consider that although insects are individually small, there are an awful lot of them - an estimated ten million million million (10^19) with an impressively large biomass*. Insects are also the major food source for countless species. Many trillions of creatures a year are eaten by insect- eating species of birds, bats and a multitude of other furry and feathery animals. Space prevents me from extolling the role of insects in global decomposition and nutrient recycling.\n\nBut there is a problem looming - the first effects of which we are already feeling. Almost every study that has been done to date points to a steady decline in insect species' richness and abundance. The loss of natural habitat and the prodigious amounts of pesticides used in agriculture are taking their toll. The decreases seen in well-studied insect groups such as bees and butterflies are surely taking place in many other groups as well. At what point does the web of life become so frayed that it starts to disintegrate? We may find out sooner rather than later.\n\nIt is thought that the world's tropical forests hold more than half of all extant species. If these complex habitats are being felled and degraded at even the slowest rate that has been suggested, it will still only be a matter of a few hundred years before they are lost. It is therefore an inescapable conclusion that our planet could lose more than half of all its living species in the time it takes for a tiny acorn to become a veteran oak tree.\n\nThere's no doubt about it - we are the most intelligent and capable species yet to evolve on Earth. In a very short time after our appearance we covered the entire globe, establishing colonies wherever it was possible to survive. A few of us have walked on the surface of the Moon and visited the deepest abysses of the oceans. We spend vast sums of money to probe the very make-up of matter and remotely examine other parts of our solar system. We want to understand the science of everything from the infinitesimally small to the astronomically large. This truly is 'big' science and of course it's expensive. But do we have to do it right now? What about understanding the environment a bit better? Perhaps what we actually need is a bit more 'bug' science.\n\n__________________________\n* biomass: the total quantity or weight of organisms in a certain area"
+   },
+   "groups": [
+    {
+     "id": "g6",
+     "render": "YNNG",
+     "category": "YES_NO_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the views of the writer in the text?\nIn boxes 27 - 31 below, write:\n\n**YES** if the statement agrees with the views of the writer\n**NO** if the statement contradicts the views of the writer\n**NOT GIVEN** if it is impossible to say what the writer thinks about this.",
+     "questions": [
+      {
+       "id": "q27",
+       "number": 27,
+       "text": "Early guesses probably greatly over-estimated the total number of species on Earth.",
+       "answer": "YES"
+      },
+      {
+       "id": "q28",
+       "number": 28,
+       "text": "Primates play a significant role in the ecology of our planet.",
+       "answer": "NO"
+      },
+      {
+       "id": "q29",
+       "number": 29,
+       "text": "We still have a great deal to learn about the importance of pollination.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q30",
+       "number": 30,
+       "text": "Some people may be unaware that the world's insects consume more food overall than mammals.",
+       "answer": "YES"
+      },
+      {
+       "id": "q31",
+       "number": 31,
+       "text": "It will take a long time for us to learn the effects of habitat loss and extensive pesticide use.",
+       "answer": "NO"
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "render": "MATCHING",
+     "category": "MATCHING_SENTENCE_ENDINGS",
+     "instruction": "Complete each sentence with the correct ending, **A–F,** below.\nWrite the correct letter, **A–F,** in boxes 32–36 below.",
+     "options": [
+      {
+       "id": "A",
+       "text": "a fall in the total number and variety of insects in the world."
+      },
+      {
+       "id": "B",
+       "text": "the number of plants that are pollinated by insects."
+      },
+      {
+       "id": "C",
+       "text": "how many different animal species are currently in existence."
+      },
+      {
+       "id": "D",
+       "text": "how long it will be before the Earth's biodiversity is drastically reduced."
+      },
+      {
+       "id": "E",
+       "text": "the predominance of invertebrates among the Earth's species."
+      },
+      {
+       "id": "F",
+       "text": "the declining numbers of bees and butterflies."
+      }
+     ],
+     "questions": [
+      {
+       "id": "q32",
+       "number": 32,
+       "text": "Scientists have recently revised their views regarding",
+       "answer": "C"
+      },
+      {
+       "id": "q33",
+       "number": 33,
+       "text": "There is absolutely no doubt about",
+       "answer": "E"
+      },
+      {
+       "id": "q34",
+       "number": 34,
+       "text": "Almost every study done so far has indicated",
+       "answer": "A"
+      },
+      {
+       "id": "q35",
+       "number": 35,
+       "text": "A lot of research on insect groups has focused on",
+       "answer": "F"
+      },
+      {
+       "id": "q36",
+       "number": 36,
+       "text": "The rate at which tropical forests are being lost can help us calculate",
+       "answer": "D"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, **A, B, C or D.**\nWrite the correct letter in boxes, 37–40 on your answer sheet.",
+     "questions": [
+      {
+       "id": "q37",
+       "number": 37,
+       "text": "In the third paragraph, the writer refers to a particular slide to emphasise",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "the predominance of insects in the world."
+        },
+        {
+         "id": "B",
+         "text": "a common misunderstanding about global biodiversity."
+        },
+        {
+         "id": "C",
+         "text": "our instinctive reaction towards certain types of animals."
+        },
+        {
+         "id": "D",
+         "text": "the main distinction between vertebrates and invertebrates."
+        }
+       ]
+      },
+      {
+       "id": "q38",
+       "number": 38,
+       "text": "What does 'they' in the third paragraph refer to?",
+       "answer": "D",
+       "options": [
+        {
+         "id": "A",
+         "text": "lectures about animals given by the writer"
+        },
+        {
+         "id": "B",
+         "text": "audiences who attend events focused on insect life"
+        },
+        {
+         "id": "C",
+         "text": "images which depict various different types of species"
+        },
+        {
+         "id": "D",
+         "text": "creatures which appear comparatively similar to humans"
+        }
+       ]
+      },
+      {
+       "id": "q39",
+       "number": 39,
+       "text": "What does the writer imply about 'big' science in the final paragraph?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "It should not be our priority at the moment."
+        },
+        {
+         "id": "B",
+         "text": "It serves no useful purpose in the long term."
+        },
+        {
+         "id": "C",
+         "text": "It will cost an unreasonable amount in the future."
+        },
+        {
+         "id": "D",
+         "text": "It results from our natural curiosity about the world."
+        }
+       ]
+      },
+      {
+       "id": "q40",
+       "number": 40,
+       "text": "What point does the writer make overall about insects?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Certain insect species are more at risk than others."
+        },
+        {
+         "id": "B",
+         "text": "Insects are more important than many people realise."
+        },
+        {
+         "id": "C",
+         "text": "There is an interdependence between different insect species."
+        },
+        {
+         "id": "D",
+         "text": "The ecological role of insects is likely to change in the near future."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

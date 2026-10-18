@@ -1,0 +1,537 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 10",
+ "description": "Listening paper based on user's supplied Sections 1–4; answer placeholders provided.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test10.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Suggestions for improving Winton",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "**Information about person interviewed**\nExample: Woman’s name is Eve **Jones**\nBorn in South Africa\nLanguages: English (mother tongue), Afrikaans, a little [BLANK]",
+       "answer": "Xhosa",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Moved to UK to [BLANK] at age of 18",
+       "answer": "study",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Has lived in Winton for [BLANK] years",
+       "answer": "11",
+       "alternatives": [
+        "eleven"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "Has a daughter and twin sons\nAddress: 54, [BLANK] Street",
+       "answer": "high",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "Occupation: [BLANK]",
+       "answer": "dentist",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "Free time activity: goes to a [BLANK] regularly",
+       "answer": "gym",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "**Suggestions for improvements**\nIs concerned about risk of [BLANK]",
+       "answer": "flooding",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "Would like more activities that bring people of different [BLANK] together, e.g.",
+       "answer": "ages",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "- [BLANK] sessions",
+       "answer": "cookery",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Could have a [BLANK] supplied and run by volunteers",
+       "answer": "library",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Mentona fashion was established in",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "1927"
+        },
+        {
+         "id": "B",
+         "text": "1935"
+        },
+        {
+         "id": "C",
+         "text": "1996"
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Most of the company’s sales income is from",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "leisurewear"
+        },
+        {
+         "id": "B",
+         "text": "women’s clothing"
+        },
+        {
+         "id": "C",
+         "text": "protective clothing"
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "The company’s sales are growing fastest in",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "the UK"
+        },
+        {
+         "id": "B",
+         "text": "continental Europe"
+        },
+        {
+         "id": "C",
+         "text": "Asia"
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "When will the current chief executive leave the company?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "April"
+        },
+        {
+         "id": "B",
+         "text": "June"
+        },
+        {
+         "id": "C",
+         "text": "July"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Practical matters",
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Each student will be given a [BLANK]",
+       "answer": "buddy",
+       "wordLimit": 1
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "The students can make use of the company’s arrangements for staff to [BLANK] cars",
+       "answer": "share",
+       "wordLimit": 1
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "People who cycle to work can use the [BLANK]",
+       "answer": "shower",
+       "alternatives": [
+        "showers"
+       ],
+       "wordLimit": 2
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What information does the speaker give about each of the following social events?\n Choose **THREE** answers from the box and write the correct letter, A–E.",
+     "options": [
+      {
+       "id": "A",
+       "text": "coach fully booked"
+      },
+      {
+       "id": "B",
+       "text": "take refreshments"
+      },
+      {
+       "id": "C",
+       "text": "meal will be provided"
+      },
+      {
+       "id": "D",
+       "text": "can invite other people to come"
+      },
+      {
+       "id": "E",
+       "text": "people who attend can perform"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Dance",
+       "answer": "D"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Trip to National Space Centre",
+       "answer": "C"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Football match",
+       "answer": "A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "title": "Project on palm oil",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "What made Colin and Rosie decide to study palm oil for their project?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "a lecture they attended on corn syrup"
+        },
+        {
+         "id": "B",
+         "text": "an article they read in a magazine"
+        },
+        {
+         "id": "C",
+         "text": "a visit they made to a food products factory"
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "Both Colin and Rosie were surprised to learn that palm oil is used in",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "beauty products"
+        },
+        {
+         "id": "B",
+         "text": "cleaning materials"
+        },
+        {
+         "id": "C",
+         "text": "fast foods"
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "What initially restricted the widespread production of palm oil?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Extraction of the oil was a complex process"
+        },
+        {
+         "id": "B",
+         "text": "The fruit had to be processed immediately"
+        },
+        {
+         "id": "C",
+         "text": "It was difficult to pick the fruit"
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "The main point made in John Harper's article was that plantations",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "are being set up illegally in protected areas"
+        },
+        {
+         "id": "B",
+         "text": "are causing a lot of traffic problems"
+        },
+        {
+         "id": "C",
+         "text": "have increased pollution to a dangerous level"
+        }
+       ]
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Colin thinks the most serious problem with palm oil is that",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "its source is often impossible to identify"
+        },
+        {
+         "id": "B",
+         "text": "it has to be transported a long way to suppliers"
+        },
+        {
+         "id": "C",
+         "text": "it requires very expensive fertiliser and pesticides"
+        }
+       ]
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "The students agree that they need to find out more about",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "consumer attitudes to palm oil"
+        },
+        {
+         "id": "B",
+         "text": "new ways of producing palm oil"
+        },
+        {
+         "id": "C",
+         "text": "possible replacements for palm oil"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Choose **NO MORE THAN TWO WORDS** for each answer.",
+     "title": "How the cultivation of palm oil developed",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "**Early 1900s**\nPalm oil trees were taken from [BLANK] to SE Asia by colonists.",
+       "answer": "africa",
+       "wordLimit": 2
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "Demand remained low due to the availability of [BLANK] and other plant oils.\n\n1920s\nAdvances in technology meant palm oil had less taste.",
+       "answer": "animal fats",
+       "alternatives": [
+        "animal fat"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "**1950s**\nImprovements in the [BLANK] of palm oil trees increased production\nHydrogenated fats were increasingly used to help with preserving foods.",
+       "answer": "breeding",
+       "wordLimit": 2
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "**1980s and 1990s**\nHydrogenated fats were found to be bad for people’s [BLANK].",
+       "answer": "health",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Write **ONE WORD ONLY** for each answer.",
+     "title": "Magnetism and Animals",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "**Awareness of magnetism by animals**\n- Humans use magnetic instruments such as compasses to indicate where North is.\n- Some animals may sense magnetism when resting, e.g. [BLANK] and fish both adopt a North-South alignment.",
+       "answer": "mice",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "- When investigating termites, Purushottam Deoras found that the [BLANK] always lay in a North-South alignment.\n- Satellite images showed cattle stood in a North-South alignment.",
+       "answer": "queen",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "**Why do animals align themselves magnetically?**\n- Roswitha Wiltschko suggested it made them more [BLANK].",
+       "answer": "comfortable",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- It is known that birds use magnetism to [BLANK] when flying.",
+       "answer": "navigate",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "- Alignment may be used by an animal herd when there is an [BLANK].",
+       "answer": "emergency",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- A study of foxes concluded that they use magnetism to work out the [BLANK] that has to be jumped when hunting.",
+       "answer": "distance",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "**How do animals sense magnetism?**\n- Some bees and [BLANK] contain magnetite – a very magnetic mineral.",
+       "answer": "bacteria",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- Cells found in the inner ears of pigeons contained small pieces of [BLANK].",
+       "answer": "iron",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- Some animals sense magnetic fields with their [BLANK].",
+       "answer": "eyes",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "**Problems faced by researchers**\n- In studies of dogs, alignment did not always occur.\n- The alignment of cattle is interfered with when they are near to a source of [BLANK].",
+       "answer": "electricity",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

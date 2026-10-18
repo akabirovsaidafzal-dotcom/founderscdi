@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 19",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 19",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The pie charts below show the main reasons why students chose to study at a particular UK university in 1987 and 2007.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w19.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Most urgent problems can only be solved with international cooperation.\n\nTo what extent do you agree or disagree?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

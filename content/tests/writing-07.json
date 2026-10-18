@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "skill": "writing",
+ "title": "Writing Test 7",
+ "description": "IELTS Writing Practice Test 7",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "task1",
+   "number": 1,
+   "title": "Writing Task 1",
+   "task": {
+    "number": 1,
+    "prompt": "The maps show the changes that have taken place at an Australian Zoo between 1960 and now.",
+    "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+    "imageUrl": "https://api.founderscdi.uz/uploads/w7.png",
+    "minWords": 150,
+    "suggestedMinutes": 20
+   },
+   "groups": []
+  },
+  {
+   "id": "task2",
+   "number": 2,
+   "title": "Writing Task 2",
+   "task": {
+    "number": 2,
+    "prompt": "Many doctors recommend that older people exercise regularly, but most patients do not follow an exercise routine.\n\nWhy do you think this happens?\n\nHow can people be encouraged to exercise regularly?",
+    "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**.",
+    "minWords": 250,
+    "suggestedMinutes": 40
+   },
+   "groups": []
+  }
+ ]
+}

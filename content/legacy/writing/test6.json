@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 6",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 6",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The graphs below show cinema attendance in Australia and the average cinema visits by different age groups from 1996 to 2000.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w6.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Some children nowadays take sports seriously while others play sports in their free time.\n\nIs this a positive or negative development?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

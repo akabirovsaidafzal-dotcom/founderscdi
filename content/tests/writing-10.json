@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "skill": "writing",
+ "title": "Writing Test 10",
+ "description": "IELTS Writing Practice Test 10",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "task1",
+   "number": 1,
+   "title": "Writing Task 1",
+   "task": {
+    "number": 1,
+    "prompt": "The maps show a beachfront in Australia in 1950 and today.",
+    "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+    "imageUrl": "https://api.founderscdi.uz/uploads/w10.png",
+    "minWords": 150,
+    "suggestedMinutes": 20
+   },
+   "groups": []
+  },
+  {
+   "id": "task2",
+   "number": 2,
+   "title": "Writing Task 2",
+   "task": {
+    "number": 2,
+    "prompt": "Solving environmental problems should be the responsibility of an international organization rather than each national government.\n\nDo you agree or disagree?",
+    "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**.",
+    "minWords": 250,
+    "suggestedMinutes": 40
+   },
+   "groups": []
+  }
+ ]
+}

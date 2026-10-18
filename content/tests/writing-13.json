@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "skill": "writing",
+ "title": "Writing Test 13",
+ "description": "IELTS Writing Practice Test 13",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "task1",
+   "number": 1,
+   "title": "Writing Task 1",
+   "task": {
+    "number": 1,
+    "prompt": "The chart below shows the aid from six developed countries to developing countries from 2008 to 2010.",
+    "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+    "imageUrl": "https://api.founderscdi.uz/uploads/w13.jpg",
+    "minWords": 150,
+    "suggestedMinutes": 20
+   },
+   "groups": []
+  },
+  {
+   "id": "task2",
+   "number": 2,
+   "title": "Writing Task 2",
+   "task": {
+    "number": 2,
+    "prompt": "Many young people do not spend their holidays and weekends doing outdoor activities like hiking and climbing in natural environments.\n\nWhy is this the case?\n\nHow can they be encouraged to go out?",
+    "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**.",
+    "minWords": 250,
+    "suggestedMinutes": 40
+   },
+   "groups": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "skill": "writing",
+ "title": "Writing Test 2",
+ "description": "IELTS Writing Practice Test 2",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "task1",
+   "number": 1,
+   "title": "Writing Task 1",
+   "task": {
+    "number": 1,
+    "prompt": "The chart below shows waste disposal in one European country in 2005, 2006, 2007, and 2008.",
+    "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+    "imageUrl": "https://api.founderscdi.uz/uploads/w2.png",
+    "minWords": 150,
+    "suggestedMinutes": 20
+   },
+   "groups": []
+  },
+  {
+   "id": "task2",
+   "number": 2,
+   "title": "Writing Task 2",
+   "task": {
+    "number": 2,
+    "prompt": "Nowadays celebrities are more famous for their glamour and wealth than for their achievements, and this sets a bad example to young people.\n\nTo what extent do you agree or disagree?",
+    "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**.",
+    "minWords": 250,
+    "suggestedMinutes": 40
+   },
+   "groups": []
+  }
+ ]
+}

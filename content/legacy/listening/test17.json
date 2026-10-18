@@ -1,0 +1,488 @@
+{
+  "title": "Listening Test 17",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening test on rental applications, a pre-school family centre, sports heel injuries, and reclaiming urban rivers.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test17.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the form below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "Rental Property Application Form",
+      "questionText": "Name: Susan Smith\nPhone number: [BLANK] (mobile)",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "614381997"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "Email address: Susansmith@[BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "post.com"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "Current address: 234 Becketts Road\nBrisbane, 4054\nNew Zealand Employer: Auckland Hospital\nOccupation: a [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "chemist"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "Rental start date: 8th February\nPreferred property type:\n- first preference: a house with a [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "garden"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "- second preference: an apartment with a big [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "balcony"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "Bedrooms: two\nFurnishings: a [BLANK] is required",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "fridge"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "Maximum rent: $[BLANK] per week",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["400", "$400"]
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "Preferred location: near the [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "beach"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "Other requirements: must have [BLANK] nearby",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "parking"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "would like [BLANK] included in the rent",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "electricity"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "11-20",
+      "instruction": "Complete the notes below. Write **NO MORE THAN THREE WORDS AND/OR A NUMBER** for each answer.",
+      "title": "The Pre-school Family Centre",
+      "questionText": "Features of the Pre-school Family Centre\n- for children from [BLANK] to 5 years old",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": ["3 months", "three months"]
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- run as a [BLANK] by parents, who attend with their children",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "cooperative"
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- parents receive special [BLANK] from the centre",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "training"
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- children's activities organised in [BLANK] age groups",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "mixed"
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Facts about the Centre\n- sessions from 9.30-12.30 each morning\n- one afternoon session to help prepare older children for [BLANK] at school",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "reading"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- parents must make several [BLANK] before they enroll their child",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "visits"
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- each centre is officially recognised and receives [BLANK] funding",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "government"
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Parents' Commitments\n- take on responsibility for a special [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "job"
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- attend one [BLANK]",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "meeting"
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Practical Advice\n- attend regularly to help your child gain [BLANK]\n- younger children may need to leave early\n- provide a snack for your child",
+      "points": 1,
+      "wordLimit": 3,
+      "correctAnswer": "confidence"
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MCQ_SINGLE",
+      "questionRange": "21-26",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "title": "Presentation on foot injuries among sports players",
+      "questionText": "John and Cath's presentation plans are different in",
+      "options": [
+        {
+          "id": "A",
+          "text": "the examples used."
+        },
+        {
+          "id": "B",
+          "text": "the order of information."
+        },
+        {
+          "id": "C",
+          "text": "the main points made."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MCQ_SINGLE",
+      "questionText": "What do the students agree about the anatomy section of their presentation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It would be better if Cath spoke about it."
+        },
+        {
+          "id": "B",
+          "text": "It should be kept quite short."
+        },
+        {
+          "id": "C",
+          "text": "It should be based on information from the internet."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_SINGLE",
+      "questionText": "What do the students agree to include in the last section?",
+      "options": [
+        {
+          "id": "A",
+          "text": "visuals of injuries"
+        },
+        {
+          "id": "B",
+          "text": "demonstrations of treatment"
+        },
+        {
+          "id": "C",
+          "text": "interviews with patients"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "What is said about the different types of heel injury?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Diagnosis is straightforward."
+        },
+        {
+          "id": "B",
+          "text": "They are expensive to treat."
+        },
+        {
+          "id": "C",
+          "text": "Some are more serious than others."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MCQ_SINGLE",
+      "questionText": "On the subject of causes of heel injuries, the students agree to",
+      "options": [
+        {
+          "id": "A",
+          "text": "focus on a single reason."
+        },
+        {
+          "id": "B",
+          "text": "reject certain approaches."
+        },
+        {
+          "id": "C",
+          "text": "use a source written by their professor."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does Cath say about stretching as a treatment?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is potentially risky."
+        },
+        {
+          "id": "B",
+          "text": "It is commonly confused with strengthening."
+        },
+        {
+          "id": "C",
+          "text": "It is the least effective part of treatment."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "27-28",
+      "instruction": "Choose TWO letters, A-E.",
+      "questionText": "Which TWO treatment techniques did the female runner find useful for her swollen heel?",
+      "options": [
+        {
+          "id": "A",
+          "text": "massage"
+        },
+        {
+          "id": "B",
+          "text": "ultrasound"
+        },
+        {
+          "id": "C",
+          "text": "rest"
+        },
+        {
+          "id": "D",
+          "text": "balancing exercises"
+        },
+        {
+          "id": "E",
+          "text": "ice"
+        }
+      ],
+      "correctAnswer": ["A", "C"],
+      "points": 2
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "29-30",
+      "instruction": "Choose TWO letters, A-E.",
+      "questionText": "Which TWO sports did the male sprinter find most effective during his rehabilitation programme?",
+      "options": [
+        {
+          "id": "A",
+          "text": "swimming"
+        },
+        {
+          "id": "B",
+          "text": "weight-training"
+        },
+        {
+          "id": "C",
+          "text": "running on grass"
+        },
+        {
+          "id": "D",
+          "text": "cycling"
+        },
+        {
+          "id": "E",
+          "text": "jumping"
+        }
+      ],
+      "correctAnswer": ["B", "D"],
+      "points": 2
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "instruction": "Complete the note below. Write **ONE WORD ONLY** for each answer.",
+      "title": "Reclaiming urban rivers",
+      "questionText": "Historical Background\n- Nearly all major cities were built on a river.\n- Rivers were traditionally used for transport, fishing, and recreation.\n- Industrial development and rising populations later led to:\n  - More sewage from houses being discharged into the river.\n  - Pollution from [BLANK] on the river bank.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "factories"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- In 1957, the River Thames in London was declared biologically [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "dead"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Recent Improvements\n- Seals and even a [BLANK] have been seen in the River Thames.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "whale"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Riverside warehouses are converted to restaurants and [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "apartments"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- In Los Angeles, there are plans to:\n  - Build a riverside [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "park"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "  - Display [BLANK] projects.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "art"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- In Paris, [BLANK] are created on the sides of the river every summer.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "beaches"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Transport Possibilities\n- Over 2 billion passengers already travel by [BLANK] in cities round the world.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "ferry"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Changes in shopping habits mean the number of deliveries that are made is increasing.\n- Instead of road transport, goods can be transported by large freight barges and electric [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "bikes"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "or, in future, by [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "isInSameLine": true,
+      "correctAnswer": "drone"
+    }
+  ]
+}

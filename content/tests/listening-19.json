@@ -1,0 +1,563 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 19",
+ "description": "Listening test about a music agency, a fishing competition, an art exhibition, and mangrove regeneration.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test19.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Music Alive Agency",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "Example: Contact person - Jim Granley\nMembers' details are on a [BLANK]",
+       "answer": "database",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Type of music represented: modern music ([BLANK] and jazz)",
+       "answer": "rock",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Newsletter comes out once a [BLANK]",
+       "answer": "month",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "Cost of adult membership: GBP [BLANK]",
+       "answer": "45",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "Current number of members: [BLANK]",
+       "answer": "750",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "Facilities include: rehearsal rooms and a [BLANK]",
+       "answer": "studio",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "There is no charge for [BLANK] advice",
+       "answer": "legal",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "To become a member, send a recent [BLANK]",
+       "answer": "recording",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "Address: 707, [BLANK] Street, Marbury",
+       "answer": "Kippax",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Contact email: music.[BLANK]@bsu.co.uk",
+       "answer": "talent",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Information for participants in the Albany fishing competition",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "What do participants need to take to the registration desk?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "a form of identification"
+        },
+        {
+         "id": "B",
+         "text": "a competitor number"
+        },
+        {
+         "id": "C",
+         "text": "cash for the entrance fee"
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "What does the entrance fee to the competition include?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "equipment for fishing"
+        },
+        {
+         "id": "B",
+         "text": "all food for both days"
+        },
+        {
+         "id": "C",
+         "text": "fuel for the fishing"
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Participants without a fishing license are recommended to apply for one at the registration desk",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "over the phone"
+        },
+        {
+         "id": "B",
+         "text": "on the internet"
+        },
+        {
+         "id": "C",
+         "text": "in person at the desk"
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "What will happen at 6pm on Sunday?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "The time allocated for fishing will end."
+        },
+        {
+         "id": "B",
+         "text": "The fish caught will be judged."
+        },
+        {
+         "id": "C",
+         "text": "The prizes will be awarded to the winners."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MAP_LABELING",
+     "category": "MAP_LABELING",
+     "instruction": "Label the map below. Write the correct letter, A-I, next to Questions 15-20.",
+     "imageUrl": "https://api.founderscdi.uz/uploads/test19_map.png",
+     "options": [
+      {
+       "id": "A",
+       "text": "Location A"
+      },
+      {
+       "id": "B",
+       "text": "Location B"
+      },
+      {
+       "id": "C",
+       "text": "Location C"
+      },
+      {
+       "id": "D",
+       "text": "Location D"
+      },
+      {
+       "id": "E",
+       "text": "Location E"
+      },
+      {
+       "id": "F",
+       "text": "Location F"
+      },
+      {
+       "id": "G",
+       "text": "Location G"
+      },
+      {
+       "id": "H",
+       "text": "Location H"
+      },
+      {
+       "id": "I",
+       "text": "Location I"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Registration area",
+       "answer": "G"
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "Shore fishing area",
+       "answer": "A"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Boat launching area",
+       "answer": "C"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Judging area",
+       "answer": "H"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Dining area",
+       "answer": "D"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Prize-giving area",
+       "answer": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Preparing for the end-of-year art exhibition",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Max and Abby agree that in the art exhibition they are looking forward to",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "showing people their work."
+        },
+        {
+         "id": "B",
+         "text": "getting feedback from their tutor."
+        },
+        {
+         "id": "C",
+         "text": "talking to other students about their displays."
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "In last year's exhibition, both students were impressed by",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "a set of metal sculptures."
+        },
+        {
+         "id": "B",
+         "text": "a series of wooden models."
+        },
+        {
+         "id": "C",
+         "text": "a collection of textile designs."
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "What has Max decided to call his display?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "Mother Nature"
+        },
+        {
+         "id": "B",
+         "text": "Views of Farmland"
+        },
+        {
+         "id": "C",
+         "text": "Seasons"
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "What does Abby think will be difficult about preparing for their displays?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "having enough time to set it up"
+        },
+        {
+         "id": "B",
+         "text": "choosing which pieces to show"
+        },
+        {
+         "id": "C",
+         "text": "filling up all the available space"
+        }
+       ]
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "What does Abby say about the summary they have to write?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "She isn't sure whether people will read it."
+        },
+        {
+         "id": "B",
+         "text": "It will be difficult to keep it short enough."
+        },
+        {
+         "id": "C",
+         "text": "It will be hard to clarify the reasons for her work."
+        }
+       ]
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "What aspect of the display will the students organise themselves?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "arranging the lighting"
+        },
+        {
+         "id": "B",
+         "text": "inviting local journalists"
+        },
+        {
+         "id": "C",
+         "text": "providing comment forms"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "Which feature do the speakers identify as particularly interesting for each of the following exhibitions they saw? Choose FOUR answers from the box and write the correct letter, A-F, next to questions 27-30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "the realistic colors"
+      },
+      {
+       "id": "B",
+       "text": "the sense of space"
+      },
+      {
+       "id": "C",
+       "text": "the unusual interpretation of the theme"
+      },
+      {
+       "id": "D",
+       "text": "the painting technique"
+      },
+      {
+       "id": "E",
+       "text": "the variety of materials used"
+      },
+      {
+       "id": "F",
+       "text": "the use of light and shade"
+      }
+     ],
+     "optionsLabel": "Interesting features",
+     "questionsLabel": "Exhibitions",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "On the Water",
+       "answer": "D"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "City Life",
+       "answer": "B"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "Faces",
+       "answer": "A"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "Moods",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **NO MORE THAN TWO WORDS** for each answer.",
+     "title": "The Mangrove Regeneration Project",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Background\nMangrove forests protect coastal areas from [BLANK] by the sea",
+       "answer": "flooding",
+       "wordLimit": 2
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "Problems\n- mangroves had been used by farmers as [BLANK]",
+       "answer": "firewood",
+       "wordLimit": 2
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "- mangroves were poisoned by the use of [BLANK]",
+       "answer": "fertilizer",
+       "wordLimit": 2
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- Local people used the mangroves as a place to put their [BLANK]",
+       "answer": "trash",
+       "wordLimit": 2
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "Actions taken to protect the mangroves\n- a barrier which was made of [BLANK] was constructed - but it failed",
+       "answer": "sand",
+       "wordLimit": 2
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- the seeds of the [BLANK] mangrove were used",
+       "answer": "grey",
+       "alternatives": [
+        "gray"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "First set of seedlings\n- kept in small pots in a [BLANK]",
+       "answer": "hot house",
+       "alternatives": [
+        "hothouse"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- Watered with [BLANK] water",
+       "answer": "rain",
+       "wordLimit": 2
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- at risk from the large [BLANK] population",
+       "answer": "rabbit",
+       "wordLimit": 2
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "Second set of seedlings\n- the young plants were destroyed in a [BLANK]",
+       "answer": "storm",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

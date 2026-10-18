@@ -1,0 +1,29 @@
+{
+  "title": "Speaking Test 1",
+  "type": "SPEAKING",
+  "duration": 15,
+  "description": "IELTS Speaking Test (Full Practice)",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 1: Introduction and Interview.",
+      "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Home\n- Do you live in a house or an apartment?\n- What do you like most about your home?\n- What would you like to change about your home in the future?\n\nTopic: Daily Routine\n- What is your typical day like?\n- What part of the day do you enjoy the most?\n- Do you prefer a busy schedule or a relaxed lifestyle?",
+      "points": 3
+    },
+    {
+      "id": "s2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 2: Describe a place you like to visit in your city.",
+      "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- where the place is\n- how often you go there\n- what you do there\nand explain why you like this place.",
+      "points": 3
+    },
+    {
+      "id": "s3",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 3: Discussion - Cities and Places.",
+      "instruction": "- Why do people like visiting public places in cities?\n- Do you think cities should have more public parks?\n- What are the advantages of living in a big city?\n- What problems do big cities usually have?\n- How can cities become better places to live?\n- Do you think cities will change a lot in the future?",
+      "points": 3
+    }
+  ]
+}

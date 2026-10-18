@@ -1,0 +1,544 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 16",
+ "description": "Listening test about restaurant recommendations, a walking holiday, peer assessment, and Bislama in Vanuatu.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test16.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "TABLE_COMPLETION",
+     "category": "TABLE_COMPLETION",
+     "instruction": "Complete the form below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Restaurant recommendations",
+     "table": {
+      "headers": [
+       "Name of Restaurant",
+       "Location",
+       "Reason for Recommendation",
+       "Other Comments"
+      ],
+      "rows": [
+       [
+        "The Junction",
+        "Greyson Street, near the station",
+        "Good for people who are especially keen on [BLANK]",
+        "Quite expensive. The [BLANK] is a good place for a drink."
+       ],
+       [
+        "Paloma",
+        "In Bow Street, next to the cinema",
+        "[BLANK] food, good for sharing",
+        "Staff are very friendly. Need to pay 50 pound deposit. A limited selection of [BLANK] food on the menu."
+       ],
+       [
+        "The [BLANK]",
+        "At the top of a [BLANK]",
+        "A famous chef. All the [BLANK] are very good. Only uses [BLANK] ingredients.",
+        "Set lunch costs: [BLANK] pound per person. Portions probably of [BLANK] size."
+       ]
+      ]
+     },
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "The Junction\nLocation: Greyson Street, near the station\nReason for recommendation: Good for people who are especially keen on [BLANK]",
+       "answer": "fish",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Quite expensive. The [BLANK] is a good place for a drink.",
+       "answer": "roof",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Paloma\nReason for recommendation: [BLANK] food, good for sharing",
+       "answer": "Spanish",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "A limited selection of [BLANK] food on the menu.",
+       "answer": "vegetarian",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "The [BLANK]",
+       "answer": "Audley",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "Location: At the top of a [BLANK]",
+       "answer": "hotel",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "A famous chef. All the [BLANK] are very good.",
+       "answer": "reviews",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "Only uses [BLANK] ingredients.",
+       "answer": "local",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "Set lunch costs: [BLANK] pound per person.",
+       "answer": "30",
+       "alternatives": [
+        "thirty"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Portions probably of [BLANK] size.",
+       "answer": "average",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Walking Holiday",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Approximately how many passengers does the ferry hold?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "160"
+        },
+        {
+         "id": "B",
+         "text": "600"
+        },
+        {
+         "id": "C",
+         "text": "2000"
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Which items should the tourists pack in a separate bag?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "food"
+        },
+        {
+         "id": "B",
+         "text": "reading material"
+        },
+        {
+         "id": "C",
+         "text": "medicines"
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "The hostel in La Vega de Liebana has",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "good washing facilities."
+        },
+        {
+         "id": "B",
+         "text": "a games room."
+        },
+        {
+         "id": "C",
+         "text": "a number of single bedrooms."
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "Residents at the hostel are not allowed to",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "take furniture out of the hostel building."
+        },
+        {
+         "id": "B",
+         "text": "enter the hostel after a certain time."
+        },
+        {
+         "id": "C",
+         "text": "smoke in the hostel gardens."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **NO MORE THAN THREE WORDS** for each answer.",
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Clothes and equipment\nBring:\nboots with thick soles\nspare [BLANK]",
+       "answer": "socks",
+       "wordLimit": 3
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "light waterproofs\nsuncream: strength - [BLANK]",
+       "answer": "total block",
+       "wordLimit": 3
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "a [BLANK] folder for map, etc.",
+       "answer": "plastic",
+       "wordLimit": 3
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose **THREE** letters, A-F.",
+     "questions": [
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Which THREE of the following features of the area in Spain does the speaker talk about?",
+       "answer": [
+        "A",
+        "E",
+        "F"
+       ],
+       "numbers": [
+        18,
+        19,
+        20
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "altitude"
+        },
+        {
+         "id": "B",
+         "text": "coastline"
+        },
+        {
+         "id": "C",
+         "text": "economy"
+        },
+        {
+         "id": "D",
+         "text": "temperatures"
+        },
+        {
+         "id": "E",
+         "text": "vegetation"
+        },
+        {
+         "id": "F",
+         "text": "wildlife"
+        }
+       ]
+      }
+     ],
+     "choose": 3
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Peer Assessment",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Sally says many students see peer assessment as",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "a way for tutors to save time."
+        },
+        {
+         "id": "B",
+         "text": "a useful learning tool."
+        },
+        {
+         "id": "C",
+         "text": "a valuable form of assessment."
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "What do Steve and Sally agree is an advantage of peer assessment?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "It's more reliable than self-assessment."
+        },
+        {
+         "id": "B",
+         "text": "It increases students' self-awareness."
+        },
+        {
+         "id": "C",
+         "text": "It builds rapport between students."
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "If the peer assessment marks seem incorrect,",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "students should mark the assignments again."
+        },
+        {
+         "id": "B",
+         "text": "the tutor should check those assignments."
+        },
+        {
+         "id": "C",
+         "text": "the marking criteria should be rewritten."
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "How were the presentations in the research project marked?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "Students and lecturers marked all the presentations."
+        },
+        {
+         "id": "B",
+         "text": "Students chose which presentations they wanted to mark."
+        },
+        {
+         "id": "C",
+         "text": "Lecturers marked a selection of presentations."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "How did the following categories of student markers compare with the rest of the group when marking student presentations? Write the correct letter, A, B or C, next to Questions 25-30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "They gave higher marks."
+      },
+      {
+       "id": "B",
+       "text": "They gave lower marks."
+      },
+      {
+       "id": "C",
+       "text": "Their marks were not significantly different."
+      }
+     ],
+     "optionsLabel": "Comparison",
+     "questionsLabel": "Categories of student markers",
+     "questions": [
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "male students marking female presenters",
+       "answer": "B"
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "female students marking male presenters",
+       "answer": "C"
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "female students marking female presenters",
+       "answer": "A"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "younger students marking older presenters",
+       "answer": "A"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "students marking presenters from a different university",
+       "answer": "C"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "students who had helped set criteria",
+       "answer": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Bislama - The Pidgin English Language of Vanuatu",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Languages in Vanuatu\nLocal languages:\nActively spoken languages: 81\nDeclining languages: 17\n[BLANK] languages: 8\nTotal: 106",
+       "answer": "extinct",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "Foreign languages:\nEnglish is used in the [BLANK] system",
+       "answer": "education",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "Bislama\n- It is spoken by 90% of the population today.\n- In the past this language was described as [BLANK]",
+       "answer": "broken",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "History of Bislama\n- Around 1800 it was used as a common language on many ships.\n- After 1860 Vanuatu people worked in Australian [BLANK]",
+       "answer": "plantations",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "- After 1950 people moved to the [BLANK]",
+       "answer": "city",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "Description of Bislama\nGeneral\n- Bislama should be called a [BLANK] pidgin.",
+       "answer": "developed",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "Vocabulary\n- Most words come from English.\n- Words such as 'from' may have more [BLANK] in Bislama.",
+       "answer": "meanings",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- Less than 10% of words are of [BLANK] origin.",
+       "answer": "French",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- Pacific words describe the natural world and also local [BLANK].",
+       "answer": "culture",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "Grammar\n- It is based on Vanuatu languages.\n- The word 'long' acts as an important [BLANK] in Bislama.",
+       "answer": "preposition",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

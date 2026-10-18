@@ -1,0 +1,657 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 18",
+ "description": "Listening test on a pre-school, university jobs, a research project, and a driverless vehicle competition.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test18.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Riverdale Pre-school",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "Classes\nExample: Children 20 in a class\nFirst group - Mrs. Oliver\nSecond group - Mrs. [BLANK]",
+       "answer": "keogh",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Hours and Days\nSuzie will attend 3 days a week for a total of [BLANK] hours",
+       "answer": "15",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Activities\nOutside time - running, playing, or something quieter - just got a new piece of equipment - intend to make a [BLANK]",
+       "answer": "garden",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "Indoors - this year, [BLANK] activities are popular",
+       "answer": "music",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "- they hear a [BLANK] every day",
+       "answer": "story",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "Fees\nNow costs $[BLANK] per term",
+       "answer": "470",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "Fees include:\n- a trip to a [BLANK] this year",
+       "answer": "farm",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "- chance to take home a [BLANK] every week",
+       "answer": "toy",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "Do not forget\nPut a [BLANK] in Suzie's bag",
+       "answer": "pillow",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Arrange a visit; phone number: [BLANK]",
+       "answer": "0914638520",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "COMPLETION",
+     "category": "SENTENCE_COMPLETION",
+     "instruction": "Complete the sentences below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+     "title": "University Job Centre",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Special conditions may apply to [BLANK] students looking for a job.",
+       "answer": "overseas",
+       "wordLimit": 2
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "The university Job Centre is located on the [BLANK] Campus.",
+       "answer": "woodside",
+       "wordLimit": 2
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "The Job Centre remains open until [BLANK] every evening.",
+       "answer": "8",
+       "alternatives": [
+        "8 pm",
+        "8.00 pm"
+       ],
+       "wordLimit": 2
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "The only day the employment lawyer is available is [BLANK].",
+       "answer": "tuesday",
+       "wordLimit": 2
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "The university [BLANK] regularly advertises new jobs.",
+       "answer": "website",
+       "wordLimit": 2
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "At present, the university is offering part-time work in",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "its offices."
+        },
+        {
+         "id": "B",
+         "text": "the IT centre."
+        },
+        {
+         "id": "C",
+         "text": "the car parks."
+        }
+       ]
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Local employers visit the university",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "only in the first term."
+        },
+        {
+         "id": "B",
+         "text": "twice a term."
+        },
+        {
+         "id": "C",
+         "text": "throughout the year."
+        }
+       ]
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "According to the speaker, a part-time job can",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "lead to a full-time job after graduation."
+        },
+        {
+         "id": "B",
+         "text": "provide a useful work record for the future."
+        },
+        {
+         "id": "C",
+         "text": "give the chance to develop team-work skills."
+        }
+       ]
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Students who work part-time",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "will be taxed."
+        },
+        {
+         "id": "B",
+         "text": "will be paid every week."
+        },
+        {
+         "id": "C",
+         "text": "will need private insurance."
+        }
+       ]
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Part-time student workers are advised to",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "give notice in writing."
+        },
+        {
+         "id": "B",
+         "text": "communicate by email."
+        },
+        {
+         "id": "C",
+         "text": "have a mobile phone."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Research Project",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "How did John choose the topic of his research project?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "He thought the information would be useful for town planning."
+        },
+        {
+         "id": "B",
+         "text": "He has a special interest in the use of public services."
+        },
+        {
+         "id": "C",
+         "text": "He read about a similar study which had been done earlier."
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "During his research, John is expecting to find that",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "The use of public services has altered very little."
+        },
+        {
+         "id": "B",
+         "text": "A group of people has changed its habits."
+        },
+        {
+         "id": "C",
+         "text": "The most frequently used facility is the library."
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "What is the problem with using official records?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "They may be lacking in detail."
+        },
+        {
+         "id": "B",
+         "text": "They may not be readily available."
+        },
+        {
+         "id": "C",
+         "text": "They may be difficult to analyse."
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "What does the tutor think about John using a questionnaire to get information?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "He needs to do a course in questionnaire design first."
+        },
+        {
+         "id": "B",
+         "text": "He should use this method instead of looking at public records."
+        },
+        {
+         "id": "C",
+         "text": "He will find the practice he gets useful the following year."
+        }
+       ]
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Which new variable does John agree to add to his investigation?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "Occupation"
+        },
+        {
+         "id": "B",
+         "text": "Income group"
+        },
+        {
+         "id": "C",
+         "text": "Qualifications"
+        }
+       ]
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "How many questionnaires will John distribute?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "The same number as in the previous study"
+        },
+        {
+         "id": "B",
+         "text": "A greater number than he needs for analysis"
+        },
+        {
+         "id": "C",
+         "text": "The number recommended in the project guidelines"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "Which TWO strategies will John use to encourage people to fill out his questionnaire?",
+       "answer": [
+        "D",
+        "E"
+       ],
+       "numbers": [
+        27,
+        28
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "Using simple language"
+        },
+        {
+         "id": "B",
+         "text": "Delivering the questionnaires in person"
+        },
+        {
+         "id": "C",
+         "text": "Making the questionnaires anonymous"
+        },
+        {
+         "id": "D",
+         "text": "Providing return envelopes"
+        },
+        {
+         "id": "E",
+         "text": "Trialing the questionnaire on friends"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g6",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "Which TWO pieces of advice does the tutor give John about his questionnaire?",
+       "answer": [
+        "B",
+        "C"
+       ],
+       "numbers": [
+        29,
+        30
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "There should be a mixture of question types."
+        },
+        {
+         "id": "B",
+         "text": "Some questions should elicit personal information."
+        },
+        {
+         "id": "C",
+         "text": "There should be an introduction to explain the survey's purpose."
+        },
+        {
+         "id": "D",
+         "text": "A telephone number should be provided for queries."
+        },
+        {
+         "id": "E",
+         "text": "The questions should only take a few minutes to answer."
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "SENTENCE_COMPLETION",
+     "instruction": "Complete the sentences below. Write **NO MORE THAN TWO WORDS** for each answer.",
+     "title": "Driverless vehicle competition",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Undergraduates from both the engineering school and the [BLANK] department can definitely take part in the project.",
+       "answer": "computer science",
+       "wordLimit": 2
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "The automated vehicles will have to avoid obstacles such as [BLANK].",
+       "answer": "rocks",
+       "wordLimit": 2
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "The tutor mentions one vehicle which used technology such as [BLANK], lasers, and laptops to measure its surroundings.",
+       "answer": "video cameras",
+       "wordLimit": 2
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "The purpose of holding the race is to",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "Interest students in careers in industry."
+        },
+        {
+         "id": "B",
+         "text": "Help provide finance for universities."
+        },
+        {
+         "id": "C",
+         "text": "Find useful new design features."
+        }
+       ]
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "The tutor says success will depend on",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "The software design."
+        },
+        {
+         "id": "B",
+         "text": "Good, solid construction."
+        },
+        {
+         "id": "C",
+         "text": "Sophisticated mechanisms."
+        }
+       ]
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "This year's competitors were surprised that the vehicles",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Were so easy to design."
+        },
+        {
+         "id": "B",
+         "text": "Were as successful as they were."
+        },
+        {
+         "id": "C",
+         "text": "Took such a short time to construct."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "render": "TABLE_COMPLETION",
+     "category": "TABLE_COMPLETION",
+     "instruction": "Complete the table below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Schedule",
+     "table": {
+      "headers": [
+       "Time",
+       "Task"
+      ],
+      "rows": [
+       [
+        "Early May",
+        "Introductory [BLANK] about the project"
+       ],
+       [
+        "Late May",
+        "Essay giving information about relevant [BLANK] and experience"
+       ],
+       [
+        "June",
+        "Visit to a factory"
+       ],
+       [
+        "September",
+        "Workshop: discuss [BLANK]; learn to use design package"
+       ],
+       [
+        "December",
+        "Submission of initial designs"
+       ],
+       [
+        "January",
+        "Selection of the [BLANK]"
+       ]
+      ]
+     },
+     "questions": [
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "Early May: Introductory [BLANK] about the project",
+       "answer": "seminar",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "Late May: Essay giving information about relevant [BLANK] and experience",
+       "answer": "skills",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "September workshop: discuss [BLANK]",
+       "answer": "ideas",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "January: Selection of the [BLANK]",
+       "answer": "team",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

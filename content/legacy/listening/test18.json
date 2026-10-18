@@ -1,0 +1,636 @@
+{
+  "title": "Listening Test 18",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening test on a pre-school, university jobs, a research project, and a driverless vehicle competition.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test18.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "Riverdale Pre-school",
+      "questionText": "Classes\nExample: Children 20 in a class\nFirst group - Mrs. Oliver\nSecond group - Mrs. [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "keogh"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "Hours and Days\nSuzie will attend 3 days a week for a total of [BLANK] hours",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "15"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "Activities\nOutside time - running, playing, or something quieter - just got a new piece of equipment - intend to make a [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "garden"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "Indoors - this year, [BLANK] activities are popular",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "music"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "- they hear a [BLANK] every day",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "story"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "Fees\nNow costs $[BLANK] per term",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "470"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "Fees include:\n- a trip to a [BLANK] this year",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "farm"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "- chance to take home a [BLANK] every week",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "toy"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "Do not forget\nPut a [BLANK] in Suzie's bag",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "pillow"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "Arrange a visit; phone number: [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "0914638520"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "11-15",
+      "instruction": "Complete the sentences below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+      "title": "University Job Centre",
+      "questionText": "Special conditions may apply to [BLANK] students looking for a job.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "overseas"
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The university Job Centre is located on the [BLANK] Campus.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "woodside"
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The Job Centre remains open until [BLANK] every evening.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["8", "8 pm", "8.00 pm"]
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The only day the employment lawyer is available is [BLANK].",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "tuesday"
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The university [BLANK] regularly advertises new jobs.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "website"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MCQ_SINGLE",
+      "questionRange": "16-20",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionText": "At present, the university is offering part-time work in",
+      "options": [
+        {
+          "id": "A",
+          "text": "its offices."
+        },
+        {
+          "id": "B",
+          "text": "the IT centre."
+        },
+        {
+          "id": "C",
+          "text": "the car parks."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MCQ_SINGLE",
+      "questionText": "Local employers visit the university",
+      "options": [
+        {
+          "id": "A",
+          "text": "only in the first term."
+        },
+        {
+          "id": "B",
+          "text": "twice a term."
+        },
+        {
+          "id": "C",
+          "text": "throughout the year."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MCQ_SINGLE",
+      "questionText": "According to the speaker, a part-time job can",
+      "options": [
+        {
+          "id": "A",
+          "text": "lead to a full-time job after graduation."
+        },
+        {
+          "id": "B",
+          "text": "provide a useful work record for the future."
+        },
+        {
+          "id": "C",
+          "text": "give the chance to develop team-work skills."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MCQ_SINGLE",
+      "questionText": "Students who work part-time",
+      "options": [
+        {
+          "id": "A",
+          "text": "will be taxed."
+        },
+        {
+          "id": "B",
+          "text": "will be paid every week."
+        },
+        {
+          "id": "C",
+          "text": "will need private insurance."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MCQ_SINGLE",
+      "questionText": "Part-time student workers are advised to",
+      "options": [
+        {
+          "id": "A",
+          "text": "give notice in writing."
+        },
+        {
+          "id": "B",
+          "text": "communicate by email."
+        },
+        {
+          "id": "C",
+          "text": "have a mobile phone."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MCQ_SINGLE",
+      "questionRange": "21-26",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "title": "Research Project",
+      "questionText": "How did John choose the topic of his research project?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He thought the information would be useful for town planning."
+        },
+        {
+          "id": "B",
+          "text": "He has a special interest in the use of public services."
+        },
+        {
+          "id": "C",
+          "text": "He read about a similar study which had been done earlier."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MCQ_SINGLE",
+      "questionText": "During his research, John is expecting to find that",
+      "options": [
+        {
+          "id": "A",
+          "text": "The use of public services has altered very little."
+        },
+        {
+          "id": "B",
+          "text": "A group of people has changed its habits."
+        },
+        {
+          "id": "C",
+          "text": "The most frequently used facility is the library."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_SINGLE",
+      "questionText": "What is the problem with using official records?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They may be lacking in detail."
+        },
+        {
+          "id": "B",
+          "text": "They may not be readily available."
+        },
+        {
+          "id": "C",
+          "text": "They may be difficult to analyse."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does the tutor think about John using a questionnaire to get information?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He needs to do a course in questionnaire design first."
+        },
+        {
+          "id": "B",
+          "text": "He should use this method instead of looking at public records."
+        },
+        {
+          "id": "C",
+          "text": "He will find the practice he gets useful the following year."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MCQ_SINGLE",
+      "questionText": "Which new variable does John agree to add to his investigation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Occupation"
+        },
+        {
+          "id": "B",
+          "text": "Income group"
+        },
+        {
+          "id": "C",
+          "text": "Qualifications"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionText": "How many questionnaires will John distribute?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The same number as in the previous study"
+        },
+        {
+          "id": "B",
+          "text": "A greater number than he needs for analysis"
+        },
+        {
+          "id": "C",
+          "text": "The number recommended in the project guidelines"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "27-28",
+      "instruction": "Choose TWO letters, A-E.",
+      "questionText": "Which TWO strategies will John use to encourage people to fill out his questionnaire?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Using simple language"
+        },
+        {
+          "id": "B",
+          "text": "Delivering the questionnaires in person"
+        },
+        {
+          "id": "C",
+          "text": "Making the questionnaires anonymous"
+        },
+        {
+          "id": "D",
+          "text": "Providing return envelopes"
+        },
+        {
+          "id": "E",
+          "text": "Trialing the questionnaire on friends"
+        }
+      ],
+      "correctAnswer": [
+        "D",
+        "E"
+      ],
+      "points": 2
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "29-30",
+      "instruction": "Choose TWO letters, A-E.",
+      "questionText": "Which TWO pieces of advice does the tutor give John about his questionnaire?",
+      "options": [
+        {
+          "id": "A",
+          "text": "There should be a mixture of question types."
+        },
+        {
+          "id": "B",
+          "text": "Some questions should elicit personal information."
+        },
+        {
+          "id": "C",
+          "text": "There should be an introduction to explain the survey's purpose."
+        },
+        {
+          "id": "D",
+          "text": "A telephone number should be provided for queries."
+        },
+        {
+          "id": "E",
+          "text": "The questions should only take a few minutes to answer."
+        }
+      ],
+      "correctAnswer": [
+        "B",
+        "C"
+      ],
+      "points": 2
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-33",
+      "instruction": "Complete the sentences below. Write **NO MORE THAN TWO WORDS** for each answer.",
+      "title": "Driverless vehicle competition",
+      "questionText": "Undergraduates from both the engineering school and the [BLANK] department can definitely take part in the project.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "computer science"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The automated vehicles will have to avoid obstacles such as [BLANK].",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "rocks"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The tutor mentions one vehicle which used technology such as [BLANK], lasers, and laptops to measure its surroundings.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "video cameras"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "MCQ_SINGLE",
+      "questionRange": "34-36",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionText": "The purpose of holding the race is to",
+      "options": [
+        {
+          "id": "A",
+          "text": "Interest students in careers in industry."
+        },
+        {
+          "id": "B",
+          "text": "Help provide finance for universities."
+        },
+        {
+          "id": "C",
+          "text": "Find useful new design features."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "MCQ_SINGLE",
+      "questionText": "The tutor says success will depend on",
+      "options": [
+        {
+          "id": "A",
+          "text": "The software design."
+        },
+        {
+          "id": "B",
+          "text": "Good, solid construction."
+        },
+        {
+          "id": "C",
+          "text": "Sophisticated mechanisms."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "MCQ_SINGLE",
+      "questionText": "This year's competitors were surprised that the vehicles",
+      "options": [
+        {
+          "id": "A",
+          "text": "Were so easy to design."
+        },
+        {
+          "id": "B",
+          "text": "Were as successful as they were."
+        },
+        {
+          "id": "C",
+          "text": "Took such a short time to construct."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "TABLE_COMPLETION",
+      "questionRange": "37-40",
+      "instruction": "Complete the table below. Write **ONE WORD ONLY** for each answer.",
+      "title": "Schedule",
+      "questionText": "Early May: Introductory [BLANK] about the project",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "seminar",
+      "tableData": {
+        "headers": [
+          "Time",
+          "Task"
+        ],
+        "rows": [
+          [
+            "Early May",
+            "Introductory [BLANK] about the project"
+          ],
+          [
+            "Late May",
+            "Essay giving information about relevant [BLANK] and experience"
+          ],
+          [
+            "June",
+            "Visit to a factory"
+          ],
+          [
+            "September",
+            "Workshop: discuss [BLANK]; learn to use design package"
+          ],
+          [
+            "December",
+            "Submission of initial designs"
+          ],
+          [
+            "January",
+            "Selection of the [BLANK]"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "TABLE_COMPLETION",
+      "questionText": "Late May: Essay giving information about relevant [BLANK] and experience",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "skills"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "TABLE_COMPLETION",
+      "questionText": "September workshop: discuss [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "ideas"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "TABLE_COMPLETION",
+      "questionText": "January: Selection of the [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "team"
+    }
+  ]
+}

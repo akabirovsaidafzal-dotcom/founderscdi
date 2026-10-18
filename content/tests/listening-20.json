@@ -1,0 +1,548 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 20",
+ "description": "Listening test on tour booking, a dance event, assignment feedback, and bird research in Australia.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test20.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "TABLE_COMPLETION",
+     "category": "TABLE_COMPLETION",
+     "instruction": "Complete the table below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Tour Booking Enquiry",
+     "table": {
+      "headers": [
+       "Section",
+       "Details"
+      ],
+      "rows": [
+       [
+        "Type of holiday",
+        "[BLANK]"
+       ],
+       [
+        "Hotel",
+        "Meal including [BLANK]; facilities: a pool, a nightclub and a [BLANK]; prices reduced from GBP [BLANK] to GBP 315"
+       ],
+       [
+        "Self-catering apartment",
+        "Stay in a [BLANK] room"
+       ],
+       [
+        "Equipment rental",
+        "Rental for one week: GBP [BLANK]"
+       ],
+       [
+        "Types of insurance",
+        "[BLANK] cover: GBP 30; Premier cover: GBP [BLANK]"
+       ],
+       [
+        "Transport",
+        "The cheapest way of going to airport: by [BLANK]"
+       ],
+       [
+        "Payment method",
+        "Pay by [BLANK]: no extra fee"
+       ]
+      ]
+     },
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "Type of holiday: [BLANK]",
+       "answer": "surfing",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Hotel - Meal: including [BLANK]",
+       "answer": "breakfast",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "Hotel - Facilities: a pool, a nightclub and a [BLANK]",
+       "answer": "gym",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "Hotel - Prices: reduced from GBP [BLANK] to GBP 315",
+       "answer": "360",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "Self-catering Apartment - Stay in a [BLANK] room",
+       "answer": "shared",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "Equipment Rental - Rental for one week: GBP [BLANK]",
+       "answer": "75",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "Types of Insurance - [BLANK] Cover: GBP 30",
+       "answer": "basic",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "Types of Insurance - Premier cover: GBP [BLANK]",
+       "answer": "42.5",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "Transport - The cheapest way of going to airport: by [BLANK]",
+       "answer": "taxi",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Payment method - Pay by [BLANK]: no extra fee",
+       "answer": "cheque",
+       "alternatives": [
+        "check"
+       ],
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Which TWO items will participants receive when they check in?",
+       "answer": [
+        "A",
+        "D"
+       ],
+       "numbers": [
+        11,
+        12
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "a class list"
+        },
+        {
+         "id": "B",
+         "text": "a face towel"
+        },
+        {
+         "id": "C",
+         "text": "a name tag"
+        },
+        {
+         "id": "D",
+         "text": "a shoe bag"
+        },
+        {
+         "id": "E",
+         "text": "a water bottle"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g3",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Which TWO activities will be hosted in the first afternoon and evening?",
+       "answer": [
+        "C",
+        "D"
+       ],
+       "numbers": [
+        13,
+        14
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "costume making"
+        },
+        {
+         "id": "B",
+         "text": "a musical show"
+        },
+        {
+         "id": "C",
+         "text": "an informal dance"
+        },
+        {
+         "id": "D",
+         "text": "a talk on dance history"
+        },
+        {
+         "id": "E",
+         "text": "a dance test"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g4",
+     "render": "MAP_LABELING",
+     "category": "MAP_LABELING",
+     "instruction": "Label the map below. Write the correct letter, A-J, next to Questions 15-20.",
+     "imageUrl": "https://api.founderscdi.uz/uploads/test20_map.png",
+     "options": [
+      {
+       "id": "A",
+       "text": "Location A"
+      },
+      {
+       "id": "B",
+       "text": "Location B"
+      },
+      {
+       "id": "C",
+       "text": "Location C"
+      },
+      {
+       "id": "D",
+       "text": "Location D"
+      },
+      {
+       "id": "E",
+       "text": "Location E"
+      },
+      {
+       "id": "F",
+       "text": "Location F"
+      },
+      {
+       "id": "G",
+       "text": "Location G"
+      },
+      {
+       "id": "H",
+       "text": "Location H"
+      },
+      {
+       "id": "I",
+       "text": "Location I"
+      },
+      {
+       "id": "J",
+       "text": "Location J"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "shower room",
+       "answer": "C"
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "bunkroom",
+       "answer": "E"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "games room",
+       "answer": "I"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "reception",
+       "answer": "F"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "medical centre",
+       "answer": "D"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "store",
+       "answer": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Assignment Feedback",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Things that need to be done\n- Hand in book reports with the next assignment\n- Check accuracy of the [BLANK] in the last section",
+       "answer": "references",
+       "wordLimit": 1
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "- Give more [BLANK]\n- Expand ideas to improve the grade",
+       "answer": "examples",
+       "wordLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "SHORT_ANSWER",
+     "instruction": "Answer the questions below. Write **NO MORE THAN THREE WORDS** for each answer.",
+     "questions": [
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "When will Karen give her presentation? [BLANK]",
+       "answer": "next seminar",
+       "wordLimit": 3
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "What must she do during the presentation? [BLANK]",
+       "answer": "explain the experiment",
+       "alternatives": [
+        "explain experiment"
+       ],
+       "wordLimit": 3
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "By which date does she have to submit an abstract? [BLANK]",
+       "answer": "26 november",
+       "alternatives": [
+        "26th november",
+        "november 26",
+        "november 26th"
+       ],
+       "wordLimit": 3
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "Where will the presentation take place? [BLANK]",
+       "answer": "chemistry lab",
+       "alternatives": [
+        "the chemistry lab"
+       ],
+       "wordLimit": 3
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "Who will grade her presentation? [BLANK]",
+       "answer": "professor",
+       "alternatives": [
+        "the professor"
+       ],
+       "wordLimit": 3
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose THREE letters, A-H.",
+     "questions": [
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "Which THREE modules will Karen study next year?",
+       "answer": [
+        "A",
+        "C",
+        "F"
+       ],
+       "numbers": [
+        28,
+        29,
+        30
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "Communication Skills"
+        },
+        {
+         "id": "B",
+         "text": "Data collection"
+        },
+        {
+         "id": "C",
+         "text": "Discourse Analysis"
+        },
+        {
+         "id": "D",
+         "text": "Language and Society"
+        },
+        {
+         "id": "E",
+         "text": "Phonology"
+        },
+        {
+         "id": "F",
+         "text": "Psycholinguistics"
+        },
+        {
+         "id": "G",
+         "text": "Research Methodology"
+        },
+        {
+         "id": "H",
+         "text": "Social interaction"
+        }
+       ]
+      }
+     ],
+     "choose": 3
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g8",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Research on birds in Australia",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "The study by Cunningham in 1995\nIt aimed to study birds which were [BLANK] in cities",
+       "answer": "protected",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "Methodology\n- Researchers were able to [BLANK] rather than count the number of birds by some methods, such as random sampling.",
+       "answer": "estimate",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "- Researchers studied birds' companionship habits using a [BLANK] system.",
+       "answer": "mapping",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- Researchers attached tags to birds' legs to identify their [BLANK] over time.",
+       "answer": "trends",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "Findings\n- Human activities such as [BLANK] had a negative effect on the reproduction of birds.",
+       "answer": "pollution",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "Measures taken by local organization\n- To increase birds' rate of [BLANK] in various ways",
+       "answer": "survival",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "- To reduce the dangers caused by [BLANK] farms, e.g., colliding with turbines",
+       "answer": "wind",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "The study by Conway in 2006\n- Researchers monitored the [BLANK] of birds' nocturnal callings during flight",
+       "answer": "frequency",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- [BLANK] were taken to listen to birds' sounds",
+       "answer": "recordings",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- Data could be collected through noise detection devices placed at a great [BLANK]",
+       "answer": "distance",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

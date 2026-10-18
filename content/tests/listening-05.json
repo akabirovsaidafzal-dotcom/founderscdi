@@ -1,0 +1,549 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 5",
+ "description": "Film Club, Home Improvement Store map and question set, Geography field trip report, Fish Farming.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test5.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Film Club",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "**Membership information**\n- Club meets every 2 weeks\n-No [BLANK] limit",
+       "answer": "age"
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "Student membership costs 2 £ [BLANK] per season.",
+       "answer": "21.50"
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "- Members get:\n- Free entry to club films \n- £ [BLANK] reduction on other films at cinema.",
+       "answer": "2"
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "- Members are entitled to 3 hours' free [BLANK].",
+       "answer": "parking"
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "**Films to be shown**\n**Oct 14 ‘Pablo’**\n - About a child in [BLANK] ",
+       "answer": "Argentina"
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "who runs away from home and wins a [BLANK] competition on TV.",
+       "answer": "singing",
+       "sameLine": true
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "**Oct 28 ‘The Soldier’**\n - With live [BLANK] accompaniment.",
+       "answer": "piano"
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "- Made in the year [BLANK].",
+       "answer": "1922"
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "- Type of film: a [BLANK].",
+       "answer": "comedy"
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "**Nov 11 ‘Tiger’**\n- Cartoon aimed at adults\n- Followed by a [BLANK] by the director.",
+       "answer": "talk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MAP_LABELING",
+     "category": "MAP_LABELING",
+     "instruction": "Label the map below. Write the correct letter, A-H, next to questions 11-15.",
+     "title": "Home Improvement Store Plan",
+     "imageUrl": "https://api.founderscdi.uz/uploads/67dfa197b346e948bf791985ce42419f.png",
+     "options": [
+      {
+       "id": "A",
+       "text": "Area A"
+      },
+      {
+       "id": "B",
+       "text": "Area B"
+      },
+      {
+       "id": "C",
+       "text": "Area C"
+      },
+      {
+       "id": "D",
+       "text": "Area D"
+      },
+      {
+       "id": "E",
+       "text": "Area E"
+      },
+      {
+       "id": "F",
+       "text": "Area F"
+      },
+      {
+       "id": "G",
+       "text": "Area G"
+      },
+      {
+       "id": "H",
+       "text": "Area H"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Paint",
+       "answer": "H"
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Kitchen",
+       "answer": "C"
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Children's play area",
+       "answer": "G"
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "Shower and bath",
+       "answer": "E"
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Garden",
+       "answer": "D"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Label the map below. Write the correct letter, A-H, next to questions 11-15.",
+     "title": "Home Improvement Store",
+     "questions": [
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "What makes the Home Improve Store special?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "their low prices"
+        },
+        {
+         "id": "B",
+         "text": "their wide range of products"
+        },
+        {
+         "id": "C",
+         "text": "their customer service"
+        }
+       ]
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "What should staff promote to customers?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "the catalogue"
+        },
+        {
+         "id": "B",
+         "text": "the magazine"
+        },
+        {
+         "id": "C",
+         "text": "the website"
+        }
+       ]
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "What do the current staff like best about working in the store?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "the general staff discounts"
+        },
+        {
+         "id": "B",
+         "text": "the good atmosphere"
+        },
+        {
+         "id": "C",
+         "text": "the flexible working time"
+        }
+       ]
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "What will the next workshop be about?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "how to grow plants"
+        },
+        {
+         "id": "B",
+         "text": "how to fix a fence"
+        },
+        {
+         "id": "C",
+         "text": "how to paint a room"
+        }
+       ]
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "What special deal does the company offer when people buy a new kitchen?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "free appliances"
+        },
+        {
+         "id": "B",
+         "text": "free delivery"
+        },
+        {
+         "id": "C",
+         "text": "free installation"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Label the map below. Write the correct letter, A-H, next to questions 11-15.",
+     "title": "Report on Geography Field Trip",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "The tutor tells Charlotte that the report is important because it will",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "go into her portfolio"
+        },
+        {
+         "id": "B",
+         "text": "help her choose her next study option"
+        },
+        {
+         "id": "C",
+         "text": "form the basis of next term’s presentation"
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "What is the tutor’s first impression of Charlotte’s report?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "It is under length"
+        },
+        {
+         "id": "B",
+         "text": "It doesn’t follow the required format"
+        },
+        {
+         "id": "C",
+         "text": "It contains confusing statistical data"
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "How did Charlotte’s group choose the exact location to study?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "They chose a location that had easy access"
+        },
+        {
+         "id": "B",
+         "text": "They found an interesting location on a map"
+        },
+        {
+         "id": "C",
+         "text": "They chose a location at random"
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "What was Charlotte’s personal aim for the field trip?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "to collect information on the range of vegetation"
+        },
+        {
+         "id": "B",
+         "text": "to apply good fieldwork techniques"
+        },
+        {
+         "id": "C",
+         "text": "to analyse the composition of the soil"
+        }
+       ]
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "Why does Charlotte want to include other students’ data in her report?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "to make her findings more valid"
+        },
+        {
+         "id": "B",
+         "text": "to vary the type of data collected"
+        },
+        {
+         "id": "C",
+         "text": "to test several hypotheses"
+        }
+       ]
+      },
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "Which measurements did Charlotte find easy to take?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "the elevation of the land"
+        },
+        {
+         "id": "B",
+         "text": "the height of the vegetation"
+        },
+        {
+         "id": "C",
+         "text": "the ratio of sand to vegetation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "Choose FOUR answers from the box and write the correct letter, A-F, next to questions 27-30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "more training needed before trip"
+      },
+      {
+       "id": "B",
+       "text": "reduce complexity"
+      },
+      {
+       "id": "C",
+       "text": "repeat on future trips"
+      },
+      {
+       "id": "D",
+       "text": "offer a wider range"
+      },
+      {
+       "id": "E",
+       "text": "more details required during trip"
+      },
+      {
+       "id": "F",
+       "text": "organize additional tasks"
+      }
+     ],
+     "optionsLabel": "Suggestions",
+     "questionsLabel": "Aspects of future field trips",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "equipment",
+       "answer": "A"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "data collection sheets",
+       "answer": "B"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "reference material",
+       "answer": "F"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "structure of groups",
+       "answer": "C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD** for each answer.",
+     "title": "Fish Farming",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Local fish farmers are afraid that genetically modified fish will [BLANK] into the sea.",
+       "answer": "escape"
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "- like to breed fish with special features, like [BLANK].",
+       "answer": "tuna"
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "**- other solutions**\n- to build some cages to prevent the fish from [BLANK].",
+       "answer": "storms"
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- to use [BLANK] nets to support the frames of the cages.",
+       "answer": "strong"
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "**Problems facing the local fishermen**\n- lack of land on the [BLANK].",
+       "answer": "coast"
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- lack of [BLANK] fish.",
+       "answer": "young"
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "**Initiatives taken by the government**\n- encourages fish farmers to [BLANK] local fish farming business.",
+       "answer": "support"
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- helps fish farmers to sell seaweed and oyster:\n- Seaweed can be used to make [BLANK].",
+       "answer": "cosmetics"
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- Oyster is a source of seafood which can supply local [BLANK] industry.",
+       "answer": "shipping"
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- saves local fishing business by encouraging aquaculture, recreation and [BLANK].",
+       "answer": "hospitality"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

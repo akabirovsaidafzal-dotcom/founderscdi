@@ -1,0 +1,541 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 7",
+ "description": "Listening paper with four sections based on the provided prompt text.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test7.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Job at Bellfield Garden Centre",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "**Job**\n**Example**\nJob title: garden centre assistant\nworking mainly as a cashier will also\n- help with plants, and in the shop\n- help customers, starting after a [BLANK]",
+       "answer": "month",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "**Requirements**\n- an interest in [BLANK]\n- preferably knowing something about plants",
+       "answer": "selling",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "**Hours**\n- working hours are flexible\n5 days a week, usually including [BLANK]",
+       "answer": "sundays",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "[BLANK] hours a week",
+       "answer": "35",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "**What's provided**\n- [BLANK] (about everything they sell, and customer service)",
+       "answer": "training",
+       "wordLimit": 2
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "[BLANK] (but not laundry)\n- staff discount",
+       "answer": "uniform",
+       "wordLimit": 2
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "- team [BLANK]",
+       "answer": "activities",
+       "wordLimit": 2
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "- financial help including vouchers for [BLANK]",
+       "answer": "childcare",
+       "wordLimit": 2
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "Starting pay: £[BLANK] per hour",
+       "answer": "8.70",
+       "wordLimit": 2
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Contact: Janice [BLANK]",
+       "answer": "Ballera",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A - E.",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "In which TWO ways are ward volunteers expected to help patients at lunchtimes?",
+       "answer": [
+        "C",
+        "D"
+       ],
+       "numbers": [
+        11,
+        12
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "feeding them"
+        },
+        {
+         "id": "B",
+         "text": "noting their food preferences"
+        },
+        {
+         "id": "C",
+         "text": "making space to put their meal"
+        },
+        {
+         "id": "D",
+         "text": "encouraging them to eat"
+        },
+        {
+         "id": "E",
+         "text": "putting food on plates"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g3",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A - E.",
+     "questions": [
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Which TWO qualities are required in ward volunteers?",
+       "answer": [
+        "A",
+        "D"
+       ],
+       "numbers": [
+        13,
+        14
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "ability to cope with upsetting situations"
+        },
+        {
+         "id": "B",
+         "text": "understanding of the effects of different illnesses"
+        },
+        {
+         "id": "C",
+         "text": "ability to show initiative"
+        },
+        {
+         "id": "D",
+         "text": "willingness to follow rules"
+        },
+        {
+         "id": "E",
+         "text": "ability to make patients feel cheerful"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g4",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "Which aspect of volunteering does each of the following volunteers comment on? Choose SIX answers from the box and write the correct letter, A - H, next to questions 15 - 20.",
+     "options": [
+      {
+       "id": "A",
+       "text": "being welcomed by patients"
+      },
+      {
+       "id": "B",
+       "text": "feeling part of a team"
+      },
+      {
+       "id": "C",
+       "text": "gaining self-confidence"
+      },
+      {
+       "id": "D",
+       "text": "having a regular routine"
+      },
+      {
+       "id": "E",
+       "text": "having expert support"
+      },
+      {
+       "id": "F",
+       "text": "hearing about patients’ lives"
+      },
+      {
+       "id": "G",
+       "text": "seeing patients get better"
+      },
+      {
+       "id": "H",
+       "text": "understanding patients’ needs"
+      }
+     ],
+     "optionsLabel": "Aspects of volunteering",
+     "questionsLabel": "Volunteers",
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "Chris:",
+       "answer": "C"
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "Shaheen:",
+       "answer": "F"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Lee:",
+       "answer": "B"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Stephen:",
+       "answer": "H"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Magda:",
+       "answer": "D"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Richard:",
+       "answer": "A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What changes will Tania and Andy make to each section of their presentation on lighthouses?\nChoose **FIVE** answers from the box and write the correct letter, A - G, next to questions 21 - 25.",
+     "options": [
+      {
+       "id": "A",
+       "text": "add some information"
+      },
+      {
+       "id": "B",
+       "text": "make the information less vague"
+      },
+      {
+       "id": "C",
+       "text": "make the content more relevant"
+      },
+      {
+       "id": "D",
+       "text": "increase the visual element"
+      },
+      {
+       "id": "E",
+       "text": "reduce the amount of detail"
+      },
+      {
+       "id": "F",
+       "text": "reduce the amount of repetition"
+      },
+      {
+       "id": "G",
+       "text": "explain technical terms"
+      }
+     ],
+     "optionsLabel": "Changes",
+     "questionsLabel": "Sections",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Introduction:",
+       "answer": "E"
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "History:",
+       "answer": "A"
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "Construction:",
+       "answer": "G"
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "Recent developments:",
+       "answer": "F"
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "The future:",
+       "answer": "B"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "questions": [
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "Tania says that one reason why sailors have always liked lighthouses is that",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "they find the powerful lights reassuring."
+        },
+        {
+         "id": "B",
+         "text": "they are likely to be familiar with some lighthouses."
+        },
+        {
+         "id": "C",
+         "text": "they do not require special equipment."
+        }
+       ]
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "What was the main function of ancient lighthouses?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "to show the entrance to a port"
+        },
+        {
+         "id": "B",
+         "text": "to warn about rocks and other dangers"
+        },
+        {
+         "id": "C",
+         "text": "to enable sailors to navigate far from land"
+        }
+       ]
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "No new lighthouses were constructed for several centuries before about 1100 because",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "traditional construction methods were forgotten."
+        },
+        {
+         "id": "B",
+         "text": "there was less trade than previously."
+        },
+        {
+         "id": "C",
+         "text": "beacons were used instead of lighthouses."
+        }
+       ]
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "What do Andy and Tania particularly admire about the third Eddystone lighthouse?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "the building materials"
+        },
+        {
+         "id": "B",
+         "text": "the shape"
+        },
+        {
+         "id": "C",
+         "text": "the height"
+        }
+       ]
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "They decide to talk about decommissioned lighthouses that have been",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "converted into holiday homes."
+        },
+        {
+         "id": "B",
+         "text": "abandoned."
+        },
+        {
+         "id": "C",
+         "text": "turned into museums."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **NO MORE THAN TWO WORDS** for each answer.",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Pre-industrial revolution\nMost people worked in the [BLANK] sector",
+       "answer": "agriculture",
+       "wordLimit": 2
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "[BLANK] were the major disadvantage for workers involved in the ‘putting out’ system",
+       "answer": "low wages",
+       "wordLimit": 2
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "Early factories\nNew types of machines meant that the [BLANK] of manufacturing became necessary",
+       "answer": "centralization",
+       "wordLimit": 2
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "Workers were expected to obey orders about working and [BLANK]",
+       "answer": "time keeping",
+       "wordLimit": 2
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "Factories could be built when a new type of cast iron became available for structural use\nDaylight wasn’t necessary for factory workers because of the use of lamps fueled by [BLANK]",
+       "answer": "gas",
+       "wordLimit": 2
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "1721, probably the earliest factory: made [BLANK]",
+       "answer": "silk",
+       "wordLimit": 2
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "Energy source for this factory was [BLANK]",
+       "answer": "water",
+       "wordLimit": 2
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "Major change in methods of production: in the [BLANK] sector",
+       "answer": "textile",
+       "wordLimit": 2
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "Most factory workers lived in slums where there was a serious risk of [BLANK]",
+       "answer": "disease",
+       "wordLimit": 2
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "The goal of factory owners was usually to [BLANK] Workers",
+       "answer": "replace",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

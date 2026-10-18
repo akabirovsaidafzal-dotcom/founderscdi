@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 7",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 7",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The maps show the changes that have taken place at an Australian Zoo between 1960 and now.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w7.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Many doctors recommend that older people exercise regularly, but most patients do not follow an exercise routine.\n\nWhy do you think this happens?\n\nHow can people be encouraged to exercise regularly?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

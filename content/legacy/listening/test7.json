@@ -1,0 +1,530 @@
+{
+  "title": "Listening Test 7",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening paper with four sections based on the provided prompt text.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test7.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "Job at Bellfield Garden Centre",
+      "questionText": "**Job**\n**Example**\nJob title: garden centre assistant\nworking mainly as a cashier will also\n- help with plants, and in the shop\n- help customers, starting after a [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "month"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Requirements**\n- an interest in [BLANK]\n- preferably knowing something about plants",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "selling"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Hours**\n- working hours are flexible\n5 days a week, usually including [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "sundays"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "[BLANK] hours a week",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "35"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "**What's provided**\n- [BLANK] (about everything they sell, and customer service)",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "training"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "[BLANK] (but not laundry)\n- staff discount",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "uniform"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "- team [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "activities"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "- financial help including vouchers for [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "childcare"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "Starting pay: £[BLANK] per hour",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "8.70"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "Contact: Janice [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "Ballera"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "MCQ_MULTIPLE",
+      "questionText": "In which TWO ways are ward volunteers expected to help patients at lunchtimes?",
+      "points": 2,
+      "questionRange": "11-12",
+      "instruction": "Choose TWO letters, A - E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "feeding them"
+        },
+        {
+          "id": "B",
+          "text": "noting their food preferences"
+        },
+        {
+          "id": "C",
+          "text": "making space to put their meal"
+        },
+        {
+          "id": "D",
+          "text": "encouraging them to eat"
+        },
+        {
+          "id": "E",
+          "text": "putting food on plates"
+        }
+      ],
+      "correctAnswer": ["C", "D"]
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_MULTIPLE",
+      "questionText": "Which TWO qualities are required in ward volunteers?",
+      "points": 2,
+      "questionRange": "13-14",
+      "instruction": "Choose TWO letters, A - E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "ability to cope with upsetting situations"
+        },
+        {
+          "id": "B",
+          "text": "understanding of the effects of different illnesses"
+        },
+        {
+          "id": "C",
+          "text": "ability to show initiative"
+        },
+        {
+          "id": "D",
+          "text": "willingness to follow rules"
+        },
+        {
+          "id": "E",
+          "text": "ability to make patients feel cheerful"
+        }
+      ],
+      "correctAnswer": ["A", "D"]
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "MATCHING",
+      "questionText": "Chris: [BLANK]",
+      "points": 1,
+      "questionRange": "15-20",
+      "instruction": "Which aspect of volunteering does each of the following volunteers comment on? Choose SIX answers from the box and write the correct letter, A - H, next to questions 15 - 20.",
+      "optionsLabel": "Aspects of volunteering",
+      "questionsLabel": "Volunteers",
+      "options": [
+        {
+          "id": "A",
+          "text": "being welcomed by patients"
+        },
+        {
+          "id": "B",
+          "text": "feeling part of a team"
+        },
+        {
+          "id": "C",
+          "text": "gaining self-confidence"
+        },
+        {
+          "id": "D",
+          "text": "having a regular routine"
+        },
+        {
+          "id": "E",
+          "text": "having expert support"
+        },
+        {
+          "id": "F",
+          "text": "hearing about patients’ lives"
+        },
+        {
+          "id": "G",
+          "text": "seeing patients get better"
+        },
+        {
+          "id": "H",
+          "text": "understanding patients’ needs"
+        }
+      ],
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MATCHING",
+      "questionText": "Shaheen: [BLANK]",
+      "points": 1,
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MATCHING",
+      "questionText": "Lee: [BLANK]",
+      "points": 1,
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MATCHING",
+      "questionText": "Stephen: [BLANK]",
+      "points": 1,
+      "correctAnswer": "H"
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MATCHING",
+      "questionText": "Magda: [BLANK]",
+      "points": 1,
+      "correctAnswer": "D"
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MATCHING",
+      "questionText": "Richard: [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MATCHING",
+      "questionText": "Introduction: [BLANK]",
+      "points": 1,
+      "questionRange": "21-25",
+      "optionsLabel": "Changes",
+      "questionsLabel": "Sections",
+      "instruction": "What changes will Tania and Andy make to each section of their presentation on lighthouses?\nChoose **FIVE** answers from the box and write the correct letter, A - G, next to questions 21 - 25.",
+      "options": [
+        {
+          "id": "A",
+          "text": "add some information"
+        },
+        {
+          "id": "B",
+          "text": "make the information less vague"
+        },
+        {
+          "id": "C",
+          "text": "make the content more relevant"
+        },
+        {
+          "id": "D",
+          "text": "increase the visual element"
+        },
+        {
+          "id": "E",
+          "text": "reduce the amount of detail"
+        },
+        {
+          "id": "F",
+          "text": "reduce the amount of repetition"
+        },
+        {
+          "id": "G",
+          "text": "explain technical terms"
+        }
+      ],
+      "correctAnswer": "E"
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MATCHING",
+      "questionText": "History: [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MATCHING",
+      "questionText": "Construction: [BLANK]",
+      "points": 1,
+      "correctAnswer": "G"
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MATCHING",
+      "questionText": "Recent developments: [BLANK]",
+      "points": 1,
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MATCHING",
+      "questionText": "The future: [BLANK]",
+      "points": 1,
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionRange": "26-30",
+      "questionText": "Tania says that one reason why sailors have always liked lighthouses is that",
+      "points": 1,
+      "instruction": "Choose the correct answer.",
+      "options": [
+        {
+          "id": "A",
+          "text": "they find the powerful lights reassuring."
+        },
+        {
+          "id": "B",
+          "text": "they are likely to be familiar with some lighthouses."
+        },
+        {
+          "id": "C",
+          "text": "they do not require special equipment."
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MCQ_SINGLE",
+      "questionText": "What was the main function of ancient lighthouses?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to show the entrance to a port"
+        },
+        {
+          "id": "B",
+          "text": "to warn about rocks and other dangers"
+        },
+        {
+          "id": "C",
+          "text": "to enable sailors to navigate far from land"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "MCQ_SINGLE",
+      "questionText": "No new lighthouses were constructed for several centuries before about 1100 because",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "traditional construction methods were forgotten."
+        },
+        {
+          "id": "B",
+          "text": "there was less trade than previously."
+        },
+        {
+          "id": "C",
+          "text": "beacons were used instead of lighthouses."
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MCQ_SINGLE",
+      "questionText": "What do Andy and Tania particularly admire about the third Eddystone lighthouse?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the building materials"
+        },
+        {
+          "id": "B",
+          "text": "the shape"
+        },
+        {
+          "id": "C",
+          "text": "the height"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "MCQ_SINGLE",
+      "questionText": "They decide to talk about decommissioned lighthouses that have been",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "converted into holiday homes."
+        },
+        {
+          "id": "B",
+          "text": "abandoned."
+        },
+        {
+          "id": "C",
+          "text": "turned into museums."
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "questionRange": "31-40",
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Pre-industrial revolution\nMost people worked in the [BLANK] sector",
+      "points": 1,
+      "instruction": "Complete the notes below. Write **NO MORE THAN TWO WORDS** for each answer.",
+      "wordLimit": 2,
+      "correctAnswer": "agriculture"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "[BLANK] were the major disadvantage for workers involved in the ‘putting out’ system",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "low wages"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Early factories\nNew types of machines meant that the [BLANK] of manufacturing became necessary",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "centralization"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Workers were expected to obey orders about working and [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "time keeping"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Factories could be built when a new type of cast iron became available for structural use\nDaylight wasn’t necessary for factory workers because of the use of lamps fueled by [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "gas"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "1721, probably the earliest factory: made [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "silk"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Energy source for this factory was [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "water"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Major change in methods of production: in the [BLANK] sector",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "textile"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Most factory workers lived in slums where there was a serious risk of [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "disease"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The goal of factory owners was usually to [BLANK] Workers",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "replace"
+    }
+  ]
+}

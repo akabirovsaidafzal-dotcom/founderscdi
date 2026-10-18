@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 17",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 17",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The graph shows the average number of people entering a museum in summer and winter in 2003.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w17.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Some countries spend a lot of money preparing competitors to take part in major competitions such as the Olympic Games or the football World Cup. Some people say that it would be better to spend this money encouraging children to take up sports from a young age.\n\nTo what extent do you agree or disagree?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

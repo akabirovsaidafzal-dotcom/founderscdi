@@ -1,0 +1,620 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 13",
+ "description": "Listening test about Ohope Holiday Park, Riding for the Disabled, children's outdoor play, and a UK heat-pump field trial.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test13.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "TABLE_COMPLETION",
+     "category": "TABLE_COMPLETION",
+     "instruction": "Complete the table below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "title": "Ohope Holiday Park: Accommodation",
+     "table": {
+      "headers": [
+       "Type of cabin",
+       "Location",
+       "Facilities",
+       "Cost and charges"
+      ],
+      "rows": [
+       [
+        "Basic",
+        "next to the pool",
+        "kitchen has a fridge and a [BLANK]",
+        "$35 per night"
+       ],
+       [
+        "Standard",
+        "close to [BLANK]",
+        "fully-equipped kitchen and a [BLANK]",
+        "$55 per night"
+       ],
+       [
+        "Standard Plus",
+        "facing the [BLANK]",
+        "comes with own spa",
+        "discount of [BLANK] % for bookings over ten nights"
+       ]
+      ]
+     },
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "kitchen has a fridge and a [BLANK]",
+       "answer": "microwave",
+       "wordLimit": 2
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "close to [BLANK]",
+       "answer": "reception",
+       "wordLimit": 2
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "fully-equipped kitchen and a [BLANK]",
+       "answer": "shower",
+       "wordLimit": 2
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "facing the [BLANK]",
+       "answer": "lake",
+       "wordLimit": 2
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "discount of [BLANK] % for bookings over ten nights",
+       "answer": "18",
+       "alternatives": [
+        "18%"
+       ],
+       "wordLimit": 2
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "General information about the holiday park and the Ohope area",
+     "questions": [
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "The children can play [BLANK] for free.",
+       "answer": "tennis",
+       "wordLimit": 1
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "It's possible to hire equipment for [BLANK] for an afternoon.",
+       "answer": "fishing",
+       "wordLimit": 1
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "The children could visit the local [BLANK] on Saturday and Sunday.",
+       "answer": "farm",
+       "wordLimit": 1
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "There are guided tours of the [BLANK] every evening to see the birds.",
+       "answer": "forest",
+       "wordLimit": 1
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "Contact [BLANK], to confirm the booking.",
+       "answer": "Arataki",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g3",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "title": "Riding for the Disabled (RDA)",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "Joan normally gets up at",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "5.30 a.m."
+        },
+        {
+         "id": "B",
+         "text": "6.30 a.m."
+        },
+        {
+         "id": "C",
+         "text": "7.30 a.m."
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "Joan's first task of the day is to",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "clean the horses"
+        },
+        {
+         "id": "B",
+         "text": "organise her son"
+        },
+        {
+         "id": "C",
+         "text": "do farm work"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Complete the summary below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+     "questions": [
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "Joan's official title in Riding for the Disabled (RDA) is chairperson. In her local district there are at present twenty-two riders and [BLANK] helpers on the volunteer list, out of whom",
+       "answer": "40",
+       "wordLimit": 2
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "[BLANK] come regularly.",
+       "answer": "25",
+       "wordLimit": 2
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "How much does Joan like doing each of the following activities? Write the correct letter, A, B or C next to Questions 15-18.",
+     "options": [
+      {
+       "id": "A",
+       "text": "She really likes it."
+      },
+      {
+       "id": "B",
+       "text": "She doesn't mind it."
+      },
+      {
+       "id": "C",
+       "text": "She hates it."
+      }
+     ],
+     "optionsLabel": "How Joan feels",
+     "questionsLabel": "Activities",
+     "questions": [
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "correspondence",
+       "answer": "B"
+      },
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "fund-raising",
+       "answer": "C"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "calling riders",
+       "answer": "A"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "organising accounts",
+       "answer": "C"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Joan says the TWO ways the RDA needs to improve are by",
+       "answer": [
+        "B",
+        "E"
+       ],
+       "numbers": [
+        19,
+        20
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "giving special training"
+        },
+        {
+         "id": "B",
+         "text": "making fund-raising more effective"
+        },
+        {
+         "id": "C",
+         "text": "opening more RDA centres"
+        },
+        {
+         "id": "D",
+         "text": "providing more helpers"
+        },
+        {
+         "id": "E",
+         "text": "recognising difficulties of disabled riders"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g7",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "title": "Children play outdoors",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "What do the speakers agree are the TWO reasons why children play outdoors less now than in the past?",
+       "answer": [
+        "A",
+        "E"
+       ],
+       "numbers": [
+        21,
+        22
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "concerns about traffic"
+        },
+        {
+         "id": "B",
+         "text": "limited outdoor play facilities"
+        },
+        {
+         "id": "C",
+         "text": "increased time spent online"
+        },
+        {
+         "id": "D",
+         "text": "preference for indoor play"
+        },
+        {
+         "id": "E",
+         "text": "reduction in free time"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g8",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "In his assignment, which TWO aspects of outdoor play does Ravi want to focus on?",
+       "answer": [
+        "A",
+        "D"
+       ],
+       "numbers": [
+        23,
+        24
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "how it helps children to evaluate risk"
+        },
+        {
+         "id": "B",
+         "text": "how it broadens their horizons"
+        },
+        {
+         "id": "C",
+         "text": "how it aids children's muscular development"
+        },
+        {
+         "id": "D",
+         "text": "how it improves children's digestion"
+        },
+        {
+         "id": "E",
+         "text": "how it teaches children about the environment"
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g9",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Choose TWO letters, A-E.",
+     "questions": [
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "According to Ravi, in which TWO ways are children's periods of outdoor play now different from a generation ago?",
+       "answer": [
+        "C",
+        "D"
+       ],
+       "numbers": [
+        25,
+        26
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "They are less dangerous."
+        },
+        {
+         "id": "B",
+         "text": "They involve fewer children."
+        },
+        {
+         "id": "C",
+         "text": "They usually last a shorter time."
+        },
+        {
+         "id": "D",
+         "text": "They include fewer made-up games."
+        },
+        {
+         "id": "E",
+         "text": "They involve fewer chasing games."
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g10",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "Ravi thinks parents should be more concerned about the decline of outdoor play because",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "it affects family relationships."
+        },
+        {
+         "id": "B",
+         "text": "it leads to health problems later in life."
+        },
+        {
+         "id": "C",
+         "text": "it makes childhood less enjoyable."
+        }
+       ]
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "What does Ravi say that schools should do with regard to outdoor play?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "revise their aims"
+        },
+        {
+         "id": "B",
+         "text": "spend more money on it"
+        },
+        {
+         "id": "C",
+         "text": "listen to the views of parents"
+        }
+       ]
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "What did Smith and Barker say about children in rural areas?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "They tend not to be allowed on farmland."
+        },
+        {
+         "id": "B",
+         "text": "They receive more supervision out of doors."
+        },
+        {
+         "id": "C",
+         "text": "They spend more time outdoors than city children."
+        }
+       ]
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "What problem does Dr Chang highlight about Smith and Barker's research?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "Its findings are inconclusive."
+        },
+        {
+         "id": "B",
+         "text": "It is too old to be useful."
+        },
+        {
+         "id": "C",
+         "text": "Its focus is limited."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g11",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+     "title": "Field trial - heat pump technology",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "Background\nAim in UK is to reduce carbon emissions from energy consumed in [BLANK] by approximately 25%.",
+       "answer": "homes",
+       "wordLimit": 1
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "Most popular 'green' energy: [BLANK]",
+       "answer": "solar",
+       "wordLimit": 1
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "Little investment in heat pumps in UK due to lack of [BLANK] in using them",
+       "answer": "experience",
+       "wordLimit": 1
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "What is a heat pump?\nHeat pumps serve the same purpose as a [BLANK]",
+       "answer": "boiler",
+       "wordLimit": 1
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "Most heat pumps get heat from the earth or the [BLANK]",
+       "answer": "air",
+       "wordLimit": 1
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "Water is heated to 60C to destroy [BLANK]",
+       "answer": "bacteria",
+       "wordLimit": 1
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "The field trial\n83 sites across the UK\nCentral heating systems monitored: [BLANK] and under-floor heating",
+       "answer": "radiators",
+       "wordLimit": 1
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "Key conclusions:\n- installation: need to provide improved [BLANK] in pump-fitting technique",
+       "answer": "training",
+       "wordLimit": 1
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- [BLANK] designs performed best",
+       "answer": "simple",
+       "wordLimit": 1
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- need for a [BLANK] to co-ordinate the installation",
+       "answer": "supervisor",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

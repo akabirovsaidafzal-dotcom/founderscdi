@@ -1,0 +1,65 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Loader2, Upload } from "lucide-react";
+import { upload } from "@vercel/blob/client";
+import { cx } from "./ui";
+
+/**
+ * Upload a file and get back its public URL.
+ * Production: straight to Vercel Blob (no size limit issues for MP3s).
+ * Local development without Blob: saved into /public/uploads.
+ */
+export function UploadButton({ accept, onUploaded, label = "Upload", blob, className }: { accept: string; onUploaded: (url: string) => void; label?: string; blob: boolean; className?: string }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [pct, setPct] = useState(0);
+  const [err, setErr] = useState<string | null>(null);
+  const go = async (file: File) => {
+    setBusy(true);
+    setErr(null);
+    setPct(0);
+    try {
+      if (blob) {
+        const r = await upload(`founders/${file.name}`, file, { access: "public", handleUploadUrl: "/api/admin/blob", onUploadProgress: (e) => setPct(Math.round(e.percentage)) });
+        onUploaded(r.url);
+      } else {
+        const fd = new FormData();
+        fd.append("file", file);
+        const r = await fetch("/api/admin/upload-local", { method: "POST", body: fd });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error ?? "Upload failed");
+        onUploaded(d.url);
+      }
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <span className={cx("inline-flex flex-col", className)}>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => ref.current?.click()}
+        className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-line-2 bg-card px-3.5 text-[13.5px] font-semibold hover:border-ink/40 disabled:opacity-60"
+      >
+        {busy ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
+        {busy ? (pct ? `${pct}%` : "Uploading…") : label}
+      </button>
+      <input
+        ref={ref}
+        type="file"
+        accept={accept}
+        className="hidden"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) go(f);
+          e.target.value = "";
+        }}
+      />
+      {err ? <span className="mt-1 text-[12px] text-red-600">{err}</span> : null}
+    </span>
+  );
+}

@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "skill": "speaking",
+ "title": "Speaking Test 4",
+ "description": "IELTS Speaking Test (Full Practice)",
+ "durationMin": 15,
+ "parts": [
+  {
+   "id": "sp1",
+   "number": 1,
+   "title": "Part 1: Introduction and Interview",
+   "speaking": {
+    "prompt": "Part 1: Introduction and Interview.",
+    "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Hobbies\n- What do you usually do in your free time?\n- Did you have the same hobbies as a child?\n- Do you prefer hobbies you do alone or with other people?\n\nTopic: Mobile Apps\n- What mobile apps do you use most often?\n- Is there an app that helps you save time every day?\n- Do you think people rely too much on apps now?"
+   },
+   "groups": []
+  },
+  {
+   "id": "sp2",
+   "number": 2,
+   "title": "Part 2: Describe a useful website or app you often use",
+   "speaking": {
+    "prompt": "Part 2: Describe a useful website or app you often use.",
+    "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- what it is\n- when you started using it\n- what you use it for\nand explain why it is useful for you."
+   },
+   "groups": []
+  },
+  {
+   "id": "sp3",
+   "number": 3,
+   "title": "Part 3: Discussion - Technology in Daily Life",
+   "speaking": {
+    "prompt": "Part 3: Discussion - Technology in Daily Life.",
+    "instruction": "- How has technology changed the way people manage daily tasks?\n- What are the advantages of learning online?\n- Do you think older people find it difficult to use new technology?\n- Should schools teach digital skills from an early age?\n- What are the risks of depending too much on technology?\n- How might technology influence our lives in the next 20 years?"
+   },
+   "groups": []
+  }
+ ]
+}

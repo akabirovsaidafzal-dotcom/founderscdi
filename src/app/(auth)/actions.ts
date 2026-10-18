@@ -1,0 +1,146 @@
+"use server";
+
+import { and, eq, or, sql } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { getDb, nextStudentPublicId, schema } from "@/lib/db";
+import { endSession, hashPassword, homeFor, startSession, verifyPassword } from "@/lib/auth";
+import { nameKey, newId } from "@/lib/ids";
+import { award } from "@/lib/points";
+import { audit, notify } from "@/lib/audit";
+
+export type AuthState = { error?: string; field?: string; ambiguous?: boolean } | undefined;
+
+// naive in-memory throttle (per server instance) against password guessing
+const attempts = new Map<string, { n: number; at: number }>();
+function throttled(key: string) {
+  const now = Date.now();
+  const e = attempts.get(key);
+  if (!e || now - e.at > 10 * 60_000) {
+    attempts.set(key, { n: 1, at: now });
+    return false;
+  }
+  e.n++;
+  return e.n > 12;
+}
+
+export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
+  const mode = String(form.get("mode") ?? "id");
+  const password = String(form.get("password") ?? "");
+  const db = await getDb();
+  let user: typeof schema.users.$inferSelect | undefined;
+
+  if (mode === "founders") {
+    const fullName = String(form.get("fullName") ?? "").trim();
+    const teacherId = String(form.get("teacherId") ?? "");
+    if (fullName.split(/\s+/).length < 2) return { error: "Please type your first and last name.", field: "fullName" };
+    if (throttled(`n:${nameKey(fullName)}`)) return { error: "Too many attempts. Please wait a few minutes." };
+    const matches = await db
+      .select()
+      .from(schema.users)
+      .where(and(eq(schema.users.fullNameKey, nameKey(fullName)), eq(schema.users.role, "student")));
+    const narrowed = teacherId ? matches.filter((m) => m.teacherId === teacherId) : matches;
+    if (narrowed.length > 1) return { error: "Several students share this name — please choose your teacher.", field: "teacherId", ambiguous: true };
+    user = narrowed[0] ?? (matches.length === 1 && !teacherId ? matches[0] : undefined);
+    if (!user && matches.length && teacherId)
+      return { error: "We found your name with a different teacher. If your teacher changed, sign in with your Student ID and update it in your profile.", field: "teacherId" };
+  } else {
+    const id = String(form.get("identifier") ?? "").trim();
+    if (!id) return { error: "Enter your Student ID, username or phone.", field: "identifier" };
+    if (throttled(`i:${id.toLowerCase()}`)) return { error: "Too many attempts. Please wait a few minutes." };
+    const phone = id.replace(/[^\d+]/g, "");
+    const [u] = await db
+      .select()
+      .from(schema.users)
+      .where(
+        or(
+          sql`lower(${schema.users.publicId}) = ${id.toLowerCase().replace(/\s/g, "")}`,
+          sql`lower(${schema.users.username}) = ${id.toLowerCase()}`,
+          sql`lower(${schema.users.email}) = ${id.toLowerCase()}`,
+          phone.length >= 9 ? sql`regexp_replace(coalesce(${schema.users.phone}, ''), '[^0-9]', '', 'g') like ${"%" + phone.replace(/\D/g, "").slice(-9)}` : sql`false`,
+        ),
+      )
+      .limit(1);
+    user = u;
+  }
+
+  if (!user || !(await verifyPassword(password, user.passwordHash))) return { error: "Name/ID or password is not correct.", field: "password" };
+  if (user.status !== "active") return { error: "This account is suspended. Please contact Founders reception." };
+  await startSession(user);
+  await audit(user.id, "auth.sign_in", "user", user.id);
+  redirect(user.role === "student" && !user.onboarded ? "/onboarding" : homeFor(user.role));
+}
+
+const RegisterSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(4, "Please type your full name.")
+    .refine((s) => s.split(/\s+/).length >= 2, "Please type your first and last name."),
+  isFounders: z.enum(["yes", "no"]),
+  teacherId: z.string().optional(),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[\d\s()-]{9,}$/, "Enter a valid phone number, e.g. +998 90 123 45 67."),
+  password: z.string().min(6, "Use at least 6 characters."),
+});
+
+export async function register(_: AuthState, form: FormData): Promise<AuthState> {
+  const parsed = RegisterSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) {
+    const i = parsed.error.issues[0];
+    return { error: i.message, field: String(i.path[0]) };
+  }
+  const d = parsed.data;
+  const founders = d.isFounders === "yes";
+  if (founders && !d.teacherId) return { error: "Choose your teacher.", field: "teacherId" };
+  const db = await getDb();
+  if (founders) {
+    const [dup] = await db
+      .select({ id: schema.users.id })
+      .from(schema.users)
+      .where(and(eq(schema.users.fullNameKey, nameKey(d.fullName)), eq(schema.users.teacherId, d.teacherId!)));
+    if (dup) return { error: "A student with this name already exists in this teacher’s list. Try signing in instead.", field: "fullName" };
+  }
+  const id = newId("usr");
+  const publicId = await nextStudentPublicId(db);
+  await db.insert(schema.users).values({
+    id,
+    publicId,
+    role: "student",
+    fullName: d.fullName.replace(/\s+/g, " "),
+    fullNameKey: nameKey(d.fullName),
+    phone: d.phone,
+    passwordHash: await hashPassword(d.password),
+    isFounders: founders,
+    teacherId: founders ? d.teacherId : null,
+  });
+  if (founders)
+    await db.insert(schema.teacherChanges).values({
+      id: newId("tc"),
+      studentId: id,
+      fromTeacherId: null,
+      toTeacherId: d.teacherId!,
+      requestedBy: id,
+      status: "approved",
+      note: "Chosen at registration",
+    });
+  await award(id, 50, "welcome", "welcome", "Welcome to Founders CDI");
+  await notify(id, {
+    kind: "welcome",
+    title: `Welcome! Your Student ID is ${publicId}`,
+    body: "Use it to sign in, register for mocks and receive points from your teacher.",
+    link: "/student/profile",
+  });
+  if (founders && d.teacherId)
+    await notify(d.teacherId, { kind: "student", title: `New student: ${d.fullName}`, body: `${publicId} chose you as their teacher.`, link: `/teacher/students/${id}` });
+  await audit(id, "auth.register", "user", id, { founders });
+  await startSession({ id, role: "student" });
+  redirect(`/onboarding?welcome=${publicId}`);
+}
+
+export async function signOut() {
+  await endSession();
+  redirect("/login");
+}

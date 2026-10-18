@@ -1,0 +1,551 @@
+{
+ "schema": 1,
+ "skill": "listening",
+ "title": "Listening Test 3",
+ "description": "Complete practice test covering local services, UK driving licenses, academic presentations on volcanoes, and animal senses.",
+ "durationMin": 30,
+ "audioUrl": "https://api.founderscdi.uz/uploads/test3.mp3",
+ "parts": [
+  {
+   "id": "s1",
+   "number": 1,
+   "title": "Part 1",
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Write **ONE WORD AND/OR A NUMBER** in each gap.",
+     "title": "Local decorators and plumbers services",
+     "questions": [
+      {
+       "id": "l1",
+       "number": 1,
+       "text": "**Advice**\n- Do not call a plumber during the [BLANK].",
+       "answer": "weekends",
+       "wordLimit": 1
+      },
+      {
+       "id": "l2",
+       "number": 2,
+       "text": "- Look at a website: www.[BLANK].",
+       "answer": "plasdeco",
+       "wordLimit": 1
+      },
+      {
+       "id": "l3",
+       "number": 3,
+       "text": "**Services' features**\n**Peake's Plumbing:** - Give [BLANK].",
+       "answer": "clear",
+       "wordLimit": 1
+      },
+      {
+       "id": "l4",
+       "number": 4,
+       "text": "- Information.\n- Always [BLANK].",
+       "answer": "late",
+       "wordLimit": 1
+      },
+      {
+       "id": "l5",
+       "number": 5,
+       "text": "**John Damerol** - Reliable and [BLANK] than other companies.",
+       "answer": "cheaper",
+       "wordLimit": 1
+      },
+      {
+       "id": "l6",
+       "number": 6,
+       "text": "- Tend to be [BLANK] and impolite.",
+       "answer": "messy",
+       "wordLimit": 1
+      },
+      {
+       "id": "l7",
+       "number": 7,
+       "text": "**S. Plasterers** - Able to do lots of different [BLANK].",
+       "answer": "designs",
+       "wordLimit": 1
+      },
+      {
+       "id": "l8",
+       "number": 8,
+       "text": "- More [BLANK] than other companies.",
+       "answer": "expensive",
+       "wordLimit": 1
+      },
+      {
+       "id": "l9",
+       "number": 9,
+       "text": "**H.L. Plastering** - Able to do [BLANK].",
+       "answer": "painting",
+       "wordLimit": 1
+      },
+      {
+       "id": "l10",
+       "number": 10,
+       "text": "- Prefer not to use long [BLANK].",
+       "answer": "ladders",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": 2,
+   "title": "Part 2",
+   "groups": [
+    {
+     "id": "g2",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "title": "UK Driving Licence",
+     "questions": [
+      {
+       "id": "l11",
+       "number": 11,
+       "text": "What is the basic requirement for applying for a UK driving licence?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "A medical report."
+        },
+        {
+         "id": "B",
+         "text": "A valid licence from another country."
+        },
+        {
+         "id": "C",
+         "text": "Current residency in the UK."
+        }
+       ]
+      },
+      {
+       "id": "l12",
+       "number": 12,
+       "text": "What is true about the translation of original licences?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "Applicants need to go to a recognised organisation."
+        },
+        {
+         "id": "B",
+         "text": "It is not always necessary for foreigners when applying for a UK licence."
+        },
+        {
+         "id": "C",
+         "text": "Applicants need to pay an extra fee for translation services."
+        }
+       ]
+      },
+      {
+       "id": "l13",
+       "number": 13,
+       "text": "When applying for a UK licence, which type of photos will NOT be approved?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Photos in which the applicant is wearing glasses."
+        },
+        {
+         "id": "B",
+         "text": "Photos with a cream background."
+        },
+        {
+         "id": "C",
+         "text": "Photos that are undersized."
+        }
+       ]
+      },
+      {
+       "id": "l14",
+       "number": 14,
+       "text": "What does the speaker think of the licence checking service?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "The process is too slow."
+        },
+        {
+         "id": "B",
+         "text": "The application form is confusing."
+        },
+        {
+         "id": "C",
+         "text": "Some of the steps are unnecessary."
+        }
+       ]
+      },
+      {
+       "id": "l15",
+       "number": 15,
+       "text": "What does the speaker recommend about making an application?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "Choosing a quiet location."
+        },
+        {
+         "id": "B",
+         "text": "Visiting the nearest branch."
+        },
+        {
+         "id": "C",
+         "text": "Completing the forms online."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "What is the current feature of traffic management in each of the following cities?\nWrite the correct letter, **A-H**, next to Questions 16-20.",
+     "options": [
+      {
+       "id": "A",
+       "text": "Good signage"
+      },
+      {
+       "id": "B",
+       "text": "Multiple access roads"
+      },
+      {
+       "id": "C",
+       "text": "Police control points"
+      },
+      {
+       "id": "D",
+       "text": "Ring roads"
+      },
+      {
+       "id": "E",
+       "text": "One-way streets"
+      },
+      {
+       "id": "F",
+       "text": "Effective traffic lights"
+      },
+      {
+       "id": "G",
+       "text": "Additional lanes"
+      },
+      {
+       "id": "H",
+       "text": "Pedestrianised areas"
+      }
+     ],
+     "optionsLabel": "Features",
+     "questionsLabel": "Cities",
+     "questions": [
+      {
+       "id": "l16",
+       "number": 16,
+       "text": "London",
+       "answer": "A"
+      },
+      {
+       "id": "l17",
+       "number": 17,
+       "text": "Edinburgh",
+       "answer": "F"
+      },
+      {
+       "id": "l18",
+       "number": 18,
+       "text": "Cardiff",
+       "answer": "G"
+      },
+      {
+       "id": "l19",
+       "number": 19,
+       "text": "Manchester",
+       "answer": "D"
+      },
+      {
+       "id": "l20",
+       "number": 20,
+       "text": "Oxford",
+       "answer": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "number": 3,
+   "title": "Part 3",
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter **A**, **B**, or **C**.",
+     "questions": [
+      {
+       "id": "l21",
+       "number": 21,
+       "text": "Students may fail the exams if they",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "do not collect primary statistics"
+        },
+        {
+         "id": "B",
+         "text": "copy other people's work"
+        },
+        {
+         "id": "C",
+         "text": "do not follow the instructions"
+        }
+       ]
+      },
+      {
+       "id": "l22",
+       "number": 22,
+       "text": "Why does the man think they should avoid including the pictures of the first volcano in the presentation?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "they are not attractive"
+        },
+        {
+         "id": "B",
+         "text": "the time is limited"
+        },
+        {
+         "id": "C",
+         "text": "People have never heard of it"
+        }
+       ]
+      },
+      {
+       "id": "l23",
+       "number": 23,
+       "text": "About Mount Fago, a volcano in Mexico or the USA, the man thinks",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "they should not use inaccurate information in the presentation"
+        },
+        {
+         "id": "B",
+         "text": "they should use another example"
+        },
+        {
+         "id": "C",
+         "text": "it does not matter where the volcano is"
+        }
+       ]
+      },
+      {
+       "id": "l24",
+       "number": 24,
+       "text": "The woman thinks they should mention Mount Etna since",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "it covers most of the important points"
+        },
+        {
+         "id": "B",
+         "text": "it was formed a long time ago"
+        },
+        {
+         "id": "C",
+         "text": "it has stunning views"
+        }
+       ]
+      },
+      {
+       "id": "l25",
+       "number": 25,
+       "text": "They agree to leave out Mount Hertons as",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "other students have used it before"
+        },
+        {
+         "id": "B",
+         "text": "it is irrelevant to their topic"
+        },
+        {
+         "id": "C",
+         "text": "There is nothing special about this volcano"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MATCHING",
+     "category": "MATCHING",
+     "instruction": "Which statement applies to each of the following situations?\nChoose **FIVE** answers from the box and write the correct letter, **A-G**, next to questions 26-30.",
+     "options": [
+      {
+       "id": "A",
+       "text": "make a short film"
+      },
+      {
+       "id": "B",
+       "text": "lacked his/her own points"
+      },
+      {
+       "id": "C",
+       "text": "neglect the positive aspect"
+      },
+      {
+       "id": "D",
+       "text": "watch some documentaries"
+      },
+      {
+       "id": "E",
+       "text": "did not prepare beforehand"
+      },
+      {
+       "id": "F",
+       "text": "identify the differences between them"
+      }
+     ],
+     "questions": [
+      {
+       "id": "l26",
+       "number": 26,
+       "text": "The woman’s last presentation was criticized because it",
+       "answer": "B"
+      },
+      {
+       "id": "l27",
+       "number": 27,
+       "text": "The tutor suggests for the next presentation the woman should",
+       "answer": "A"
+      },
+      {
+       "id": "l28",
+       "number": 28,
+       "text": "People do not know enough about volcanoes and so they",
+       "answer": "C"
+      },
+      {
+       "id": "l29",
+       "number": 29,
+       "text": "The reason why the man felt very nervous is that he",
+       "answer": "E"
+      },
+      {
+       "id": "l30",
+       "number": 30,
+       "text": "They are researching active and extinct volcanoes to .",
+       "answer": "F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "number": 4,
+   "title": "Part 4",
+   "groups": [
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below.\nWrite **NO MORE THAN TWO WORDS** for each answer.",
+     "title": "Animal Sense",
+     "questions": [
+      {
+       "id": "l31",
+       "number": 31,
+       "text": "**Smell**\n- Dogs have a greater sense of smell than human beings and are able to tell.\n- Some animals can smell odours such as [BLANK] [not recognised by the human nose].",
+       "answer": "carbon dioxide",
+       "wordLimit": 2
+      },
+      {
+       "id": "l32",
+       "number": 32,
+       "text": "- Some beetles can only distinguish the odours of certain plants.\n- Bees, feeling threatened, will use their [BLANK] before they sting.",
+       "answer": "legs",
+       "wordLimit": 2
+      },
+      {
+       "id": "l33",
+       "number": 33,
+       "text": "- Queen bees, which can sting multiple times, use their feet to keep [BLANK] over the colony.",
+       "answer": "control",
+       "wordLimit": 2
+      },
+      {
+       "id": "l34",
+       "number": 34,
+       "text": "- A female [BLANK] decides whether or not to mate with a male according to the quality of his scent.",
+       "answer": "butterfly",
+       "wordLimit": 2
+      },
+      {
+       "id": "l35",
+       "number": 35,
+       "text": "**Hearing**\n- Sound through vibrations can be recognized by beetles without ears by using their [BLANK].",
+       "answer": "feet",
+       "wordLimit": 2
+      },
+      {
+       "id": "l36",
+       "number": 36,
+       "text": "- They can locate prey living in [BLANK] by tracking the vibrations.",
+       "answer": "woodlands",
+       "wordLimit": 2
+      },
+      {
+       "id": "l37",
+       "number": 37,
+       "text": "**Sight**\n- Snakes are able to search for food by detecting [BLANK] from the mouths of their prey.",
+       "answer": "heat",
+       "wordLimit": 2
+      },
+      {
+       "id": "l38",
+       "number": 38,
+       "text": "- They can tell the [BLANK] of a mouse by detecting its heat.",
+       "answer": "body shape",
+       "wordLimit": 2
+      },
+      {
+       "id": "l39",
+       "number": 39,
+       "text": "- After its prey is killed, a snake stores food in its [BLANK] and hibernates.",
+       "answer": "stomach",
+       "wordLimit": 2
+      },
+      {
+       "id": "l40",
+       "number": 40,
+       "text": "- A snake that goes into a state of hibernation will not eat for a long period of time.\n- The [BLANK] is calculated by snakes before hunting their prey.",
+       "answer": "distance",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

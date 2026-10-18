@@ -1,0 +1,29 @@
+{
+  "title": "Speaking Test 2",
+  "type": "SPEAKING",
+  "duration": 15,
+  "description": "IELTS Speaking Test (Full Practice)",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 1: Introduction and Interview.",
+      "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Study and Work\n- What do you study or what work do you do?\n- What do you find most interesting about it?\n- Would you like to do the same in the future?\n\nTopic: Learning Languages\n- How long have you been learning English?\n- What is the most difficult part of learning English for you?\n- Do you prefer studying alone or with others?",
+      "points": 3
+    },
+    {
+      "id": "s2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 2: Describe a teacher who helped you learn something important.",
+      "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- who this teacher is\n- what this teacher taught you\n- how this teacher helped you\nand explain why this teacher was important to you.",
+      "points": 3
+    },
+    {
+      "id": "s3",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 3: Discussion - Education and Skills.",
+      "instruction": "- What qualities make someone a good teacher?\n- Do you think schools should focus more on practical skills?\n- What is the role of technology in education today?\n- Why do some students perform better than others?\n- Should education be free for everyone?\n- How do you think education will change in the future?",
+      "points": 3
+    }
+  ]
+}

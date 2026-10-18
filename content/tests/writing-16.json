@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "skill": "writing",
+ "title": "Writing Test 16",
+ "description": "IELTS Writing Practice Test 16",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "task1",
+   "number": 1,
+   "title": "Writing Task 1",
+   "task": {
+    "number": 1,
+    "prompt": "The line graph shows the average monthly contract cost of four different cellular companies in one European country from January to September in 2012, measured in euros.",
+    "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+    "imageUrl": "https://api.founderscdi.uz/uploads/w16.jpg",
+    "minWords": 150,
+    "suggestedMinutes": 20
+   },
+   "groups": []
+  },
+  {
+   "id": "task2",
+   "number": 2,
+   "title": "Writing Task 2",
+   "task": {
+    "number": 2,
+    "prompt": "The increase in the production of consumer goods results in damage to the natural environment.\n\nWhat are the causes of this?\n\nWhat can be done to solve this problem?",
+    "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**.",
+    "minWords": 250,
+    "suggestedMinutes": 40
+   },
+   "groups": []
+  }
+ ]
+}

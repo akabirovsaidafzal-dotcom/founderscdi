@@ -1,0 +1,29 @@
+{
+  "title": "Speaking Test 10",
+  "type": "SPEAKING",
+  "duration": 15,
+  "description": "IELTS Speaking Test (Full Practice)",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 1: Introduction and Interview.",
+      "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Hometown\n- Do you enjoy living in your hometown?\n- What is the best thing about your hometown?\n- Is your hometown a good place for young people?\n\nTopic: Quiet Places\n- Do you like spending time in quiet places?\n- Where do you go when you want to relax?\n- Is your city becoming noisier than before?",
+      "points": 3
+    },
+    {
+      "id": "s2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 2: Describe a quiet place where you like to spend time.",
+      "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- where this place is\n- when you usually go there\n- what you do there\nand explain why this place is special to you.",
+      "points": 3
+    },
+    {
+      "id": "s3",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 3: Discussion - Noise and Urban Life.",
+      "instruction": "- Why are modern cities often noisy?\n- How does noise affect people's health and concentration?\n- Should governments make stricter rules about noise pollution?\n- What kinds of places in a city should be protected as quiet zones?\n- Do you think quiet environments help people work better?\n- How can cities become more comfortable places to live in the future?",
+      "points": 3
+    }
+  ]
+}

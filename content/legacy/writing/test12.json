@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 12",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 12",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The table shows a survey on the preferences of three age groups for different TV programs in a European country in 2012.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w12.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Some people think that the best way to be successful in life is to get a university education. Others disagree and say that this is no longer true.\n\nDiscuss both views and give your opinion.",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

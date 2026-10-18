@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 4",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 4",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The pie and bar charts below show the percentage of water consumption and use in Australia in 2004.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w4.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Space travel has been possible for some time, and some people say that space tourism will be developed in the future.\n\nDo you think space travel is a positive or negative development?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

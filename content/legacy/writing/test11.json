@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 11",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 11",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The tables give information about the average hours worked by part-time and full-time men and women in three countries in Europe in 2002, and compare them with the European average.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w11.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Some people think that zoos are cruel and should be closed down. Others, however, believe that zoos can be useful in protecting wild animals.\n\nDiscuss both views and give your opinion.",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

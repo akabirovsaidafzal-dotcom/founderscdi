@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 1",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 1",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The diagram below shows how one type of coal is used to produce electricity.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w1.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "It is more important for a government to spend money on vocational training and practical programs (e.g. fixing cars, hairdressing) than on university education.\n\nTo what extent do you agree or disagree?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

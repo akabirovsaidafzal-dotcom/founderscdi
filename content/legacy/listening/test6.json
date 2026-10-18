@@ -1,0 +1,540 @@
+{
+  "title": "Listening Test 6",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Combined listening paper containing Parts 1-4 as provided by the user.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test6.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Write **NO MORE THAN TWO WORDS** for each answer.",
+      "title": "Manor Farm",
+      "questionText": "**Application Form - Summer fruit picking**\n**Example**\n**Name:** Ben Miller\n**Country of origin:** the USA\n**Age:** 20\n**Visa type:** a [BLANK]",
+      "correctAnswer": "blue card",
+      "points": 1,
+      "wordLimit": 2
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Visa valid until:** November\n**Availability for work:** from [BLANK] to October",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "july"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Heard about job:** from the [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "website"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "NOTE_COMPLETION",
+      "questionText": "**Manor Farm**\n**Important information for fruit pickers**\n**Picking season:**\nBusiest month is [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "september"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "NOTE_COMPLETION",
+      "questionText": "Exact picking dates depend on the [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "weather"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Payment:**\nPickers over 18 will earn £[BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "5.60"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Accommodation:**\nNone on the farm but there is a [BLANK] nearby",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "campsite"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "Here's the clean text extraction without any additional formatting signs:\n**Transport:**\nPickers are advised to travel around by [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "bike"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Documentation:**\nOnly pickers with a [BLANK] will be allowed to work",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "passport"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Meals:**\nPickers must bring lunch and a day's supply of [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "water"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "MCQ_SINGLE",
+      "questionRange": "11-14",
+      "title": "Bridge to Brisbane Fun Run",
+      "questionText": "On the day of the race the speaker recommends parking",
+      "points": 1,
+      "instruction": "Choose the correct answer.",
+      "options": [
+        {
+          "id": "A",
+          "text": "in the sports ground"
+        },
+        {
+          "id": "B",
+          "text": "by the river"
+        },
+        {
+          "id": "C",
+          "text": "in the shopping centre"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MCQ_SINGLE",
+      "questionText": "The timing Chip should be attached to",
+      "points": 1,
+      "instruction": "Choose the correct letter, A, B or C.",
+      "options": [
+        {
+          "id": "A",
+          "text": "the shirt or singlet"
+        },
+        {
+          "id": "B",
+          "text": "a shoe"
+        },
+        {
+          "id": "C",
+          "text": "the wristband"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_SINGLE",
+      "questionText": "Which group will run first?",
+      "points": 1,
+      "instruction": "Choose the correct letter, A, B or C.",
+      "options": [
+        {
+          "id": "A",
+          "text": "yellow"
+        },
+        {
+          "id": "B",
+          "text": "red"
+        },
+        {
+          "id": "C",
+          "text": "purple"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MCQ_SINGLE",
+      "questionText": "The race organisers still need to find volunteers to help with",
+      "points": 1,
+      "instruction": "Choose the correct letter, A, B or C.",
+      "options": [
+        {
+          "id": "A",
+          "text": "giving first aid"
+        },
+        {
+          "id": "B",
+          "text": "handing out water"
+        },
+        {
+          "id": "C",
+          "text": "starting the race"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Stage: [BLANK]",
+      "points": 1,
+      "questionRange": "15-20",
+      "instruction": "Label the map below. Write the correct letter, A–I, next to questions 15–20.",
+      "imageUrl": "https://api.founderscdi.uz/uploads/5a99784b472729910d53fc69107d106cc107.png",
+      "options": [
+        {
+          "id": "A",
+          "text": "Area A"
+        },
+        {
+          "id": "B",
+          "text": "Area B"
+        },
+        {
+          "id": "C",
+          "text": "Area C"
+        },
+        {
+          "id": "D",
+          "text": "Area D"
+        },
+        {
+          "id": "E",
+          "text": "Area E"
+        },
+        {
+          "id": "F",
+          "text": "Area F"
+        },
+        {
+          "id": "G",
+          "text": "Area G"
+        },
+        {
+          "id": "H",
+          "text": "Area H"
+        },
+        {
+          "id": "I",
+          "text": "Area I"
+        }
+      ],
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "T-shirt Stand: [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Bag Collection Area: [BLANK]",
+      "points": 1,
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Information Centre: [BLANK]",
+      "points": 1,
+      "correctAnswer": "H"
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Prize Draw Box: [BLANK]",
+      "points": 1,
+      "correctAnswer": "G"
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "Water Station: [BLANK]",
+      "points": 1,
+      "correctAnswer": "I"
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MCQ_MULTIPLE",
+      "questionText": "Which TWO points did students most frequently make about their musical background before starting a music degree?",
+      "points": 2,
+      "questionRange": "21-22",
+      "instruction": "Choose TWO letters, A–E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "They had already composed music"
+        },
+        {
+          "id": "B",
+          "text": "They had several music qualifications"
+        },
+        {
+          "id": "C",
+          "text": "They could play more than one instrument"
+        },
+        {
+          "id": "D",
+          "text": "They had performed in public"
+        },
+        {
+          "id": "E",
+          "text": "They had piano lessons"
+        }
+      ],
+      "correctAnswer": ["C", "D"]
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_MULTIPLE",
+      "questionText": "Which TWO points did students most frequently make about music practice?",
+      "points": 2,
+      "questionRange": "23-24",
+      "instruction": "Choose TWO letters, A–E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "They prefer to practice alone"
+        },
+        {
+          "id": "B",
+          "text": "They practice every day"
+        },
+        {
+          "id": "C",
+          "text": "They are motivated by fear"
+        },
+        {
+          "id": "D",
+          "text": "They feel they don't practice enough"
+        },
+        {
+          "id": "E",
+          "text": "They enjoy challenging pieces"
+        }
+      ],
+      "correctAnswer": ["C", "E"]
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MCQ_MULTIPLE",
+      "questionText": "Which TWO points were most frequently made about pieces selected for assessed performances?",
+      "points": 2,
+      "questionRange": "25-26",
+      "instruction": "Choose TWO letters, A–E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "They like hearing others perform same pieces"
+        },
+        {
+          "id": "B",
+          "text": "They choose little-known pieces"
+        },
+        {
+          "id": "C",
+          "text": "They play from memory"
+        },
+        {
+          "id": "D",
+          "text": "They let tutors choose pieces"
+        },
+        {
+          "id": "E",
+          "text": "They choose technically demanding pieces"
+        }
+      ],
+      "correctAnswer": ["C", "A"]
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MATCHING",
+      "questionText": "Performing solo [BLANK]",
+      "points": 1,
+      "questionRange": "27-30",
+      "instruction": "Which comment did most students make about each aspect of performance? Choose **FOUR** answers from the box and write the correct letter, A–G, next to questions 27–30.",
+      "optionsLabel": "Student comments",
+      "questionsLabel": "Aspects of performance",
+      "options": [
+        {
+          "id": "A",
+          "text": "This is very beneficial"
+        },
+        {
+          "id": "B",
+          "text": "This is difficult but enjoyable"
+        },
+        {
+          "id": "C",
+          "text": "This can affect relationships"
+        },
+        {
+          "id": "D",
+          "text": "This makes them very nervous"
+        },
+        {
+          "id": "E",
+          "text": "This is time-consuming"
+        },
+        {
+          "id": "F",
+          "text": "This is easy"
+        },
+        {
+          "id": "G",
+          "text": "This happens infrequently"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "MATCHING",
+      "questionText": "Deciding which pieces to perform [BLANK]",
+      "points": 1,
+      "correctAnswer": "E"
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MATCHING",
+      "questionText": "Performing with musicians from a different genre [BLANK]",
+      "points": 1,
+      "correctAnswer": "G"
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "MATCHING",
+      "questionText": "Performing with musicians who play the same instrument [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "questionRange": "31-40",
+      "type": "SUMMARY_COMPLETION",
+      "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+      "title": "An investigation on Tawny Owl",
+      "questionText": "**General background**\n- most [BLANK] owl species in UK",
+      "wordLimit": 1,
+      "points": 1,
+      "correctAnswer": "common"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- mainly lives in [BLANK], and in urban areas (sometimes)",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "woodland"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- short wings and [BLANK] for navigation",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "tail"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- brown and [BLANK] feathers for camouflage",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "grey"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- large eyes (more effective than those of [BLANK]) for good night vision",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "humans"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- very good spatial [BLANK] for predicting where prey might be found",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "memory"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- excellent [BLANK] for locating prey from a perch",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "hearing"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Diet and survival**\n- eat more [BLANK] in urban areas",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "birds"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- two thirds of young owls die within a/an [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "year"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- seem to dislike flying over large areas of [BLANK]",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "water"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 9",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 9",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The chart below shows the number of four different species of fish between 1982 and 2007.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w9.png",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "In schools or universities, girls prefer subjects related to art and boys prefer subjects related to science.\n\nWhy does this happen?\n\nDo you think this tendency should be changed?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

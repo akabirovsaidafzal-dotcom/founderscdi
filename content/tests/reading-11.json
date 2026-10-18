@@ -1,0 +1,571 @@
+{
+ "schema": 1,
+ "skill": "reading",
+ "title": "Reading Test 11",
+ "description": "Reading Passages 1-3: Nintendo preschool game design process and human-vs-robot space exploration.",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "p1",
+   "number": 1,
+   "title": "Part 1",
+   "passage": {
+    "title": "Computer Games for Preschoolers: Nintendo's Research and Design Process",
+    "content": "Designing computer games for young children is a daunting task for game producers, who, for a long time, have concentrated on more hard-core game fans. This article chronicles the design process and research involved in creating Nintendo DS games for preschool gamers.\n\nAfter speaking with our producers who have a keen interest in designing for the DS, we finally agreed on three key goals for our project. First, to understand the range of physical and cognitive abilities of preschoolers in the context of handheld system gameplay; second, to understand how preschool gamers interact with the DS, specifically how they control the different forms of play and game mechanics offered by the games presently on the market for this platform; third, to understand the expectation of preschoolers' parents concerning the handheld systems as well as the purchase and play contexts within which gameplay occurs. The research team decided that in-home ethnographies with preschoolers and their families would yield a comprehensive database with which to give our producers more information and insights, so we started by conducting 26 in-home ethnographies in three markets across the United States: an East Coast urban/suburban area, a West Coast urban/suburban area, and a Midwest suburban/rural area.\n\nThe subjects in this study included 15 girls and 11 boys ranging from 3 years and 3 months old to 5 years and 11 months old. Also, because previous research had shown the effects of older siblings on gameplay, households were selected to have a combination of preschoolers with and without older peers. In order to understand both experienced and new preschool users of the platform, we divided the sample so that 13 families owned at least one Nintendo DS and the others did not. For those households that did not own a DS, one was brought to the interview for the child to play. This allowed us to see both the instinctive and intuitive movements of new players, as well as the learned movements of more experienced players. Each interview took about 60 to 120 minutes and included the preschooler, at least one parent, and often siblings and another caregiver.\n\nThree kinds of information were collected after each interview. From any older siblings and the parents that were available, we gathered data about the buying decisions surrounding game systems in the household, the family's typical gameplay patterns, levels of parental moderation with regard to computer gaming, and the most favored games played by family members. We also understood the ideology of gaming in these homes because of these in-home interviews: what types of spaces were used for gameplay, how the systems were installed, where the handheld play occurred in the house (as well as on-the-go play), and the number and type of games and game systems owned.\n\nBefore carrying out the interviews, the research team had closely discussed with in-house game producers to create a list of game mechanics and problems tied to preschoolers' motor and cognitive capabilities that were critical for them to understand prior to writing games. These ranged from general dexterity issues related to game controllers to the effectiveness of in-game instructions to specific mechanics in current games that producers were interested implementing for future preschool titles. During the interviews, the moderator gave specific guidance to the preschooler through a series of games, so that he or she could observe the interaction and probe both the preschooler and his or her parents on feelings, attitudes, and frustrations that arose in different circumstances.\n\nIf the subject had previous exposure to the DS system, he or she was first asked to play his or her favorite game on the machine. This gave researchers information about the current level of gaming skill related to the complexity of the chosen title, allowing them to see the child playing a game with mechanics he or she was already familiar with. Across the 26 preschoolers, game selections were broad, including New Super Mario Bros, Sonic Rush, Nintendogs, and Tony Hawk's Proving Ground. The interview observed the child play, noting preferences for game mechanics and motor interactions with the device, as well as the complexity level each mechanic posed for the child.\n\nThe researchers asked all preschoolers to play with a specific game, chosen in consultation with producers: The Little Mermaid: Ariel's Undersea Adventure. The game was chosen for two major reasons. First, it was one of the few games on the market with characters that appeal to this age group. Second, it incorporated a large variety of mechanics that highlighted the uniqueness of the DS platform, including using the microphone for blowing or singing.\n\nThe findings from this initial experiment were extensive. After reviewing outcomes and discussing implications for game design with our internal game production team, we outlined design needs and presented findings to a firm specializing in game design. We worked closely with those experts to set the game design for two preschool-targeted DS games under development based on what we had gathered.\n\nAs the two DS games went into development, a formative research course of action was set up. Whenever we developed new game mechanics, we brought preschoolers into our in-house usability lab to test mechanics and evaluate both their simplicity and whether they were engaging. We tested alpha or beta versions of different game elements, in addition to looking at overarching game structure. Once a full version of the DS game was ready, we returned to field testing with a dozen preschoolers and their parents to make sure each game element worked for children, and that the overall objective of the game was understandable and the process enjoyable for players. We also collected parents' feedback on whether they thought the game was appropriate, engaging, and worth the purchase."
+   },
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "SENTENCE_COMPLETION",
+     "instruction": "Complete the sentences below.\n\nChoose ONE WORD ONLY from the passage for each answer.\n\nWrite your answers in boxes 1-5 on your answer sheet.",
+     "title": "Exploratory Research Project",
+     "questions": [
+      {
+       "id": "q1",
+       "number": 1,
+       "text": "Main Objectives:\n- Determine the relevant [BLANK] in the context\n- Observe how preschoolers manage playing",
+       "answer": "abilities",
+       "wordLimit": 1
+      },
+      {
+       "id": "q2",
+       "number": 2,
+       "text": "- Investigate attitudes of [BLANK] towards games",
+       "answer": "parents",
+       "wordLimit": 1
+      },
+      {
+       "id": "q3",
+       "number": 3,
+       "text": "Subjects:\n- 26 children from different US [BLANK]\n- Age range: 3 years and 3 months to 5 years and 11 months old",
+       "answer": "markets",
+       "wordLimit": 1
+      },
+      {
+       "id": "q4",
+       "number": 4,
+       "text": "- Some children have older [BLANK]",
+       "answer": "siblings",
+       "alternatives": [
+        "peers"
+       ],
+       "wordLimit": 1
+      },
+      {
+       "id": "q5",
+       "number": 5,
+       "text": "- Equal number of new and [BLANK] players\n- Some households have Nintendo DS and some do not\nLength of Interview: 1-2 hours",
+       "answer": "experienced",
+       "wordLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "TFNG",
+     "category": "TRUE_FALSE_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the information given in Reading Passage 1?\n\nIn boxes 6-9 on your answer sheet, write\n\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this",
+     "questions": [
+      {
+       "id": "q6",
+       "number": 6,
+       "text": "One area of research is how far mothers and fathers controlled children's playing after school.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q7",
+       "number": 7,
+       "text": "The researchers were allowed free access to the subjects' houses.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q8",
+       "number": 8,
+       "text": "The researchers regarded The Little Mermaid: Ariel's Undersea Adventure as likely to appeal to preschoolers.",
+       "answer": "TRUE"
+      },
+      {
+       "id": "q9",
+       "number": 9,
+       "text": "The Little Mermaid: Ariel's Undersea Adventure is operated entirely by hand controls.",
+       "answer": "FALSE"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "render": "COMPLETION",
+     "category": "FLOW_CHART_COMPLETION",
+     "instruction": "Complete the flow-chart below.\n\nChoose NO MORE THAN TWO WORDS from the passage for each answer.\n\nWrite your answers in boxes 10-13 on your answer sheet.",
+     "title": "Using the results of the study",
+     "questions": [
+      {
+       "id": "q10",
+       "number": 10,
+       "text": "Presentation of design requirements to a specialist [BLANK].",
+       "answer": "firm",
+       "wordLimit": 2
+      },
+      {
+       "id": "q11",
+       "number": 11,
+       "text": "Testing the mechanics of two new games in the Nintendo lab (assess [BLANK] and interest).",
+       "answer": "simplicity",
+       "wordLimit": 2
+      },
+      {
+       "id": "q12",
+       "number": 12,
+       "text": "A [BLANK] of the game was trialed with twelve children.",
+       "answer": "full version",
+       "wordLimit": 2
+      },
+      {
+       "id": "q13",
+       "number": 13,
+       "text": "Collection of [BLANK] from parents.",
+       "answer": "feedback",
+       "wordLimit": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": 2,
+   "title": "Part 2",
+   "passage": {
+    "title": "Should space be explored by robots or by humans?",
+    "content": "**A**\nThe advisability of humans participating directly in space travel continues to cause many debates. There is no doubt that the presence of people on board a space vehicle makes its design much more complex and challenging, and produces a large increase in costs, since safety requirements are greatly increased, and the performance of the technology providing necessities for human passengers such as oxygen, food and water must be guaranteed. Moreover, the systems required are bulky and costly, and their complexity increases for long-duration missions. Meanwhile, advances in electronics and computer science allow increasingly complex tasks to be entrusted to robots, and unmanned space probes are becoming lighter, smaller and more convenient.\n**B**\nHowever, experience has shown that the idea of humans in space is popular with the public. Humans can also be useful; there are many cases when only direct intervention by an astronaut or cosmonaut can correct the malfunction of an automatic device. Astronauts and cosmonauts have proved that they can adapt to conditions of weightlessness and work in space without encountering too many problems, as was seen in operations to repair and upgrade the Hubble Space Telescope. One human characteristic that is particularly precious in space missions, and which so far is lacking in robots, is the ability to perform a great variety of tasks. In addition, robots are not good at reacting to situations they have not been specifically prepared for. This is especially important in the case of deep space missions. While, in the case of the Moon, it is possible for someone on Earth to tele-operate a robotic device such as a probe, as the two-way link time is only a couple of seconds, on Mars the two-way link time is several minutes, so sending instructions from Earth is more difficult.\n**C**\nMany of the promises of artificial intelligence are still far from being fulfilled. The construction of machines simulating human logical reasoning moves towards ever more distant dates. The more the performance of computers improves, the more we realise how difficult it is to build machines which display logical abilities. In the past it was confidently predicted that we would soon have fully automated factories in which all operations were performed without any human intervention, and forecasts of the complete substitution of workers by robots in many production areas were made. Today, these perspectives are being revised. It seems that all machines, even the smartest ones, must cooperate with humans. Rather than replacing humans, the present need appears to be for an intelligent machine capable of helping a human operator without replacing him or her. The word 'cobot', from 'collaborative robot', has been invented to designate this type of robot.\n**D**\nA similar trend is also apparent in the field of space exploration. Tasks which were in the past entrusted only to machines are now performed by human beings, sometimes with the aim of using simpler and less costly devices, sometimes to obtain better performance. In many cases, to involve a person in the control loop is a welcome simplification which may lower the cost of a mission without compromising safety. Many operations originally designed to be performed under completely automatic control can be performed more efficiently by astronauts, perhaps helped by their 'cobots'. The human-machine relationship must evolve towards a closer collaboration.\n**E**\nOne way this could happen is by adopting the Mars Outposts approach, proposed by the Planetary Society. This would involve sending a number of robotic research stations to Mars, equipped with permanent communications and navigational systems. They would perform research and establish the infrastructure needed to prepare future landing sites for the exploration of Mars by humans. It has also been suggested that in the most difficult environments, as on Venus or Jupiter, robots could be controlled by human beings located in spaceships which remain in orbit around the planet. In this case, the link time for communication between humans and robots would be far less than it would be from Earth.\n**F**\nBut if space is to be more than a place to build automatic laboratories or set up industrial enterprises in the vicinity of our planet, the presence of humans is essential. They must learn how to voyage through space towards destinations which will be not only scientific bases but also places to live. If space is a frontier, that frontier must see the presence of people. So the aim for humankind in the future will be not just the exploration of space, but its colonisation. The result of exploring and living in space may be a deep change in the views which humankind has of itself. And this process is already underway. The images of Earth taken from the Moon in the Apollo programme have given humankind a new consciousness of its fragility, its smallness and its unity. These impressions have triggered a realisation of the need to protect and preserve Earth, for it is the place in the solar system most suitable for us and above all it is the only place we have, at least for now."
+   },
+   "groups": [
+    {
+     "id": "g4",
+     "render": "MATCHING",
+     "category": "MATCHING_HEADINGS",
+     "instruction": "Questions 14-19\n\nReading Passage 2 has six paragraphs, A-F.\n\nChoose the correct heading for each paragraph from the list of headings below.\n\nWrite the correct number, i-ix, in boxes 14-19 on your answer sheet.",
+     "title": "List of Headings",
+     "options": [
+      {
+       "id": "i",
+       "text": "Robots on Earth - a re-evaluation"
+      },
+      {
+       "id": "ii",
+       "text": "The barriers to cooperation in space exploration"
+      },
+      {
+       "id": "iii",
+       "text": "Some limitations of robots in space"
+      },
+      {
+       "id": "iv",
+       "text": "Reduced expectations for space exploration"
+      },
+      {
+       "id": "v",
+       "text": "A general reconsideration of human/robot responsibilities in space"
+      },
+      {
+       "id": "vi",
+       "text": "Problems in using humans for space exploration"
+      },
+      {
+       "id": "vii",
+       "text": "The danger to humans of intelligent machines"
+      },
+      {
+       "id": "viii",
+       "text": "Space settlement and the development of greater self-awareness"
+      },
+      {
+       "id": "ix",
+       "text": "Possible examples of cooperation in space"
+      }
+     ],
+     "optionsLabel": "List of Headings",
+     "questionsLabel": "Paragraphs",
+     "questions": [
+      {
+       "id": "q14",
+       "number": 14,
+       "text": "Paragraph A",
+       "answer": "vi"
+      },
+      {
+       "id": "q15",
+       "number": 15,
+       "text": "Paragraph B",
+       "answer": "iii"
+      },
+      {
+       "id": "q16",
+       "number": 16,
+       "text": "Paragraph C",
+       "answer": "i"
+      },
+      {
+       "id": "q17",
+       "number": 17,
+       "text": "Paragraph D",
+       "answer": "v"
+      },
+      {
+       "id": "q18",
+       "number": 18,
+       "text": "Paragraph E",
+       "answer": "ix"
+      },
+      {
+       "id": "q19",
+       "number": 19,
+       "text": "Paragraph F",
+       "answer": "viii"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "MCQ_MULTIPLE",
+     "category": "MULTIPLE_CHOICE_MULTI",
+     "instruction": "Questions 20 and 21\n\nChoose TWO letters, A-E.\n\nWrite the correct letters in boxes 20 and 21 on your answer sheet.",
+     "questions": [
+      {
+       "id": "q20",
+       "number": 20,
+       "text": "According to the writer, which TWO predictions about artificial intelligence have not yet been fulfilled?",
+       "answer": [
+        "A",
+        "D"
+       ],
+       "numbers": [
+        20,
+        21
+       ],
+       "options": [
+        {
+         "id": "A",
+         "text": "Robots will work independently of humans."
+        },
+        {
+         "id": "B",
+         "text": "Robots will begin to oppose human interests."
+        },
+        {
+         "id": "C",
+         "text": "Robots will be used to help humans perform tasks more efficiently."
+        },
+        {
+         "id": "D",
+         "text": "Robots will think in the same way as humans."
+        },
+        {
+         "id": "E",
+         "text": "Robots will become too costly to use on space missions."
+        }
+       ]
+      }
+     ],
+     "choose": 2
+    },
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Questions 22-26\n\nComplete the summary below.\n\nChoose ONE WORD ONLY from the passage for each answer.\n\nWrite your answers in boxes 22-26 on your answer sheet.",
+     "title": "Humans in space - the Mars Outposts approach and its implications",
+     "questions": [
+      {
+       "id": "q22",
+       "number": 22,
+       "text": "One way of exploring space would be through collaboration between humans and robots.\nFor example, when exploring the planet Mars, robots could be used to set up [BLANK] and do initial research before humans arrive.",
+       "answer": "infrastructure",
+       "wordLimit": 1
+      },
+      {
+       "id": "q23",
+       "number": 23,
+       "text": "In other cases, humans could stay in orbiting [BLANK] and give orders to robots working on the surface of the planet.",
+       "answer": "spaceships",
+       "wordLimit": 1
+      },
+      {
+       "id": "q24",
+       "number": 24,
+       "text": "This would increase the speed of [BLANK] with the robots.",
+       "answer": "communication",
+       "wordLimit": 1
+      },
+      {
+       "id": "q25",
+       "number": 25,
+       "text": "In such ways, robots might be used to work in space in commercial enterprises or [BLANK].",
+       "answer": "laboratories",
+       "wordLimit": 1
+      },
+      {
+       "id": "q26",
+       "number": 26,
+       "text": "However, the final aim of humankind may be the [BLANK] of space and this could in turn change people's attitudes towards Earth.",
+       "answer": "colonisation",
+       "alternatives": [
+        "colonization"
+       ],
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": 3,
+   "title": "Part 3",
+   "passage": {
+    "title": "Australia's Megafauna Controversy",
+    "content": "The Diprotodon (a rhinoceros-sized wombat), an example of Australia's now extinct megafuna.\n\nJust how long did humans live side by side with megafauna in Australia?\nBarry Brook, Richard Gillespie and Paul Martin dispute previous claims of a lengthy coexistence.\n\nOver the past 50 millennia, Australia has witnessed the extinction of many species of large animals, including rhinoceros-sized wombat and goannas the size of crocodiles. Debate about the possible cause of these extinctions has continued for more than 150 years and one of the crucial questions raised is how long humans and megafauna coexisted in Australia. We need to know the overlap of time to make an informed choice between the two main theories regarding the causes of these extinctions. If humans and megafauna coexisted for a protracted period then climate change is the more likely cause. However, if the megafauna became extinct shortly after the arrival of humans, then humans are the likely culprits.\n\nThe archaeological site at Cuddie Springs in eastern Australia appears to be well preserved. This dusty claypan holds within its sediments a rich cache of flaked stone and seed-grinding tools, and side by side with these clear signals of human culture are the bones of a dozen or more species of megafauna. Drs Judith Field and Stephen Wroe of the University of Sydney, who excavated the site, claim that it provides unequivocal evidence of a long overlap of humans and megafauna, and conclude that aridity leading up to the last Ice Age brought about their eventual demise. In the longstanding explanation of this site, artefacts such as stone tools and extinct animal remains were deposited over many thousands of years in an ephemeral lake and remained in place and undisturbed until the present day.\n\nThere is no disputing the close association of bones and stones at Cuddle Springs, as both are found 1 to 1.7 metres below the modern surface. The dating of these layers is accurate: ages for the sediments were obtained through radiocarbon dating of charcoal fragments and luminescence dating of sand grains from the same levels (revealing when a sample was last exposed to sunlight). Intriguingly, some of the stone tools show surface features indicating their use for processing plants, and a few even have well-preserved blood and hair residues suggesting they were used in butchering animals.\n\nBut is the case proposed by Field and Wroe clear-cut? We carried out a reanalysis of the scientific data from Cuddie Springs that brings into question their conclusions. The amount of anthropological evidence found at the site is remarkable: we estimate there are more than 3 tonnes of charcoal and more than 300 tonnes of stone buried there. Field and Wroe estimate that there are approximately 20 million artefacts. This plethora of tools is hard to reconcile with a site that was only available for occupation when the lake was dry. Furthermore, no cultural features such as oven pits have been discovered. If the sediment layers have remained undisturbed since being laid down, as Field and Wroe contend, then the ages of those sediments should increase with depth. However, our analysis revealed a number of inconsistencies.\n\nFirst, the charcoal samples are all roughly 36,000 years old. Second, sand in the two upper levels is considerably younger than charcoal from the same levels. Third, Field and Wroe say that the tools and seed-grinding stones used for plant and animal processing are ancient, yet they are very similar to implements found elsewhere that were in use only a few thousand years ago. Also of interest is the fact that a deep drill core made a mere 60 metres from the site recovered no stone artefacts or fossil bones whatsoever. These points suggest strongly that the sediments have been moved about and some of the old charcoal has been re-deposited in younger layers. Indeed, one sample of cow bone found 1 metre below the surface came from sediments where charcoal dated at 6,000 and 23,000 years old is mixed with 17,000-year-old sand. The megafauna bones themselves have not yet been dated, although new technological developments make this a possibility in the near future.\n\nWe propose that the archaeologists have actually been sampling the debris carried by ancient flood channels beneath the site, including charcoal transported from bushfires that intermittently occurred within the catchment. Flood events more likely explain the accumulation of megafauna remains, and could have mixed old bones with fresh deposits. European graziers also disturbed the site in 1876 by constructing a well to provide water for their cattle. Given the expense of well-digging, we speculate that the graziers made sure it was protected from the damage caused by cattle hooves by lining the surface with small stones collected from further afield, including prehistoric quarries. This idea is consistent with the thin layer of stones spread over a large area, with cattle occasionally breaking through the gravel surface and forcing the stone and even cattle bones deeper into the waterlogged soil.\n\nThe lack of conclusive evidence that humans and megafauna coexisted for a lengthy period casts doubt on Field and Wroe's assertion that climate change was responsible for the extinction of Australia's megafauna. However, we do not suggest that newly arrived, well-armed hunters systematically slaughtered all the large beasts they encountered. Recent studies based on the biology of modern-day large mammals, combined with observations of people who still practise a traditional hunter-gatherer lifestyle, reveal an unexpected paradox and suggest a further possible explanation as to what happened.\n\nUsing a mathematical model, it was found that a group of 10 people killing only one juvenile Diprotodon each year would be sufficient to bring about the extinction of that species within 1,000 years. This suggests that here, as in other parts of the world, the arrival of humans in lands previously inhabited only by animals created a volatile combination in which large animals fared badly."
+   },
+   "groups": [
+    {
+     "id": "g7",
+     "render": "YNNG",
+     "category": "YES_NO_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 3?\n\nIn boxes 27-30 on your answer sheet, write\n\nYES if the statement agrees with the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+     "questions": [
+      {
+       "id": "q27",
+       "number": 27,
+       "text": "Field and Wroe argue that findings at the Cuddie Springs site show that people lived in this area at the same time as megafauna.",
+       "answer": "YES"
+      },
+      {
+       "id": "q28",
+       "number": 28,
+       "text": "Field and Wroe believe it is likely that smaller megafauna species survived the last Ice Age.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q29",
+       "number": 29,
+       "text": "The writers believe that the dating of earth up to 1.7m below the present surface at Cuddie Springs is unreliable.",
+       "answer": "NO"
+      },
+      {
+       "id": "q30",
+       "number": 30,
+       "text": "Some artefacts found at Cuddie Springs were preserved well enough to reveal their function.",
+       "answer": "YES"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Complete the summary below using the list of words, A-I, below.\n\nWrite the correct letter, A-I, in boxes 31-35 on your answer sheet.",
+     "title": "The writers' arguments against Field and Wroe's analysis of the scientific data from Cuddie Springs",
+     "options": [
+      {
+       "id": "A",
+       "text": "seeds"
+      },
+      {
+       "id": "B",
+       "text": "stone"
+      },
+      {
+       "id": "C",
+       "text": "sand"
+      },
+      {
+       "id": "D",
+       "text": "cooking"
+      },
+      {
+       "id": "E",
+       "text": "deep drill core"
+      },
+      {
+       "id": "F",
+       "text": "water"
+      },
+      {
+       "id": "G",
+       "text": "fossil bones"
+      },
+      {
+       "id": "H",
+       "text": "sediment"
+      },
+      {
+       "id": "I",
+       "text": "storage"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q31",
+       "number": 31,
+       "text": "One objection to Field and Wroe's interpretation is the large quantity of charcoal, [BLANK] and artefacts found at Cuddie Springs.",
+       "answer": "B"
+      },
+      {
+       "id": "q32",
+       "number": 32,
+       "text": "Such large numbers of artefacts would be impossible if the area had been covered with [BLANK] for a period.",
+       "answer": "F"
+      },
+      {
+       "id": "q33",
+       "number": 33,
+       "text": "There is also a complete lack of man-made structures, for instance those used for [BLANK].",
+       "answer": "D"
+      },
+      {
+       "id": "q34",
+       "number": 34,
+       "text": "Other evidence that casts doubt on Field and Wroe's claim is the fact that while some material in the highest levels of sediment is 36,000 years old, the [BLANK] in the same levels is much more recent.",
+       "answer": "C"
+      },
+      {
+       "id": "q35",
+       "number": 35,
+       "text": "The tools used to process plants and animals may also be newer than Field and Wroe believe. Further evidence against human occupation of the area is the absence of tools and [BLANK] just a short distance away.",
+       "answer": "G"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter, A, B, C or D.\n\nWrite the correct letter in boxes 36-40 on your answer sheet.",
+     "questions": [
+      {
+       "id": "q36",
+       "number": 36,
+       "text": "What conclusions did the writers reach about the inconsistencies in the data from Cuddie Springs?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "The different layers of sediment have been mixed over time."
+        },
+        {
+         "id": "B",
+         "text": "The sand evidence is unhelpful and should be disregarded."
+        },
+        {
+         "id": "C",
+         "text": "The area needs to be re-examined when technology improves."
+        },
+        {
+         "id": "D",
+         "text": "The charcoal found in the area cannot be dated."
+        }
+       ]
+      },
+      {
+       "id": "q37",
+       "number": 37,
+       "text": "According to the writers, what impact could a natural phenomenon have had on this site?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "Floods could have caused the death of the megafauna."
+        },
+        {
+         "id": "B",
+         "text": "Floods could have disturbed the archaeological evidence."
+        },
+        {
+         "id": "C",
+         "text": "Bushfires could have prevented humans from settling in the area for any length of time."
+        },
+        {
+         "id": "D",
+         "text": "Bushfires could have destroyed much of the evidence left by megafauna and humans."
+        }
+       ]
+      },
+      {
+       "id": "q38",
+       "number": 38,
+       "text": "What did the writers speculate about the people who lived at this site in 1876?",
+       "answer": "D",
+       "options": [
+        {
+         "id": "A",
+         "text": "They bred cattle whose bones could have been confused with megafauna."
+        },
+        {
+         "id": "B",
+         "text": "They found that the soil was too waterlogged for farming."
+        },
+        {
+         "id": "C",
+         "text": "They allowed cattle to move around freely at the site."
+        },
+        {
+         "id": "D",
+         "text": "They brought stones there from another area."
+        }
+       ]
+      },
+      {
+       "id": "q39",
+       "number": 39,
+       "text": "In the final paragraph, what suggestion do the writers make about Australia's megafauna?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "A rapid change in climate may have been responsible for the extinction of the megafauna."
+        },
+        {
+         "id": "B",
+         "text": "Megafauna could have died out as a result of small numbers being killed year after year."
+        },
+        {
+         "id": "C",
+         "text": "The population of humans at that time was probably insufficient to cause the extinction of the megafauna."
+        },
+        {
+         "id": "D",
+         "text": "The extinction of ancient animals should not be compared to that of modern-day species."
+        }
+       ]
+      },
+      {
+       "id": "q40",
+       "number": 40,
+       "text": "Which of the following best represents the writer's criticism of Field and Wroe?",
+       "answer": "D",
+       "options": [
+        {
+         "id": "A",
+         "text": "Their methods were not well thought out."
+        },
+        {
+         "id": "B",
+         "text": "Their excavations did not go deep enough."
+        },
+        {
+         "id": "C",
+         "text": "Their technology failed to obtain precise data."
+        },
+        {
+         "id": "D",
+         "text": "Their conclusions were based on inconsistent data."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

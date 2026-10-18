@@ -1,0 +1,519 @@
+{
+ "schema": 1,
+ "skill": "reading",
+ "title": "Reading Test 6",
+ "description": "IELTS Reading Practice Test 6",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "p1",
+   "number": 1,
+   "title": "Part 1",
+   "passage": {
+    "title": "The development of the silk industry",
+    "content": "Silk, a natural fibre produced by a particular worm called a silkworm, has been used in clothing for many centuries. When silk was first discovered in China over 4,500 years ago, it was reserved exclusively for the use of the emperor, his close relations and the very highest of his dignitaries. Within the palace, the emperor is believed to have worn a robe of white silk; outside, he, his principal wife, and the heir to the throne wore yellow, the colour of the earth.\n\nGradually silk came into more general use, and the various classes of Chinese society began wearing tunics of silk. As well as being used for clothing and decoration, silk was quite quickly put to industrial use, and rapidly became one of the principal elements of the Chinese economy. It was used in the production of musical instruments, as string for fishing, and even as the world's first luxury paper. Eventually even the common people were able to wear garments of silk.\n\nDuring the Han dynasty (206 BC-220 AD), silk ceased to be a mere fabric and became a form of currency. Farmers paid their taxes in grain and silk, and silk was used to pay civil servants and to reward subjects for outstanding services. Values were calculated in lengths of silk as they had previously been calculated in weight of gold. Before long, silk became a currency used in trade with foreign countries, which continued into the Tang dynasty (616-907 AD). It is possible that this added importance was the result of a major increase in production. Silk also found its way so thoroughly into the Chinese language that 230 of the 5,000 most common characters of Mandarin* have 'silk' as their key component.\n\nSilk became a precious commodity, highly sought after by other countries from an early date, and it is believed that the silk trade actually existed before the Silk Road* was officially opened in the second century BC. An Egyptian mummy with a silk thread in her hair, dating from 1070 BC, has been discovered in the village of Deir el Medina near the Valley of the Kings, and is probably the earliest evidence of the silk trade. During the second century BC, the Chinese emperor Han Wu Di's ambassadors travelled as far west as Persia and Mesopotamia, bearing gifts including silks. A range of important finds of Chinese silks have also been made along the Silk Road. One of the most dramatic of these finds was some Tang silk discovered in 1900. It is believed that around 1015 AD Buddhist monks, possibly alarmed by the threat of invasion by Tibetan people, had sealed more than ten thousand manuscripts and silk paintings, silk banners and textiles in caves near Dunhuang, a trading station on the Silk Road in north-west China.\n\nSome historians believe the first Europeans to set eyes upon the fabulous fabric were the Roman legions of Marcus Licinius Crassus, Governor of Syria. According to certain accounts of the period, at an important battle near the Euphrates River in 53 BC, the Roman soldiers were so startled by the bright silken banners of the enemy that they fled in panic. Yet, within decades Chinese Silks were widely worn by the rich and noble families of Rome. The Roman Emperor Heliogabalus (218-222 AD) wore nothing but silk. By 380 AD, the Roman historian Marcellinus Ammianus reported that, 'The use of silk, which was once confined to the nobility, has now spread to all classes without distinction - even to the lowest.' The desire for silk continued to increase over the centuries. Despite this demand, the price of silk remained very high.\n\nIn spite of their secrecy about production methods, the Chinese eventually lost their monopoly on silk production. Knowledge of silk production methods reached Korea around 200 BC, when waves of Chinese immigrants arrived there. Shortly after 300 AD, it travelled westward, and the cultivation of the Silkworm was established in India.\n\nAround 550 AD silk production reached the Middle East. Records indicate that two monks from Constantinople (modern-day Istanbul), capital of the Byzantine Empire, appeared at their emperor's court with silkworm eggs which they had obtained secretly, and hidden in their hollow bamboo walking sticks. Under their supervision the eggs hatched into worms, and the worms spun silk threads. Byzantium was in the silk business at last. The Byzantine church and state created imperial workshops, monopolising production and keeping the secret to themselves. This allowed a silk industry to be established, undercutting the market for ordinary-grade Chinese silk. However, high quality silk textiles, woven in China especially for the Middle Eastern market, continued to achieve high prices in the West, and trade along the Silk Road continued as before. By the sixth century the Persians, too, had mastered the art of silk weaving, developing their own rich patterns and techniques.\n\nBut it wasn't until the 13th century that Italy began silk production, with the introduction of 2,000 skilled silk weavers from Constantinople. Eventually, silk production became widespread throughout Europe.\n\nWorld silk production has approximately doubled during the last 30 years in spite of man-made fibres replacing certain uses of silk. Before this period, China and Japan were the two main producers, together manufacturing more than 50 per cent of world production each year. After the late 1970s, however, China dramatically increased its silk production, and once again became the world's leading producer."
+   },
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "NOTE_COMPLETION",
+     "instruction": "Complete the notes below. Choose **ONE WORD ONLY** from the passage for each answer.\n\nWrite your answers in boxes 1-7 on your answer sheet.",
+     "title": "Chinese silk",
+     "questions": [
+      {
+       "id": "q1",
+       "number": 1,
+       "text": "**Early Uses**\nClothing\n- at first, silk only available to Chinese of high rank\n- emperor wore [BLANK] silk indoors",
+       "answer": "white",
+       "wordLimit": 1
+      },
+      {
+       "id": "q2",
+       "number": 2,
+       "text": "**In industry**\n\n- silk items included parts of musical instruments, fishing strings and [BLANK]",
+       "answer": "paper",
+       "wordLimit": 1
+      },
+      {
+       "id": "q3",
+       "number": 3,
+       "text": "**Currency**\n\n- silk was used as payment of [BLANK] as well as for wages and rewards",
+       "answer": "taxes",
+       "wordLimit": 1
+      },
+      {
+       "id": "q4",
+       "number": 4,
+       "text": "- silk replaced [BLANK] as a unit of value",
+       "answer": "gold",
+       "wordLimit": 1
+      },
+      {
+       "id": "q5",
+       "number": 5,
+       "text": "- silk soon used as payment in [BLANK] trade",
+       "answer": "foreign",
+       "wordLimit": 1
+      },
+      {
+       "id": "q6",
+       "number": 6,
+       "text": "*Evidence of silk trade**\n1070 BC, Egypt:\n- hair of a [BLANK] contained silk",
+       "answer": "mummy",
+       "wordLimit": 1
+      },
+      {
+       "id": "q7",
+       "number": 7,
+       "text": "**1015 AD, north-west China:**\n\n- silk objects were hidden inside [BLANK]",
+       "answer": "cave",
+       "wordLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "TFNG",
+     "category": "TRUE_FALSE_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the information given in Reading Passage 1?\n\nIn boxes 8-13 on your answer sheet, write:\n\n**TRUE** if the statement agrees with the information\n**FALSE** if the statement contradicts the information\n**NOT GIVEN** if there is no information on this",
+     "questions": [
+      {
+       "id": "q8",
+       "number": 8,
+       "text": "Their first sight of silk created fear among Roman soldiers.",
+       "answer": "TRUE"
+      },
+      {
+       "id": "q9",
+       "number": 9,
+       "text": "The quality of Chinese silk imported by the early Romans varied widely.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q10",
+       "number": 10,
+       "text": "The Byzantine emperor first acquired silkworm eggs from the Chinese emperor.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q11",
+       "number": 11,
+       "text": "The price of high-grade Chinese silk fell due to competition from Middle-Eastern producers.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q12",
+       "number": 12,
+       "text": "Silk was produced in the Middle East several centuries before it was produced in Europe.",
+       "answer": "TRUE"
+      },
+      {
+       "id": "q13",
+       "number": 13,
+       "text": "Global silk production has declined in recent years.",
+       "answer": "FALSE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": 2,
+   "title": "Part 2",
+   "passage": {
+    "title": "Insect decision-making",
+    "content": "**A**\nIt has long been held that decisions made collectively by large groups of people are more likely to turn out to be accurate than decisions made by individuals. The idea goes back to the 'jury theorem' of Nicolas de Condorcet, an 18th-century French philosopher who was one of the first to apply mathematics to the social sciences. Condorcet's theory describes collective decisions, outlining how democratic decisions tend to outperform dictatorial ones. If, for example, each member of a jury has only partial information, the majority decision is more likely to be correct than a decision arrived at by a single juror. Moreover, the probability of a correct decision increases with the size of the jury.\n**B**\nNow it is becoming clear that group decisions are also extremely valuable for the success of social animals, such as ants, bees, birds and dolphins. Bees make collective decisions, and they do it rather well, according to Christian List of the London School of Economics, who has studied group decision-making in humans and animals. Researchers led by Dr List looked at colonies once the original colony reaches a certain size. The queen goes off with about two-thirds of the worker bees to live in a new home or nest, leaving a daughter queen in the old nest with the remaining workers. Among the bees that depart are some that have searched for and found some new nest sites, and reported back using a characteristic body movement known as a 'waggle dance' to indicate to the other bees the suitable places they have located. The longer the dance, the better the site. After a while, other bees start to visit the sites signalled by their companions to see for themselves and, on their return, also perform more waggle dances. The process eventually leads to a consensus on the best site and the breakaway swarm migrates. The decision is remarkably reliable, with the bees choosing the best site even when there are only small differences between alternative sites.\n**C**\nBut exactly how do bees reach such a robust consensus? To find out, Dr List and his colleagues used a computer-generated model of the decision-making process. By experimenting with it they found that, when bees in the model were very good at finding nesting sites but did not share their information, this dramatically slowed down the migration, leaving the swarm homeless and vulnerable. Conversely, bees in the model blindly following the waggle dances of others without first checking. The researchers concluded that the ability of bees to identify successfully and quickly the best site depends on both the bees' interdependence in communicating the whereabouts of the site, and their independence in confirming this information for themselves.\n**D**\nAnother situation in which collective decisions are taken occurs when animals are either isolated from crucial sources of information or dominated by other members of the group. José Halloy of the Free University of Brussels in Belgium used robotic cockroaches to subvert the behaviour of living cockroaches and control their decision-making process. In his experiment, the artificial bugs were introduced to the live ones and soon became sufficiently socially integrated that they were perceived by the real cockroaches as equals. By manipulating the robots, which were in the minority, Halloy was able to persuade the living cockroaches to choose an inappropriate shelter - even one which they had rejected before being infiltrated by the robots.\n**E**\nThe way insects put into effect collective decisions can be complex and as important as the decisions themselves. At the University of Bristol, in the UK, Nigel Franks and his colleagues studied how a species of ant establishes a new nest. Franks and his associates reported how the insects reduce the problems associated with making a necessarily swift choice. If the ants' existing nest becomes suddenly threatened, the insects choose certain ants to act as scouts to find a new nest. How quickly they accomplish the transfer to a new home depends not only on how soon the best available site is found, but also on quickly the migration there can be achieved.\n**F**\nOnce the suitable new nest is identified, the chosen ants begin to lead others, which have made it to the new site or which may simply be in the vicinity, back to the original threatened nest. In this way, those ants which are familiar with the route can help transport, for example, the queen and young ants to the new site, and simultaneously show the way to those ants which have been left behind to guard the old nest. In this way, moving processes are accomplished faster and more efficiently. Thus the dynamics of collective decision-making are closely related to the efficient implementation of those decisions. How this might apply to choices that humans make is, as yet, unclear. But it does suggest, even for humans, the importance of recruiting dynamic leaders to a cause, because the most important thing about collective decision-making, as shown by these insect experiments, is to get others to follow."
+   },
+   "groups": [
+    {
+     "id": "g3",
+     "render": "MATCHING",
+     "category": "MATCHING_HEADINGS",
+     "instruction": "Reading Passage has six paragraphs, **A-F.**\nChoose the correct heading for each paragraph from the list of headings below.\nWrite the correct number, i-vii, in boxes 14-19 on your answer sheet.",
+     "options": [
+      {
+       "id": "I",
+       "text": "The effect of man-made imitations on insects"
+      },
+      {
+       "id": "II",
+       "text": "The need to instruct additional insect guides"
+      },
+      {
+       "id": "III",
+       "text": "Signals used by certain insects to indicate a discovery"
+      },
+      {
+       "id": "IV",
+       "text": "How urgency can affect the process of finding a new home"
+      },
+      {
+       "id": "V",
+       "text": "The use of trained insects in testing scientific theories"
+      },
+      {
+       "id": "VI",
+       "text": "The use of virtual scenarios in the study of insect behaviour"
+      },
+      {
+       "id": "VII",
+       "text": "How the number of decision-makers affects the decision"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q14",
+       "number": 14,
+       "text": "Paragraph A",
+       "answer": "VII"
+      },
+      {
+       "id": "q15",
+       "number": 15,
+       "text": "Paragraph B",
+       "answer": "III"
+      },
+      {
+       "id": "q16",
+       "number": 16,
+       "text": "Paragraph C",
+       "answer": "VI"
+      },
+      {
+       "id": "q17",
+       "number": 17,
+       "text": "Paragraph D",
+       "answer": "I"
+      },
+      {
+       "id": "q18",
+       "number": 18,
+       "text": "Paragraph E",
+       "answer": "IV"
+      },
+      {
+       "id": "q19",
+       "number": 19,
+       "text": "Paragraph F",
+       "answer": "II"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "MATCHING",
+     "category": "MATCHING_FEATURES",
+     "instruction": "Look at the following findings (Questions 20-23) and the list of academics below.\n\nMatch each finding with the correct academic, **A–D.**\n\nWrite the correct letter, **A–D,** in boxes 20–23 on your answer sheet.\n\nNB you may use any letter more than once.",
+     "options": [
+      {
+       "id": "A",
+       "text": "Nicolas de Condorcet"
+      },
+      {
+       "id": "B",
+       "text": "Christian List and colleagues"
+      },
+      {
+       "id": "C",
+       "text": "José Halloy"
+      },
+      {
+       "id": "D",
+       "text": "Nigel Franks and colleagues"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q20",
+       "number": 20,
+       "text": "Certain members can influence the rest of the group to alter a previous decision.",
+       "answer": "C"
+      },
+      {
+       "id": "q21",
+       "number": 21,
+       "text": "Individual verification of a proposed choice is important for successful decision outcome.",
+       "answer": "B"
+      },
+      {
+       "id": "q22",
+       "number": 22,
+       "text": "The more individuals taking part in a decision, the better the decision will be.",
+       "answer": "A"
+      },
+      {
+       "id": "q23",
+       "number": 23,
+       "text": "The decision-making process of certain insects produces excellent results even when fine distinctions are required.",
+       "answer": "B"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Complete the summary below. Choose **ONE WORD ONLY** from the passage for each answer.\n\nWrite your answers in boxes 24-26 on your answer sheet.",
+     "title": "A study of insect decision-making",
+     "questions": [
+      {
+       "id": "q24",
+       "number": 24,
+       "text": "A Bristol University study looked at how insects make decisions when their home has been [BLANK].",
+       "answer": "threatened",
+       "wordLimit": 1
+      },
+      {
+       "id": "q25",
+       "number": 25,
+       "text": "The ants in the experiment relied on the use of individuals called [BLANK] new nest and efficiently direct the others to go there.",
+       "answer": "scouts",
+       "wordLimit": 1
+      },
+      {
+       "id": "q26",
+       "number": 26,
+       "text": "The study concluded that the effective implementation of the ants' decision meant that the insects could change homes quickly. The study emphasized the necessity, for people well as insects, of having active [BLANK] in order to execute decisions successfully.",
+       "answer": "leaders",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": 3,
+   "title": "Part 3",
+   "passage": {
+    "title": "Planet Earth’s blue heart",
+    "content": "Water covers over 97 percent of the habitable ‘living space’ on our planet, yet it could be argued that we know more about distant stars than we do about the deep blue ocean. We understand why it is important to reach for the stars, to look at ourselves in perspective, and to ask big questions such as ‘where did we come from?’ And we have devoted a great amount of resources to making progress in this area, but meanwhile we have neglected understanding how the heart of our life support system really functions.\n\nOcean exploration and the need to alert people to the ocean’s plight are critical to a better understanding of the planetary systems that support us. Never before has the need been so great to dive below the surface of the sea to explore and to understand the significance of our actions, or to be more precise, the significant scale of current inactions and the consequences they hold for all of us. It is like trying to understand your own body – is it good enough to only look at the skin? Do we not have to delve in and understand how the lungs work, or do we just take that for granted?\n\nMost people are still under the impression that the ocean is so vast and so resilient that humans do not have the capacity to harm it – and if we do, that it does not matter. We look at the scale and how unchanging the ocean seems to be and decide it is not really something we should worry about – it might be an issue for future generations but not for us! What has become increasingly clear, though, is our ability to really undermine the way the ocean works by what we take out and by what we put in. People ask – what is the biggest threat to the ocean? Overfishing, pollution, or climate change are all usually mentioned. But by far and away the biggest threat to the ocean is a lack of understanding that what we put in and take out matters – not just to the ocean, but to other aspects of our lives. The ocean cannot be regarded as the planet’s ultimate dumpster or the ultimate place to get free food. It is our life support system, and not being aware of the importance of the ocean to every breath we take, every drop of water we drink, to a benign set of conditions that make the planet work – that is the biggest threat.\n\nBy exploring the ocean we now understand better than ever before the consequences of what is happening and how the ocean is being damaged. In a sense we now realise that we are sleepwalking into a nightmare. This is because changes are slow but progressive, and at some point occur to a level where we have to sit up and take notice. However, given the nature of progressive change, this point is often reached when it is no longer possible to do anything about it.\n\nThe ocean is difficult to study, much more so than dry land, but really there are no shortcuts to gaining knowledge. The advent of SCUBA diving in the 1950s provided the current generation with new tools to explore the shallowest margins of our watery world, and an explosion of knowledge quickly followed. But what of the deep ocean? Our temptation is to turn to machines as we have done in most aspects of our daily lives. But are machines good enough to take the place of humans? James Cameron – one of only a few people alive today who have travelled to the deepest part of the ocean – believes (as does the author), that humans lie at the centre of ocean science. It is therefore unfortunate that just as we reach an era when we have the analytical powers to start to make sense of how our planet works we see a reduction in funding of manned exploration of the ocean. Manned exploration funding reduction — unfortunate.\n\nIt wasn’t until Florida International University stepped in that the US National Oceanic and Atmospheric Administration’s Aquarius underwater laboratory, located off Key Largo, Florida, was saved from closure. However, the number of countries with submarine research capabilities continues to shrink. With the vast majority of the ocean yet to be explored this is a mistake, and the hopes are that private donors will step forward to balance out the loss of government funding for underwater exploration.\n\nThe value of seeing beneath the ocean surface is immense. It helps us understand how our wellbeing is linked to the wellbeing of the ocean. We now know that since the mid-1900s about half of the world's coral reefs have either gone or are in serious decline. Coral reefs are important ecosystems with approximately one quarter of all ocean species depending on them for food and shelter. Ninety percent of many of the big fish that we consume are gone - down to about ten percent of what they were 50 years ago. And we are changing the very nature of the blue part of our world that sets us apart from any other planet we have so far discovered in the universe. Excessive carbon dioxide emissions from our activities are not just changing the climate, they are driving the balance of the ocean waters towards more acidic conditions with as yet unclear but likely significant consequences.\n\nThe impacts of these changes will be felt by people around the world - not just by those who live by the sea but, with our super- efficient supply systems, people in inland areas too. It matters because we cannot be blind to the fact that we are degrading the very part of our planet that enables us to live here."
+   },
+   "groups": [
+    {
+     "id": "g6",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct answer.",
+     "questions": [
+      {
+       "id": "q27",
+       "number": 27,
+       "text": "What point does the writer make in the first paragraph?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "People fail to agree on the purpose of ocean exploration."
+        },
+        {
+         "id": "B",
+         "text": "The ocean reduces the amount of habitable space on our planet."
+        },
+        {
+         "id": "C",
+         "text": "Ocean exploration receives less support than exploration of space."
+        },
+        {
+         "id": "D",
+         "text": "It is likely that progress will be made in important areas of marine research."
+        }
+       ]
+      },
+      {
+       "id": "q28",
+       "number": 28,
+       "text": "What does the writer say about the ocean in the second paragraph?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "We need to find out what impact our neglect of the ocean has had."
+        },
+        {
+         "id": "B",
+         "text": "The ocean has a more important role than any organ in humans."
+        },
+        {
+         "id": "C",
+         "text": "Ocean exploration has produced a range of contrasting findings."
+        },
+        {
+         "id": "D",
+         "text": "Problems facing the ocean have been receiving increasing publicity."
+        }
+       ]
+      },
+      {
+       "id": "q29",
+       "number": 29,
+       "text": "The writer suggests that the apparent lack of change in the ocean",
+       "answer": "D",
+       "options": [
+        {
+         "id": "A",
+         "text": "has been disputed by some scientists."
+        },
+        {
+         "id": "B",
+         "text": "is a sign that pollution levels are relatively low."
+        },
+        {
+         "id": "C",
+         "text": "is linked to recent developments in ocean conservation."
+        },
+        {
+         "id": "D",
+         "text": "encourages people to assume the ocean cannot easily be damaged."
+        }
+       ]
+      },
+      {
+       "id": "q30",
+       "number": 30,
+       "text": "Why does the writer use the phrase 'sleepwalking into a nightmare' (paragraph 5)?",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "to describe how the ocean has become degraded"
+        },
+        {
+         "id": "B",
+         "text": "to imply that the pace of ocean damage has been slow"
+        },
+        {
+         "id": "C",
+         "text": "to suggest that it may soon be too late to protect the oceans"
+        },
+        {
+         "id": "D",
+         "text": "to illustrate how little ocean exploration has taken place"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "render": "YNNG",
+     "category": "YES_NO_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the claims of the writer in the text?\n\nIn boxes 31 - 35 below, write:\n\n**YES** if the statement agrees with the claims of the writer\n**NO** if the statement contradicts the claims of the writer\n**NOT GIVEN** if it is impossible to say what the writer thinks about this",
+     "questions": [
+      {
+       "id": "q31",
+       "number": 31,
+       "text": "James Cameron has contributed more than any other scientist to our understanding of the ocean.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q32",
+       "number": 32,
+       "text": "Ocean exploration is best carried out by unmanned machines.",
+       "answer": "NO"
+      },
+      {
+       "id": "q33",
+       "number": 33,
+       "text": "The involvement of Florida International University prevented the closure of the Key Largo underwater laboratory.",
+       "answer": "YES"
+      },
+      {
+       "id": "q34",
+       "number": 34,
+       "text": "Our knowledge of the oceans has grown to such an extent that international marine research capabilities can be reduced.",
+       "answer": "NO"
+      },
+      {
+       "id": "q35",
+       "number": 35,
+       "text": "Private donors are more likely to fund underwater exploration if they have a scientific background.",
+       "answer": "NOT GIVEN"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Complete the summary below using the list of phrases, **A–H,** below.\n\nWrite the correct letter, **A–H,** in boxes 36–40 below.",
+     "title": "Seeing the damage beneath the ocean surface",
+     "options": [
+      {
+       "id": "A",
+       "text": "fishing vessels"
+      },
+      {
+       "id": "B",
+       "text": "habitable place"
+      },
+      {
+       "id": "C",
+       "text": "coastal communities"
+      },
+      {
+       "id": "D",
+       "text": "distant stars"
+      },
+      {
+       "id": "E",
+       "text": "weather patterns"
+      },
+      {
+       "id": "F",
+       "text": "marine creatures"
+      },
+      {
+       "id": "G",
+       "text": "extinct species"
+      },
+      {
+       "id": "H",
+       "text": "chemical composition"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q36",
+       "number": 36,
+       "text": "We now know that many coral reefs, which provide food and shelter for a range of [BLANK], have disappeared or have been damaged, and that the number of big fish has fallen dramatically.",
+       "answer": "F",
+       "wordLimit": 1
+      },
+      {
+       "id": "q37",
+       "number": 37,
+       "text": "As well as the impact it is having on the [BLANK] we experience, ",
+       "answer": "E",
+       "wordLimit": 1
+      },
+      {
+       "id": "q38",
+       "number": 38,
+       "text": "pollution is also altering the [BLANK] of the ocean.",
+       "answer": "H",
+       "wordLimit": 1,
+       "sameLine": true
+      },
+      {
+       "id": "q39",
+       "number": 39,
+       "text": "It is not only [BLANK] that will be affected by these changes - people living elsewhere will also be affected.",
+       "answer": "C",
+       "wordLimit": 1
+      },
+      {
+       "id": "q40",
+       "number": 40,
+       "text": "We need to realise that our world will cease to be a [BLANK] if we do not protect our ocean.",
+       "answer": "B",
+       "wordLimit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

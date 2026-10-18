@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 15",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 15",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The diagram below shows the process for producing bottled and canned carbonated drinks.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w15.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Mobile phones and the Internet could have many benefits for old people. However, this age group uses technology the least.\n\nWhat are the benefits for old people of using mobile phones and the Internet?\n\nHow can we encourage them to use this new technology?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

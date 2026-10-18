@@ -1,0 +1,585 @@
+{
+  "title": "Listening Test 14",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening test covering family presents, historical sites, work experience, and theories of intelligence.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test14.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "Family presents",
+      "questionText": "Company specialises in educational toys\nPresents for Peter\nA wooden [BLANK] (a model)",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "truck"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "includes a sheet of stickers\nhelps children to understand basic [BLANK]\nprice: £17.50",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "technology"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "A [BLANK] feeder\nincludes paints and brush",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "bird"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "price: £[BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["8.99", "£8.99"]
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "Present for Natalie\nA chocolate pack\nkit includes chocolate, moulds and some small [BLANK]\ndevelops artistic skills",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "boxes"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "helps children to understand effects of [BLANK]\nprice: £6.00",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "temperature"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "Ordering toys\nweb address - www.[BLANK].com",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "rimona"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "order before Friday to get free [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "postage"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "under Packaging options choose [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "gift"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "possible to include a [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "message"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "MATCHING",
+      "questionRange": "11-15",
+      "instruction": "What information is given about each of the following historical sites? Choose **FIVE** answers from the box and write the correct letter, **A-G**, next to Questions 11-15.",
+      "title": "Historical sites",
+      "questionsLabel": "Historical sites",
+      "optionsLabel": "Information",
+      "questionText": "Chamber Museum [BLANK]",
+      "options": [
+        {
+          "id": "A",
+          "text": "limited viewing space"
+        },
+        {
+          "id": "B",
+          "text": "free movie"
+        },
+        {
+          "id": "C",
+          "text": "limited touring time"
+        },
+        {
+          "id": "D",
+          "text": "advance reservations only"
+        },
+        {
+          "id": "E",
+          "text": "old paintings"
+        },
+        {
+          "id": "F",
+          "text": "best seen at night"
+        },
+        {
+          "id": "G",
+          "text": "unusual architectural details"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MATCHING",
+      "questionText": "Harris Park [BLANK]",
+      "correctAnswer": "F",
+      "points": 1
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MATCHING",
+      "questionText": "State Building [BLANK]",
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MATCHING",
+      "questionText": "High Court [BLANK]",
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "MATCHING",
+      "questionText": "Castle Mount [BLANK]",
+      "correctAnswer": "E",
+      "points": 1
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MCQ_SINGLE",
+      "questionRange": "16-20",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionText": "At the King Centre, you can",
+      "options": [
+        {
+          "id": "A",
+          "text": "watch a movie."
+        },
+        {
+          "id": "B",
+          "text": "see a live performance."
+        },
+        {
+          "id": "C",
+          "text": "enjoy local food."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MCQ_SINGLE",
+      "questionText": "The 'T Park' attendance has recently improved because of",
+      "options": [
+        {
+          "id": "A",
+          "text": "extra summer events."
+        },
+        {
+          "id": "B",
+          "text": "popular activities for kids."
+        },
+        {
+          "id": "C",
+          "text": "better public transport."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MCQ_SINGLE",
+      "questionText": "In Marytown, you may be able to",
+      "options": [
+        {
+          "id": "A",
+          "text": "find a discount shop."
+        },
+        {
+          "id": "B",
+          "text": "visit an old house."
+        },
+        {
+          "id": "C",
+          "text": "attend a university lecture."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MCQ_SINGLE",
+      "questionText": "At the canal, you can",
+      "options": [
+        {
+          "id": "A",
+          "text": "have a picnic."
+        },
+        {
+          "id": "B",
+          "text": "rent a bicycle."
+        },
+        {
+          "id": "C",
+          "text": "take a guided tour."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MCQ_SINGLE",
+      "questionText": "The speaker concludes by recommending visitors to",
+      "options": [
+        {
+          "id": "A",
+          "text": "visit all the sites."
+        },
+        {
+          "id": "B",
+          "text": "carry water."
+        },
+        {
+          "id": "C",
+          "text": "use public transport."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MCQ_SINGLE",
+      "questionRange": "21-24",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "title": "Work experience programme",
+      "questionText": "John is unhappy because the work experience programme",
+      "options": [
+        {
+          "id": "A",
+          "text": "is very expensive."
+        },
+        {
+          "id": "B",
+          "text": "takes too long."
+        },
+        {
+          "id": "C",
+          "text": "doesn't earn credit."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MCQ_SINGLE",
+      "questionText": "What part of the preparation course do Emma and John agree is unnecessary?",
+      "options": [
+        {
+          "id": "A",
+          "text": "creating a professional curriculum vitae"
+        },
+        {
+          "id": "B",
+          "text": "attending an interview workshop"
+        },
+        {
+          "id": "C",
+          "text": "setting personal goals"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does Emma say about the work experience role John might take on?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He will spend the entire time on the help desk."
+        },
+        {
+          "id": "B",
+          "text": "He will get the chance to design computer software."
+        },
+        {
+          "id": "C",
+          "text": "He will be able to do work appropriate to his area of study."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "According to John, when students are doing work experience after their second year",
+      "options": [
+        {
+          "id": "A",
+          "text": "they cannot expect to receive the same wage as recent graduates."
+        },
+        {
+          "id": "B",
+          "text": "their employers are not required to pay them."
+        },
+        {
+          "id": "C",
+          "text": "they are not allowed to work for charity organizations."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionRange": "25-30",
+      "instruction": "Complete the flow-chart below. Choose **SIX** answers from the box and write the correct letter, **A-I**, next to Questions 25-30.",
+      "title": "The process for getting and doing work experience",
+      "questionText": "The student gets a simple [BLANK] form.",
+      "options": [
+        {
+          "id": "A",
+          "text": "health and safety"
+        },
+        {
+          "id": "B",
+          "text": "record of work"
+        },
+        {
+          "id": "C",
+          "text": "application"
+        },
+        {
+          "id": "D",
+          "text": "contract"
+        },
+        {
+          "id": "E",
+          "text": "job description"
+        },
+        {
+          "id": "F",
+          "text": "feedback"
+        },
+        {
+          "id": "G",
+          "text": "payment"
+        },
+        {
+          "id": "H",
+          "text": "contact details"
+        },
+        {
+          "id": "I",
+          "text": "permission"
+        }
+      ],
+      "flowchartData": {
+        "title": "The process for getting and doing work experience",
+        "steps": [
+          {
+            "text": "The student gets a simple [BLANK] form."
+          },
+          {
+            "text": "The college looks at a short [BLANK] and confirms whether the work is suitable."
+          },
+          {
+            "text": "The college obtains the relevant [BLANK] from the employer."
+          },
+          {
+            "text": "A meeting is arranged to discuss [BLANK] issues."
+          },
+          {
+            "text": "The student must complete a [BLANK] while doing the work experience."
+          },
+          {
+            "text": "Employers are provided with a voluntary [BLANK] form."
+          }
+        ]
+      },
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "The college looks at a short [BLANK] and confirms whether the work is suitable.",
+      "correctAnswer": "E",
+      "points": 1
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "The college obtains the relevant [BLANK] from the employer.",
+      "correctAnswer": "H",
+      "points": 1
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "A meeting is arranged to discuss [BLANK] issues.",
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "The student must complete a [BLANK] while doing the work experience.",
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "Employers are provided with a voluntary [BLANK] form.",
+      "correctAnswer": "F",
+      "points": 1
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+      "title": "Theories of intelligence",
+      "questionText": "1st theory (developed by psychologists such as Spearman, 1920s)\n- There is no change during a person's [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "life"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- This theory is supported by research into the intelligence of [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "twins"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "2nd theory (based on the same research)\n- Two children from the same family are likely to have similar [BLANK], affecting their intelligence.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "experiences"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- It found that after moving to a different culture there was an [BLANK] in children's intelligence.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "improvement"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "3rd theory (Howard Gardner, 1990s)\n- People have multiple intelligences, including traditional ones (e.g. linguistic), and non-traditional (e.g. [BLANK]).",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "musical"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- It is based on research that suggests specific parts of the [BLANK] control specific cognitive abilities.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "brain"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- It is supported by the fact that some people have problems identifying a [BLANK] but no problems in other related areas.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "face"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- According to Gardner's theory, there is [BLANK] between the different intelligences.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "interaction"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "This can be used to improve learning:\n- Surprisingly, improvements in rhythm may affect [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "spelling"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Scientific facts may be easier to remember if learnt as a [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "song"
+    }
+  ]
+}

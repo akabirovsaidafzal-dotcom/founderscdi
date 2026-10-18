@@ -1,0 +1,644 @@
+{
+  "title": "Reading Test 2",
+  "type": "READING",
+  "duration": 60,
+  "description": "IELTS Reading Practice Test 2",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "How the first trans-Atlantic telegraph cable was laid",
+      "content": "On August 16, 1858, the first telegraphic message crossed the Atlantic Ocean. Travelling along a recently laid cable, the message from Britain's Queen Victoria to US President James Buchanan took just 16 hours. Prior to this, communication across the Atlantic would have been by ship - and taken around 10 days. People had been communicating via overland telegraph since 1844 and messages had been passing between Britain and France since 1850 when the first submarine cable was laid in the English Channel. But the attempt to span the Atlantic Ocean was the most daring attempt yet - and was the talk of the age, the 19th-century equivalent of the Apollo space mission. The idea that one could seemingly cheat time and space was inspiring and it changed the way people thought about the world and their place in it.\n\nThe driving force behind the trans-Atlantic telegraph cable was an American businessman called Cyrus Field. In 1856, he and Englishmen John Watkins Brett and Charles Tilson Bright formed the Atlantic Telegraph company. They raised £350,000 mostly from businessmen in London, Liverpool, Manchester and Glasgow. They also secured £14,000 annually from the British government plus the loan of ships and a similar amount from the US government.\n\nGetting the cable made proved to be difficult. The distance between the west coast of Ireland and Newfoundland is over 3,700km, and Field was unable to find a company that was capable of supplying the required cable in the desired time frame. As a result, two companies were engaged to fulfil the order. The cable had a core of seven copper wires down which the signal would pass. These were insulated with several layers of gutta-percha (a natural plastic made from tree sap) and then armoured with iron wire. When it was complete, the weight of the cable proved too great for any single ship. It was therefore loaded onto two: the British ship, HMS Agamemnon and the American ship, USS Niagara.\n\nThe first attempt to lay the cable began on August 5 1857 with both ships departing from the west coast of Ireland, near Ballycarbery Castle. The venture did not go according to plan. The cable snapped on the first day, but was recovered from the bottom and repaired. A few days later, mid-Atlantic, the cable snapped again, this time in water 3km deep. It was lost and the expedition abandoned.\n\nThe next summer in 1858 they tried again. On this expedition, the two great ships met mid-Atlantic, each carrying half the cable. The two ends were joined together and the ships sailed away from each other. The cable broke three times and each time they were forced to start again. On July 29, with little hope of success, the cable was joined for the fourth time and the ships sailed for home. This time they succeeded. The cable was landed in Newfoundland on August 4 and in Ireland the following day. And a week or so later Queen Victoria sent that first trans-Atlantic message to President Buchanan.\n\nThe celebrations were tremendous. One US newspaper proclaimed:\n\nNew York has seldom seen a more complete holiday than that on September 1 1858, in celebration of the successful laying of the Atlantic cable. The enthusiasm of an entire nation was expressed in this jubilee of its metropolis, and the era of a closer connection with Europe was well ushered in by a day of genuine rejoicing and gaiety.\n\nCelebrations were, however, short-lived: the cable performed badly and failed after just three weeks. The project was put on hold, but the concept had been proved possible. By 1865, further research had been carried out into the problems which had plagued the earlier cables. In addition, cables had been successfully laid in the Mediterranean and in the Persian Gulf. The cables that were used were better engineered, with thicker cores and better insulation allowing faster transmission speeds.\n\nIn 1865, Field incorporated a second company to raise enough funds to try again. He chartered the largest ship in the world at the time, the SS Great Eastern, which could carry the entire Atlantic cable. Huge salt-water tanks and other state-of-the-art machinery were fitted to ensure it remained in mint condition during its journey. All went well until, in heavy winds 1000km off the coast of Newfoundland, the cable rubbed on the side of the ship, snapped and plunged to the deep ocean floor.\n\nNot one to quit, Field vowed to return the following year. This final 1866 expedition proved to be successful and the cable was put into commercial service on July 28. One month later, the 1865 cable was brought to the surface and repaired, providing a second Atlantic telegraph link.\n\nThe service had obvious and immediate impact. People in government were able to respond more swiftly to evolving situations. News travelled more quickly, which boosted trade on both sides of the Atlantic. It also had a profound effect on things such as family life and cultural ties. For example, it was no longer so difficult for immigrants in America to keep in touch with their families back home.\n\nThe roller-coaster of cable-laying highs and lows between 1857 and 1866 caught the imaginations of a generation the way the space race did in the 20th century. There was immense public interest in the endeavour and in telegraphy more generally. At the time, telegraphic science was reported widely in the newspapers and the fortunes of the telegraph companies were followed closely. Discussions of the pitfalls and solutions to spanning the Atlantic with cable became everyday topics of conversation, and endless articles in the newspapers ensured that the project stayed in people's thoughts."
+    },
+    {
+      "id": "p2",
+      "title": "REMOVING UNWANTED NOISE",
+      "content": "**A**\nA noisy restaurant, a busy road, or a windy day are all situations that can be intensely frustrating for the hearing impaired when trying to understand what other people are saying. Some 10 million people in the UK suffer from hearing difficulties and, helpful as hearing aids are, those who wear them often complain that background noise continues to interfere with their understanding. But what if hearing aid wearers could choose to filter out all the troublesome sounds and focus just on the voices they want to hear?\nEngineer Dr Richard Turner believes that this is fast becoming a possibility. He is developing a system that identifies the distracting noise and 'rubs it out'. 'The poor performance in noise of current hearing devices is a major reason why six million people in the UK who would benefit from hearing aids do not use them,' he said. Moreover, as the population ages, a greater number of people will be hindered by the inability to hear clearly. In addition, hearing-impaired patients who have been fitted with cochlear implants - devices implanted to help those whose auditory hair cells have died - suffer from similar limitations.\n**B**\nThe solution lies in the statistics of sound, as Turner explained: 'Many interfering noises are immediately recognisable. Raindrops patter on a surface, a fire crackles, talkers babble at a party and the wind howls. But what makes these different noises sound the way they do? No two rain sounds are identical because the precise arrangement of falling water droplets is never repeated. Nonetheless, there must be statistical similarities in the sounds of these raindrops compared with, say, the crackle of a fire.' He believes that for this reason, the brain may be able to group similar types of sounds together based on their specific characteristics. Turner and his colleagues have analysed this process mathematically and then developed algorithms that mimic what the brain is doing. The mathematical system that they have developed is capable of being 'trained' - a process that uses new methods from the field of machine learning - so that it can recognise new sounds. 'Rather surprisingly, it seems that a relatively small set of statistics is sufficient to describe a large number of sounds,' he says. Crucially, the system that Turner and his team have come up with is capable of telling the difference between speech and other types of sound.\n**C**\n'What we can now do is to erase background noise and pass these cleaned-up sounds to a listener to improve their perception in difficult surroundings,' said Turner. The idea is that future devices will have several different modes in which they can operate. These might include a mode for travelling in a car or on a train, a mode for places like a noisy party or a busy restaurant, a mode that can be used outdoors in windy weather, and so on. The device might intelligently select an appropriate mode based on the characteristics of the incoming sound.\n**D**\nIn a sense we are developing the technology to underpin intelligent hearing devices,' said Turner. An additional possibility would be for users to override the selection made by the device and select a processing mode based upon what sorts of noise they wish to erase. They could even guide the processing on their device using an interface on a mobile phone through wireless communication. Turner anticipates that his team will need two more years of simulating the effect of modifications that clean up sound before they start to work with device specialists. 'If these preliminary tests go well, then we'll be looking to work with hearing device companies to try to adapt their processing in order to incorporate these machine learning techniques.'\n**E**\nTinnitus sufferers, who are plagued by a constant ringing in their ears, could also benefit from the technology. At present, people with tinnitus sometimes use environmental sound generators as a distraction from the ringing in their ears. But such generators offer only a limited selection of sounds - a gently flowing stream, waves lapping on the seashore, or leaves rustling. With the new technology, individual patients could select the best sound to distract them from their tinnitus.\n**F**\nThe technology not only holds promise for helping the hearing impaired, but it also has the potential to improve phone calls - anyone who has ever tried to hold a conversation with someone phoning from a crowded room will recognise the possible benefits of such a facility. Systems that can deal with unwanted audio content would also be welcomed by the increasing numbers of people using video-sharing websites. For example, a video containing a conversation that takes place by a busy roadside on a windy day could be made more intelligible by isolating the speech from the noises - users could even be offered the chance to de-noise their video during the upload process."
+    },
+    {
+      "id": "p3",
+      "title": "Let's teach them how to teach",
+      "content": "What matters in schools is teaching. Fortunately, teaching can be taught. Forget smart uniforms and small classes. The secret to stellar grades and thriving students is teachers. One US study found that in a single year's teaching the top 10% of teachers impart three times as much learning to their pupils as the worst 10% do. Another US study suggests that if black pupils were taught by the best quarter of teachers, the gap between their achievement and that of white pupils would disappear. But efforts to ensure that every teacher can teach are hindered by the persistent myth that good teachers are born, not made. Government policies, which often start from the same assumption, seek to raise teaching standards by attracting high-flying graduates to join the profession and prodding bad teachers to leave. Teachers' unions, meanwhile, insist that if only their members were free from centralised policies, excellence would follow.\n\nThe premise that teaching ability is something you either have or don't is mistaken. A new breed of teacher trainers is founding a rigorous science of pedagogy. The aim is to make ordinary teachers great, just as sports coaches help athletes of all abilities to improve their personal best. Done right, this will revolutionise schools and change lives.\n\nEducation has a history of lurching from one 'miracle' solution to the next. The best of them even do some good. The US initiative, Teach for America, has brought energetic new graduates into the profession, and dismissing teachers for bad performance has boosted results in Washington, DC. But each approach has its limits. Teaching is a mass profession: it cannot grab all the top graduates, year after year. When poor teachers are fired, new ones are needed and they will have come through the same educational system that failed to make fine teachers of their predecessors.\n\nBy contrast, the idea of improving the average teacher could revolutionise the entire profession. Around the world, few newly qualified teachers are well enough prepared for the classroom. A recent report found 31 countries in which more than a quarter of primary school teachers had not reached minimal national standards. In rich countries, the problem is subtler. Teachers qualify following a long, specialised course. This will almost always involve superficial and apparently useless discussions of theory. Some of these courses, including Master's degrees in education, have no effect on how well their graduates' pupils end up being taught.\n\nWhat teachers fail to learn in universities and teacher training colleges they rarely pick up on the job. They become better teachers in their first few years as they get to grips with real pupils in real classrooms, but after that improvements tail off. This is largely because schools neglect their most important pupils: teachers themselves. Across the Organisation for Economic Cooperation and Development (OECD), mostly rich countries, two-fifths of teachers say they have never had a chance to learn by sitting in on another teacher's lessons; nor have they been asked to give feedback on their peers.\n\nIf this is to change, teachers need to learn how to impart knowledge and prepare young minds to receive and retain it. Good teachers set clear goals, enforce high standards of behaviour and manage their lesson time wisely. They use tried-and-tested instructional techniques to ensure that all brains are working all the time, for example asking questions in the classroom with 'cold calling' rather than relying on eager pupils putting up their hands.\n\nWith teaching like other complex skills, the route to mastery is not abstruse theory but intense, guided practice grounded in subject-matter knowledge and pedagogical methods.\n\nTrainees should spend more time in the classroom. The places where pupils do best, for example, Finland, Singapore and Shanghai, put novice teachers through a demanding apprenticeship. In the US, high-performing schools teach trainees in the classroom and bring them on with coaching and feedback.\n\nTeacher training institutions need to be more rigorous. A century ago medical schools raised the calibre of doctors by introducing systematic curriculums and providing clinical experience. It is essential that teacher training colleges start to collect and publish data on how their graduates perform in the classroom. Courses that produce teachers who go on to do little to improve their pupils' learning should not receive subsidies or see their graduates become teachers. They would then have to improve to survive.\n\nBig changes are needed in schools, too, to ensure that teachers improve throughout their careers. Teachers in the best ones hone their craft through observation and coaching. They accept critical feedback which their unions should not resist but welcome as only proper for people doing such an important job. The best head teachers hold novices' hands by helping them prepare high-quality lessons and arranging for more experienced teachers to cover for them when they need time for further study and practice. Money is less important than you might think. Teachers in top-of-the-class Finland, for example, earn about the OECD average. But ensuring the best teachers stay in the classroom will, in most places, mean paying more. People who thrive in front of pupils should not have to become managers to earn a pay rise. And more flexibility on salaries would make it much easier to attract the best teachers to the worst schools. Improving the quality of the average teacher would raise the profession's prestige, setting up a virtuous cycle in which more talented graduates clamoured to join. But the biggest gains will come from preparing new teachers better, and upgrading the ones already in classrooms.\n\n__________________________\n* 'cold calling': a simple technique in which the teacher calls on specific pupils to answer a question, regardless of whether they have raised their hand."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "TRUE_FALSE_NOT_GIVEN",
+      "questionText": "Field failed to find a company that could produce all of the cable needed by the specified date.",
+      "points": 1,
+      "passageId": "p1",
+      "questionRange": "1–6",
+      "instruction": "Do the following statements agree with the information given in the text?\n\nIn boxes 1 - 6 below, write:\n\n**TRUE** if the statement agrees with the information\n**FALSE** if the statement contradicts the information\n**NOT GIVEN** if there is no information on this",
+      "correctAnswer": "TRUE"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "TRUE_FALSE_NOT_GIVEN",
+      "questionText": "HMS Agamemnon and USS Niagara set sail from different locations on August 5, 1857.",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "FALSE"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "TRUE_FALSE_NOT_GIVEN",
+      "questionText": "On the 1858 expedition, the cable broke three times because of a manufacturing fault.",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "NOT GIVEN"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "TRUE_FALSE_NOT_GIVEN",
+      "questionText": "The newspaper quoted in the passage disapproved of the enthusiasm that met the 1858 expedition.",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "FALSE"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "TRUE_FALSE_NOT_GIVEN",
+      "questionText": "Many articles appeared in the press between 1857 and 1866 about the science behind the telegraph.",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "TRUE"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "TRUE_FALSE_NOT_GIVEN",
+      "questionText": "Between 1857 and 1866, people talked about the problems related to the telegraph project on a regular basis.",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "TRUE"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**The first attempts to lay cable:**\n -The Atlantic Telegraph company was set up by Field, Brett and Bright in 1856\n- the central wires of the cable were made of [BLANK]",
+      "points": 1,
+      "passageId": "p1",
+      "questionRange": "7–13",
+      "title": "The history of the trans-Atlantic telegraph",
+      "instruction": "Complete the notes below.\n\nChoose **ONE WORD ONLY** from the text for each answer.\n\nWrite your answers in boxes 7 - 13 below.",
+      "correctAnswer": "copper",
+      "wordLimit": 1
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- the cable was put onto two ships due to its [BLANK]\n- the 1857 attempt failed\n- the cable was successfully laid in 1858",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "weight",
+      "wordLimit": 1
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Events between 1858 and 1866:**\n- celebrations were brief since problems emerged\n- further research led to the cable's thickness and [BLANK] being improved",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "insulation",
+      "wordLimit": 1
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Field set up another company to get the [BLANK] for another attempt",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "funds",
+      "wordLimit": 1
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- the strong winds experienced by the SS Great Eastern led to the cable being lost\n- the 1866 expedition was successful\n\n**The changes the trans-Atlantic telegraph brought about:**\n- members of the [BLANK] could react more quickly to events",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "government",
+      "wordLimit": 1
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- news could be relayed faster, thus improving [BLANK]",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "trade",
+      "wordLimit": 1
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- it became easier for US [BLANK] to maintain contact with their families",
+      "points": 1,
+      "passageId": "p1",
+      "correctAnswer": "immigrants",
+      "wordLimit": 1
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "type": "MATCHING",
+      "questionText": "Section A",
+      "points": 1,
+      "passageId": "p2",
+      "questionRange": "14–19",
+      "instruction": "The text has six sections, **A–F.**\nChoose the correct heading for each section from the list of headings below.\nWrite the correct number, i–ix, in boxes 14–19 below.",
+      "options": [
+        {
+          "id": "I",
+          "text": "How hearing loss may be caused by certain types of sounds"
+        },
+        {
+          "id": "II",
+          "text": "Uses for Turner's research in media and communications"
+        },
+        {
+          "id": "III",
+          "text": "Creating a model for the classification of sounds"
+        },
+        {
+          "id": "IV",
+          "text": "Potential developments that still require further research"
+        },
+        {
+          "id": "V",
+          "text": "A drawback in the help currently available to those with hearing problems"
+        },
+        {
+          "id": "VI",
+          "text": "Providing the hearing-impaired with training in new technology"
+        },
+        {
+          "id": "VII",
+          "text": "A more effective way to take attention away from a hearing problem"
+        },
+        {
+          "id": "VIII",
+          "text": "Analysing the sounds produced in the process of speaking"
+        },
+        {
+          "id": "IX",
+          "text": "The possibility of a hearing aid that can adjust itself to different environments"
+        }
+      ],
+      "optionsLabel": "List of Headings",
+      "questionsLabel": "Sections",
+      "correctAnswer": {
+        "q14": "V"
+      }
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "type": "MATCHING",
+      "questionText": "Section B",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": {
+        "q15": "III"
+      }
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "type": "MATCHING",
+      "questionText": "Section C",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": {
+        "q16": "IX"
+      }
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "type": "MATCHING",
+      "questionText": "Section D",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": {
+        "q17": "IV"
+      }
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "type": "MATCHING",
+      "questionText": "Section E",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": {
+        "q18": "VII"
+      }
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "type": "MATCHING",
+      "questionText": "Section F",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": {
+        "q19": "II"
+      }
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "type": "SUMMARY_COMPLETION",
+      "title": "Improving the performance of hearing aids",
+      "questionText": "At present, many people find their hearing aids do not work well when there is background noise. This also applies to people without hearing aids who have had implants fitted to help with hearing loss. Dr Richard Turner is looking for a solution to this problem. Although sounds are never [BLANK], he believes they do share some similarities.",
+      "points": 1,
+      "passageId": "p2",
+      "questionRange": "20–23",
+      "instruction": "Complete the summary below.\n\nChoose **NO MORE THAN TWO WORDS** from the passage for each answer.\n\nWrite your answers in boxes 20 - 23 below.",
+      "correctAnswer": "repeated",
+      "wordLimit": 2
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "He and his colleagues have worked on a mathematical system using [BLANK] which replicate how we hear sounds.",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": "algorithms",
+      "wordLimit": 2
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "To allow this system to be trained, they have applied procedures used in machine learning and found that many different sounds can be described using a limited number of [BLANK]",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": "statistics",
+      "wordLimit": 2
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "They have now developed a system that can distinguish [BLANK] from other sounds.",
+      "points": 1,
+      "passageId": "p2",
+      "correctAnswer": "speech",
+      "wordLimit": 2
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "Turner's team are now planning a new development involving a device which could",
+      "points": 1,
+      "passageId": "p2",
+      "questionRange": "24–26",
+      "instruction": "Choose the correct letter, **A, B, C or D**.\n\nWrite the correct letter in boxes, 24-26 on your answer sheet.",
+      "options": [
+        {
+          "id": "A",
+          "text": "allow sound to be heard at a greater distance."
+        },
+        {
+          "id": "B",
+          "text": "adapt itself to different kinds of background noise."
+        },
+        {
+          "id": "C",
+          "text": "allow a user to remove all types of sound completely."
+        },
+        {
+          "id": "D",
+          "text": "adapt itself to disorders involving other senses."
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "type": "MCQ_SINGLE",
+      "questionText": "In section E, a stream, waves and leaves are examples of the sounds that tinnitus sufferers",
+      "points": 1,
+      "passageId": "p2",
+      "options": [
+        {
+          "id": "A",
+          "text": "can currently use to help their condition."
+        },
+        {
+          "id": "B",
+          "text": "might choose to use if they were available."
+        },
+        {
+          "id": "C",
+          "text": "hear in their ears as a result of their condition."
+        },
+        {
+          "id": "D",
+          "text": "find to be the most natural solutions to their problem."
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionText": "The writer refers to 'a busy roadside on a windy day' in section F to illustrate that",
+      "points": 1,
+      "passageId": "p2",
+      "options": [
+        {
+          "id": "A",
+          "text": "unwanted noise could be erased from video recordings."
+        },
+        {
+          "id": "B",
+          "text": "some environments are difficult for the hearing-impaired."
+        },
+        {
+          "id": "C",
+          "text": "when noises are combined in a video they are difficult to erase"
+        },
+        {
+          "id": "D",
+          "text": "people must cooperate in order to learn how to apply the technology"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "type": "MCQ_SINGLE",
+      "questionText": "According to the third paragraph, why is dismissing bad teachers, a poor solution to problems in educational standards?",
+      "points": 1,
+      "passageId": "p3",
+      "questionRange": "27–31",
+      "instruction": "Choose the correct letter, A, B, C or D.\n\nWrite the correct letter in boxes 27-31 on your answer sheet.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Problems are increasing year on year."
+        },
+        {
+          "id": "B",
+          "text": "There are not not enough top graduates to replace them."
+        },
+        {
+          "id": "C",
+          "text": "It leads to a poor relationship with teacher unions."
+        },
+        {
+          "id": "D",
+          "text": "Replacement teachers have the same training as the dismissed ones."
+        }
+      ],
+      "correctAnswer": "D"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does the writer say about teacher training institutions in the fourth paragraph?",
+      "points": 1,
+      "passageId": "p3",
+      "options": [
+        {
+          "id": "A",
+          "text": "Graduating teachers are not ready for the classroom."
+        },
+        {
+          "id": "B",
+          "text": "Improving a teacher of average talent is a very difficult task."
+        },
+        {
+          "id": "C",
+          "text": "More theory in teacher training courses is required."
+        },
+        {
+          "id": "D",
+          "text": "Primary teacher training is not taken seriously."
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "type": "MCQ_SINGLE",
+      "questionText": "In their first few years of working,teachers improve in the classroom because they",
+      "points": 1,
+      "passageId": "p3",
+      "options": [
+        {
+          "id": "A",
+          "text": "are well equipped to build on the theory they learned in college."
+        },
+        {
+          "id": "B",
+          "text": "have to engage with the realities of the job."
+        },
+        {
+          "id": "C",
+          "text": "have opportunities to observe and learn from their peers."
+        },
+        {
+          "id": "D",
+          "text": "enjoy a high level of support from the schools that employ them."
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "type": "MCQ_SINGLE",
+      "questionText": "Which of the following does the writer suggest is least effective for teachers to use?",
+      "points": 1,
+      "passageId": "p3",
+      "options": [
+        {
+          "id": "A",
+          "text": "enforcing strict standards of behaviour"
+        },
+        {
+          "id": "B",
+          "text": "setting high goals which students are aware of"
+        },
+        {
+          "id": "C",
+          "text": "responding to the pupils who raise their hands to answer questions"
+        },
+        {
+          "id": "D",
+          "text": "ensuring that lesson time is properly scheduled and used"
+        }
+      ],
+      "correctAnswer": "C"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "type": "MCQ_SINGLE",
+      "questionText": "The author suggests that head teachers can assist newly qualified teachers by",
+      "points": 1,
+      "passageId": "p3",
+      "options": [
+        {
+          "id": "A",
+          "text": "personally undertaking observation."
+        },
+        {
+          "id": "B",
+          "text": "providing critical feedback."
+        },
+        {
+          "id": "C",
+          "text": "welcoming union interaction."
+        },
+        {
+          "id": "D",
+          "text": "working closely with them"
+        }
+      ],
+      "correctAnswer": "D"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "type": "YES_NO_NOT_GIVEN",
+      "questionText": "Of the many 'miracle' educational solutions that have been put forward a few have been effective.",
+      "points": 1,
+      "passageId": "p3",
+      "questionRange": "32–36",
+      "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 3?\n\nIn boxes 32-36 on your answer sheet, write:\n\n**YES** if the statement agrees with the claims of the writer\n**NO** if the statement contradicts the claims of the writer\n**NOT GIVEN** if it is impossible to say what the writer thinks about this",
+      "correctAnswer": "YES"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "type": "YES_NO_NOT_GIVEN",
+      "questionText": "Understanding educational theories is an essential part of teacher training.",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": "NO"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "type": "YES_NO_NOT_GIVEN",
+      "questionText": "Courses producing unsuccessful teachers should be given grants to improve.",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": "NO"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "type": "YES_NO_NOT_GIVEN",
+      "questionText": "Education is currently underfunded, which is leading to problems in schools.",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": "NOT GIVEN"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "type": "YES_NO_NOT_GIVEN",
+      "questionText": "Good classroom teachers should be paid more to remain in the classroom.",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": "YES"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "type": "MATCHING",
+      "questionText": "Just as any athlete can be coached for better performance,",
+      "points": 1,
+      "passageId": "p3",
+      "questionRange": "37–40",
+      "instruction": "Complete each sentence with the correct ending, **A-F**, below.\nWrite the correct letter, **A-F**, in boxes 37-40 on your answer sheet.",
+      "options": [
+        {
+          "id": "A",
+          "text": "practice will always be more important than theory."
+        },
+        {
+          "id": "B",
+          "text": "better trainers are the only answer."
+        },
+        {
+          "id": "C",
+          "text": "more capable graduates could be enticed into the profession."
+        },
+        {
+          "id": "D",
+          "text": "a teacher who is not outstanding can be improved."
+        },
+        {
+          "id": "E",
+          "text": "the assistance of teachers' unions is essential."
+        },
+        {
+          "id": "F",
+          "text": "a better syllabus and more practical involvement will improve results."
+        }
+      ],
+      "correctAnswer": {
+        "q37": "D"
+      }
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "type": "MATCHING",
+      "questionText": "If teachers are to be taught the complex skills they require,",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": {
+        "q38": "A"
+      }
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "type": "MATCHING",
+      "questionText": "In teaching, as in the medical profession,",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": {
+        "q39": "F"
+      }
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "type": "MATCHING",
+      "questionText": "If the status of teachers were improved,",
+      "points": 1,
+      "passageId": "p3",
+      "correctAnswer": {
+        "q40": "C"
+      }
+    }
+  ]
+}

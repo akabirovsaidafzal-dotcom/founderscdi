@@ -1,0 +1,23 @@
+{
+  "title": "Writing Test 14",
+  "type": "WRITING",
+  "duration": 60,
+  "description": "IELTS Writing Practice Test 14",
+  "questions": [
+    {
+      "id": "w1",
+      "type": "SHORT_ANSWER",
+      "questionText": "The charts below show the percentage of male and female workers in country A and country B.",
+      "points": 3,
+      "imageUrl": "https://api.founderscdi.uz/uploads/w14.jpg",
+      "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**."
+    },
+    {
+      "id": "w2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Nowadays, many people use the Internet to get medical advice instead of going to see a doctor.\n\nWhy is this?\n\nDo you think it is a positive or negative development?",
+      "points": 6,
+      "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+    }
+  ]
+}

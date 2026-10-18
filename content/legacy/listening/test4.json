@@ -1,0 +1,633 @@
+{
+  "title": "Listening Test 4",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Complete practice test covering International Club events, Fitchton Railway Station map, sports injury presentations, and crocodile research.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/0f294411633c63e4374ff8930bf225ee.opus",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "TABLE_COMPLETION",
+      "questionRange": "1-7",
+      "instruction": "Complete the table below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+      "title": "International Club",
+      "questionText": "Deposit: $ [BLANK]",
+      "correctAnswer": "15",
+      "points": 1,
+      "tableData": {
+        "headers": ["Event/Venue", "Time/Dates", "Fees", "Notes"],
+        "rows": [
+          [
+            "Library",
+            "Example: From 11:00 am to 6 pm",
+            "Deposit: $ [BLANK]",
+            "Return the deposit if there is no damage"
+          ],
+          [
+            "[BLANK] centre",
+            "Open on [BLANK]",
+            "$3",
+            "Bring one guest for free"
+          ],
+          [
+            "Swimming",
+            "Starts on [BLANK]",
+            "$ [BLANK]",
+            "Bring your own swimming suit"
+          ],
+          [
+            "Dance class",
+            "Open all day",
+            "$5 ([BLANK] included)",
+            "Bring enough water and food"
+          ],
+          [
+            "[BLANK]",
+            "Open between 10:30 am and 3:30 pm (weekdays)",
+            "$3",
+            "Replacement for the visit to Grand hotel"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "TABLE_COMPLETION",
+      "questionText": "[BLANK] centre",
+      "points": 1,
+      "correctAnswer": "ice skating",
+      "wordLimit": 2
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "TABLE_COMPLETION",
+      "questionText": "Open on [BLANK]",
+      "points": 1,
+      "correctAnswer": "sundays",
+      "wordLimit": 2
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "TABLE_COMPLETION",
+      "questionText": "Starts on [BLANK]",
+      "points": 1,
+      "correctAnswer": "16th october",
+      "wordLimit": 2
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "TABLE_COMPLETION",
+      "questionText": "$ [BLANK]",
+      "points": 1,
+      "correctAnswer": "3",
+      "wordLimit": 2
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "TABLE_COMPLETION",
+      "questionText": "$5 ([BLANK] included)",
+      "points": 1,
+      "correctAnswer": "free drinks",
+      "wordLimit": 2
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "TABLE_COMPLETION",
+      "questionText": "[BLANK]",
+      "points": 1,
+      "correctAnswer": "local museum",
+      "wordLimit": 2
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "8-10",
+      "instruction": "Choose **THREE** correct answers.",
+      "questionText": "Which **THREE** events are held every month by the club?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lecture"
+        },
+        {
+          "id": "B",
+          "text": "Film"
+        },
+        {
+          "id": "C",
+          "text": "Saturday"
+        },
+        {
+          "id": "D",
+          "text": "Excursion"
+        },
+        {
+          "id": "E",
+          "text": "Culture evening"
+        },
+        {
+          "id": "F",
+          "text": "Night tour"
+        },
+        {
+          "id": "G",
+          "text": "Yoga classes"
+        }
+      ],
+      "correctAnswer": ["A", "D", "E"],
+      "points": 3
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "PLAN_MAP_LABELING",
+      "questionRange": "11-15",
+      "instruction": "Label the map below. Write the correct letter, **A-I**, next to Questions 11-15.",
+      "title": "Map of Fitchton Railway Station",
+      "questionText": "bike racks: [BLANK]",
+      "imageUrl": "https://api.founderscdi.uz/uploads/a2f068a42551adcb652ac10eeac5d52fd.png",
+      "options": [
+        {
+          "id": "A",
+          "text": "Area A"
+        },
+        {
+          "id": "B",
+          "text": "Area B"
+        },
+        {
+          "id": "C",
+          "text": "Area C"
+        },
+        {
+          "id": "D",
+          "text": "Area D"
+        },
+        {
+          "id": "E",
+          "text": "Area E"
+        },
+        {
+          "id": "F",
+          "text": "Area F"
+        },
+        {
+          "id": "G",
+          "text": "Area G"
+        },
+        {
+          "id": "H",
+          "text": "Area H"
+        },
+        {
+          "id": "I",
+          "text": "Area I"
+        }
+      ],
+      "correctAnswer": "G",
+      "points": 1
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "luggage lockers: [BLANK]",
+      "points": 1,
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "chemist's: [BLANK]",
+      "points": 1,
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "toilet: [BLANK]",
+      "points": 1,
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "PLAN_MAP_LABELING",
+      "questionText": "news agency: [BLANK]",
+      "points": 1,
+      "correctAnswer": "D"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MCQ_SINGLE",
+      "questionRange": "16-20",
+      "instruction": "Choose the correct answer.",
+      "questionText": "Where could the passengers see the exhibition?",
+      "options": [
+        {
+          "id": "A",
+          "text": "in the town library"
+        },
+        {
+          "id": "B",
+          "text": "in Fitchton college"
+        },
+        {
+          "id": "C",
+          "text": "in the station"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MCQ_SINGLE",
+      "questionText": "What is the best gift for passengers to buy and bring home?",
+      "options": [
+        {
+          "id": "A",
+          "text": "local food"
+        },
+        {
+          "id": "B",
+          "text": "clothing"
+        },
+        {
+          "id": "C",
+          "text": "jewelry"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MCQ_SINGLE",
+      "questionText": "Where can passengers buy souvenir postcards?",
+      "options": [
+        {
+          "id": "A",
+          "text": "in the museum"
+        },
+        {
+          "id": "B",
+          "text": "in the shop"
+        },
+        {
+          "id": "C",
+          "text": "in the college"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MCQ_SINGLE",
+      "questionText": "What will the old cinema be converted to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "a housing area"
+        },
+        {
+          "id": "B",
+          "text": "a new theatre"
+        },
+        {
+          "id": "C",
+          "text": "a shop"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MCQ_SINGLE",
+      "questionText": "Who is the statue in the train station modeled after?",
+      "options": [
+        {
+          "id": "A",
+          "text": "a poet"
+        },
+        {
+          "id": "B",
+          "text": "an engineer"
+        },
+        {
+          "id": "C",
+          "text": "a politician"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MCQ_SINGLE",
+      "questionRange": "21-26",
+      "instruction": "Choose the correct answer.",
+      "title": "Presentation on foot injuries among sports players",
+      "questionText": "John and Cath’s presentation plans are different in",
+      "options": [
+        {
+          "id": "A",
+          "text": "the examples used."
+        },
+        {
+          "id": "B",
+          "text": "the order of information."
+        },
+        {
+          "id": "C",
+          "text": "the main points made."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MCQ_SINGLE",
+      "questionText": "What do the students agree about the anatomy section of their presentation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It would be better if Cath spoke about it."
+        },
+        {
+          "id": "B",
+          "text": "It should be kept quite short."
+        },
+        {
+          "id": "C",
+          "text": "It should be based on information from the internet."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_SINGLE",
+      "questionText": "What do the students agree to include in the last section?",
+      "options": [
+        {
+          "id": "A",
+          "text": "visuals of injuries"
+        },
+        {
+          "id": "B",
+          "text": "demonstrations of treatment"
+        },
+        {
+          "id": "C",
+          "text": "interviews with patients"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "What is said about the different types of heel injury?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Diagnosis is straightforward."
+        },
+        {
+          "id": "B",
+          "text": "They are expensive to treat."
+        },
+        {
+          "id": "C",
+          "text": "Some are more serious than others."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MCQ_SINGLE",
+      "questionText": "On the subject of causes of heel injuries, the students agree to",
+      "options": [
+        {
+          "id": "A",
+          "text": "focus on a single reason."
+        },
+        {
+          "id": "B",
+          "text": "reject certain approaches."
+        },
+        {
+          "id": "C",
+          "text": "use a source written by their professor."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does Cath say about stretching as a treatment?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is potentially risky."
+        },
+        {
+          "id": "B",
+          "text": "It’s commonly confused with strengthening."
+        },
+        {
+          "id": "C",
+          "text": "It is the least effective part of treatment."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "27-28",
+      "instruction": "Choose **TWO** letters, **A-E**. Which TWO treatment techniques did the female runner find useful for her swollen heel?",
+      "options": [
+        {
+          "id": "A",
+          "text": "massage"
+        },
+        {
+          "id": "B",
+          "text": "ultrasound"
+        },
+        {
+          "id": "C",
+          "text": "rest"
+        },
+        {
+          "id": "D",
+          "text": "balancing exercises"
+        },
+        {
+          "id": "E",
+          "text": "ice"
+        }
+      ],
+      "correctAnswer": ["A", "C"],
+      "points": 2
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MCQ_MULTIPLE",
+      "questionRange": "29-30",
+      "instruction": "Choose **TWO** letters, **A-E**. Which TWO sports did the male sprinter find most effective during his rehabilitation programme?",
+      "options": [
+        {
+          "id": "A",
+          "text": "swimming"
+        },
+        {
+          "id": "B",
+          "text": "weight-training"
+        },
+        {
+          "id": "C",
+          "text": "running on grass"
+        },
+        {
+          "id": "D",
+          "text": "cycling"
+        },
+        {
+          "id": "E",
+          "text": "jumping"
+        }
+      ],
+      "correctAnswer": ["B", "D"],
+      "points": 2
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+      "title": "Research methods",
+      "questionText": "- This research is world-leading because [BLANK] is used in the study.",
+      "points": 1,
+      "correctAnswer": "satellite",
+      "wordLimit": 1
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- In previous studies, the tests were done with [BLANK].",
+      "points": 1,
+      "correctAnswer": "radio",
+      "wordLimit": 1
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Problem of the old device: always losing [BLANK].",
+      "points": 1,
+      "correctAnswer": "signals",
+      "wordLimit": 1
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- The crocodiles are not easily captured, as they are cautious and try to avoid being followed by [BLANK].",
+      "points": 1,
+      "correctAnswer": "humans",
+      "wordLimit": 1
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- A tracking device is attached to the [BLANK] of the crocodile.",
+      "points": 1,
+      "correctAnswer": "head",
+      "wordLimit": 1
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Scientists relocate the crocodiles by using a [BLANK].",
+      "points": 1,
+      "correctAnswer": "helicopter",
+      "wordLimit": 1
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Relocated crocodiles follow the most [BLANK] route home.",
+      "points": 1,
+      "correctAnswer": "direct",
+      "wordLimit": 1
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Crocodiles can find their way because they have the ability to [BLANK].",
+      "points": 1,
+      "correctAnswer": "navigate",
+      "wordLimit": 1
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Conclusions** \n- The crocodiles find their direction by using their senses to the [BLANK].",
+      "points": 1,
+      "correctAnswer": "sun",
+      "wordLimit": 1
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Crocodiles have the same migration system as [BLANK].",
+      "points": 1,
+      "correctAnswer": "birds",
+      "wordLimit": 1
+    }
+  ]
+}

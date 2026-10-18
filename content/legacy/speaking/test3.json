@@ -1,0 +1,29 @@
+{
+  "title": "Speaking Test 3",
+  "type": "SPEAKING",
+  "duration": 15,
+  "description": "IELTS Speaking Test (Full Practice)",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 1: Introduction and Interview.",
+      "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Hometown\n- What is your hometown like?\n- What do you like most about your hometown?\n- Has your hometown changed in recent years?\n\nTopic: Free Time\n- What do you usually do in your free time?\n- Do you prefer spending time alone or with friends?\n- Do you think people have enough free time nowadays?",
+      "points": 3
+    },
+    {
+      "id": "s2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 2: Describe a place in your country that you would recommend to a foreign visitor.",
+      "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- where this place is\n- what people can do there\n- when the best time to visit is\nand explain why you would recommend this place.",
+      "points": 3
+    },
+    {
+      "id": "s3",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 3: Discussion - Tourism and Local Culture.",
+      "instruction": "- Why do tourists often visit famous places instead of local areas?\n- What are the benefits of tourism for local people?\n- What problems can tourism cause in popular destinations?\n- Should governments limit the number of visitors in some places?\n- How can tourists travel in a more responsible way?\n- Do you think international tourism will increase in the future?",
+      "points": 3
+    }
+  ]
+}

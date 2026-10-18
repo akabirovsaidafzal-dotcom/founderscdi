@@ -1,0 +1,519 @@
+{
+  "title": "Listening Test 11",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening test covering drama club membership, the Forward-thinking charity, a city centre field trip, and manufacturing in the English Midlands.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test11.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the notes below.\nWrite **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+      "title": "Joining Membership Application - Drama Club",
+      "questionText": "Club background\n- Prize recently won by [BLANK] section",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "youth"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Usually performs [BLANK] plays",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "comedy"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "Meeting schedule\n- Next auditions will be on Tuesday, [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "12 March"
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Help is needed with publicity, design and [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "lights"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Rehearsals take place in the [BLANK] Hall",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "community"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Nearest car park: in Ashburton Rd., opposite the [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["sports centre", "sports center"]
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "Membership fee\n- [BLANK] per year",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "180 pounds"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Extra payment for [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "costumes hire"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "Secretary's name\n- Sarah [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "Sawdicott"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "- Tel: [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "07955240063"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "type": "MCQ_SINGLE",
+      "questionRange": "11-15",
+      "instruction": "Choose the correct answer.",
+      "title": "Forward-thinking charity",
+      "questionText": "What does the charity Forward-thinking do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It encourages the use of arts projects in healthcare."
+        },
+        {
+          "id": "B",
+          "text": "It funds art exhibitions in hospitals."
+        },
+        {
+          "id": "C",
+          "text": "It produces affordable materials for art therapy."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MCQ_SINGLE",
+      "questionText": "What benefit of Forward thinking's work does Jasmine mention?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Medical students do better in tests."
+        },
+        {
+          "id": "B",
+          "text": "Patients require fewer drugs."
+        },
+        {
+          "id": "C",
+          "text": "People avoid going to hospital."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_SINGLE",
+      "questionText": "When did the organisation become known as Forward thinking?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2005"
+        },
+        {
+          "id": "B",
+          "text": "1986"
+        },
+        {
+          "id": "C",
+          "text": "1990s"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MCQ_SINGLE",
+      "questionText": "Where does Forward thinking operate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In all parts of London."
+        },
+        {
+          "id": "B",
+          "text": "Within Clifton city."
+        },
+        {
+          "id": "C",
+          "text": "In several towns and villages near Clifton."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "MCQ_SINGLE",
+      "questionText": "Jasmine explains that the Colville Centre is",
+      "options": [
+        {
+          "id": "A",
+          "text": "a building which needs repairing."
+        },
+        {
+          "id": "B",
+          "text": "a venue for a range of different activities."
+        },
+        {
+          "id": "C",
+          "text": "a school for people with health problems."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MATCHING",
+      "questionRange": "16-20",
+      "instruction": "Who can take part in each of the classes below?\nWrite the correct letter, **A, B or C** next to Questions 16-20.",
+      "questionsLabel": "List of classes",
+      "optionsLabel": "Type of participants",
+      "questionText": "Learn Salsa [BLANK]",
+      "options": [
+        {
+          "id": "A",
+          "text": "children and teenagers"
+        },
+        {
+          "id": "B",
+          "text": "adults"
+        },
+        {
+          "id": "C",
+          "text": "all ages"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MATCHING",
+      "questionText": "Smooth Movers [BLANK]",
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MATCHING",
+      "questionText": "Art of the Forest [BLANK]",
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MATCHING",
+      "questionText": "The Money Maze [BLANK]",
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MATCHING",
+      "questionText": "Make a Play [BLANK]",
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionRange": "21-26",
+      "instruction": "Complete the flowchart below.\nChoose **SIX** answers from the list and write the correct letter, **A-I**, next to Questions 21-26.",
+      "title": "City centre field trip",
+      "questionText": "Stage 1: did a survey of [BLANK] in city center to compare with old maps",
+      "options": [
+        {
+          "id": "A",
+          "text": "number of pedestrians"
+        },
+        {
+          "id": "B",
+          "text": "land use"
+        },
+        {
+          "id": "C",
+          "text": "journey times"
+        },
+        {
+          "id": "D",
+          "text": "leisure facilities"
+        },
+        {
+          "id": "E",
+          "text": "places of employment"
+        },
+        {
+          "id": "F",
+          "text": "parking facilities"
+        },
+        {
+          "id": "G",
+          "text": "air quality"
+        },
+        {
+          "id": "H",
+          "text": "means of transport"
+        },
+        {
+          "id": "I",
+          "text": "traffic flow"
+        }
+      ],
+      "flowchartData": {
+        "title": "City centre field trip",
+        "steps": [
+          {
+            "text": "Stage 1: did a survey of [BLANK] in city center to compare with old maps"
+          },
+          {
+            "text": "Stage 2: [BLANK] was assessed in five key locations"
+          },
+          {
+            "text": "Stage 3: measured [BLANK] twice a day"
+          },
+          {
+            "text": "Stage 4: researched [BLANK] during one afternoon"
+          },
+          {
+            "text": "Stage 5: measured [BLANK] in several locations"
+          },
+          {
+            "text": "Stage 6: asked questions about [BLANK]"
+          }
+        ]
+      },
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "Stage 2: [BLANK] was assessed in five key locations",
+      "correctAnswer": "G",
+      "points": 1
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "Stage 3: measured [BLANK] twice a day",
+      "correctAnswer": "I",
+      "points": 1
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "Stage 4: researched [BLANK] during one afternoon",
+      "correctAnswer": "F",
+      "points": 1
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "Stage 5: measured [BLANK] in several locations",
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "FLOW_CHART_COMPLETION",
+      "questionText": "Stage 6: asked questions about [BLANK]",
+      "correctAnswer": "H",
+      "points": 1
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MATCHING",
+      "questionRange": "27-30",
+      "instruction": "Who will be responsible for each task below?\nWrite the correct letter, **A, B or C**, next to Questions 27-30.",
+      "questionsLabel": "List of tasks",
+      "optionsLabel": "List of persons",
+      "questionText": "draw graphs and maps [BLANK]",
+      "options": [
+        {
+          "id": "A",
+          "text": "Stefan"
+        },
+        {
+          "id": "B",
+          "text": "Lauren"
+        },
+        {
+          "id": "C",
+          "text": "both of them"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "MATCHING",
+      "questionText": "choose photographs [BLANK]",
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MATCHING",
+      "questionText": "write report [BLANK]",
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "MATCHING",
+      "questionText": "do presentation [BLANK]",
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** in each gap.",
+      "title": "English Midlands' manufacturing process",
+      "questionText": "Background\n- In the 18th century, the [BLANK] still determined how most people made a living.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "land"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- In the ground were minerals which supported the many [BLANK] of the region.",
+      "points": 1,
+      "correctAnswer": "industries"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Since the late 16th century, the French settlers had made [BLANK].",
+      "points": 1,
+      "correctAnswer": "glass"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- In Cheshire, [BLANK] was mined and transported on the river Mersey.",
+      "points": 1,
+      "correctAnswer": "salt"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Potters worked in a few [BLANK] situated on the small hills of North Staffordshire.",
+      "points": 1,
+      "correctAnswer": "villages"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Earthenware - Advantages\n- Potters used [BLANK] clay.",
+      "points": 1,
+      "correctAnswer": "local"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Saved money on [BLANK].",
+      "points": 1,
+      "correctAnswer": "fuel"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Disadvantages\n- Needed two firings in the kiln to be [BLANK].",
+      "points": 1,
+      "correctAnswer": "waterproof"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Fragility led to high [BLANK] during manufacturing.",
+      "points": 1,
+      "correctAnswer": "wastage"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Stoneware\n- More expensive but better.\n- Made from a/an [BLANK] of clay and flint.",
+      "points": 1,
+      "correctAnswer": "mixture"
+    }
+  ]
+}

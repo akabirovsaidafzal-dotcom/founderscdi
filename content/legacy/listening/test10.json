@@ -1,0 +1,537 @@
+{
+  "title": "Listening Test 10",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "Listening paper based on user's supplied Sections 1–4; answer placeholders provided.",
+  "audioUrl": "https://api.founderscdi.uz/uploads/test10.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "FORM_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "Suggestions for improving Winton",
+      "questionText": "**Information about person interviewed**\nExample: Woman’s name is Eve **Jones**\nBorn in South Africa\nLanguages: English (mother tongue), Afrikaans, a little [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "Xhosa"
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "FORM_COMPLETION",
+      "questionText": "Moved to UK to [BLANK] at age of 18",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "study"
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "FORM_COMPLETION",
+      "questionText": "Has lived in Winton for [BLANK] years",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["11", "eleven"]
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "FORM_COMPLETION",
+      "questionText": "Has a daughter and twin sons\nAddress: 54, [BLANK] Street",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "high"
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "FORM_COMPLETION",
+      "questionText": "Occupation: [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "dentist"
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "FORM_COMPLETION",
+      "questionText": "Free time activity: goes to a [BLANK] regularly",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "gym"
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "FORM_COMPLETION",
+      "questionText": "**Suggestions for improvements**\nIs concerned about risk of [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "flooding"
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "FORM_COMPLETION",
+      "questionText": "Would like more activities that bring people of different [BLANK] together, e.g.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "ages"
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "FORM_COMPLETION",
+      "questionText": "- [BLANK] sessions",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "cookery"
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "FORM_COMPLETION",
+      "questionText": "Could have a [BLANK] supplied and run by volunteers",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "library"
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "questionRange": "11-14",
+      "type": "MCQ_SINGLE",
+      "questionText": "Mentona fashion was established in",
+      "points": 1,
+      "instruction": "Choose the correct answer.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1927"
+        },
+        {
+          "id": "B",
+          "text": "1935"
+        },
+        {
+          "id": "C",
+          "text": "1996"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MCQ_SINGLE",
+      "questionText": "Most of the company’s sales income is from",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "leisurewear"
+        },
+        {
+          "id": "B",
+          "text": "women’s clothing"
+        },
+        {
+          "id": "C",
+          "text": "protective clothing"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_SINGLE",
+      "questionText": "The company’s sales are growing fastest in",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the UK"
+        },
+        {
+          "id": "B",
+          "text": "continental Europe"
+        },
+        {
+          "id": "C",
+          "text": "Asia"
+        }
+      ],
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MCQ_SINGLE",
+      "questionText": "When will the current chief executive leave the company?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "April"
+        },
+        {
+          "id": "B",
+          "text": "June"
+        },
+        {
+          "id": "C",
+          "text": "July"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "questionRange": "15-17",
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Each student will be given a [BLANK]",
+      "points": 1,
+      "instruction": "Complete the notes below. Write **ONE WORD ONLY** for each answer.",
+      "title": "Practical matters",
+      "wordLimit": 1,
+      "correctAnswer": "buddy"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "The students can make use of the company’s arrangements for staff to [BLANK] cars",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "share"
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "People who cycle to work can use the [BLANK]",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["shower", "showers"]
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MATCHING",
+      "questionRange": "18-20",
+      "questionText": "Dance [BLANK]",
+      "points": 1,
+      "instruction": "What information does the speaker give about each of the following social events?\n Choose **THREE** answers from the box and write the correct letter, A–E.",
+      "options": [
+        {
+          "id": "A",
+          "text": "coach fully booked"
+        },
+        {
+          "id": "B",
+          "text": "take refreshments"
+        },
+        {
+          "id": "C",
+          "text": "meal will be provided"
+        },
+        {
+          "id": "D",
+          "text": "can invite other people to come"
+        },
+        {
+          "id": "E",
+          "text": "people who attend can perform"
+        }
+      ],
+      "correctAnswer": ["D"]
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MATCHING",
+      "questionText": "Trip to National Space Centre [BLANK]",
+      "points": 1,
+      "correctAnswer": ["C"]
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MATCHING",
+      "questionText": "Football match [BLANK]",
+      "points": 1,
+      "correctAnswer": ["A"]
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "type": "MCQ_SINGLE",
+      "questionText": "What made Colin and Rosie decide to study palm oil for their project?",
+      "questionRange": "21-26",
+      "instruction": "Choose the correct answer.",
+      "title": "Project on palm oil",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "a lecture they attended on corn syrup"
+        },
+        {
+          "id": "B",
+          "text": "an article they read in a magazine"
+        },
+        {
+          "id": "C",
+          "text": "a visit they made to a food products factory"
+        }
+      ],
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MCQ_SINGLE",
+      "questionText": "Both Colin and Rosie were surprised to learn that palm oil is used in",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "beauty products"
+        },
+        {
+          "id": "B",
+          "text": "cleaning materials"
+        },
+        {
+          "id": "C",
+          "text": "fast foods"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_SINGLE",
+      "questionText": "What initially restricted the widespread production of palm oil?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Extraction of the oil was a complex process"
+        },
+        {
+          "id": "B",
+          "text": "The fruit had to be processed immediately"
+        },
+        {
+          "id": "C",
+          "text": "It was difficult to pick the fruit"
+        }
+      ],
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "The main point made in John Harper's article was that plantations",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "are being set up illegally in protected areas"
+        },
+        {
+          "id": "B",
+          "text": "are causing a lot of traffic problems"
+        },
+        {
+          "id": "C",
+          "text": "have increased pollution to a dangerous level"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MCQ_SINGLE",
+      "questionText": "Colin thinks the most serious problem with palm oil is that",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "its source is often impossible to identify"
+        },
+        {
+          "id": "B",
+          "text": "it has to be transported a long way to suppliers"
+        },
+        {
+          "id": "C",
+          "text": "it requires very expensive fertiliser and pesticides"
+        }
+      ],
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionText": "The students agree that they need to find out more about",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "consumer attitudes to palm oil"
+        },
+        {
+          "id": "B",
+          "text": "new ways of producing palm oil"
+        },
+        {
+          "id": "C",
+          "text": "possible replacements for palm oil"
+        }
+      ],
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "SUMMARY_COMPLETION",
+      "instruction": "Choose **NO MORE THAN TWO WORDS** for each answer.",
+      "title": "How the cultivation of palm oil developed",
+      "questionRange": "27-30",
+      "questionText": "**Early 1900s**\nPalm oil trees were taken from [BLANK] to SE Asia by colonists.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "africa"
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "Demand remained low due to the availability of [BLANK] and other plant oils.\n\n1920s\nAdvances in technology meant palm oil had less taste.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": ["animal fats", "animal fat"]
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**1950s**\nImprovements in the [BLANK] of palm oil trees increased production\nHydrogenated fats were increasingly used to help with preserving foods.",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "breeding"
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**1980s and 1990s**\nHydrogenated fats were found to be bad for people’s [BLANK].",
+      "points": 1,
+      "wordLimit": 2,
+      "correctAnswer": "health"
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "title": "Magnetism and Animals",
+      "questionText": "**Awareness of magnetism by animals**\n- Humans use magnetic instruments such as compasses to indicate where North is.\n- Some animals may sense magnetism when resting, e.g. [BLANK] and fish both adopt a North-South alignment.",
+      "points": 1,
+      "instruction": "Write **ONE WORD ONLY** for each answer.",
+      "wordLimit": 1,
+      "correctAnswer": "mice"
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- When investigating termites, Purushottam Deoras found that the [BLANK] always lay in a North-South alignment.\n- Satellite images showed cattle stood in a North-South alignment.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "queen"
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Why do animals align themselves magnetically?**\n- Roswitha Wiltschko suggested it made them more [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "comfortable"
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- It is known that birds use magnetism to [BLANK] when flying.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "navigate"
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Alignment may be used by an animal herd when there is an [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "emergency"
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- A study of foxes concluded that they use magnetism to work out the [BLANK] that has to be jumped when hunting.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "distance"
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**How do animals sense magnetism?**\n- Some bees and [BLANK] contain magnetite – a very magnetic mineral.",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "bacteria"
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Cells found in the inner ears of pigeons contained small pieces of [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "iron"
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Some animals sense magnetic fields with their [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "eyes"
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Problems faced by researchers**\n- In studies of dogs, alignment did not always occur.\n- The alignment of cattle is interfered with when they are near to a source of [BLANK].",
+      "points": 1,
+      "wordLimit": 1,
+      "correctAnswer": "electricity"
+    }
+  ]
+}

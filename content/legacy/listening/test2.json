@@ -1,0 +1,569 @@
+{
+  "title": "Listening  Test 2",
+  "type": "LISTENING",
+  "duration": 30,
+  "description": "IELTS Listening Practice Test - London Relocation, Canadian Festival Theatre, Kathy's Dissertation, Food Safety",
+  "audioUrl": "http://api.founderscdi.uz/uploads/ce82ca10c6f1fa5c983385fb1947bd8bb.mp3",
+  "questions": [
+    {
+      "id": "l1",
+      "number": 1,
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "1-10",
+      "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+      "title": "The London Relocation Services",
+      "questionText": "**Customer's name: Anna Woods**\n**Customer's personal details**\n- Current address: 118 [BLANK] Park, Ballysillian",
+      "points": 1,
+      "correctAnswer": "fordyce",
+      "wordLimit": 2
+    },
+    {
+      "id": "l2",
+      "number": 2,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Postcode: BT149BJ\n- Phone No: [BLANK] (Mobile)",
+      "points": 1,
+      "correctAnswer": "07840051963",
+      "wordLimit": 2
+    },
+    {
+      "id": "l3",
+      "number": 3,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Other information**\n- Anna is hoping to find work as a [BLANK]",
+      "points": 1,
+      "correctAnswer": "nurse",
+      "wordLimit": 2
+    },
+    {
+      "id": "l4",
+      "number": 4,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- She needs to find a [BLANK] school for her son.",
+      "points": 1,
+      "correctAnswer": "primary",
+      "wordLimit": 2
+    },
+    {
+      "id": "l5",
+      "number": 5,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Requirements for the new property**\n**Location**\n- Her preferred location is in the [BLANK] of the city.",
+      "points": 1,
+      "correctAnswer": "south",
+      "wordLimit": 2
+    },
+    {
+      "id": "l6",
+      "number": 6,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Her husband would like to be near a [BLANK]",
+      "points": 1,
+      "correctAnswer": "station",
+      "wordLimit": 2
+    },
+    {
+      "id": "l7",
+      "number": 7,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- Her son would prefer to be close to a [BLANK]",
+      "points": 1,
+      "correctAnswer": "park",
+      "wordLimit": 2
+    },
+    {
+      "id": "l8",
+      "number": 8,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Property details**\n- She would like to live in a [BLANK]",
+      "points": 1,
+      "correctAnswer": "house",
+      "wordLimit": 2
+    },
+    {
+      "id": "l9",
+      "number": 9,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- She would prefer [BLANK] bedrooms",
+      "points": 1,
+      "correctAnswer": "three",
+      "wordLimit": 2
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- A small [BLANK] is also desirable",
+      "points": 1,
+      "correctAnswer": "office",
+      "wordLimit": 2
+    },
+    {
+      "id": "l11",
+      "number": 11,
+      "title": "Canadian Festival Theatre",
+      "type": "MCQ_SINGLE",
+      "questionRange": "11-14",
+      "instruction": "Choose the correct answer.",
+      "questionText": "What special offer is there for regular theatre-goers in this season?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They can see a second play at a reduced price."
+        },
+        {
+          "id": "B",
+          "text": "They can buy two tickets and get two free."
+        },
+        {
+          "id": "C",
+          "text": "They can get a discount on Mondays."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "type": "MCQ_SINGLE",
+      "questionText": "What information is given about the study guides?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They are handed out at the theatre."
+        },
+        {
+          "id": "B",
+          "text": "They provide information on the actors."
+        },
+        {
+          "id": "C",
+          "text": "They give ideas for discussion."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "type": "MCQ_SINGLE",
+      "questionText": "What information is given about the 'Bring a friend' special?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is only for those over 65."
+        },
+        {
+          "id": "B",
+          "text": "It applies to a number of productions."
+        },
+        {
+          "id": "C",
+          "text": "It includes a 5% reduction on gifts."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "type": "MCQ_SINGLE",
+      "questionText": "What does Michael say about the actor Christopher Plunket?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He may retire from acting soon."
+        },
+        {
+          "id": "B",
+          "text": "He writes his own plays."
+        },
+        {
+          "id": "C",
+          "text": "He prefers acting in films to performing live."
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "type": "MATCHING",
+      "questionRange": "15-20",
+      "instruction": "What is the main theme of each of the following musicals?\nChoose **SIX** answers from the box and write the correct letter, **A-H**, next to questions 15-20.",
+      "questionsLabel": "Musicals",
+      "optionsLabel": "Main Themes",
+      "questionText": "The Climb [BLANK]",
+      "options": [
+        {
+          "id": "A",
+          "text": "living in a different century"
+        },
+        {
+          "id": "B",
+          "text": "managing to achieve success"
+        },
+        {
+          "id": "C",
+          "text": "aging slowly"
+        },
+        {
+          "id": "D",
+          "text": "growing up"
+        },
+        {
+          "id": "E",
+          "text": "experiencing disappointment"
+        },
+        {
+          "id": "F",
+          "text": "living in a magical place"
+        },
+        {
+          "id": "G",
+          "text": "overcoming poverty"
+        },
+        {
+          "id": "H",
+          "text": "handling conflict"
+        }
+      ],
+      "points": 1,
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l16",
+      "number": 16,
+      "type": "MATCHING",
+      "questionText": "The Voyagers [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "type": "MATCHING",
+      "questionText": "Joey Brown [BLANK]",
+      "points": 1,
+      "correctAnswer": "H"
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "type": "MATCHING",
+      "questionText": "Main Street [BLANK]",
+      "points": 1,
+      "correctAnswer": "E"
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "type": "MATCHING",
+      "questionText": "Millie and Mike [BLANK]",
+      "points": 1,
+      "correctAnswer": "D"
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "type": "MATCHING",
+      "questionText": "Windswept [BLANK]",
+      "points": 1,
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l21",
+      "number": 21,
+      "title": "Kathy’s dissertation on water pumps",
+      "type": "MCQ_SINGLE",
+      "questionRange": "21-26",
+      "instruction": "Choose the correct letter **A**, **B** or **C**.",
+      "questionText": "What part of Kathy’s dissertation has the tutor just read?",
+      "options": [
+        {
+          "id": "A",
+          "text": "her results section"
+        },
+        {
+          "id": "B",
+          "text": "her introductory chapter"
+        },
+        {
+          "id": "C",
+          "text": "her review of the literature"
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "type": "MCQ_SINGLE",
+      "questionText": "What did the tutor like about Kathy’s work?",
+      "options": [
+        {
+          "id": "A",
+          "text": "the organisation"
+        },
+        {
+          "id": "B",
+          "text": "the style of writing"
+        },
+        {
+          "id": "C",
+          "text": "the use of resources"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "type": "MCQ_SINGLE",
+      "questionText": "Kathy and the tutor agree that she needs to",
+      "options": [
+        {
+          "id": "A",
+          "text": "do some more library research."
+        },
+        {
+          "id": "B",
+          "text": "record more data"
+        },
+        {
+          "id": "C",
+          "text": "narrow down her topic."
+        }
+      ],
+      "correctAnswer": "B",
+      "points": 1
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "type": "MCQ_SINGLE",
+      "questionText": "Why does the tutor give an example from his own experience?",
+      "options": [
+        {
+          "id": "A",
+          "text": "to show how successful he has become"
+        },
+        {
+          "id": "B",
+          "text": "to illustrate how times have changed"
+        },
+        {
+          "id": "C",
+          "text": "to encourage Kathy to do something similar"
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "type": "MCQ_SINGLE",
+      "questionText": "Kathy would like the tutor to advise her on her",
+      "options": [
+        {
+          "id": "A",
+          "text": "layout."
+        },
+        {
+          "id": "B",
+          "text": "bibliography."
+        },
+        {
+          "id": "C",
+          "text": "appendices."
+        }
+      ],
+      "correctAnswer": "C",
+      "points": 1
+    },
+    {
+      "id": "l26",
+      "number": 26,
+      "type": "MCQ_SINGLE",
+      "questionText": "What is Kathy going to do next?",
+      "options": [
+        {
+          "id": "A",
+          "text": "try out some software"
+        },
+        {
+          "id": "B",
+          "text": "go to a seminar"
+        },
+        {
+          "id": "C",
+          "text": "design a new type of pump"
+        }
+      ],
+      "correctAnswer": "A",
+      "points": 1
+    },
+    {
+      "id": "l27",
+      "number": 27,
+      "type": "MATCHING",
+      "questionRange": "27-30",
+      "instruction": "How will Kathy benefit from doing each of the following activities?\nChoose **FOUR** answers from the box and write the correct letter **A-F** next to questions 27-30.",
+      "questionsLabel": "Activities",
+      "optionsLabel": "Benefits",
+      "questionText": "going to Mechanical Engineers' Society meetings [BLANK]",
+      "options": [
+        {
+          "id": "A",
+          "text": "broadens practical experience of the field"
+        },
+        {
+          "id": "B",
+          "text": "chance to publicise own work"
+        },
+        {
+          "id": "C",
+          "text": "effective way of keeping up-to-date"
+        },
+        {
+          "id": "D",
+          "text": "looks good on a CV"
+        },
+        {
+          "id": "E",
+          "text": "provides useful access to resources"
+        },
+        {
+          "id": "F",
+          "text": "way to make useful contacts"
+        }
+      ],
+      "points": 1,
+      "correctAnswer": "F"
+    },
+    {
+      "id": "l28",
+      "number": 28,
+      "type": "MATCHING",
+      "questionText": "Visiting different workplaces [BLANK]",
+      "points": 1,
+      "correctAnswer": "C"
+    },
+    {
+      "id": "l29",
+      "number": 29,
+      "type": "MATCHING",
+      "questionText": "getting some work experience abroad [BLANK]",
+      "points": 1,
+      "correctAnswer": "A"
+    },
+    {
+      "id": "l30",
+      "number": 30,
+      "type": "MATCHING",
+      "questionText": "attending an international conference [BLANK]",
+      "points": 1,
+      "correctAnswer": "B"
+    },
+    {
+      "id": "l31",
+      "number": 31,
+      "title": "Food Safety Standards",
+      "type": "SUMMARY_COMPLETION",
+      "questionRange": "31-40",
+      "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+      "questionText": "**Risk assessment**\nScientists have to consider potential problems with:\n- the product's [BLANK] (could they attract harmful bacteria?)",
+      "points": 1,
+      "correctAnswer": "ingredients",
+      "wordLimit": 1
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- method of preparation (will it eliminate harmful micro-organisms?)\n- how products are [BLANK] and distributed",
+      "points": 1,
+      "correctAnswer": "stored",
+      "wordLimit": 1
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- supermarkets (e.g. changes in [BLANK] affecting the condition of frozen food)\n- end-users (how is food usually handled in the home?)",
+      "points": 1,
+      "correctAnswer": "temperature",
+      "wordLimit": 1
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Factors affecting food consumption**\n**Legislation**\n\n**Consumer attitudes**\n- e.g. dislike of additives → growth of the [BLANK] food market in Australia",
+      "points": 1,
+      "correctAnswer": "organic",
+      "wordLimit": 1
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**The food industry**\n- supermarkets may use price or [BLANK] as their selling strategy (but the main concern is profitability)",
+      "points": 1,
+      "correctAnswer": "image",
+      "wordLimit": 1
+    },
+    {
+      "id": "l36",
+      "number": 36,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**The mass media**\n- now the main source of [BLANK] for many",
+      "points": 1,
+      "correctAnswer": "information",
+      "wordLimit": 1
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- negative effect because not objective:\n- concern for [BLANK]",
+      "points": 1,
+      "correctAnswer": "sales",
+      "wordLimit": 1
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- news is now a form of [BLANK] which can mislead the public",
+      "points": 1,
+      "correctAnswer": "entertainment",
+      "wordLimit": 1
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "- few programmes deal with food safety or [BLANK]",
+      "points": 1,
+      "correctAnswer": "nutrition",
+      "wordLimit": 1
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "type": "SUMMARY_COMPLETION",
+      "questionText": "**Personal opinion**\n- Importance of education: as with benefits of exercise, many children can influence their [BLANK]",
+      "points": 1,
+      "correctAnswer": "parents",
+      "wordLimit": 1
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+ "schema": 1,
+ "skill": "reading",
+ "title": "Reading Test 12",
+ "description": "Reading Passages 1-3: The history of pencil and the economic effect of climate.",
+ "durationMin": 60,
+ "parts": [
+  {
+   "id": "p1",
+   "number": 1,
+   "title": "Part 1",
+   "passage": {
+    "title": "The History of Pencil",
+    "content": "The beginning of the story of pencils started with a lightning strike. Graphite, the main material used for producing pencils, was discovered in 1564 in Borrowdale in England when lightning struck a local tree during a thunderstorm. Local people found that the black substance at the root of the tree was different from burnt wood ash. It was soft and left marks everywhere. Chemistry was barely developed at the time, so people mistook it for lead, equally black but much heavier. It was soon put to use by locals in marking their sheep for ownership and counting.\n\nBritain turned out to be the major country where mines of graphite could be detected and developed. Even so, the first pencil was invented elsewhere. As graphite is soft, it requires some form of encasement. In Italy, graphite sticks were initially wrapped in string or sheepskin for stability, becoming perhaps the very first pencil in the world. Then around 1560, an Italian couple made what are likely the first blueprints for the modern wood-encased carpentry pencil. Their version was a flat, oval and more compact type of pencil. Their concept involved hollowing out a stick of juniper wood.\n\nShortly afterward, in 1662, a superior technique was discovered by Germans: two wooden halves were carved, a graphite stick inserted, and the halves glued together - essentially the same method in use today. The usefulness of these early pencils spread far and wide, attracting artists from around the known world.\n\nAlthough the graphite core in pencils is still referred to as lead, modern pencils do not contain lead. The lead is actually a mixture of finely ground graphite and clay powders. This mixture is important because the amount of clay added to graphite controls hardness, and the time spent grinding affects quality. The more clay in the core, the harder it becomes. Many pencils across the world, and almost all in Europe, are graded on the European system, which uses B for black and H for hard. Grades include combinations like BB and BBB for softer leads, and HH and HHH for harder ones. The standard writing pencil is graded HB.\n\nIn England, pencils continued to be made from whole sawn graphite. But with mass production, pencils became drastically more popular in many countries. As demand rose, appetite for graphite soared.\n\nAccording to the United States Geological Survey (USGS), world production of natural graphite in 2012 was 1,100,000 tonnes, with major exporters including China, India, Brazil, North Korea and Canada. In contrast to its educational use in pencils, graphite was also used by the military. During the reign of Elizabeth I, Borrowdale graphite was used as a refractory material to line moulds for cannonballs, resulting in rounder, smoother balls that could be fired farther, contributing to the strength of the English navy. This deposit was extremely pure and soft, and could easily be broken into sticks. Because of its military importance, the mine and production were tightly controlled by the Crown.\n\nThe idea that the United States spent $1000 to make a pencil for zero gravity before astronauts could write in space is a myth. Russian astronauts used grease pencils, which did not have breakage problems. But American astronauts also used pencils before a true zero-gravity pencil was invented. They preferred mechanical pencils, which produced fine, clear lines unlike the smudgy grease-pencil lines. However, mechanical pencil tips broke often, and floating graphite could get into eyes or machinery, causing electrical short circuits and other issues. Even after zero-gravity pencils were developed, Americans continued using mechanical pencils for many years.\n\nAgainst the backdrop of a digital world, the prospect for pencils may seem bleak, but in reality it is not. Their uses are now so widespread that pencils can be seen in classrooms, meeting rooms and art studios. A broad range of users are likely to continue using them in the future: students doing mathematics, artists sketching, waiters taking orders, makeup professionals applying cosmetics, and architects producing blueprints."
+   },
+   "groups": [
+    {
+     "id": "g1",
+     "render": "COMPLETION",
+     "category": "SENTENCE_COMPLETION",
+     "instruction": "Complete the sentences below.\n\nChoose ONE WORD ONLY from the passage for each answer.\n\nWrite your answers in boxes 1-7 on your answer sheet.",
+     "questions": [
+      {
+       "id": "q1",
+       "number": 1,
+       "text": "Graphite was found under a [BLANK].",
+       "answer": "tree",
+       "wordLimit": 1
+      },
+      {
+       "id": "q2",
+       "number": 2,
+       "text": "In Borrowdale, it was dirty to use because it was [BLANK].",
+       "answer": "soft",
+       "wordLimit": 1
+      },
+      {
+       "id": "q3",
+       "number": 3,
+       "text": "Ancient people used graphite to mark [BLANK].",
+       "answer": "sheep",
+       "wordLimit": 1
+      },
+      {
+       "id": "q4",
+       "number": 4,
+       "text": "People found graphite [BLANK] in Britain.",
+       "answer": "mines",
+       "wordLimit": 1
+      },
+      {
+       "id": "q5",
+       "number": 5,
+       "text": "The first pencil was graphite wrapped in [BLANK] or animal skin.",
+       "answer": "string",
+       "wordLimit": 1
+      },
+      {
+       "id": "q6",
+       "number": 6,
+       "text": "Since graphite was too smooth, [BLANK] was added to make it harder.",
+       "answer": "clay",
+       "wordLimit": 1
+      },
+      {
+       "id": "q7",
+       "number": 7,
+       "text": "Russian astronauts preferred [BLANK] pencils to write in outer space.",
+       "answer": "mechanical",
+       "alternatives": [
+        "grease"
+       ],
+       "wordLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "render": "TFNG",
+     "category": "TRUE_FALSE_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the information given in Reading Passage 1?\n\nIn boxes 8-13 on your answer sheet, write\n\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this",
+     "questions": [
+      {
+       "id": "q8",
+       "number": 8,
+       "text": "Italy is probably the first country in the world to make pencils.",
+       "answer": "TRUE"
+      },
+      {
+       "id": "q9",
+       "number": 9,
+       "text": "Germany used various kinds of wood to make pencils.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q10",
+       "number": 10,
+       "text": "Graphite makes a pencil harder and sharper.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q11",
+       "number": 11,
+       "text": "In Britain, pencils are not produced any more.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q12",
+       "number": 12,
+       "text": "American astronauts did not use pencils in outer space.",
+       "answer": "FALSE"
+      },
+      {
+       "id": "q13",
+       "number": 13,
+       "text": "Pencils are unlikely to be used in the future.",
+       "answer": "FALSE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": 2,
+   "title": "Part 2",
+   "passage": {
+    "title": "The economic effect of climate",
+    "content": "Latitude is crucial to a nation's strength, says Anjana Ahuja\n\n**A**\nDr William Masters was reading a book about mosquitoes when an idea struck him. 'There was this anecdote about the yellow fever epidemic that hit Philadelphia in 1793,' Masters recalls. 'This epidemic decimated the city until the first frost came.' The sub-zero temperatures froze out the insects, allowing Philadelphia to recover. If weather could be the key to a city's fortunes, Masters thought, then why not to the historical fortunes of nations? And could frost lie at the heart of one of the most enduring economic mysteries of all - why are almost all the wealthy, industrialised nations to be found where the climate is cooler?\n**B**\nAfter two years of research, he thinks that he has found a piece of the puzzle. Masters, an agricultural economist from Purdue University in Indiana, and Margaret McMillan at Tufts University, Boston, show that annual frosts are among the factors that distinguish rich nations from poor ones. Their study is published this month in the Journal of Economic Growth. The pair speculate that cold snaps have two main benefits - they freeze pests that would otherwise destroy crops, and also freeze organisms, such as those carried by mosquitoes, that carry disease. The result is agricultural abundance and a big workforce.\n**C**\nThe academics took two sets of information. The first was average income for countries, the second was climate data provided by the University of East Anglia. They found a curious tally between the sets. Countries having five or more frosty days in the winter months are uniformly rich; those with fewer than five are impoverished. The authors speculate that the five-day figure is important: it could be the minimum time needed to kill pests in the soil. To illustrate this, Masters notes: 'Finland is a small country that is growing quickly, but Bolivia is a small country that isn't growing at all. Perhaps climate has something to do with that.'\n**D**\nOther minds have applied themselves to the split between poor and rich nations, citing anthropological, climatic and zoological reasons for why temperate nations are the most affluent. Jared Diamond, from the University of California at Los Angeles, pointed out in his book Guns, Germs and Steel that Eurasia is broadly aligned east-west, while Africa and the Americas are aligned north-south. So in Europe crops could move quickly across latitudes because climates are similar. One of the first domesticated crops, einkorn wheat, extended quickly from the Middle East into Europe; it took twice as long for it to get from Mexico to what is now the eastern United States. This easy movement along similar latitudes in Eurasia would also have meant a faster dissemination of other technologies, such as the wheel and writing, Diamond speculates.\n**E**\nThere are exceptions to the 'cold equals rich' argument. There are well-heeled tropical countries such as Singapore, a result of its superior trading position. Likewise, not all European countries are moneyed. Masters stresses that climate will never be the overriding factor - the wealth of nations is too complicated to be attributable to just one factor. Climate, he feels, somehow combines with other factors - such as the presence of institutions, including governments, and access to trading routes - to determine whether a country will do well.\n**F**\nIn the past, Masters says, economists thought that institutions had the biggest effect on the economy, because they brought order to a country in the form of, for example, laws and property rights. With order, so the thinking went, came affluence. 'But there are some problems that even countries with institutions have not been able to get around,' he says. 'My feeling is that, as countries get richer, they get better institutions. And the accumulation of wealth and improvement in governing institutions are both helped by a favourable environment, including climate.'\n**G**\nThis does not mean, he insists, that tropical countries are beyond economic help and destined to remain penniless. Instead of aid being geared towards improving administrative systems, it should be spent on technology to improve agriculture and to combat disease. Masters cites one example: 'There are regions in India that have been provided with irrigation - agricultural productivity has gone up and there has been an improvement in health.' Supplying vaccines against tropical diseases and developing crop varieties that can grow in the tropics would break the poverty cycle."
+   },
+   "groups": [
+    {
+     "id": "g3",
+     "render": "MATCHING",
+     "category": "MATCHING_HEADINGS",
+     "instruction": "Questions 14-20\n\nReading Passage 2 has seven paragraphs, A-G.\n\nChoose the correct heading for each paragraph from the list of headings below.\n\nWrite the correct number, i-x, in boxes 14-20 on your answer sheet.",
+     "title": "List of Headings",
+     "options": [
+      {
+       "id": "i",
+       "text": "Levels of wealth affected by several other influences besides climate"
+      },
+      {
+       "id": "ii",
+       "text": "The failure of vaccination programmes"
+      },
+      {
+       "id": "iii",
+       "text": "The problems experienced by small countries"
+      },
+      {
+       "id": "iv",
+       "text": "The role of governments in creating wealth"
+      },
+      {
+       "id": "v",
+       "text": "The best use of financial assistance"
+      },
+      {
+       "id": "vi",
+       "text": "The inspiration for Masters's research"
+      },
+      {
+       "id": "vii",
+       "text": "The advantages of cold weather to people and agriculture"
+      },
+      {
+       "id": "viii",
+       "text": "Positive correlations between climate and economy"
+      },
+      {
+       "id": "ix",
+       "text": "Reflecting on the traditional view"
+      },
+      {
+       "id": "x",
+       "text": "Crop spread in Europe and other continents"
+      }
+     ],
+     "optionsLabel": "List of Headings",
+     "questionsLabel": "Paragraphs",
+     "questions": [
+      {
+       "id": "q14",
+       "number": 14,
+       "text": "Paragraph A",
+       "answer": "vi"
+      },
+      {
+       "id": "q15",
+       "number": 15,
+       "text": "Paragraph B",
+       "answer": "vii"
+      },
+      {
+       "id": "q16",
+       "number": 16,
+       "text": "Paragraph C",
+       "answer": "viii"
+      },
+      {
+       "id": "q17",
+       "number": 17,
+       "text": "Paragraph D",
+       "answer": "x"
+      },
+      {
+       "id": "q18",
+       "number": 18,
+       "text": "Paragraph E",
+       "answer": "i"
+      },
+      {
+       "id": "q19",
+       "number": 19,
+       "text": "Paragraph F",
+       "answer": "ix"
+      },
+      {
+       "id": "q20",
+       "number": 20,
+       "text": "Paragraph G",
+       "answer": "v"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "render": "COMPLETION",
+     "category": "SENTENCE_COMPLETION",
+     "instruction": "Questions 21-26\n\nComplete the sentences below.\n\nChoose NO MORE THAN THREE WORDS from the passage for each answer.\n\nWrite your answers in boxes 21-26 on your answer sheet.",
+     "questions": [
+      {
+       "id": "q21",
+       "number": 21,
+       "text": "Philadelphia recovered from its [BLANK] when the temperature dropped dramatically.",
+       "answer": "epidemic",
+       "alternatives": [
+        "yellow fever epidemic"
+       ],
+       "wordLimit": 3
+      },
+      {
+       "id": "q22",
+       "number": 22,
+       "text": "[BLANK] is an example of a small country whose economy is expanding.",
+       "answer": "Finland",
+       "wordLimit": 3
+      },
+      {
+       "id": "q23",
+       "number": 23,
+       "text": "[BLANK] spread more slowly from Mexico than it did from the Middle East.",
+       "answer": "einkorn wheat",
+       "wordLimit": 3
+      },
+      {
+       "id": "q24",
+       "number": 24,
+       "text": "Technology spread more quickly in [BLANK] than in Africa.",
+       "answer": "Eurasia",
+       "wordLimit": 3
+      },
+      {
+       "id": "q25",
+       "number": 25,
+       "text": "[BLANK] is economically rich in spite of its tropical climate.",
+       "answer": "Singapore",
+       "wordLimit": 3
+      },
+      {
+       "id": "q26",
+       "number": 26,
+       "text": "Aid should be used to improve agriculture rather than to improve [BLANK].",
+       "answer": "administrative systems",
+       "wordLimit": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": 3,
+   "title": "Part 3",
+   "passage": {
+    "title": "The art of deception",
+    "content": "Do tiny changes of facial expression show whether someone is telling lies?\n\nForty years ago, the research psychologist Dr Paul Ekman was addressing a group of young psychiatrists in training when he was asked a question, the answer to which has kept him busy ever since. Suppose the group wanted to know, a particular patient swears they are telling the truth. They look and sound sincere. So here is the question: is there any way you can be sure they are telling the truth? Ekman did not know the answer then, but wanted to find out.\n\nAs part of his research, he had already filmed a series of 12-minute interviews with psychiatric patients. In a subsequent conversation, one of the patients told him that she had lied to him. So, Ekman sat and looked at the film but saw nothing noteworthy. Then he slowed it down and looked again. Then he slowed it even further. And suddenly, there, across just two frames of the film, he saw it: an intense expression of extreme anguish. It lasted less than a 15th of a second, but once he had spotted the first expression, he soon found three more examples in that same interview. He termed his discovery micro-expression: very rapid intense demonstrations of emotion that the subject intended to be concealed.\n\nOver the course of the next four decades, Ekman successfully demonstrated a proposition first suggested by Charles Darwin: that the ways in which we express rage, disgust, contempt, fear, surprise, happiness and sadness are universal. The facial muscles triggered by those seven basic emotions are, he has shown, essentially standard, regardless of language and culture, from the US to Japan and Brazil to Papua New Guinea. What is more, expressions of emotion are impossible to suppress and, particularly when we are lying, micro-expressions of powerfully felt emotions will inevitably flit across our face before we get the chance to stop them.\n\nFortunately for liars, most people will fail to spot these fleeting signals of inner torment. Of the 15,000 Ekman has tested, only 50 people, whom he calls naturals, have been able to do it. But given a little more training, Ekman says, almost anyone can develop the skill. He should know, since these tests were completed in the mid-1980s and the first publication of his research, he has been called in by the FBI and CIA (among countless more law-enforcement and other agencies around the world), not just to solve cases, but to teach them how to use his technique for themselves. He has held workshops for defense and prosecution lawyers, health professionals, even jealous spouses, all of them wanting to know exactly when someone is not being 100 percent candid.\n\nMost recently, Ekman's research has resulted in a new television series about the exploits of the fictional Dr Cal Lightman, a scientist who studies involuntary body language to discover not only if you are lying, but why you might have been motivated to do so. According to the publicity blurb, Lightman is a human lie detector, even more accurate than a polygraph test. Ekman concedes he was skeptical when the producer first approached him with the idea of turning his life's work into a TV series, and initially would have stopped the project if he could. In particular, he was fearful that the show would exaggerate the effectiveness of his techniques and create the quite inaccurate impression among audiences that criminals could no longer hope to get away with lying. In the worst-case scenario, he was concerned about unfair convictions, that one day someone not properly trained in his techniques might be sitting on a jury and wrongly find someone guilty of a crime simply on the basis of a television programme.\n\nIn the end though, he was won over because the series is unusual in several respects. It is the first time, as far as Ekman is aware, that a commercial TV drama has been based on the work of just one scientist. That scientist is also deeply involved in the project, talking through plot ideas and checking five successive drafts of each script to ensure details are correct. He was also impressed with the producer's manifestly serious and well-intentioned reasons for making the programme. Now that the first series has been completed, he believes probably 80-90 per cent of the show is based on fact and that's good enough for what is, after all, a drama, not a documentary.\n\nEkman, incidentally, professes to have been a terrible liar ever since he was a small boy and observes that the ability to detect a lie and the ability to lie successfully are completely unrelated. He has been asked by people running for high office if he could teach them to become more credible with the public but has always refused to use his skills in that way on ethical grounds. He also insists that there are various kinds of lies. A true lie can be identified by having two essential characteristics: there must be a deliberate intent to mislead and there must be no notification that this is what is occurring. This means that an actor or a poker player isn't a true liar. They are supposed to deceive you, it's part of the game, and the same is true of flattery. He prefers to focus on the kinds of lies where the liar would be in grave trouble if they were found out, and where the target would feel properly aggrieved if they knew."
+   },
+   "groups": [
+    {
+     "id": "g5",
+     "render": "MCQ_SINGLE",
+     "category": "MULTIPLE_CHOICE",
+     "instruction": "Choose the correct letter A, B, C or D.\n\nWrite the correct letter in boxes 27-31 on your answer sheet.",
+     "questions": [
+      {
+       "id": "q27",
+       "number": 27,
+       "text": "According to the writer, Ekman became interested in lying after a question from his",
+       "answer": "C",
+       "options": [
+        {
+         "id": "A",
+         "text": "peers."
+        },
+        {
+         "id": "B",
+         "text": "patients."
+        },
+        {
+         "id": "C",
+         "text": "students."
+        },
+        {
+         "id": "D",
+         "text": "teachers."
+        }
+       ]
+      },
+      {
+       "id": "q28",
+       "number": 28,
+       "text": "The writer refers to the 12-minute interviews in order to",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "illustrate how frequently patients lie."
+        },
+        {
+         "id": "B",
+         "text": "describe the origins of Ekman's theories."
+        },
+        {
+         "id": "C",
+         "text": "compare Ekman's research to previous studies."
+        },
+        {
+         "id": "D",
+         "text": "show how patients' behaviour is affected by filming."
+        }
+       ]
+      },
+      {
+       "id": "q29",
+       "number": 29,
+       "text": "What is the writer's point in the third paragraph?",
+       "answer": "A",
+       "options": [
+        {
+         "id": "A",
+         "text": "Micro-expressions are common to all people."
+        },
+        {
+         "id": "B",
+         "text": "Recent research has refuted an old idea."
+        },
+        {
+         "id": "C",
+         "text": "With practice we can learn to control our micro-expression."
+        },
+        {
+         "id": "D",
+         "text": "Human society is too complex to allow for generalisations."
+        }
+       ]
+      },
+      {
+       "id": "q30",
+       "number": 30,
+       "text": "What are we told about Ekman's conclusions from his tests?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "It's natural for people to lie."
+        },
+        {
+         "id": "B",
+         "text": "Few untrained people can detect lying."
+        },
+        {
+         "id": "C",
+         "text": "Most liars suffer from periods of depression."
+        },
+        {
+         "id": "D",
+         "text": "All of his subjects were trained to identify micro-expressions."
+        }
+       ]
+      },
+      {
+       "id": "q31",
+       "number": 31,
+       "text": "What point does the writer make about Ekman's techniques in the fourth paragraph?",
+       "answer": "B",
+       "options": [
+        {
+         "id": "A",
+         "text": "They take a decade to teach."
+        },
+        {
+         "id": "B",
+         "text": "They have been in great demand."
+        },
+        {
+         "id": "C",
+         "text": "They have aroused the suspicions of some agencies."
+        },
+        {
+         "id": "D",
+         "text": "They can be used by a limited range of occupations."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "render": "COMPLETION",
+     "category": "SUMMARY_COMPLETION",
+     "instruction": "Complete the summary using the list of words, A-I, below.\n\nWrite the correct letter, A-I, in boxes 32-36 on your answer sheet.",
+     "title": "The television series based on Ekman's work",
+     "options": [
+      {
+       "id": "A",
+       "text": "consequences"
+      },
+      {
+       "id": "B",
+       "text": "crimes"
+      },
+      {
+       "id": "C",
+       "text": "false beliefs"
+      },
+      {
+       "id": "D",
+       "text": "motives"
+      },
+      {
+       "id": "E",
+       "text": "justice"
+      },
+      {
+       "id": "F",
+       "text": "accuracy"
+      },
+      {
+       "id": "G",
+       "text": "acting"
+      },
+      {
+       "id": "H",
+       "text": "research"
+      },
+      {
+       "id": "I",
+       "text": "ratings"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q32",
+       "number": 32,
+       "text": "A new TV series based on Ekman's work features a hero named Lightman, who detects lies. Initially, Ekman was unenthusiastic about the TV project because he feared the possibility of encouraging viewers' [BLANK].",
+       "answer": "C"
+      },
+      {
+       "id": "q33",
+       "number": 33,
+       "text": "For example, he was worried that one day the programme could result in [BLANK] not being carried out.",
+       "answer": "E"
+      },
+      {
+       "id": "q34",
+       "number": 34,
+       "text": "Ultimately though, he has given the show his blessing because he is not aware of any other comparable programme based on a single person's [BLANK].",
+       "answer": "H"
+      },
+      {
+       "id": "q35",
+       "number": 35,
+       "text": "The [BLANK] of the show's producer have been another pleasant surprise considering the genre of the programme.",
+       "answer": "D"
+      },
+      {
+       "id": "q36",
+       "number": 36,
+       "text": "Ekman is happy with the show's overall [BLANK].",
+       "answer": "I"
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "render": "YNNG",
+     "category": "YES_NO_NOT_GIVEN",
+     "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 3?\n\nIn boxes 37-40 on your answer sheet, write\n\nYES if the statement agrees with the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+     "questions": [
+      {
+       "id": "q37",
+       "number": 37,
+       "text": "Ekman regrets the lies he told as a child.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q38",
+       "number": 38,
+       "text": "People who are good at lying tend to be good at detecting lies.",
+       "answer": "NO"
+      },
+      {
+       "id": "q39",
+       "number": 39,
+       "text": "Ekman has worked with poker players to help them lie more convincingly.",
+       "answer": "NOT GIVEN"
+      },
+      {
+       "id": "q40",
+       "number": 40,
+       "text": "Ekman is more interested in the types of lies with serious consequences.",
+       "answer": "YES"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

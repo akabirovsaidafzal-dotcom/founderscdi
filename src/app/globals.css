@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
+/*
+ * Founders CDI design tokens.
+ * Palette taken from foundersenglishschool.uz: ink #1F2023, Founders red #ED1515,
+ * warm paper neutrals. One accent, used with intent.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f6f4;
+  --paper-2: #eeece9;
+  --card: #ffffff;
+  --ink: #1f2023;
+  --ink-2: #3a3b40;
+  --muted: #6b6a70;
+  --line: #e6e3df;
+  --line-2: #d9d5d0;
+  --red: #ed1515;
+  --red-600: #c70f0f;
+  --red-50: #fdeceb;
+  --blush: #f6dcd6;
+  --green: #12805c;
+  --green-50: #e6f4ee;
+  --amber: #b86e00;
+  --amber-50: #fdf3e1;
+  --blue: #2457c5;
+  --blue-50: #e9effc;
+  --listening: #2457c5;
+  --reading: #12805c;
+  --writing: #b4471a;
+  --shadow-sm: 0 1px 2px rgb(31 32 35 / 0.05), 0 1px 1px rgb(31 32 35 / 0.03);
+  --shadow: 0 1px 2px rgb(31 32 35 / 0.04), 0 8px 24px -12px rgb(31 32 35 / 0.12);
+  --shadow-lg: 0 24px 60px -24px rgb(31 32 35 / 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-red: var(--red);
+  --color-red-600: var(--red-600);
+  --color-red-50: var(--red-50);
+  --color-blush: var(--blush);
+  --color-green: var(--green);
+  --color-green-50: var(--green-50);
+  --color-amber: var(--amber);
+  --color-amber-50: var(--amber-50);
+  --color-blue: var(--blue);
+  --color-blue-50: var(--blue-50);
+  --color-listening: var(--listening);
+  --color-reading: var(--reading);
+  --color-writing: var(--writing);
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-onest), ui-sans-serif, sans-serif;
+  --shadow-card: var(--shadow);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-pop: var(--shadow-lg);
+  --radius-xl2: 1.125rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-manrope), var(--font-onest), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+::selection { background: rgb(237 21 21 / 0.18); }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px; }
+
+/* scrollbars that don't shout */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+
+/* ───────── Exam (computer-delivered IELTS look) ───────── */
+.exam-root { background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
+.exam-root h1, .exam-root h2, .exam-root h3 { font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.exam-root[data-size="lg"] .exam-text { font-size: 18px; }
+.exam-root[data-size="xl"] .exam-text { font-size: 20px; }
+.exam-root[data-contrast="dark"] { background: #000; color: #ff0; }
+.exam-root[data-contrast="dark"] .exam-panel { background: #000 !important; color: #ff0 !important; }
+.exam-root[data-contrast="dark"] input, .exam-root[data-contrast="dark"] select, .exam-root[data-contrast="dark"] textarea { background: #000; color: #ff0; border-color: #ff0; }
+.exam-text { font-size: 16px; line-height: 1.7; }
+
+mark.hl { background: #ffe58a; color: inherit; border-radius: 2px; padding: 0 1px; }
+mark.hl-note { background: #ffe58a; border-bottom: 2px dotted #b86e00; cursor: pointer; }
+mark.ev { background: rgb(18 128 92 / 0.14); box-shadow: inset 0 -2px 0 rgb(18 128 92 / 0.55); color: inherit; }
+mark.ev-wrong { background: rgb(237 21 21 / 0.10); box-shadow: inset 0 -2px 0 rgb(237 21 21 / 0.55); color: inherit; }
+mark.kw { background: transparent; font-weight: 700; text-decoration: underline; text-decoration-color: #2457c5; text-decoration-thickness: 2px; text-underline-offset: 3px; color: inherit; }
+mark.active-ev { animation: ev-pulse 1.4s ease-out 1; }
+@keyframes ev-pulse { 0% { box-shadow: 0 0 0 0 rgb(18 128 92 / 0.6); } 100% { box-shadow: 0 0 0 10px rgb(18 128 92 / 0); } }
+
+.blank-input {
+  display: inline-block; min-width: 140px; max-width: 220px; height: 30px; padding: 0 8px; margin: 0 4px;
+  border: 1px solid #9a9a9a; border-radius: 3px; font: inherit; font-size: 15px; background: #fff; vertical-align: baseline;
+}
+.blank-input:focus { outline: 2px solid #2457c5; outline-offset: 0; border-color: #2457c5; }
+.qnum { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 5px; background: #fff; border: 1px solid #111; font-weight: 700; font-size: 13px; margin-right: 6px; }
+
+/* ───────── motion ───────── */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-1 { animation-delay: 0.04s; } .rise-2 { animation-delay: 0.08s; } .rise-3 { animation-delay: 0.12s; } .rise-4 { animation-delay: 0.16s; } .rise-5 { animation-delay: 0.2s; }
+
+@keyframes float-y { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, var(--paper-2) 0px, #f6f4f1 80px, var(--paper-2) 160px); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; border-radius: 10px; }
+
+/* Flashcard flip */
+.flip { perspective: 1400px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); transform-style: preserve-3d; }
+.flip[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Typing practice */
+.type-char { transition: color 0.08s; }
+.type-caret { box-shadow: inset 2px 0 0 var(--red); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { box-shadow: inset 2px 0 0 transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
 }

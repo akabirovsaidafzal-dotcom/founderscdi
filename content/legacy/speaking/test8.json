@@ -1,0 +1,29 @@
+{
+  "title": "Speaking Test 8",
+  "type": "SPEAKING",
+  "duration": 15,
+  "description": "IELTS Speaking Test (Full Practice)",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 1: Introduction and Interview.",
+      "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Time Management\n- Do you usually plan your day in advance?\n- What things take most of your time during the week?\n- Is it easy for you to manage your time well?\n\nTopic: Learning New Skills\n- Is there any new skill you are learning now?\n- Do you prefer learning from videos, books, or teachers?\n- Why do people keep learning new skills as adults?",
+      "points": 3
+    },
+    {
+      "id": "s2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 2: Describe a skill you would like to learn in the future.",
+      "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- what the skill is\n- why you want to learn it\n- how you plan to learn it\nand explain how this skill could help you in life.",
+      "points": 3
+    },
+    {
+      "id": "s3",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 3: Discussion - Learning and Personal Development.",
+      "instruction": "- Why is lifelong learning important today?\n- What skills are most useful for young people now?\n- Do online courses provide the same quality as classroom learning?\n- Why do some people lose motivation while learning new things?\n- Should employers pay for workers to learn new skills?\n- How do you think learning methods will change in the future?",
+      "points": 3
+    }
+  ]
+}

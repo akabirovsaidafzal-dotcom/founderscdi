@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "skill": "speaking",
+ "title": "Speaking Test 9",
+ "description": "IELTS Speaking Test (Full Practice)",
+ "durationMin": 15,
+ "parts": [
+  {
+   "id": "sp1",
+   "number": 1,
+   "title": "Part 1: Introduction and Interview",
+   "speaking": {
+    "prompt": "Part 1: Introduction and Interview.",
+    "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Clothes\n- Do you enjoy buying new clothes?\n- What kind of clothes do you usually wear?\n- Are clothes important to you?\n\nTopic: Shopping\n- How often do you go shopping?\n- Do you prefer shopping online or in stores?\n- Do you think people buy too many unnecessary things nowadays?"
+   },
+   "groups": []
+  },
+  {
+   "id": "sp2",
+   "number": 2,
+   "title": "Part 2: Describe a piece of clothing that you like wearing",
+   "speaking": {
+    "prompt": "Part 2: Describe a piece of clothing that you like wearing.",
+    "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- what the clothing item is\n- when you usually wear it\n- where you got it\nand explain why you like wearing it."
+   },
+   "groups": []
+  },
+  {
+   "id": "sp3",
+   "number": 3,
+   "title": "Part 3: Discussion - Fashion and Consumer Choices",
+   "speaking": {
+    "prompt": "Part 3: Discussion - Fashion and Consumer Choices.",
+    "instruction": "- Why is fashion important for some people?\n- Do young and older people have different attitudes toward clothing?\n- What are the advantages of buying clothes online?\n- What problems are caused by fast fashion?\n- Should schools introduce uniforms, or should students choose their own clothes?\n- How might shopping habits change in the future?"
+   },
+   "groups": []
+  }
+ ]
+}

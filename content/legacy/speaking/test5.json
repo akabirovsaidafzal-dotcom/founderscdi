@@ -1,0 +1,29 @@
+{
+  "title": "Speaking Test 5",
+  "type": "SPEAKING",
+  "duration": 15,
+  "description": "IELTS Speaking Test (Full Practice)",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 1: Introduction and Interview.",
+      "instruction": "Let's talk about yourself.\n- What is your full name?\n- Where are you from?\n- Do you work or are you a student?\n\nTopic: Transport\n- How do you usually travel in your city?\n- Do you prefer public transport or private transport?\n- Has transport in your city improved in recent years?\n\nTopic: Morning Routine\n- What do you usually do in the morning?\n- Is morning an important part of your day?\n- Do you think it is good to plan your morning in advance?",
+      "points": 3
+    },
+    {
+      "id": "s2",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 2: Describe a journey you made using public transport.",
+      "instruction": "You will have 1 minute to prepare and 1-2 minutes to speak.\nYou should say:\n- where you went\n- what kind of transport you used\n- who you travelled with\nand explain how you felt about this journey.",
+      "points": 3
+    },
+    {
+      "id": "s3",
+      "type": "SHORT_ANSWER",
+      "questionText": "Part 3: Discussion - Transport and Cities.",
+      "instruction": "- Why do many people prefer private cars in big cities?\n- What are the main benefits of public transport?\n- How can governments encourage people to use buses and trains?\n- What transport problems are common in developing cities?\n- Should city centers be car-free in the future?\n- How might transport systems change in the next few decades?",
+      "points": 3
+    }
+  ]
+}
