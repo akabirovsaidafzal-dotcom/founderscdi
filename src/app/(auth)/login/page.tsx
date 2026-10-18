@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { getDb, schema } from "@/lib/db";
 import { currentSid, getUser, homeFor } from "@/lib/auth";
 import { ResumeIfUnlocked } from "@/components/tab-lock";
+import { portalOf } from "@/lib/portals";
 import { AuthPanel } from "./auth-panel";
 import { Stage } from "./stage";
 import { StaffLogin } from "./staff-login";
@@ -29,12 +30,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const u = await getUser();
   const sid = u ? await currentSid() : null;
   const resume = u ? <ResumeIfUnlocked sid={sid} to={u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)} /> : null;
-  const portal = ((await headers()).get("x-portal") ?? "student") as "student" | "admin" | "teacher" | "studio";
+  const h = await headers();
+  const portal = (h.get("x-portal") ?? "student") as "student" | "admin" | "teacher" | "studio";
+  const main = portalOf(h.get("host") ?? "")?.main;
   if (portal !== "student")
     return (
       <>
         {resume}
-        <StaffLogin portal={portal} showBack={false} />
+        <StaffLogin portal={portal} showBack={false} studentHref={main ? `//${main}/login` : "/login"} />
       </>
     );
 

@@ -46,7 +46,7 @@ export const PORTAL = {
   },
 } as const;
 
-export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boolean }) {
+export function StaffLogin({ portal, showBack, studentHref = "/login" }: { portal: Portal; showBack: boolean; studentHref?: string }) {
   const p = PORTAL[portal];
   const [state, action, pending] = useActionState<AuthState, FormData>(signIn, undefined);
   const [show, setShow] = useState(false);
@@ -73,7 +73,7 @@ export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boo
             transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.15 }}
             className="mt-10 max-w-[520px] [perspective:1200px]"
           >
-            <Vault portal={portal} />
+            <Vault portal={portal} studentHref={studentHref} />
           </motion.div>
         </section>
 
@@ -182,7 +182,7 @@ function cipher(len: number, seed: number) {
   return out;
 }
 
-function Vault({ portal }: { portal: Portal }) {
+function Vault({ portal, studentHref }: { portal: Portal; studentHref: string }) {
   const p = PORTAL[portal];
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -230,12 +230,12 @@ function Vault({ portal }: { portal: Portal }) {
         </div>
       </div>
 
-      <Link href="/login" className="group mt-3 flex items-center justify-between rounded-xl px-1 py-1.5 text-[12.5px] text-white/50 transition hover:text-white">
+      <a href={studentHref} className="group mt-3 flex items-center justify-between rounded-xl px-1 py-1.5 text-[12.5px] text-white/50 transition hover:text-white">
         <span>Are you a student? This page isn’t for you.</span>
         <span className="inline-flex items-center gap-1 font-semibold" style={{ color: p.accent }}>
           Student sign-in <ArrowRight size={14} className="transition group-hover:translate-x-0.5" />
         </span>
-      </Link>
+      </a>
     </div>
   );
 }
