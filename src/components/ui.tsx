@@ -8,9 +8,9 @@ export const cx = clsx;
 type BtnVariant = "primary" | "dark" | "outline" | "ghost" | "soft" | "danger";
 type BtnSize = "sm" | "md" | "lg";
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[background,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[background,color,box-shadow,transform] duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-px active:translate-y-0 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap";
 const btnVariants: Record<BtnVariant, string> = {
-  primary: "bg-red text-white hover:bg-red-600 shadow-[0_6px_16px_-8px_rgb(237_21_21/0.7)]",
+  primary: "shine bg-red text-white hover:bg-red-600 shadow-[0_6px_16px_-8px_rgb(237_21_21/0.7)] hover:shadow-[0_10px_22px_-10px_rgb(237_21_21/0.85)]",
   dark: "bg-ink text-white hover:bg-ink-2",
   outline: "border border-line-2 bg-card text-ink hover:border-ink/40",
   ghost: "text-ink-2 hover:bg-paper-2",
@@ -105,7 +105,7 @@ export function ProgressBar({ value, tone = "red", className }: { value: number;
   const c = { red: "bg-red", green: "bg-green", ink: "bg-ink", blue: "bg-blue", amber: "bg-amber" }[tone];
   return (
     <div className={cx("h-2 w-full overflow-hidden rounded-full bg-paper-2", className)}>
-      <div className={cx("h-full rounded-full transition-[width] duration-700", c)} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
+      <div className={cx("bar-grow h-full rounded-full transition-[width] duration-700", c)} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
     </div>
   );
 }
@@ -127,7 +127,8 @@ export function Ring({ value, size = 64, stroke = 7, color = "var(--red)", child
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - Math.max(0, Math.min(1, value)))}
-          style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(.2,.7,.2,1)" }}
+          className="ring-draw"
+          style={{ ["--ring-c" as string]: c, transition: "stroke-dashoffset 0.9s cubic-bezier(.2,.7,.2,1)" } as React.CSSProperties}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">{children}</div>

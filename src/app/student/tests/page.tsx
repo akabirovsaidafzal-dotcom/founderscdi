@@ -3,7 +3,8 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import { Lock, Play, Repeat2, Search } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
-import { attemptCounts } from "@/lib/student";
+import { attemptCounts, studentAssignments } from "@/lib/student";
+import { AssignedPanel } from "@/components/assigned-panel";
 import { CATEGORY_LABEL } from "@/lib/tests/engine";
 import { Badge, BandPill, Card, PageHeader, Tabs, cx, buttonClass, LinkButton } from "@/components/ui";
 
@@ -38,6 +39,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
     .orderBy(asc(schema.tests.number));
 
   const counts = await attemptCounts(u.id);
+  const assigned = await studentAssignments(u.id);
   const countOf = (testId: string, scope?: string) =>
     counts.filter((c) => c.testId === testId && (scope ? c.scopeKey === scope : true)).reduce((a, c) => a + Number(c.n), 0);
   const bestOf = (testId: string) => {
@@ -67,6 +69,9 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
           </LinkButton>
         }
       />
+      <div className="mb-6">
+        <AssignedPanel items={assigned} />
+      </div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <Tabs
           active={skill}
@@ -131,7 +136,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
             const best = bestOf(t.id);
             const parts = Array.from({ length: Number(t.partCount) }, (_, k) => k + 1);
             return (
-              <Card key={t.id} className={cx("rise group flex flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-card", `rise-${(i % 5) + 1}`)}>
+              <Card key={t.id} className={cx("rise lift group flex flex-col p-5", `rise-${(i % 5) + 1}`)}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[12px] font-semibold uppercase tracking-wider text-muted">

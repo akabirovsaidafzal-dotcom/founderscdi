@@ -1,17 +1,36 @@
 import fs from "node:fs";
 import path from "node:path";
 import { asc, eq } from "drizzle-orm";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb, schema } from "@/lib/db";
 import { getUser, homeFor } from "@/lib/auth";
 import { AuthPanel } from "./auth-panel";
-import { Scene3D } from "./scene-3d";
+import { Stage } from "./stage";
+import { StaffLogin } from "./staff-login";
 
 export const metadata = { title: "Sign in" };
 
+/** Every image placed in /public/login appears on the sign-in stage (sorted by file name). */
+function loginImages() {
+  try {
+    const dir = path.join(process.cwd(), "public", "login");
+    return fs
+      .readdirSync(dir)
+      .filter((f) => /\.(png|webp|jpe?g|avif)$/i.test(f))
+      .sort()
+      .map((f) => `/login/${f}`);
+  } catch {
+    return [];
+  }
+}
+
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const u = await getUser();
-  if (u) redirect(homeFor(u.role));
+  if (u) redirect(u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role));
+  const portal = ((await headers()).get("x-portal") ?? "student") as "student" | "admin" | "teacher" | "studio";
+  if (portal !== "student") return <StaffLogin portal={portal} images={loginImages()} />;
+
   const { tab } = await searchParams;
   const db = await getDb();
   const teachers = await db
@@ -23,9 +42,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const video = local ? "/videos/login.mp4" : process.env.NEXT_PUBLIC_LOGIN_VIDEO_URL || "https://founderscdi.uz/videos/login.mp4";
 
   return (
-    <main className="relative grid min-h-dvh lg:grid-cols-[1.08fr_1fr]">
-      <Scene3D video={video} />
+    <main className="relative grid min-h-dvh bg-paper lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
+      <Stage video={video} images={loginImages()} />
       <section className="relative flex items-center justify-center px-4 py-10 sm:px-8">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.10),transparent_65%)]" />
+          <div className="absolute -bottom-40 left-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(31,32,35,0.06),transparent_65%)]" />
+        </div>
         <AuthPanel teachers={teachers} initialTab={tab === "register" ? "register" : "signin"} />
       </section>
     </main>

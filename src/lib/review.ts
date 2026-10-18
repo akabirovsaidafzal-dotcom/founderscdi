@@ -11,7 +11,7 @@ export type ReviewItem = {
   keywords?: string[];
   hasEvidence?: boolean;
 };
-export type EvLayer = { start: number; end: number; className: string; title?: string; qid?: string };
+export type EvLayer = { start: number; end: number; className: string; title?: string; qid?: string; label?: string };
 
 /** Everything the analysis screen highlights: per-question verdicts, keywords, and evidence marks in the passage. */
 export function buildReview(content: TestContent, result: AttemptResult | null) {
@@ -40,13 +40,31 @@ export function buildReview(content: TestContent, result: AttemptResult | null) 
         };
         if (ev && (part.passage || part.transcript)) {
           const target = `${part.id}:p:${ev.para}`;
-          (layers[target] ??= []).push({
+          const list = (layers[target] ??= []);
+          list.push({
             start: ev.start,
             end: ev.end,
             className: allRight ? "ev" : "ev-wrong",
-            title: `Q${q.number}${ev.confidence === "medium" ? " (likely location)" : ""}`,
+            title: `Question ${q.number}${ev.confidence === "medium" ? " · likely location" : ""}`,
             qid: q.id,
+            label: `Q${q.number}`,
           });
+          // inside the evidence: the answer itself (underlined) and the question's key words (bold)
+          const sentence = a.paras[ev.para].slice(ev.start, ev.end);
+          const lower = sentence.toLowerCase();
+          const answers = [q.answer, ...(q.alternatives ?? [])].flat().map(String).filter((x) => x.length > 2 && !/^(TRUE|FALSE|NOT GIVEN|YES|NO|[A-Z]|[ivx]+)$/.test(x));
+          for (const ans of answers) {
+            const i = lower.indexOf(ans.toLowerCase());
+            if (i >= 0) {
+              list.push({ start: ev.start + i, end: ev.start + i + ans.length, className: "ans", title: "Answer" });
+              break;
+            }
+          }
+          for (const kw of info?.keywords ?? []) {
+            const root = kw.toLowerCase().slice(0, Math.max(4, kw.length - 2));
+            const m = new RegExp(`\\b${root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[a-z]*`, "i").exec(sentence);
+            if (m) list.push({ start: ev.start + m.index, end: ev.start + m.index + m[0].length, className: "kw-ev" });
+          }
         }
       }
   }

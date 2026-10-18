@@ -10,6 +10,8 @@ import { scopeLabel } from "@/lib/tests/engine";
 import { Badge, BandPill, Card, CardHeader, EmptyState, LinkButton, ProgressBar, SkillIcon, skillTone, cx } from "@/components/ui";
 import { ActivityHeatmap, Sparkline } from "@/components/charts";
 import { Countdown } from "@/components/countdown";
+import { AssignedPanel } from "@/components/assigned-panel";
+import { CountUp } from "@/components/count-up";
 
 export const metadata = { title: "Dashboard" };
 
@@ -70,6 +72,8 @@ export default async function StudentHome() {
         </div>
       </div>
 
+      <AssignedPanel items={assignments} compact />
+
       <div className="grid gap-5 xl:grid-cols-[1.55fr_1fr]">
         <Card className="rise rise-1 overflow-hidden">
           <CardHeader
@@ -121,7 +125,7 @@ export default async function StudentHome() {
               <div>
                 <div className="text-[12.5px] font-semibold text-muted">Free IELTS seat</div>
                 <div className="mt-1 font-display tabular text-[28px] font-extrabold leading-none">
-                  {Math.min(earned, 1000)}
+                  <CountUp value={Math.min(earned, 1000)} />
                   <span className="text-[16px] text-muted"> / 1,000</span>
                 </div>
               </div>
@@ -170,10 +174,10 @@ export default async function StudentHome() {
         </div>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="stagger grid gap-5 md:grid-cols-3">
         {trends.map((t, i) => (
           <Link key={t.skill} href={`/student/progress#${t.skill}`} className={cx("rise group", `rise-${i + 2}`)}>
-            <Card className="h-full p-5 transition group-hover:-translate-y-0.5 group-hover:shadow-card">
+            <Card className="lift h-full p-5">
               <div className="flex items-center justify-between">
                 <Badge tone={skillTone(t.skill)} className="capitalize">
                   <SkillIcon skill={t.skill} className="h-3.5 w-3.5" /> {t.skill}
@@ -183,7 +187,7 @@ export default async function StudentHome() {
               <div className="mt-4 flex items-end justify-between">
                 <div>
                   <div className="text-[12px] text-muted">Estimated band</div>
-                  <div className="font-display tabular text-[34px] font-extrabold leading-none">{t.current?.toFixed(1) ?? "—"}</div>
+                  <div className="font-display tabular text-[34px] font-extrabold leading-none">{t.current !== null ? <CountUp value={t.current} decimals={1} /> : "—"}</div>
                 </div>
                 <div className="text-right text-[12px]">
                   {t.growth ? (

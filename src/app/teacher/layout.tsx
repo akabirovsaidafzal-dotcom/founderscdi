@@ -10,7 +10,7 @@ export default async function TeacherLayout({ children }: { children: React.Reac
   await finalizeExpired();
   const notifications = await recentNotifications(u.id);
   return (
-    <Shell nav={navFor(u)} user={{ name: u.fullName, publicId: u.publicId }} roleLabel={roleLabel(u)} notifications={notifications} signOut={signOut}>
+    <Shell nav={navFor(u)} user={{ name: u.fullName, publicId: u.publicId }} roleLabel={roleLabel(u)} theme={u.role === "admin" ? "admin" : "teacher"} notifications={notifications} signOut={signOut}>
       {children}
     </Shell>
   );

@@ -57,6 +57,21 @@ No Postgres install is needed locally.
 
 The daily cron (`vercel.json`) runs at 08:00 Tashkent: auto-submits abandoned attempts, retries Telegram, creates Sunday sessions, sends reminders and weekly/monthly reports.
 
+### Separate sites for staff
+One deployment serves four websites — each with its own sign-in and look:
+
+| Site | Who |
+|---|---|
+| `founderscdi.uz` | students |
+| `admin.founderscdi.uz` | admins (console) |
+| `teacher.founderscdi.uz` | teachers |
+| `studio.founderscdi.uz` | content creators |
+
+In Vercel → Settings → **Domains**, add all four to this project; at your DNS provider add a CNAME for `admin`, `teacher` and `studio` pointing to `cname.vercel-dns.com`. Locally use `admin.localhost:3000`, `teacher.localhost:3000`, `studio.localhost:3000`.
+
+### Login page images
+Every image in `public/login/` (PNG/WebP with transparent background works best) floats around the login video, in file-name order. Replace or add files and redeploy.
+
 ### ⚠️ Listening audio must be re-uploaded
 The 60 tests were imported from the old platform export. **18 of the 20 listening recordings (and 2 images) no longer exist on `api.founderscdi.uz`** (they return 404).
 After deploying: Admin → Test bank → **Check media now** lists every broken file; open each test → *Test details* → **Upload** the MP3 → **Publish**.

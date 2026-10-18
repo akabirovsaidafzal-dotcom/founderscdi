@@ -2,6 +2,7 @@
 
 import { and, eq, or, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { z } from "zod";
 import { getDb, nextStudentPublicId, schema } from "@/lib/db";
 import { endSession, hashPassword, homeFor, startSession, verifyPassword } from "@/lib/auth";
@@ -66,6 +67,12 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
 
   if (!user || !(await verifyPassword(password, user.passwordHash))) return { error: "Name/ID or password is not correct.", field: "password" };
   if (user.status !== "active") return { error: "This account is suspended. Please contact Founders reception." };
+  const portal = (await headers()).get("x-portal") ?? "student";
+  const allowed: Record<string, string[]> = { admin: ["admin"], teacher: ["teacher", "admin"], studio: ["content_manager", "admin"] };
+  if (portal !== "student" && !allowed[portal]?.includes(user.role)) {
+    const where = user.role === "student" ? "founderscdi.uz" : user.role === "teacher" ? "teacher.founderscdi.uz" : user.role === "content_manager" ? "studio.founderscdi.uz" : "admin.founderscdi.uz";
+    return { error: `This sign-in is for ${portal === "studio" ? "creators" : portal + "s"}. Please use ${where}.` };
+  }
   await startSession(user);
   await audit(user.id, "auth.sign_in", "user", user.id);
   redirect(user.role === "student" && !user.onboarded ? "/onboarding" : homeFor(user.role));

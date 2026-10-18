@@ -60,18 +60,21 @@ export function ReviewViewer({
   });
 
   const legend = (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] text-muted">
       <span className="flex items-center gap-1.5">
-        <mark className="ev px-1">text</mark> evidence (correct)
+        <mark className="ev" data-label="Q1">where the answer is</mark>
       </span>
       <span className="flex items-center gap-1.5">
-        <mark className="ev-wrong px-1">text</mark> evidence (missed)
+        <mark className="ev-wrong" data-label="Q2">answer you missed</mark>
       </span>
       <span className="flex items-center gap-1.5">
-        <mark className="kw">word</mark> key word
+        <mark className="ans">answer</mark> word
       </span>
       <span className="flex items-center gap-1.5">
-        <mark className="hl px-1">text</mark> your highlight
+        <mark className="kw">key word</mark>
+      </span>
+      <span className="flex items-center gap-1.5">
+        <mark className="hl px-1">your highlight</mark>
       </span>
     </div>
   );
@@ -106,9 +109,11 @@ export function ReviewViewer({
           {paras.length ? (
             <div className="thin-scroll max-h-[78vh] overflow-y-auto border-b border-line px-5 py-5 lg:border-b-0 lg:border-r sm:px-7">
               {part.passage ? <h2 className="mb-3 text-[20px] font-bold">{part.passage.title}</h2> : <h2 className="mb-3 text-[17px] font-bold">Transcript</h2>}
+              <div className="review-text">
               {paras.map((para, i) => (
-                <AnnotText key={i} as="p" target={`${part.id}:p:${i}`} text={para.trim()} layers={layers[`${part.id}:p:${i}`] ?? []} className="exam-text mb-4 text-justify" />
+                <AnnotText key={i} as="p" target={`${part.id}:p:${i}`} text={para.trim()} layers={layers[`${part.id}:p:${i}`] ?? []} className="mb-[1.05em] block" />
               ))}
+              </div>
             </div>
           ) : null}
           <div className={cx("thin-scroll overflow-y-auto px-5 py-5 sm:px-7", paras.length ? "max-h-[78vh]" : "")}>

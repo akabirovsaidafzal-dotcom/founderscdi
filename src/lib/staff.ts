@@ -35,7 +35,7 @@ export const CONTENT_NAV: NavItem[] = [
 ];
 
 export const navFor = (u: SessionUser) => (u.role === "admin" ? ADMIN_NAV : u.role === "content_manager" ? CONTENT_NAV : TEACHER_NAV);
-export const roleLabel = (u: SessionUser) => (u.role === "admin" ? "Admin" : u.role === "content_manager" ? "Content" : "Teacher");
+export const roleLabel = (u: SessionUser) => (u.role === "admin" ? "Admin console" : u.role === "content_manager" ? "Creator studio" : "Teacher portal");
 
 export type StudentRow = {
   id: string;

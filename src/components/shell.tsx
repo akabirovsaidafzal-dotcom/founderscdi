@@ -56,6 +56,16 @@ const Icons = {
 };
 import { cx } from "./ui";
 
+export type ShellTheme = "student" | "teacher" | "admin" | "studio";
+
+/* Each portal has its own identity; the student site keeps the warm Founders paper look. */
+const THEMES: Record<ShellTheme, Record<string, string>> = {
+  student: { "--sb": "var(--paper)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--paper-2)", "--sb-active": "#ffffff", "--sb-line": "var(--line)", "--accent": "var(--red)", "--accent-soft": "var(--red-50)" },
+  teacher: { "--sb": "#f3f8f7", "--sb-fg": "#0e2a27", "--sb-muted": "#5b716e", "--sb-hover": "#e3efed", "--sb-active": "#ffffff", "--sb-line": "#dbe8e6", "--accent": "#0f766e", "--accent-soft": "#e1f3f0" },
+  admin: { "--sb": "#111215", "--sb-fg": "#f5f5f4", "--sb-muted": "#8e8d93", "--sb-hover": "#1d1f24", "--sb-active": "#24262c", "--sb-line": "#24262c", "--accent": "#ff3b3b", "--accent-soft": "#2a1416" },
+  studio: { "--sb": "#16121f", "--sb-fg": "#f4f1fb", "--sb-muted": "#9a92ad", "--sb-hover": "#221c2f", "--sb-active": "#2b2340", "--sb-line": "#2b2340", "--accent": "#a78bfa", "--accent-soft": "#2b2340" },
+};
+
 export type NavItem = { href: string; label: string; icon: keyof typeof Icons; badge?: string | number; section?: string };
 type Notif = { id: string; title: string; body: string | null; link: string | null; readAt: string | null; createdAt: string };
 
@@ -63,6 +73,7 @@ export function Shell({
   nav,
   user,
   roleLabel,
+  theme = "student",
   points,
   notifications,
   signOut,
@@ -71,6 +82,7 @@ export function Shell({
   nav: NavItem[];
   user: { name: string; publicId: string };
   roleLabel: string;
+  theme?: ShellTheme;
   points?: number | null;
   notifications: Notif[];
   signOut: () => Promise<void>;
@@ -86,12 +98,12 @@ export function Shell({
   }
 
   const sidebar = (
-    <div className="flex h-full flex-col">
-      <Link href="/" className="flex items-center gap-2.5 px-5 pb-5 pt-6">
-        <Image src="/brand/mark-red.png" alt="" width={26} height={28} />
+    <div className="flex h-full flex-col text-[var(--sb-fg)]">
+      <Link href="/" className="group flex items-center gap-2.5 px-5 pb-5 pt-6">
+        <Image src="/brand/mark-red.png" alt="" width={26} height={28} className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
         <div className="leading-none">
           <div className="font-display text-[15px] font-extrabold tracking-wide">FOUNDERS</div>
-          <div className="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-muted">{roleLabel}</div>
+          <div className="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{roleLabel}</div>
         </div>
       </Link>
       <nav className="thin-scroll flex-1 overflow-y-auto px-3 pb-4">
@@ -102,19 +114,21 @@ export function Shell({
           return (
             <div key={item.href}>
               {item.section && item.section !== nav[i - 1]?.section ? (
-                <div className="mb-1.5 mt-5 px-3 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted/80">{item.section}</div>
+                <div className="mb-1.5 mt-5 px-3 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--sb-muted)] opacity-80">{item.section}</div>
               ) : null}
               <Link
                 href={item.href}
                 className={cx(
                   "group relative mb-0.5 flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] font-medium transition-colors",
-                  isActive ? "text-ink" : "text-muted hover:bg-paper-2 hover:text-ink",
+                  isActive ? "text-[var(--sb-fg)]" : "text-[var(--sb-muted)] hover:bg-[var(--sb-hover)] hover:text-[var(--sb-fg)]",
                 )}
               >
                 {isActive ? (
-                  <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-line bg-card shadow-soft" transition={{ type: "spring", stiffness: 500, damping: 40 }} />
+                  <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-[var(--sb-line)] bg-[var(--sb-active)] shadow-soft" transition={{ type: "spring", stiffness: 520, damping: 38 }}>
+                    <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--accent)]" />
+                  </motion.span>
                 ) : null}
-                <Icon size={18} className={cx("relative", isActive ? "text-red" : "")} />
+                <Icon size={18} className={cx("relative transition-transform duration-200 group-hover:scale-110", isActive ? "text-[var(--accent)]" : "")} />
                 <span className="relative flex-1 truncate">{item.label}</span>
                 {item.badge ? <span className="relative rounded-full bg-red px-1.5 text-[11px] font-bold text-white">{item.badge}</span> : null}
               </Link>
@@ -122,9 +136,9 @@ export function Shell({
           );
         })}
       </nav>
-      <div className="border-t border-line p-3">
+      <div className="border-t border-[var(--sb-line)] p-3">
         <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink font-display text-[13px] font-bold text-white">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] font-display text-[13px] font-bold text-white">
             {user.name
               .split(" ")
               .slice(0, 2)
@@ -133,10 +147,10 @@ export function Shell({
           </div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[13.5px] font-semibold">{user.name}</div>
-            <div className="tabular text-[11.5px] text-muted">ID {user.publicId}</div>
+            <div className="tabular text-[11.5px] text-[var(--sb-muted)]">ID {user.publicId}</div>
           </div>
           <form action={signOut}>
-            <button className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-paper-2 hover:text-red" title="Sign out" aria-label="Sign out">
+            <button className="grid h-8 w-8 place-items-center rounded-lg text-[var(--sb-muted)] hover:bg-[var(--sb-hover)] hover:text-[var(--accent)]" title="Sign out" aria-label="Sign out">
               <LogOut size={16} />
             </button>
           </form>
@@ -146,8 +160,8 @@ export function Shell({
   );
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[256px_1fr]">
-      <aside className="sticky top-0 hidden h-dvh border-r border-line bg-paper lg:block">{sidebar}</aside>
+    <div className="min-h-dvh lg:grid lg:grid-cols-[256px_1fr]" style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
+      <aside className="sticky top-0 hidden h-dvh border-r border-[var(--sb-line)] bg-[var(--sb)] lg:block">{sidebar}</aside>
       <AnimatePresence>
         {open ? (
           <>
@@ -157,9 +171,9 @@ export function Shell({
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", stiffness: 380, damping: 38 }}
-              className="fixed inset-y-0 left-0 z-50 w-[272px] bg-paper shadow-pop lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 w-[272px] bg-[var(--sb)] shadow-pop lg:hidden"
             >
-              <button className="absolute right-3 top-5 grid h-9 w-9 place-items-center rounded-lg hover:bg-paper-2" onClick={() => setOpen(false)} aria-label="Close menu">
+              <button className="absolute right-3 top-5 grid h-9 w-9 place-items-center rounded-lg text-[var(--sb-fg)] hover:bg-[var(--sb-hover)]" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X size={18} />
               </button>
               {sidebar}
@@ -177,6 +191,11 @@ export function Shell({
             <Image src="/brand/mark-red.png" alt="" width={22} height={24} />
             <span className="font-display text-[14px] font-extrabold">FOUNDERS</span>
           </Link>
+          {theme !== "student" ? (
+            <span className="hidden items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] sm:inline-flex" style={theme === "admin" || theme === "studio" ? { background: "#1f2023", color: "var(--accent)" } : undefined}>
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" /> {roleLabel}
+            </span>
+          ) : null}
           <div className="flex-1" />
           {points !== undefined && points !== null ? (
             <Link

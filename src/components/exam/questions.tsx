@@ -108,34 +108,64 @@ function QBox({ q, p, children }: { q: Question; p: GroupProps; children: React.
 }
 
 function ReviewLine({ r, q, onEvidence }: { r: ReviewItem; q: Question; onEvidence?: (id: string) => void }) {
+  const tone = r.isCorrect ? "#12805c" : "#e11d1d";
   return (
-    <div className="mt-2 rounded-md border border-[#e6e3df] bg-[#faf9f7] px-3 py-2 text-[13.5px]" style={{ fontFamily: "var(--font-onest), Arial, sans-serif" }}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-bold ${r.isCorrect ? "bg-[#e6f4ee] text-[#12805c]" : "bg-[#fdeceb] text-[#c70f0f]"}`}>
-          {r.isCorrect ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
-          {r.isCorrect ? "Correct" : r.given ? "Incorrect" : "No answer"}
-        </span>
-        {!r.isCorrect ? (
-          <>
-            {r.given ? (
-              <span className="text-[#6b6a70]">
-                Your answer: <span className="font-semibold text-[#c70f0f] line-through decoration-1">{r.given}</span>
-              </span>
-            ) : null}
-            <span className="text-[#6b6a70]">
-              Correct: <span className="font-bold text-[#12805c]">{r.correct}</span>
+    <div
+      className="mt-3 overflow-hidden rounded-xl border bg-white shadow-[0_1px_2px_rgba(31,32,35,.04)]"
+      style={{ fontFamily: "var(--font-onest), Arial, sans-serif", borderColor: r.isCorrect ? "#cfe9dd" : "#f6d0cc" }}
+    >
+      <div className="flex">
+        <div className="w-1 shrink-0" style={{ background: tone }} />
+        <div className="min-w-0 flex-1 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold text-white" style={{ background: tone }}>
+              {r.isCorrect ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
+              {r.isCorrect ? "Correct" : r.given ? "Incorrect" : "Not answered"}
             </span>
-          </>
-        ) : null}
-        {r.hasEvidence && onEvidence ? (
-          <button onClick={() => onEvidence(q.id)} className="ml-auto inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[12px] font-semibold text-[#2457c5] ring-1 ring-[#c9d8f6] hover:bg-[#eef3fd]">
-            <Search size={12} /> Show in text
-          </button>
-        ) : null}
+            {r.hasEvidence && onEvidence ? (
+              <button onClick={() => onEvidence(q.id)} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#d6e2fb] bg-[#f4f7fe] px-3 py-1 text-[12px] font-semibold text-[#2457c5] transition hover:bg-[#e8effd] active:scale-95">
+                <Search size={12} /> Show in text
+              </button>
+            ) : null}
+          </div>
+          {!r.isCorrect ? (
+            <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+              <div className="rounded-lg bg-[#fdf2f1] px-3 py-2">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#b91010]/70">Your answer</div>
+                <div className="mt-0.5 text-[15px] font-semibold text-[#b91010]">{r.given ? <span className="line-through decoration-[1.5px]">{r.given}</span> : <span className="font-normal italic text-[#9a9a9a]">left blank</span>}</div>
+              </div>
+              <div className="rounded-lg bg-[#eef8f3] px-3 py-2">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#0b6b4b]/70">Correct answer</div>
+                <div className="mt-0.5 text-[15px] font-extrabold text-[#0b6b4b]">{r.correct}</div>
+              </div>
+            </div>
+          ) : null}
+          {r.note ? <div className="mt-2 text-[12.5px] font-semibold text-[#b86e00]">⚠ {r.note}</div> : null}
+          {r.explanation ? <Explain text={r.explanation} /> : null}
+        </div>
       </div>
-      {r.note ? <div className="mt-1 text-[12.5px] text-[#b86e00]">{r.note}</div> : null}
-      {r.explanation ? <div className="mt-1.5 text-[13px] leading-relaxed text-[#3a3b40]">{r.explanation}</div> : null}
     </div>
+  );
+}
+
+/** Explanations: **bold**, “quotes” in italics, and “Type: rule” headings emphasised. */
+function Explain({ text }: { text: string }) {
+  const m = text.match(/^([A-Z][^:]{2,40}):\s+([\s\S]*)$/);
+  const body = m ? m[2] : text;
+  const parts = body.split(/(\*\*[^*]+\*\*|“[^”]+”|"[^"]+")/g);
+  return (
+    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#3a3b40]">
+      {m ? <strong className="mr-1 text-[#1f2023]">{m[1]}:</strong> : null}
+      {parts.map((p, i) =>
+        p.startsWith("**") ? (
+          <strong key={i} className="text-[#1f2023]">{p.slice(2, -2)}</strong>
+        ) : /^[“"]/.test(p) ? (
+          <em key={i} className="font-medium text-[#1f2023]">{p}</em>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
+      )}
+    </p>
   );
 }
 

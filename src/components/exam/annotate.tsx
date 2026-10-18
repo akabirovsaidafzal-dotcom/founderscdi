@@ -11,7 +11,7 @@ import type { Annotation } from "@/lib/tests/types";
  * and re-appear in the post-test review and the PDF.
  */
 
-export type Layer = { start: number; end: number; className: string; title?: string; id?: string; qid?: string };
+export type Layer = { start: number; end: number; className: string; title?: string; id?: string; qid?: string; label?: string };
 
 type Ctx = {
   annotations: Annotation[];
@@ -61,6 +61,7 @@ export function AnnotText({ target, text, layers = [], className, as: Tag = "spa
             title={seg.ls.map((l) => l.title).filter(Boolean).join(" · ") || undefined}
             onClick={note?.id ? () => openNote(note.id!) : undefined}
             data-q={seg.ls.filter((l) => l.qid).map((l) => l.qid).join(" ") || undefined}
+            data-label={seg.ls.filter((l) => l.label && l.start === seg.s).map((l) => l.label).join(" · ") || undefined}
           >
             {chunk}
           </mark>
