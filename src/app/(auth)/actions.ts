@@ -10,7 +10,7 @@ import { nameKey, newId } from "@/lib/ids";
 import { award } from "@/lib/points";
 import { audit, notify } from "@/lib/audit";
 
-export type AuthState = { error?: string; field?: string; ambiguous?: boolean } | undefined;
+export type AuthState = { error?: string; field?: string; ambiguous?: boolean; ok?: { sid: string; to: string } } | undefined;
 
 // naive in-memory throttle (per server instance) against password guessing
 const attempts = new Map<string, { n: number; at: number }>();
@@ -77,9 +77,9 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
     if (portal === "student") return { error: "This is a staff account. Please use “Staff sign-in” below.", field: "password" };
     return { error: `This account can’t open the ${portal === "studio" ? "Creator" : portal === "admin" ? "Admin" : "Teacher"} portal. Please use ${page[user.role]}.` };
   }
-  await startSession(user);
+  const sid = await startSession(user);
   await audit(user.id, "auth.sign_in", "user", user.id);
-  redirect(user.role === "student" && !user.onboarded ? "/onboarding" : homeFor(user.role));
+  return { ok: { sid, to: user.role === "student" && !user.onboarded ? "/onboarding" : homeFor(user.role) } };
 }
 
 const RegisterSchema = z.object({
@@ -95,6 +95,7 @@ const RegisterSchema = z.object({
     .trim()
     .regex(/^\+?[\d\s()-]{9,}$/, "Enter a valid phone number, e.g. +998 90 123 45 67."),
   password: z.string().min(6, "Use at least 6 characters."),
+  privacy: z.literal("on", { message: "Please accept the Privacy Policy." }),
 });
 
 export async function register(_: AuthState, form: FormData): Promise<AuthState> {
@@ -126,6 +127,7 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
     passwordHash: await hashPassword(d.password),
     isFounders: founders,
     teacherId: founders ? d.teacherId : null,
+    privacyAcceptedAt: new Date(),
   });
   if (founders)
     await db.insert(schema.teacherChanges).values({
@@ -147,8 +149,8 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
   if (founders && d.teacherId)
     await notify(d.teacherId, { kind: "student", title: `New student: ${d.fullName}`, body: `${publicId} chose you as their teacher.`, link: `/teacher/students/${id}` });
   await audit(id, "auth.register", "user", id, { founders });
-  await startSession({ id, role: "student" });
-  redirect(`/onboarding?welcome=${publicId}`);
+  const sid = await startSession({ id, role: "student" });
+  return { ok: { sid, to: `/onboarding?welcome=${publicId}` } };
 }
 
 export async function signOut() {

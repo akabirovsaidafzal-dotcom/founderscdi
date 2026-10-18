@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { currentSid, requireUser } from "@/lib/auth";
+import { TabGate } from "@/components/tab-lock";
 import { activePlan } from "@/lib/plan";
 import { Wizard } from "./wizard";
 
@@ -9,5 +10,9 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
   const u = await requireUser(["student"]);
   const sp = await searchParams;
   if (u.onboarded && !sp.redo && (await activePlan(u.id))) redirect("/student");
-  return <Wizard name={u.fullName.split(" ")[0]} studentId={sp.welcome ?? (sp.redo ? null : u.publicId)} isRedo={Boolean(sp.redo)} />;
+  return (
+    <TabGate sid={await currentSid()} loginHref="/login">
+      <Wizard name={u.fullName.split(" ")[0]} studentId={sp.welcome ?? (sp.redo ? null : u.publicId)} isRedo={Boolean(sp.redo)} />
+    </TabGate>
+  );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { lockThisTab } from "./tab-lock";
 import {
   Armchair,
   BarChart3,
@@ -149,7 +150,7 @@ export function Shell({
             <div className="truncate text-[13.5px] font-semibold">{user.name}</div>
             <div className="tabular text-[11.5px] text-[var(--sb-muted)]">ID {user.publicId}</div>
           </div>
-          <form action={signOut}>
+          <form action={signOut} onSubmit={lockThisTab}>
             <button className="grid h-8 w-8 place-items-center rounded-lg text-[var(--sb-muted)] hover:bg-[var(--sb-hover)] hover:text-[var(--accent)]" title="Sign out" aria-label="Sign out">
               <LogOut size={16} />
             </button>

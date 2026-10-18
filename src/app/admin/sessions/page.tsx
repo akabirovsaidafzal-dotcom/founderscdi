@@ -7,7 +7,9 @@ import { addDays, fmtDateTime, fmtDay, isoDay } from "@/lib/dates";
 import { ensureUpcomingSessions } from "@/lib/mock-registration";
 import { Badge, Button, Card, CardHeader, Field, Input, PageHeader, Select, Table, Td, cx } from "@/components/ui";
 import { FlashNotice } from "@/components/flash-notice";
-import { retryDelivery, saveSession, sendTestMessage, setAttendance } from "./actions";
+import { checkTelegram, retryDelivery, saveSession, sendListNow, sendTestMessage, setAttendance } from "./actions";
+import { adminInboxLink } from "@/lib/telegram";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Sunday mocks" };
 
@@ -28,11 +30,48 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
     : [];
   const deliveries = await db.select().from(schema.deliveries).orderBy(desc(schema.deliveries.createdAt)).limit(25);
   const tokenSet = Boolean(process.env.TELEGRAM_BOT_TOKEN);
+  const inboxLink = tokenSet ? await adminInboxLink() : null;
+  const inbox = process.env.TELEGRAM_CHAT_ID || (await getSettings(db)).telegram.chatId;
 
   return (
     <div>
       <PageHeader eyebrow="Operations" title="Sunday offline mocks" subtitle="Seats are allocated atomically — a session can never be overbooked. Every registration is sent to @FOUNDERS_IELTS_REGISTRATION; failures are retried and logged below." />
       <FlashNotice />
+      <Card className="mb-5 p-5">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#229ed9] text-white">
+            <Send size={18} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="text-[14.5px] font-bold">Fully automatic</div>
+            <p className="text-[12.5px] text-muted">
+              Seats are confirmed instantly. Each registration goes to the inbox; the list goes 1 day before and the <b>final list when registration closes</b> (1 hour before).
+              Students get Telegram reminders 2 days, 1 day, 12, 6 and 1 hour before. Inbox: <b className="text-ink">{/^-?\d+$/.test(inbox) ? "connected chat" : inbox}</b>
+              {tokenSet ? null : <span className="text-red-600"> · TELEGRAM_BOT_TOKEN is not set yet</span>}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {inboxLink ? (
+              <a href={inboxLink} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#229ed9] px-3.5 text-[13px] font-semibold text-white hover:brightness-110">
+                Connect inbox in Telegram
+              </a>
+            ) : null}
+            <form action={checkTelegram}>
+              <Button size="sm" variant="outline" disabled={!tokenSet}>
+                Check now
+              </Button>
+            </form>
+            {cur ? (
+              <form action={sendListNow}>
+                <input type="hidden" name="id" value={cur.id} />
+                <Button size="sm" variant="dark" disabled={!tokenSet}>
+                  Send list now
+                </Button>
+              </form>
+            ) : null}
+          </div>
+        </div>
+      </Card>
       <div className="grid gap-5 xl:grid-cols-[300px_1fr]">
         <div className="space-y-2">
           {sessions.map((s) => (

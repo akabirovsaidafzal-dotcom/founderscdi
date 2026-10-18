@@ -50,6 +50,10 @@ export const users = pgTable(
     examDate: text("exam_date"), // ISO date
     bio: text("bio"),
     meta: jsonb("meta").$type<Record<string, unknown>>().notNull().default({}),
+    telegram: text("telegram"), // @username the student typed
+    telegramChatId: text("telegram_chat_id"), // set when they press Start in the bot
+    telegramToken: text("telegram_token").unique(), // deep-link token for the bot's /start
+    privacyAcceptedAt: ts("privacy_accepted_at"),
     lastActiveAt: ts("last_active_at"),
     createdAt: created(),
   },
@@ -328,6 +332,8 @@ export const mockRegistrations = pgTable(
     phone: text("phone"),
     status: text("status").$type<"registered" | "waitlist" | "cancelled" | "attended" | "no_show">().notNull(),
     seatNo: integer("seat_no"),
+    telegram: text("telegram"),
+    reminders: jsonb("reminders").$type<string[]>().notNull().default([]), // reminder keys already handled
     createdAt: created(),
     updatedAt: ts("updated_at").notNull().defaultNow(),
   },

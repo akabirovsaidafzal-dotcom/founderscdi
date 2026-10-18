@@ -19,8 +19,10 @@ export type SessionUser = typeof schema.users.$inferSelect;
 
 export { hashPassword, verifyPassword } from "./password";
 
+/** Starts a session and returns its id (each browser tab must prove it holds this id — see tab-lock). */
 export async function startSession(user: { id: string; role: Role }) {
-  const token = await new SignJWT({ role: user.role })
+  const sid = crypto.randomUUID();
+  const token = await new SignJWT({ role: user.role, sid })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.id)
     .setIssuedAt()
@@ -34,6 +36,7 @@ export async function startSession(user: { id: string; role: Role }) {
     path: "/",
     maxAge: MAX_AGE,
   });
+  return sid;
 }
 
 export async function endSession() {
@@ -41,17 +44,26 @@ export async function endSession() {
   jar.delete(COOKIE);
 }
 
-async function readSession(): Promise<{ uid: string } | null> {
+async function readSession(): Promise<{ uid: string; sid: string | null } | null> {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, secret());
-    return payload.sub ? { uid: payload.sub } : null;
+    return payload.sub ? { uid: payload.sub, sid: typeof payload.sid === "string" ? payload.sid : null } : null;
   } catch {
     return null;
   }
 }
+
+/** Id of the current session (null for sessions created before per-tab sign-in). */
+export async function currentSid() {
+  return (await readSession())?.sid ?? null;
+}
+
+/** Where each role signs in. */
+export const loginFor = (role: Role) =>
+  role === "student" ? "/login" : role === "teacher" ? "/staff/teacher" : role === "content_manager" ? "/staff/creator" : "/staff/admin";
 
 /** Current user (fresh from the DB so suspensions and role changes apply immediately). */
 export async function getUser(): Promise<SessionUser | null> {

@@ -1,5 +1,6 @@
-import { notFound, redirect } from "next/navigation";
-import { getUser, homeFor } from "@/lib/auth";
+import { notFound } from "next/navigation";
+import { currentSid, getUser, homeFor } from "@/lib/auth";
+import { ResumeIfUnlocked } from "@/components/tab-lock";
 import { StaffLogin, type Portal } from "../../login/staff-login";
 
 const ROLES: Record<string, Portal> = { admin: "admin", teacher: "teacher", creator: "studio" };
@@ -14,6 +15,10 @@ export default async function StaffRolePage({ params }: { params: Promise<{ role
   const portal = ROLES[(await params).role];
   if (!portal) notFound();
   const u = await getUser();
-  if (u && u.role !== "student") redirect(homeFor(u.role));
-  return <StaffLogin portal={portal} showBack />;
+  return (
+    <>
+      {u && u.role !== "student" ? <ResumeIfUnlocked sid={await currentSid()} to={homeFor(u.role)} /> : null}
+      <StaffLogin portal={portal} showBack />
+    </>
+  );
 }

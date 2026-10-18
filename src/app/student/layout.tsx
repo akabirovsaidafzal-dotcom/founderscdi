@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { currentSid, loginFor, requireUser } from "@/lib/auth";
+import { TabGate } from "@/components/tab-lock";
 import { balance } from "@/lib/points";
 import { recentNotifications } from "@/lib/notifications";
 import { finalizeExpired } from "@/lib/attempts";
@@ -26,9 +27,12 @@ export default async function StudentLayout({ children }: { children: React.Reac
   if (!u.onboarded) redirect("/onboarding");
   await finalizeExpired(u.id);
   const [points, notifications] = await Promise.all([balance(u.id), recentNotifications(u.id)]);
+  const sid = await currentSid();
   return (
+    <TabGate sid={sid} loginHref={loginFor(u.role)}>
     <Shell nav={NAV} user={{ name: u.fullName, publicId: u.publicId }} roleLabel="Student" points={points} notifications={notifications} signOut={signOut}>
       {children}
     </Shell>
+    </TabGate>
   );
 }

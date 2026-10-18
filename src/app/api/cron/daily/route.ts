@@ -7,6 +7,7 @@ import { ensureUpcomingSessions } from "@/lib/mock-registration";
 import { notify } from "@/lib/audit";
 import { addDays, isoDay, weekday } from "@/lib/dates";
 import { periodReport } from "@/lib/progress";
+import { runMockAutomation } from "@/lib/mock-reminders";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -52,13 +53,8 @@ export async function GET(req: Request) {
     await notify(m.studentId, { kind: "mock", title: `Exam mock tomorrow: ${m.a.title}`, body: "Sleep well, bring headphones, and plan 2h 40m without interruptions.", link: "/student/mocks", dedupeKey: `mock-1d:${m.a.id}` });
   out.mockReminders = mocks.length;
 
-  // Sunday offline mock tomorrow
-  const regs = await db
-    .select({ r: schema.mockRegistrations, s: schema.mockSessions })
-    .from(schema.mockRegistrations)
-    .innerJoin(schema.mockSessions, eq(schema.mockSessions.id, schema.mockRegistrations.sessionId))
-    .where(and(eq(schema.mockSessions.date, addDays(today, 1)), eq(schema.mockRegistrations.status, "registered")));
-  for (const { r, s } of regs) await notify(r.studentId, { kind: "mock", title: `Sunday mock tomorrow at ${s.startTime}`, body: s.location, link: "/student/register", dedupeKey: `sunday:${s.id}` });
+  // Sunday offline mocks: reminders + lists (also runs hourly via /api/cron/reminders)
+  Object.assign(out, await runMockAutomation());
 
   // inactive nudges (7 days)
   const inactive = await db

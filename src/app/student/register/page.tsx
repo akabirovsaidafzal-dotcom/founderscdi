@@ -16,7 +16,7 @@ export default async function RegisterPage() {
         title="Sunday mock exam"
         subtitle="Every Sunday Founders runs a real CDI mock in the centre. 10 seats per session — the counter updates live as students register."
       />
-      <SeatBoard initial={JSON.parse(JSON.stringify(sessions))} phone={u.phone ?? ""} />
+      <SeatBoard initial={JSON.parse(JSON.stringify(sessions))} phone={u.phone ?? ""} telegram={u.telegram ?? ""} linked={!!u.telegramChatId} botReady={!!process.env.TELEGRAM_BOT_TOKEN} />
     </div>
   );
 }

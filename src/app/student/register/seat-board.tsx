@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Armchair, CalendarDays, Check, Clock, MapPin, Phone, Users } from "lucide-react";
+import { AtSign, Armchair, BellRing, CalendarDays, Check, Clock, Loader2, MapPin, Phone, Send, Users } from "lucide-react";
 import { Badge, Button, Card, cx, inputClass } from "@/components/ui";
 
 type Session = {
@@ -21,7 +22,23 @@ type Session = {
 
 const fmt = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
-export function SeatBoard({ initial, phone: initialPhone }: { initial: Session[]; phone: string }) {
+export function SeatBoard({
+  initial,
+  phone: initialPhone,
+  telegram: initialTelegram,
+  linked: initialLinked,
+  botReady,
+}: {
+  initial: Session[];
+  phone: string;
+  telegram: string;
+  linked: boolean;
+  botReady: boolean;
+}) {
+  const [telegram, setTelegram] = useState(initialTelegram);
+  const [consent, setConsent] = useState(false);
+  const [linked, setLinked] = useState(initialLinked);
+  const [tgLink, setTgLink] = useState<string | null>(null);
   const [sessions, setSessions] = useState(initial);
   const [selected, setSelected] = useState(initial.find((s) => s.open)?.id ?? initial[0]?.id);
   const [phone, setPhone] = useState(initialPhone);
@@ -56,11 +73,15 @@ export function SeatBoard({ initial, phone: initialPhone }: { initial: Session[]
       if (d.full) setOfferWait(true);
     } else {
       setOfferWait(false);
+      if (body.action === "register") {
+        setLinked(!!d.linked);
+        setTgLink(d.link ?? null);
+      }
       setMsg(
         body.action === "cancel"
           ? { tone: "amber", text: "Your registration was cancelled." }
           : d.status === "registered"
-            ? { tone: "green", text: `You’re in! Seat ${d.seat}. The Founders team has been notified.` }
+            ? { tone: "green", text: `Seat ${d.seat} is confirmed! The Founders team has your registration.` }
             : { tone: "amber", text: "You’re on the waiting list — we’ll notify you if a seat frees up." },
       );
     }
@@ -155,6 +176,13 @@ export function SeatBoard({ initial, phone: initialPhone }: { initial: Session[]
               ) : null}
             </AnimatePresence>
 
+            {s.mine && botReady && !linked ? <TelegramConnect link={tgLink} onLinked={setLinked} onLink={setTgLink} /> : null}
+            {s.mine && linked ? (
+              <div className="mb-4 flex items-center gap-2 rounded-xl bg-[#e8f4fd] px-4 py-2.5 text-[13px] font-medium text-[#1b6fa8]">
+                <BellRing size={15} /> Telegram reminders are on — 2 days, 1 day, 12, 6 and 1 hour before.
+              </div>
+            ) : null}
+
             {s.mine ? (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line p-4">
                 <div className="flex items-center gap-3">
@@ -171,17 +199,46 @@ export function SeatBoard({ initial, phone: initialPhone }: { initial: Session[]
                 </Button>
               </div>
             ) : s.open ? (
-              <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-                <label className="relative">
-                  <Phone size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-                  <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone for confirmation" className={cx(inputClass, "pl-10")} />
+              <div className="space-y-3">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-1 block text-[12.5px] font-semibold">Phone</span>
+                    <span className="relative block">
+                      <Phone size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                      <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+998 90 123 45 67" className={cx(inputClass, "pl-10")} />
+                    </span>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[12.5px] font-semibold">Telegram username — for reminders</span>
+                    <span className="relative block">
+                      <AtSign size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                      <input
+                        value={telegram}
+                        onChange={(e) => setTelegram(e.target.value)}
+                        placeholder="your_username"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        className={cx(inputClass, "pl-10")}
+                      />
+                    </span>
+                  </label>
+                </div>
+                <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-muted">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#ed1515]" />
+                  <span>
+                    I agree that Founders uses my name, phone and Telegram to confirm my seat and send reminders, as described in the{" "}
+                    <Link href="/privacy" target="_blank" className="font-semibold text-ink underline underline-offset-2">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </span>
                 </label>
                 {offerWait || !s.seatsLeft ? (
-                  <Button size="lg" variant="dark" disabled={busy} onClick={() => act({ action: "register", sessionId: s.id, phone, waitlist: true })}>
+                  <Button className="w-full" size="lg" variant="dark" disabled={busy || !consent || !telegram.trim()} onClick={() => act({ action: "register", sessionId: s.id, phone, telegram, consent, waitlist: true })}>
                     <Users size={16} /> Join waiting list {s.waitlist ? `(${s.waitlist})` : ""}
                   </Button>
                 ) : (
-                  <Button size="lg" disabled={busy} onClick={() => act({ action: "register", sessionId: s.id, phone })}>
+                  <Button className="w-full" size="lg" disabled={busy || !consent || !telegram.trim()} onClick={() => act({ action: "register", sessionId: s.id, phone, telegram, consent })}>
                     {busy ? "Booking…" : "Register for this Sunday"}
                   </Button>
                 )}
@@ -193,6 +250,60 @@ export function SeatBoard({ initial, phone: initialPhone }: { initial: Session[]
           </div>
         </Card>
       ) : null}
+    </div>
+  );
+}
+
+/** Telegram can only message people who pressed Start in the bot — this walks the student through it. */
+function TelegramConnect({ link, onLinked, onLink }: { link: string | null; onLinked: (v: boolean) => void; onLink: (l: string | null) => void }) {
+  const [checking, setChecking] = useState(false);
+  const [note, setNote] = useState("");
+  const check = async (quiet = false) => {
+    setChecking(true);
+    const r = await fetch("/api/mock-sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "tg-check" }) });
+    const d = await r.json().catch(() => ({}));
+    setChecking(false);
+    if (d.linked) onLinked(true);
+    else {
+      onLink(d.link ?? null);
+      if (!quiet) setNote("Not connected yet — open the bot and press Start, then try again.");
+    }
+  };
+  useEffect(() => {
+    if (link) return;
+    fetch("/api/mock-sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "tg-check" }) })
+      .then((r) => r.json())
+      .then((d) => (d.linked ? onLinked(true) : onLink(d.link ?? null)))
+      .catch(() => {});
+  }, [link, onLinked, onLink]);
+  return (
+    <div className="mb-4 rounded-2xl border border-[#bfe0f5] bg-[#f2f9fe] p-4">
+      <div className="flex items-start gap-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#229ed9] text-white">
+          <Send size={17} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="text-[14px] font-bold">Turn on Telegram reminders</div>
+          <p className="mt-0.5 text-[12.5px] text-muted">
+            Telegram only lets us message you after you press <b>Start</b> in our bot. It takes 5 seconds.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a
+              href={link ?? "#"}
+              target="_blank"
+              rel="noreferrer"
+              aria-disabled={!link}
+              className={cx("inline-flex h-9 items-center gap-2 rounded-xl bg-[#229ed9] px-4 text-[13px] font-semibold text-white transition hover:brightness-110", !link && "pointer-events-none opacity-50")}
+            >
+              <Send size={14} /> 1. Open bot &amp; press Start
+            </a>
+            <Button size="sm" variant="outline" disabled={checking} onClick={() => check()}>
+              {checking ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} 2. I pressed Start
+            </Button>
+          </div>
+          {note ? <p className="mt-2 text-[12px] text-amber">{note}</p> : null}
+        </div>
+      </div>
     </div>
   );
 }

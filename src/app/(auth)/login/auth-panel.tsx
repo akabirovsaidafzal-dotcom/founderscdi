@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Eye, EyeOff, Loader2, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { register, signIn, type AuthState } from "../actions";
 import { cx, inputClass } from "@/components/ui";
+import { useFinishSignIn } from "@/components/tab-lock";
 
 type Teacher = { id: string; name: string };
 
@@ -55,7 +56,10 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
       </Link>
 
       <p className="mt-6 text-center text-[12.5px] text-muted lg:text-left">
-        Need help? Call <a className="font-semibold text-ink hover:text-red" href="tel:+998712050333">+998 71 205 03 33</a> or{" "}
+        <a className="font-semibold text-ink hover:text-red" href="/privacy">
+          Privacy Policy
+        </a>{" "}
+        · Need help? Call <a className="font-semibold text-ink hover:text-red" href="tel:+998712050333">+998 71 205 03 33</a> or{" "}
         <a className="font-semibold text-ink hover:text-red" href="tel:+998712055333">+998 71 205 53 33</a>
       </p>
     </div>
@@ -65,6 +69,7 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
 function SignInForm({ teachers }: { teachers: Teacher[] }) {
   const [mode, setMode] = useState<"founders" | "id">("founders");
   const [state, action, pending] = useActionState<AuthState, FormData>(signIn, undefined);
+  useFinishSignIn(state);
   return (
     <form action={action} className="space-y-4">
       <input type="hidden" name="mode" value={mode} />
@@ -98,7 +103,7 @@ function SignInForm({ teachers }: { teachers: Teacher[] }) {
 
       {state?.error && !state.field ? <p className="rounded-xl bg-red-50 px-3 py-2 text-[13px] text-red-600">{state.error}</p> : null}
 
-      <Submit pending={pending}>Sign in</Submit>
+      <Submit pending={pending || !!state?.ok}>Sign in</Submit>
     </form>
   );
 }
@@ -106,6 +111,7 @@ function SignInForm({ teachers }: { teachers: Teacher[] }) {
 function RegisterForm({ teachers }: { teachers: Teacher[] }) {
   const [founders, setFounders] = useState(true);
   const [state, action, pending] = useActionState<AuthState, FormData>(register, undefined);
+  useFinishSignIn(state);
   return (
     <form action={action} className="space-y-4">
       <input type="hidden" name="isFounders" value={founders ? "yes" : "no"} />
@@ -147,8 +153,20 @@ function RegisterForm({ teachers }: { teachers: Teacher[] }) {
         <PasswordInput name="password" autoComplete="new-password" />
       </Labeled>
 
+      <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-muted">
+        <input type="checkbox" name="privacy" required className="mt-0.5 h-4 w-4 accent-[#ed1515]" />
+        <span>
+          I agree to the{" "}
+          <a href="/privacy" target="_blank" className="font-semibold text-ink underline underline-offset-2">
+            Privacy Policy
+          </a>
+          .
+        </span>
+      </label>
+      {state?.field === "privacy" ? <p className="text-[12.5px] text-red-600">{state.error}</p> : null}
+
       {state?.error && !state.field ? <p className="rounded-xl bg-red-50 px-3 py-2 text-[13px] text-red-600">{state.error}</p> : null}
-      <Submit pending={pending}>Create account</Submit>
+      <Submit pending={pending || !!state?.ok}>Create account</Submit>
       <p className="flex items-center gap-1.5 text-[12px] text-muted">
         <ShieldCheck size={14} /> You’ll get a personal Student ID right away.
       </p>

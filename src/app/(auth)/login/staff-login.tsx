@@ -3,24 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { useActionState, useState } from "react";
-import {
-  ArrowLeft,
-  BookOpenCheck,
-  Check,
-  Eye,
-  EyeOff,
-  GraduationCap,
-  GripVertical,
-  Headphones,
-  Loader2,
-  LockKeyhole,
-  PenTool,
-  ShieldCheck,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
+import { useActionState, useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Fingerprint, GraduationCap, Loader2, LockKeyhole, PenTool, ShieldCheck, UserRound } from "lucide-react";
 import { signIn, type AuthState } from "../actions";
+import { useFinishSignIn } from "@/components/tab-lock";
 
 export type Portal = "admin" | "teacher" | "studio";
 
@@ -34,7 +20,6 @@ export const PORTAL = {
     accent: "#ff3b3b",
     ink: "#ffffff",
     glow: "rgba(237,21,21,0.30)",
-    username: "superadmin",
     Icon: ShieldCheck,
   },
   teacher: {
@@ -46,7 +31,6 @@ export const PORTAL = {
     accent: "#2dd4bf",
     ink: "#04231f",
     glow: "rgba(20,184,166,0.28)",
-    username: "e.g. madina01",
     Icon: GraduationCap,
   },
   studio: {
@@ -58,7 +42,6 @@ export const PORTAL = {
     accent: "#a78bfa",
     ink: "#160f2a",
     glow: "rgba(139,92,246,0.30)",
-    username: "creator01",
     Icon: PenTool,
   },
 } as const;
@@ -67,6 +50,7 @@ export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boo
   const p = PORTAL[portal];
   const [state, action, pending] = useActionState<AuthState, FormData>(signIn, undefined);
   const [show, setShow] = useState(false);
+  useFinishSignIn(state);
 
   return (
     <main className="relative min-h-dvh overflow-hidden text-white" style={{ background: p.bg }}>
@@ -74,7 +58,7 @@ export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boo
       <div className="pointer-events-none absolute inset-0 opacity-[0.045] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(70%_70%_at_30%_40%,#000,transparent)]" />
 
       <div className="relative mx-auto grid min-h-dvh max-w-[1180px] items-center gap-10 px-5 py-8 lg:grid-cols-[1.05fr_minmax(380px,440px)] lg:gap-16 lg:px-10">
-        {/* left: who this portal is for + a role-specific preview */}
+        {/* left: who this portal is for + a sealed preview (no data before sign-in) */}
         <section className="order-2 hidden lg:order-1 lg:block">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[12px] font-semibold" style={{ color: p.accent }}>
@@ -89,7 +73,7 @@ export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boo
             transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.15 }}
             className="mt-10 max-w-[520px] [perspective:1200px]"
           >
-            {portal === "admin" ? <AdminPreview /> : portal === "teacher" ? <TeacherPreview /> : <StudioPreview />}
+            <Vault portal={portal} />
           </motion.div>
         </section>
 
@@ -133,7 +117,6 @@ export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boo
                     required
                     autoFocus
                     className="h-12 w-full rounded-xl border border-white/10 bg-black/25 pl-10 pr-3 text-[15px] text-white outline-none transition placeholder:text-white/30 focus:border-white/35 focus:bg-black/35"
-                    placeholder={p.username}
                   />
                 </span>
               </label>
@@ -164,134 +147,95 @@ export function StaffLogin({ portal, showBack }: { portal: Portal; showBack: boo
                 style={{ background: p.accent, color: p.ink }}
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                {pending ? <Loader2 size={18} className="animate-spin" /> : null}
+                {pending || state?.ok ? <Loader2 size={18} className="animate-spin" /> : null}
                 Sign in
               </button>
             </form>
           </div>
-          <p className="mt-5 text-center text-[12px] text-white/35">Staff access only · Forgot your password? Ask the Founders admin.</p>
+          <p className="mt-5 text-center text-[12px] text-white/35">
+            Staff access only · Every sign-in is recorded ·{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-white/70">
+              Privacy
+            </Link>
+          </p>
         </motion.section>
       </div>
     </main>
   );
 }
 
-/* ---------- role-specific previews (decorative) ---------- */
+/* ---------- the sealed panel ----------
+ * Students can land here by mistake, so nothing real is shown before sign-in:
+ * the workspace is drawn as ciphertext that keeps re-encrypting, with a scanner sweeping over it.
+ */
 
-const card = "relative rounded-[22px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur";
+const GLYPHS = "ABCDEF0123456789#$%&*+=<>/\\|{}[]";
+const ROWS = [34, 26, 30, 18, 28, 22];
 
-function AdminPreview() {
-  const rows = [
-    ["Active students", "1,284", 86],
-    ["Tests taken this week", "3,917", 72],
-    ["Sunday mock seats", "46 / 60", 77],
-  ] as const;
+function cipher(len: number, seed: number) {
+  let out = "";
+  let x = seed * 9301 + 49297;
+  for (let i = 0; i < len; i++) {
+    x = (x * 9301 + 49297) % 233280;
+    out += GLYPHS[x % GLYPHS.length];
+  }
+  return out;
+}
+
+function Vault({ portal }: { portal: Portal }) {
+  const p = PORTAL[portal];
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setTick((n) => n + 1), 140);
+    return () => clearInterval(t);
+  }, []);
+
   return (
-    <div className={card}>
-      <div className="flex items-center justify-between text-[12px] text-white/50">
+    <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-black/25 p-5">
+      <div className="flex items-center justify-between text-[11.5px] font-medium text-white/45">
         <span className="inline-flex items-center gap-2">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-[#34d399]" /> All systems normal
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: p.accent }} /> Encrypted workspace
         </span>
-        <span className="font-mono">audit log · live</span>
+        <span className="font-mono">AES-256 · sealed</span>
       </div>
-      <div className="mt-4 space-y-4">
-        {rows.map(([label, value, pct], i) => (
-          <div key={label}>
-            <div className="flex items-baseline justify-between">
-              <span className="text-[13px] text-white/65">{label}</span>
-              <span className="font-display tabular text-[18px] font-extrabold">{value}</span>
-            </div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <motion.div className="h-full rounded-full bg-[#ff3b3b]" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay: 0.5 + i * 0.12, duration: 1, ease: [0.22, 1, 0.36, 1] }} />
-            </div>
+
+      <div className="relative mt-4 space-y-2.5 font-mono text-[12.5px] leading-none tracking-[0.12em]">
+        {ROWS.map((len, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <span className="h-2 w-2 shrink-0 rounded-sm" style={{ background: i % 2 ? "rgba(255,255,255,0.18)" : p.accent, opacity: i % 2 ? 1 : 0.6 }} />
+            <span className="truncate text-white/30 blur-[0.4px]">{cipher(len, tick * 7 + i * 31)}</span>
           </div>
         ))}
+        {/* scanner */}
+        <motion.div
+          className="pointer-events-none absolute inset-x-0 h-10"
+          style={{ background: `linear-gradient(180deg, transparent, ${p.glow}, transparent)` }}
+          animate={{ top: ["-20%", "100%"] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", repeatType: "reverse" }}
+        />
       </div>
-      <div className="mt-5 space-y-1.5 rounded-xl bg-black/30 p-3 font-mono text-[11.5px] text-white/50">
-        {["test.publish  Reading Test 12 · v3", "mock.allocate  seat 46 → FC10231", "points.award  +40 → FC10187"].map((l, i) => (
-          <motion.div key={l} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.15 }}>
-            <span className="text-[#ff7b72]">›</span> {l}
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
-function TeacherPreview() {
-  const students = [
-    ["Aziza K.", "6.5", "Writing reviewed", true],
-    ["Jasur T.", "7.0", "Mock on Sunday", false],
-    ["Malika R.", "6.0", "Needs Task 2 feedback", false],
-  ] as const;
-  return (
-    <div className={card}>
-      <div className="flex items-center justify-between">
-        <span className="text-[13px] font-semibold text-white/80">Today · my students</span>
-        <span className="rounded-full bg-[#2dd4bf]/15 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#5eead4]">3 to review</span>
+      <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
+        <motion.span
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+          style={{ background: p.accent, color: p.ink }}
+          animate={{ scale: [1, 1.06, 1] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Fingerprint size={20} />
+        </motion.span>
+        <div className="min-w-0">
+          <div className="text-[13.5px] font-semibold">Unlocks after staff sign-in</div>
+          <div className="text-[12px] text-white/50">Nothing in this workspace is visible before you sign in.</div>
+        </div>
       </div>
-      <div className="mt-4 space-y-2.5">
-        {students.map(([name, band, note, done], i) => (
-          <motion.div
-            key={name}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45 + i * 0.12 }}
-            className="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-2.5"
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#2dd4bf]/20 text-[12px] font-bold text-[#5eead4]">{name[0]}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[13.5px] font-semibold">{name}</span>
-              <span className="block truncate text-[12px] text-white/50">{note}</span>
-            </span>
-            <span className="font-display tabular text-[17px] font-extrabold">{band}</span>
-            {done ? <Check size={16} className="text-[#5eead4]" /> : <span className="h-4 w-4 rounded-full border border-white/25" />}
-          </motion.div>
-        ))}
-      </div>
-      <div className="mt-4 flex items-center gap-2 text-[12px] text-white/45">
-        <BookOpenCheck size={14} /> Plans, assignments and writing feedback in one place
-      </div>
-    </div>
-  );
-}
 
-function StudioPreview() {
-  const blocks = [
-    { icon: BookOpenCheck, label: "Passage 1 · The Lost City", meta: "13 questions" },
-    { icon: Headphones, label: "Part 2 · Audio + map labelling", meta: "10 questions" },
-    { icon: Sparkles, label: "Vocabulary · Unit 7 Environment", meta: "24 words" },
-  ];
-  return (
-    <div className={card}>
-      <div className="flex items-center justify-between">
-        <span className="text-[13px] font-semibold text-white/80">Test builder</span>
-        <span className="inline-flex items-center gap-1.5 text-[11.5px] text-white/50">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#a78bfa]" /> Autosaved · draft v4
+      <Link href="/login" className="group mt-3 flex items-center justify-between rounded-xl px-1 py-1.5 text-[12.5px] text-white/50 transition hover:text-white">
+        <span>Are you a student? This page isn’t for you.</span>
+        <span className="inline-flex items-center gap-1 font-semibold" style={{ color: p.accent }}>
+          Student sign-in <ArrowRight size={14} className="transition group-hover:translate-x-0.5" />
         </span>
-      </div>
-      <div className="mt-4 space-y-2.5">
-        {blocks.map((b, i) => (
-          <motion.div
-            key={b.label}
-            initial={{ opacity: 0, x: i % 2 ? 24 : -24, rotate: i % 2 ? 2 : -2 }}
-            animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.45 + i * 0.13 }}
-            className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5"
-          >
-            <GripVertical size={15} className="text-white/30" />
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#a78bfa]/20 text-[#c4b5fd]">
-              <b.icon size={15} />
-            </span>
-            <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{b.label}</span>
-            <span className="text-[12px] text-white/45">{b.meta}</span>
-          </motion.div>
-        ))}
-      </div>
-      <div className="mt-4 flex items-center justify-between rounded-xl bg-[#a78bfa]/10 px-3 py-2 text-[12px]">
-        <span className="text-[#c4b5fd]">✓ Validation passed — ready to publish</span>
-        <span className="rounded-lg bg-[#a78bfa] px-2.5 py-1 font-bold text-[#160f2a]">Publish</span>
-      </div>
+      </Link>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { currentSid, requireUser } from "@/lib/auth";
+import { TabGate } from "@/components/tab-lock";
 import { getDb, schema } from "@/lib/db";
 import { loadAttempt } from "@/lib/attempts";
 import { getSettings } from "@/lib/settings";
@@ -63,7 +64,9 @@ export default async function ExamPage({ params }: { params: Promise<{ attemptId
     }
   }
 
+  const sid = await currentSid();
   return (
+    <TabGate sid={sid} loginHref="/login">
     <ExamRunner
       attemptId={attempt.id}
       content={stripAnswers(content)}
@@ -83,5 +86,6 @@ export default async function ExamPage({ params }: { params: Promise<{ attemptId
       mockTitle={mockTitle}
       durationMin={scopeDuration(full, attempt.scope)}
     />
+    </TabGate>
   );
 }

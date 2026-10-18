@@ -7,7 +7,8 @@ import { getDb, schema } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { audit } from "@/lib/audit";
 import { cancel } from "@/lib/mock-registration";
-import { queueTelegram, retryPendingDeliveries, sendDelivery } from "@/lib/telegram";
+import { queueTelegram, retryPendingDeliveries, sendDelivery, syncTelegramUpdates } from "@/lib/telegram";
+import { runMockAutomation, sessionList } from "@/lib/mock-reminders";
 import { setFlash } from "@/lib/flash";
 
 export async function saveSession(form: FormData) {
@@ -56,5 +57,24 @@ export async function sendTestMessage() {
   const db = await getDb();
   const [d] = await db.select().from(schema.deliveries).where(eq(schema.deliveries.id, id));
   await setFlash({ title: d?.status === "sent" ? "Test message delivered to Telegram" : "Telegram test failed", body: d?.lastError ?? "Check the channel.", tone: d?.status === "sent" ? "green" : "amber" });
+  revalidatePath("/admin/sessions");
+}
+
+/** Reads the bot's new messages (links the registration inbox / students who pressed Start). */
+export async function checkTelegram() {
+  await requireUser(["admin"]);
+  const linked = await syncTelegramUpdates();
+  await runMockAutomation();
+  await setFlash({ title: linked ? `Telegram: ${linked} new connection${linked > 1 ? "s" : ""}.` : "Telegram checked — no new connections.", tone: "blue" });
+  revalidatePath("/admin/sessions");
+}
+
+/** Sends the current list for a session to the registration inbox right now. */
+export async function sendListNow(form: FormData) {
+  const u = await requireUser(["admin"]);
+  const id = String(form.get("id"));
+  await queueTelegram(await sessionList(id, false), { type: "mock_list_manual", id });
+  await audit(u.id, "mock.list_sent", "mock_session", id);
+  await setFlash({ title: "List sent to the registration inbox.", tone: "green" });
   revalidatePath("/admin/sessions");
 }

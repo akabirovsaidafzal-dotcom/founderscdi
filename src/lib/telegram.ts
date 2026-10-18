@@ -1,7 +1,8 @@
+import { randomBytes } from "node:crypto";
 import { and, eq, inArray, lt } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { newId } from "./ids";
-import { getSettings } from "./settings";
+import { getSettings, saveSetting } from "./settings";
 
 /*
  * Telegram delivery through an outbox table:
@@ -14,14 +15,21 @@ import { getSettings } from "./settings";
  * channel/group (or have that account press Start in the bot), then set TELEGRAM_BOT_TOKEN.
  */
 
+/** Message to the Founders registration chat (@FOUNDERS_IELTS_REGISTRATION or the chat linked from the admin panel). */
 export async function queueTelegram(text: string, ref?: { type: string; id: string }) {
   const db = await getDb();
   const s = await getSettings(db);
+  return queueTelegramTo(process.env.TELEGRAM_CHAT_ID || s.telegram.chatId, text, ref);
+}
+
+/** Message to any chat id (e.g. a student who pressed Start in the bot). */
+export async function queueTelegramTo(target: string, text: string, ref?: { type: string; id: string }) {
+  const db = await getDb();
   const id = newId("dlv");
   await db.insert(schema.deliveries).values({
     id,
     channel: "telegram",
-    target: process.env.TELEGRAM_CHAT_ID || s.telegram.chatId,
+    target,
     payload: { text },
     refType: ref?.type,
     refId: ref?.id,
@@ -79,3 +87,109 @@ export async function retryPendingDeliveries(limit = 25) {
 }
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* ---------- bot linking ----------
+ * A bot can't write to a Telegram @username — the person must press Start first.
+ * Students get a personal link t.me/<bot>?start=u_<token>; the admin panel has one (adm_<token>)
+ * that makes the pressing chat the registration inbox. Updates are read with getUpdates (no webhook
+ * to configure): on every scheduler tick and whenever someone presses "I've pressed Start".
+ */
+
+async function tg<T>(method: string, body?: unknown): Promise<T | null> {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token) return null;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body ?? {}),
+      signal: AbortSignal.timeout(8000),
+    });
+    const j = (await res.json()) as { ok: boolean; result: T };
+    return j.ok ? j.result : null;
+  } catch {
+    return null;
+  }
+}
+
+let botName: string | null = null;
+export async function botUsername() {
+  if (process.env.TELEGRAM_BOT_USERNAME) return process.env.TELEGRAM_BOT_USERNAME.replace(/^@/, "");
+  if (!botName) botName = (await tg<{ username: string }>("getMe"))?.username ?? null;
+  return botName;
+}
+
+export const normalizeTelegram = (s: string) => {
+  const v = s.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
+  return /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v) ? `@${v}` : null;
+};
+
+/** Personal deep link that connects this user to the bot (null when the bot isn't configured). */
+export async function telegramLinkFor(userId: string) {
+  const bot = await botUsername();
+  if (!bot) return null;
+  const db = await getDb();
+  const [u] = await db.select({ token: schema.users.telegramToken }).from(schema.users).where(eq(schema.users.id, userId));
+  let token = u?.token;
+  if (!token) {
+    token = randomBytes(9).toString("base64url");
+    await db.update(schema.users).set({ telegramToken: token }).where(eq(schema.users.id, userId));
+  }
+  return `https://t.me/${bot}?start=u_${token}`;
+}
+
+/** Link that makes the chat which presses Start the registration inbox. */
+export async function adminInboxLink() {
+  const bot = await botUsername();
+  if (!bot) return null;
+  const db = await getDb();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "tg_admin_token"));
+  let token = (row?.value as { token?: string } | undefined)?.token;
+  if (!token) {
+    token = randomBytes(12).toString("base64url");
+    await db.insert(schema.settings).values({ key: "tg_admin_token", value: { token } }).onConflictDoUpdate({ target: schema.settings.key, set: { value: { token } } });
+  }
+  return `https://t.me/${bot}?start=adm_${token}`;
+}
+
+type Update = { update_id: number; message?: { text?: string; chat: { id: number; type: string }; from?: { username?: string; first_name?: string } } };
+
+/** Reads new bot messages and links chats. Safe to call often. */
+export async function syncTelegramUpdates() {
+  if (!process.env.TELEGRAM_BOT_TOKEN) return 0;
+  const db = await getDb();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "tg_offset"));
+  const offset = Number((row?.value as { offset?: number } | undefined)?.offset ?? 0);
+  const updates = await tg<Update[]>("getUpdates", { offset, timeout: 0, allowed_updates: ["message"] });
+  if (!updates?.length) return 0;
+  let linked = 0;
+  for (const u of updates) {
+    const m = u.message;
+    const text = m?.text?.trim() ?? "";
+    if (!m || !text.startsWith("/start")) continue;
+    const payload = text.split(/\s+/)[1] ?? "";
+    const chatId = String(m.chat.id);
+    if (payload.startsWith("u_")) {
+      const [user] = await db.select().from(schema.users).where(eq(schema.users.telegramToken, payload.slice(2)));
+      if (!user) continue;
+      await db
+        .update(schema.users)
+        .set({ telegramChatId: chatId, telegram: m.from?.username ? `@${m.from.username}` : user.telegram })
+        .where(eq(schema.users.id, user.id));
+      await queueTelegramTo(chatId, `✅ <b>Telegram connected</b>
+Hi ${esc(user.fullName.split(" ")[0])}! You’ll get your Sunday mock confirmations and reminders here.`, { type: "tg_link", id: user.id });
+      linked++;
+    } else if (payload.startsWith("adm_")) {
+      const [t] = await db.select().from(schema.settings).where(eq(schema.settings.key, "tg_admin_token"));
+      if ((t?.value as { token?: string } | undefined)?.token !== payload.slice(4)) continue;
+      await saveSetting("telegram", { chatId });
+      await queueTelegramTo(chatId, "✅ <b>This chat is now the Founders registration inbox.</b>\nNew Sunday mock registrations and the final lists will arrive here.", { type: "tg_link", id: "admin" });
+      linked++;
+    } else {
+      await queueTelegramTo(chatId, "👋 This is the Founders CDI bot. To get reminders, open the Sunday mock page on the website and press “Connect Telegram”.");
+    }
+  }
+  const next = updates[updates.length - 1].update_id + 1;
+  await db.insert(schema.settings).values({ key: "tg_offset", value: { offset: next } }).onConflictDoUpdate({ target: schema.settings.key, set: { value: { offset: next } } });
+  return linked;
+}

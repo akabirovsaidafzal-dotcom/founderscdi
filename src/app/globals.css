@@ -189,3 +189,9 @@ mark.ev-wrong.active-ev { background: rgb(237 21 21 / 0.16); }
 
 /* no rubber-band gap above full-height pages */
 html, body { overscroll-behavior-y: none; }
+
+/* privacy policy text */
+.prose-policy ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.prose-policy li { position: relative; padding-left: 1.1rem; }
+.prose-policy li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4rem; height: .4rem; border-radius: 99px; background: var(--color-red, #ed1515); }
+.prose-policy a { font-weight: 600; color: var(--color-ink, #1f2023); text-decoration: underline; text-underline-offset: 2px; }

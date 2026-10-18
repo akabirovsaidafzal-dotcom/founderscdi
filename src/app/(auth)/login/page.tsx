@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { asc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { getDb, schema } from "@/lib/db";
-import { getUser, homeFor } from "@/lib/auth";
+import { currentSid, getUser, homeFor } from "@/lib/auth";
+import { ResumeIfUnlocked } from "@/components/tab-lock";
 import { AuthPanel } from "./auth-panel";
 import { Stage } from "./stage";
 import { StaffLogin } from "./staff-login";
@@ -27,9 +27,16 @@ function loginImages() {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const u = await getUser();
-  if (u) redirect(u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role));
+  const sid = u ? await currentSid() : null;
+  const resume = u ? <ResumeIfUnlocked sid={sid} to={u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)} /> : null;
   const portal = ((await headers()).get("x-portal") ?? "student") as "student" | "admin" | "teacher" | "studio";
-  if (portal !== "student") return <StaffLogin portal={portal} showBack={false} />;
+  if (portal !== "student")
+    return (
+      <>
+        {resume}
+        <StaffLogin portal={portal} showBack={false} />
+      </>
+    );
 
   const { tab } = await searchParams;
   const db = await getDb();
@@ -43,6 +50,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <main className="relative grid min-h-dvh bg-paper lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
+      {resume}
       <Stage video={video} images={loginImages()} />
       <section className="relative flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">

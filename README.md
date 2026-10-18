@@ -60,13 +60,15 @@ The daily cron (`vercel.json`) runs at 08:00 Tashkent: auto-submits abandoned at
 ### Staff sign-in
 Staff open **/staff** (or the “Staff sign-in” link under the student form), choose **Administrator / Teacher / Content creator**, and sign in on that role’s own page:
 
-| Role | Page | Login | First password |
-|---|---|---|---|
-| Admin | `/staff/admin` | `superadmin` | `superadmin123` |
-| Teacher | `/staff/teacher` | first name + `01`, e.g. `madina01`, `abdulloh01` | `teacher123` |
-| Creator | `/staff/creator` | `creator01` | `creator123` |
+| Role | Page |
+|---|---|
+| Admin | `/staff/admin` |
+| Teacher | `/staff/teacher` |
+| Creator | `/staff/creator` |
 
-These are set once on deploy (override with `STAFF_ADMIN_PASSWORD`, `STAFF_TEACHER_PASSWORD`, `STAFF_CREATOR_PASSWORD` before the first deploy). Change them after the first sign-in. The student form only accepts student accounts.
+Staff logins and first passwords are set in `scripts/seed.ts` (`staffLoginsV2`, override with `STAFF_ADMIN_PASSWORD`, `STAFF_TEACHER_PASSWORD`, `STAFF_CREATOR_PASSWORD`). They are never shown on any page. Change them after the first sign-in. The student form only accepts student accounts.
+
+Each browser tab must sign in on its own (`src/components/tab-lock.tsx`); signing in on one tab does not unlock other open tabs.
 
 ### Separate sites for staff
 One deployment serves four websites — each with its own sign-in and look:

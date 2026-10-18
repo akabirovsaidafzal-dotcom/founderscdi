@@ -1,11 +1,15 @@
-import { redirect } from "next/navigation";
-import { getUser, homeFor } from "@/lib/auth";
+import { currentSid, getUser, homeFor } from "@/lib/auth";
+import { ResumeIfUnlocked } from "@/components/tab-lock";
 import { RoleChooser } from "./role-chooser";
 
 export const metadata = { title: "Staff sign-in" };
 
 export default async function StaffPage() {
   const u = await getUser();
-  if (u && u.role !== "student") redirect(homeFor(u.role));
-  return <RoleChooser />;
+  return (
+    <>
+      {u && u.role !== "student" ? <ResumeIfUnlocked sid={await currentSid()} to={homeFor(u.role)} /> : null}
+      <RoleChooser />
+    </>
+  );
 }
