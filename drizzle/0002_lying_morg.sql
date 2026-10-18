@@ -1,0 +1,1 @@
+ALTER TABLE "library_items" ADD COLUMN "extras" jsonb DEFAULT '{}'::jsonb NOT NULL;

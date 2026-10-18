@@ -4,9 +4,16 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, ExternalLink } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
-import { isAudio, isVideoFile, youtubeId } from "@/lib/media";
+import { isAudio, isVideoFile, tedSlug, youtubeId } from "@/lib/media";
+import { StudyPack } from "./study-pack";
 import { Badge, Card } from "@/components/ui";
 import { MarkDone } from "./mark-done";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const db = await getDb();
+  const [it] = await db.select({ title: schema.libraryItems.title }).from(schema.libraryItems).where(eq(schema.libraryItems.id, (await params).id));
+  return { title: it?.title ?? "Library" };
+}
 
 export default async function LibraryItemPage({ params }: { params: Promise<{ id: string }> }) {
   const u = await requireUser(["student"]);
@@ -15,6 +22,9 @@ export default async function LibraryItemPage({ params }: { params: Promise<{ id
   const [it] = await db.select().from(schema.libraryItems).where(eq(schema.libraryItems.id, id));
   if (!it || (it.status === "draft" && u.role === "student")) notFound();
   const yt = it.url ? youtubeId(it.url) : null;
+  const ted = it.url ? tedSlug(it.url) : null;
+  const audioUrl = it.url && isAudio(it.url) ? it.url : null;
+  const hasPack = Object.keys(it.extras ?? {}).length > 0;
   const [done] = await db.select().from(schema.libraryProgress).where(and(eq(schema.libraryProgress.itemId, id), eq(schema.libraryProgress.studentId, u.id)));
   return (
     <div className="mx-auto max-w-3xl">
@@ -38,13 +48,17 @@ export default async function LibraryItemPage({ params }: { params: Promise<{ id
           <div className="aspect-video overflow-hidden rounded-2xl bg-black">
             <iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={it.title} allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen className="h-full w-full" />
           </div>
+        ) : ted ? (
+          <div className="aspect-video overflow-hidden rounded-2xl bg-black">
+            <iframe src={`https://embed.ted.com/talks/${ted}`} title={it.title} allow="autoplay; fullscreen; encrypted-media" allowFullScreen className="h-full w-full" />
+          </div>
         ) : it.url && isVideoFile(it.url) ? (
           <video src={it.url} controls className="w-full rounded-2xl bg-black" />
-        ) : it.url && isAudio(it.url) ? (
+        ) : audioUrl && hasPack ? null : audioUrl ? (
           <Card className="p-4">
-            <audio src={it.url} controls className="w-full" />
+            <audio src={audioUrl} controls className="w-full" />
           </Card>
-        ) : it.url ? (
+        ) : it.url && !hasPack ? (
           <a href={it.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-red">
             Open the original <ExternalLink size={15} />
           </a>
@@ -56,6 +70,7 @@ export default async function LibraryItemPage({ params }: { params: Promise<{ id
             </div>
           </Card>
         ) : null}
+        {hasPack ? <StudyPack id={it.id} extras={it.extras} audioUrl={audioUrl} kind={it.kind} /> : null}
         <MarkDone itemId={it.id} done={Boolean(done)} />
       </div>
     </div>

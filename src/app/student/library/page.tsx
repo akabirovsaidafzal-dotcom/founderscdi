@@ -3,10 +3,18 @@ import { and, desc, eq, inArray, lte, or, ilike } from "drizzle-orm";
 import { FileText, Headphones, Library as LibraryIcon, PenLine, PlayCircle, Search } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
-import { Badge, Card, EmptyState, PageHeader, Tabs, cx } from "@/components/ui";
+import { Badge, Card, EmptyState, PageHeader, Tabs } from "@/components/ui";
 import { youtubeId } from "@/lib/media";
 
 export const metadata = { title: "Library" };
+
+const COVER: Record<string, string> = {
+  video: "linear-gradient(135deg,#b31212 0%,#ed1515 55%,#ff6b4a 100%)",
+  podcast: "linear-gradient(135deg,#1d2b6b 0%,#2457c5 60%,#5b8def 100%)",
+  article: "linear-gradient(135deg,#0b5e42 0%,#12805c 60%,#3fb68b 100%)",
+  essay: "linear-gradient(135deg,#1f2023 0%,#3a3b40 100%)",
+};
+const SOURCE_LABEL = (name: string | undefined, kind: string) => (name ? name.split("·")[0].trim() : kind === "essay" ? "Model essay" : "Founders");
 
 const KINDS = {
   article: { label: "Articles", kinds: ["article"] as const, icon: FileText },
@@ -59,13 +67,21 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             return (
               <Link key={it.id} href={`/student/library/${it.id}`} className="group">
                 <Card className="h-full overflow-hidden transition group-hover:-translate-y-0.5 group-hover:shadow-card">
-                  <div className={cx("relative aspect-[16/8] overflow-hidden", !thumb && "bg-[linear-gradient(135deg,#1f2023,#3a3b40)]")}>
+                  <div className="relative aspect-[16/8] overflow-hidden" style={thumb ? undefined : { background: COVER[it.kind] ?? COVER.article }}>
                     {thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={thumb} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     ) : (
-                      <div className="grid h-full place-items-center text-white/30">
-                        <Icon size={42} />
+                      <div className="relative flex h-full flex-col justify-between p-5 text-white">
+                        <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-white/10 transition duration-500 group-hover:scale-110" />
+                        <div className="pointer-events-none absolute -bottom-12 right-16 h-28 w-28 rounded-full bg-white/[0.07]" />
+                        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-white/15 backdrop-blur transition duration-300 group-hover:scale-110">
+                          <Icon size={22} />
+                        </span>
+                        <div className="relative">
+                          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">{SOURCE_LABEL(it.extras?.source?.name, it.kind)}</div>
+                          <div className="mt-0.5 line-clamp-1 text-[14px] font-semibold text-white/90">{it.extras?.quiz?.length ? `Study pack · ${it.extras.quiz.length}-question quiz` : it.kind}</div>
+                        </div>
                       </div>
                     )}
                     {doneSet.has(it.id) ? <Badge tone="green" className="absolute right-3 top-3">Done</Badge> : null}

@@ -469,6 +469,18 @@ export const typingResults = pgTable(
   (t) => [index("typing_student_idx").on(t.studentId)],
 );
 
+/** Study material attached to a library item (all optional). */
+export type LibraryExtras = {
+  source?: { name: string; url: string };
+  keyPoints?: string[];
+  timeline?: { t: string; label: string }[];
+  vocab?: { word: string; meaning: string; example?: string }[];
+  quiz?: { q: string; options: string[]; answer: number; why?: string }[];
+  writingTask?: string;
+  downloadUrl?: string;
+  downloadLabel?: string;
+};
+
 export const libraryItems = pgTable("library_items", {
   id: text("id").primaryKey(),
   kind: text("kind").$type<"article" | "video" | "podcast" | "essay">().notNull(),
@@ -481,6 +493,7 @@ export const libraryItems = pgTable("library_items", {
   level: text("level"),
   band: real("band"),
   minutes: integer("minutes"),
+  extras: jsonb("extras").$type<LibraryExtras>().notNull().default({}),
   status: text("status").$type<"draft" | "published" | "scheduled">().notNull().default("draft"),
   publishAt: ts("publish_at"),
   createdBy: text("created_by"),

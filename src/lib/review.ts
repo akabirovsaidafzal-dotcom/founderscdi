@@ -47,7 +47,7 @@ export function buildReview(content: TestContent, result: AttemptResult | null) 
             className: allRight ? "ev" : "ev-wrong",
             title: `Question ${q.number}${ev.confidence === "medium" ? " · likely location" : ""}`,
             qid: q.id,
-            label: `Q${q.number}`,
+            label: `${q.number}`,
           });
           // inside the evidence: the answer itself (underlined) and the question's key words (bold)
           const sentence = a.paras[ev.para].slice(ev.start, ev.end);

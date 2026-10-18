@@ -32,16 +32,42 @@ export function pdfText(s: string | null | undefined) {
 }
 
 export const s = StyleSheet.create({
-  page: { paddingTop: 48, paddingBottom: 56, paddingHorizontal: 48, fontSize: 10.5, fontFamily: "Helvetica", color: C.ink, lineHeight: 1.45 },
+  page: { paddingTop: 58, paddingBottom: 56, paddingHorizontal: 48, fontSize: 10.5, fontFamily: "Helvetica", color: C.ink, lineHeight: 1.4 },
   h1: { fontSize: 18, fontFamily: "Helvetica-Bold", marginBottom: 8 },
   h2: { fontSize: 13, fontFamily: "Helvetica-Bold", marginBottom: 6, marginTop: 10 },
   small: { fontSize: 8.5, color: C.muted },
   footer: { position: "absolute", bottom: 24, left: 48, right: 48, flexDirection: "row", justifyContent: "space-between", fontSize: 8, color: C.muted },
 });
 
-/** Balanced cover: logo, test name, student, score — with the logo's bar motif as a quiet pattern. */
-export function Cover({ title, subtitle, name, studentId, score, date }: { title: string; subtitle: string; name: string; studentId: string; score: string; date: string }) {
+let markCache: Buffer | null = null;
+export function markPng() {
+  if (!markCache) markCache = fs.readFileSync(path.join(process.cwd(), "public", "brand", "mark-red.png"));
+  return markCache;
+}
+
+/**
+ * Balanced cover: logo, title, student, and either a score or a document label
+ * (e.g. "Practice paper", "Study sheet") — never a stray "Clean" tag.
+ */
+export function Cover({
+  title,
+  subtitle,
+  name,
+  studentId,
+  score,
+  scoreLabel = "SCORE",
+  date,
+}: {
+  title: string;
+  subtitle: string;
+  name: string;
+  studentId: string;
+  score: string;
+  scoreLabel?: string;
+  date: string;
+}) {
   const bars = [0, 1, 2, 3, 4, 5, 6];
+  const numeric = /^[\d.\s/-]+$/.test(score);
   return (
     <Page size="A4" style={{ padding: 0, fontFamily: "Helvetica", color: C.ink }}>
       {bars.map((i) => (
@@ -66,14 +92,27 @@ export function Cover({ title, subtitle, name, studentId, score, date }: { title
           <Text style={{ fontSize: 16, fontFamily: "Helvetica-Bold", marginTop: 4 }}>{pdfText(name)}</Text>
           <Text style={{ fontSize: 9, color: C.muted, marginTop: 2 }}>Student ID {studentId}</Text>
         </View>
-        <View style={{ width: 170, alignItems: "flex-end" }}>
-          <Text style={{ fontSize: 8.5, color: C.muted, letterSpacing: 1.5 }}>SCORE</Text>
-          <Text style={{ fontSize: score === "Clean" ? 22 : 34, fontFamily: "Helvetica-Bold", marginTop: 2, color: score === "Clean" ? C.muted : C.red }}>{score}</Text>
+        <View style={{ width: 200, alignItems: "flex-end" }}>
+          <Text style={{ fontSize: 8.5, color: C.muted, letterSpacing: 1.5 }}>{pdfText(scoreLabel)}</Text>
+          <Text style={{ fontSize: numeric ? (score.length > 6 ? 22 : 34) : 17, fontFamily: "Helvetica-Bold", marginTop: numeric ? 2 : 6, color: numeric ? C.red : C.ink }}>{pdfText(score)}</Text>
         </View>
       </View>
       <Text style={{ position: "absolute", bottom: 40, left: 48, fontSize: 8, color: C.muted }}>Founders English School · founderscdi.uz · +998 71 205 03 33</Text>
       <Text style={{ position: "absolute", bottom: 40, right: 48, fontSize: 8, color: C.muted }}>{date}</Text>
     </Page>
+  );
+}
+
+/** Running header on content pages: brand mark, document title, section. */
+export function Header({ title, section }: { title: string; section?: string }) {
+  return (
+    <View fixed style={{ position: "absolute", top: 20, left: 48, right: 48, flexDirection: "row", alignItems: "center", borderBottomWidth: 0.8, borderColor: C.line, paddingBottom: 7 }}>
+      {/* eslint-disable-next-line jsx-a11y/alt-text */}
+      <Image src={markPng()} style={{ width: 11, height: 12, marginRight: 7 }} />
+      <Text style={{ fontSize: 8, fontFamily: "Helvetica-Bold", letterSpacing: 1.2, color: C.ink }}>FOUNDERS CDI</Text>
+      <Text style={{ fontSize: 8, color: C.muted, marginLeft: 8, flex: 1 }}>{pdfText(title)}</Text>
+      {section ? <Text style={{ fontSize: 8, color: C.red, fontFamily: "Helvetica-Bold", letterSpacing: 1 }}>{pdfText(section.toUpperCase())}</Text> : null}
+    </View>
   );
 }
 

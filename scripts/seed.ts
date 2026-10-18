@@ -60,6 +60,7 @@ async function main() {
     console.log("Base seed applied.");
   }
   await staffLoginsV2();
+  await libraryV2();
   await ensureSundays();
   if (process.env.SEED_DEMO === "1") {
     const { seedDemo } = await import("./seed-demo");
@@ -165,6 +166,32 @@ async function staffLoginsV2() {
       .where(eq(schema.users.username, translit(name)));
   await db.insert(schema.settings).values({ key: "staff_v2", value: { at: new Date().toISOString() } });
   console.log("Staff logins updated (superadmin, creator01, <teacher>01).");
+}
+
+/** Starter library items with study packs (added once; edit or remove them in Admin → Library). */
+async function libraryV2() {
+  const db = await getDb();
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "library_v2"));
+  if (done) return;
+  const { LIBRARY } = await import("../content/library");
+  for (const it of LIBRARY)
+    await db.insert(schema.libraryItems).values({
+      id: newId("lib"),
+      kind: it.kind,
+      title: it.title,
+      summary: it.summary,
+      body: it.body ?? null,
+      url: it.url ?? null,
+      thumbnailUrl: it.thumbnailUrl ?? null,
+      skills: it.skills,
+      level: it.level,
+      band: it.band,
+      minutes: it.minutes,
+      extras: it.extras,
+      status: "published",
+    });
+  await db.insert(schema.settings).values({ key: "library_v2", value: { at: new Date().toISOString(), n: LIBRARY.length } });
+  console.log(`Library: added ${LIBRARY.length} items with study packs.`);
 }
 
 async function ensureSundays() {

@@ -62,7 +62,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/attempts/[id]/pd
           : null,
     }) as never,
   );
-  const name = `${test.title} - ${mode === "clean" ? "clean" : "analysis"} - ${student.publicId}.pdf`.replace(/[^\w .-]/g, "");
+  const name = `Founders - ${test.title} - ${mode === "clean" ? "Practice paper" : "Analysis report"} - ${student.publicId}.pdf`.replace(/[^\w .-]/g, "");
   return new NextResponse(new Uint8Array(buf), {
     headers: { "content-type": "application/pdf", "content-disposition": `${new URL(req.url).searchParams.get("inline") ? "inline" : "attachment"}; filename="${name}"`, "cache-control": "private, no-store" },
   });

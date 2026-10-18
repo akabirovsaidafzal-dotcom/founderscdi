@@ -15,6 +15,13 @@
       "when": 1792323904413,
       "tag": "0001_fast_zuras",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792329584990,
+      "tag": "0002_lying_morg",
+      "breakpoints": true
     }
   ]
 }

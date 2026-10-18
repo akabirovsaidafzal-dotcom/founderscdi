@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { and, eq, inArray, lt } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { newId } from "./ids";
@@ -152,43 +152,70 @@ export async function adminInboxLink() {
   return `https://t.me/${bot}?start=adm_${token}`;
 }
 
-type Update = { update_id: number; message?: { text?: string; chat: { id: number; type: string }; from?: { username?: string; first_name?: string } } };
+export type Update = { update_id: number; message?: { text?: string; chat: { id: number; type: string }; from?: { username?: string; first_name?: string } } };
 
-/** Reads new bot messages and links chats. Safe to call often. */
+/** Handles one bot update (from the webhook or from polling). Returns true if a chat was linked. */
+export async function handleUpdate(u: Update) {
+  const db = await getDb();
+  const m = u.message;
+  const text = m?.text?.trim() ?? "";
+  if (!m || !text.startsWith("/start")) return false;
+  const payload = text.split(/\s+/)[1] ?? "";
+  const chatId = String(m.chat.id);
+  if (payload.startsWith("u_")) {
+    const [user] = await db.select().from(schema.users).where(eq(schema.users.telegramToken, payload.slice(2)));
+    if (!user) return false;
+    await db
+      .update(schema.users)
+      .set({ telegramChatId: chatId, telegram: m.from?.username ? `@${m.from.username}` : user.telegram })
+      .where(eq(schema.users.id, user.id));
+    await queueTelegramTo(chatId, `✅ <b>Telegram connected</b>\nHi ${esc(user.fullName.split(" ")[0])}! You’ll get your Sunday mock confirmations and reminders here.`, { type: "tg_link", id: user.id });
+    return true;
+  }
+  if (payload.startsWith("adm_")) {
+    const [t] = await db.select().from(schema.settings).where(eq(schema.settings.key, "tg_admin_token"));
+    if ((t?.value as { token?: string } | undefined)?.token !== payload.slice(4)) return false;
+    await saveSetting("telegram", { chatId });
+    await queueTelegramTo(chatId, "✅ <b>This chat is now the Founders registration inbox.</b>\nNew Sunday mock registrations and the final lists will arrive here.", { type: "tg_link", id: "admin" });
+    return true;
+  }
+  await queueTelegramTo(chatId, "👋 This is the Founders CDI bot. To get reminders, open the Sunday mock page on the website and press “Connect Telegram”.");
+  return false;
+}
+
+/* ---------- instant delivery: webhook ----------
+ * Telegram pushes each message to /api/telegram/webhook the moment it is sent, so pressing Start
+ * links a student (and gets a reply) within a second. The webhook registers itself on production;
+ * polling below stays as a fallback for local development.
+ */
+export function webhookSecret() {
+  return createHash("sha256").update(`${process.env.AUTH_SECRET ?? "dev"}:telegram`).digest("hex").slice(0, 48);
+}
+
+let webhookOk = false;
+export async function ensureWebhook() {
+  if (webhookOk || !process.env.TELEGRAM_BOT_TOKEN) return webhookOk;
+  const host = process.env.SITE_URL?.replace(/^https?:\/\//, "").replace(/\/$/, "") || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (!host || process.env.VERCEL_ENV !== "production") return false;
+  const url = `https://${host}/api/telegram/webhook`;
+  const info = await tg<{ url: string }>("getWebhookInfo");
+  if (info?.url === url) return (webhookOk = true);
+  const ok = await tg<boolean>("setWebhook", { url, secret_token: webhookSecret(), allowed_updates: ["message"] });
+  webhookOk = !!ok;
+  return webhookOk;
+}
+
+/** Reads new bot messages and links chats (fallback when no webhook is active). Safe to call often. */
 export async function syncTelegramUpdates() {
   if (!process.env.TELEGRAM_BOT_TOKEN) return 0;
+  if (await ensureWebhook()) return 0; // updates arrive instantly through the webhook
   const db = await getDb();
   const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "tg_offset"));
   const offset = Number((row?.value as { offset?: number } | undefined)?.offset ?? 0);
   const updates = await tg<Update[]>("getUpdates", { offset, timeout: 0, allowed_updates: ["message"] });
   if (!updates?.length) return 0;
   let linked = 0;
-  for (const u of updates) {
-    const m = u.message;
-    const text = m?.text?.trim() ?? "";
-    if (!m || !text.startsWith("/start")) continue;
-    const payload = text.split(/\s+/)[1] ?? "";
-    const chatId = String(m.chat.id);
-    if (payload.startsWith("u_")) {
-      const [user] = await db.select().from(schema.users).where(eq(schema.users.telegramToken, payload.slice(2)));
-      if (!user) continue;
-      await db
-        .update(schema.users)
-        .set({ telegramChatId: chatId, telegram: m.from?.username ? `@${m.from.username}` : user.telegram })
-        .where(eq(schema.users.id, user.id));
-      await queueTelegramTo(chatId, `✅ <b>Telegram connected</b>
-Hi ${esc(user.fullName.split(" ")[0])}! You’ll get your Sunday mock confirmations and reminders here.`, { type: "tg_link", id: user.id });
-      linked++;
-    } else if (payload.startsWith("adm_")) {
-      const [t] = await db.select().from(schema.settings).where(eq(schema.settings.key, "tg_admin_token"));
-      if ((t?.value as { token?: string } | undefined)?.token !== payload.slice(4)) continue;
-      await saveSetting("telegram", { chatId });
-      await queueTelegramTo(chatId, "✅ <b>This chat is now the Founders registration inbox.</b>\nNew Sunday mock registrations and the final lists will arrive here.", { type: "tg_link", id: "admin" });
-      linked++;
-    } else {
-      await queueTelegramTo(chatId, "👋 This is the Founders CDI bot. To get reminders, open the Sunday mock page on the website and press “Connect Telegram”.");
-    }
-  }
+  for (const u of updates) if (await handleUpdate(u)) linked++;
   const next = updates[updates.length - 1].update_id + 1;
   await db.insert(schema.settings).values({ key: "tg_offset", value: { offset: next } }).onConflictDoUpdate({ target: schema.settings.key, set: { value: { offset: next } } });
   return linked;

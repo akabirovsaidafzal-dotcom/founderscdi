@@ -66,7 +66,7 @@ export function ReadyScreen(p: {
 
   const rules = [
     { icon: Clock, text: `The timer (${p.minutes} minutes) starts the moment you press START and cannot be paused.` },
-    { icon: Maximize, text: "The test opens in full screen. Leaving full screen or the page ends the test with a score of 0." },
+    { icon: Maximize, text: "The test opens in full screen and Esc is locked. Leaving the exam screen hides the test and counts as a warning — the 3rd warning ends the test with a score of 0." },
     { icon: ListChecks, text: "When time runs out your answers are submitted automatically — even if you don’t press Submit." },
     ...(p.skill === "listening" ? [{ icon: Headphones, text: "Use headphones. The recording plays once, exactly like the real test." }] : []),
   ];

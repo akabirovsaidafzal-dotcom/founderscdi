@@ -60,22 +60,23 @@ export function ReviewViewer({
   });
 
   const legend = (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] text-muted">
-      <span className="flex items-center gap-1.5">
-        <mark className="ev" data-label="Q1">where the answer is</mark>
-      </span>
-      <span className="flex items-center gap-1.5">
-        <mark className="ev-wrong" data-label="Q2">answer you missed</mark>
-      </span>
-      <span className="flex items-center gap-1.5">
-        <mark className="ans">answer</mark> word
-      </span>
-      <span className="flex items-center gap-1.5">
-        <mark className="kw">key word</mark>
-      </span>
-      <span className="flex items-center gap-1.5">
-        <mark className="hl px-1">your highlight</mark>
-      </span>
+    <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-2">
+      <span className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Key</span>
+      <LegendChip>
+        <mark className="ev" data-label="1">sentence</mark> where answer 1 is
+      </LegendChip>
+      <LegendChip>
+        <mark className="ev-wrong" data-label="2">sentence</mark> a question you missed
+      </LegendChip>
+      <LegendChip>
+        <mark className="ans">answer</mark> the answer itself
+      </LegendChip>
+      <LegendChip>
+        <mark className="kw">key word</mark> words to look for
+      </LegendChip>
+      <LegendChip>
+        <mark className="hl px-1">text</mark> your highlights
+      </LegendChip>
     </div>
   );
 
@@ -151,4 +152,8 @@ export function WritingPrompt({ content, task }: { content: TestContent; task: n
       <Rich text={part.task.instruction} className="text-[13.5px] text-muted" />
     </div>
   );
+}
+
+function LegendChip({ children }: { children: React.ReactNode }) {
+  return <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1 text-muted">{children}</span>;
 }

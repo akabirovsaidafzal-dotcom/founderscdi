@@ -98,7 +98,7 @@ function QBox({ q, p, children }: { q: Question; p: GroupProps; children: React.
       data-qid={q.id}
       onFocusCapture={() => p.onFocusQ?.(q.id)}
       onClick={() => p.onFocusQ?.(q.id)}
-      className={`relative mb-5 scroll-mt-24 rounded-md transition-colors ${active && !p.review ? "bg-[#eef3fd] outline outline-1 outline-[#c9d8f6]" : ""} ${p.review ? "pl-1" : ""}`}
+      className={`relative mb-5 scroll-mt-24 rounded-md transition-colors ${active && !p.review ? "q-active bg-[#eef3fd] outline outline-1 outline-[#c9d8f6]" : ""} ${p.answers[q.id] ? "q-answered" : ""} ${p.review ? "pl-1" : ""}`}
     >
       {children}
       {r ? <ReviewLine r={r} q={q} onEvidence={p.onEvidence} /> : null}
@@ -197,7 +197,7 @@ function ChoiceList(p: GroupProps & { choices: string[] }) {
         const r = p.review?.[q.id];
         return (
           <QBox key={q.id} q={q} p={p}>
-            <div className="mb-1.5 flex gap-1 exam-text">
+            <div className="q-stem mb-2 flex items-start gap-1 exam-text">
               <Num n={q.number} flagged={p.flags?.has(q.id)} />
               <AnnotText target={`q:${q.id}`} text={q.text} layers={kwLayers(q.text, r?.keywords)} />
             </div>
@@ -231,7 +231,7 @@ function Mcq(p: GroupProps) {
         const opts = q.options ?? p.group.options ?? [];
         return (
           <QBox key={q.id} q={q} p={p}>
-            <div className="mb-1.5 flex gap-1 exam-text">
+            <div className="q-stem mb-2 flex items-start gap-1 exam-text">
               <Num n={q.number} flagged={p.flags?.has(q.id)} />
               <AnnotText target={`q:${q.id}`} text={q.text} layers={kwLayers(q.text, r?.keywords)} />
             </div>
@@ -266,7 +266,7 @@ function McqMulti(p: GroupProps) {
         const k = nums(q).length > 1 ? nums(q).length : choose;
         return (
           <QBox key={q.id} q={q} p={p}>
-            <div className="mb-1.5 flex gap-1 exam-text">
+            <div className="q-stem mb-2 flex items-start gap-1 exam-text">
               <Num n={nums(q).length > 1 ? `${nums(q)[0]}–${nums(q)[nums(q).length - 1]}` : q.number} flagged={p.flags?.has(q.id)} />
               <AnnotText target={`q:${q.id}`} text={q.text} />
             </div>
@@ -356,7 +356,7 @@ function Matching(p: GroupProps) {
         const r = p.review?.[q.id];
         return (
           <QBox key={q.id} q={q} p={p}>
-            <div className="flex flex-wrap items-center gap-2 exam-text">
+            <div className="q-stem flex flex-wrap items-center gap-2 exam-text">
               <Num n={q.number} flagged={p.flags?.has(q.id)} />
               <AnnotText target={`q:${q.id}`} text={q.text} layers={kwLayers(q.text, r?.keywords)} className="min-w-0 flex-1" />
               <SelectAnswer q={q} p={p} />
@@ -394,10 +394,10 @@ function MapGrid(p: GroupProps) {
               const v = p.answers[q.id];
               const r = p.review?.[q.id];
               return (
-                <tr key={q.id} id={`q-${q.id}`} data-qid={q.id} className={`scroll-mt-24 ${p.activeQ === q.id && !p.review ? "bg-[#eef3fd]" : ""}`} onClick={() => p.onFocusQ?.(q.id)}>
+                <tr key={q.id} id={`q-${q.id}`} data-qid={q.id} className={`scroll-mt-24 ${p.activeQ === q.id && !p.review ? "q-active bg-[#eef3fd]" : ""} ${v ? "q-answered" : ""}`} onClick={() => p.onFocusQ?.(q.id)}>
                   <td className="border border-[#bbb] px-2 py-1.5 pr-4">
-                    <span className="mr-2 font-bold">{q.number}</span>
-                    {q.text}
+                    <span className="qnum">{q.number}</span>
+                    <span className="font-semibold">{q.text}</span>
                     {r && !r.isCorrect ? <span className="ml-2 text-[12.5px] font-bold text-[#12805c]">→ {r.correct}</span> : null}
                   </td>
                   {letters.map((l) => {

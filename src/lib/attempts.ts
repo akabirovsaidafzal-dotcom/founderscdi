@@ -133,7 +133,7 @@ export async function saveProgress(attemptId: string, studentId: string, p: Save
     await submitAttempt(attemptId, studentId, { auto: true });
     return { status: "auto_submitted" };
   }
-  await db
+  const [row] = await db
     .update(schema.attempts)
     .set({
       ...(p.answers ? { answers: p.answers as Record<string, unknown> } : {}),
@@ -141,9 +141,17 @@ export async function saveProgress(attemptId: string, studentId: string, p: Save
       ...(p.flags ? { flags: p.flags } : {}),
       ...(p.violation ? { violations: sql`${schema.attempts.violations} + 1` } : {}),
     })
-    .where(eq(schema.attempts.id, attemptId));
-  return { status: "in_progress" };
+    .where(eq(schema.attempts.id, attemptId))
+    .returning({ violations: schema.attempts.violations });
+  // leaving the exam screen: two warnings, the third time the attempt ends with a score of 0
+  if (p.violation && s.exam.requireFullscreen && row.violations >= MAX_VIOLATIONS) {
+    await submitAttempt(attemptId, studentId, { forfeit: true });
+    return { status: "forfeited", violations: row.violations };
+  }
+  return { status: "in_progress", violations: row.violations };
 }
+
+export const MAX_VIOLATIONS = 3;
 
 export async function submitAttempt(
   attemptId: string,

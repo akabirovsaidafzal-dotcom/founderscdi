@@ -99,39 +99,51 @@ h1, h2, h3, h4, .font-display {
 .exam-root[data-contrast="dark"] input, .exam-root[data-contrast="dark"] select, .exam-root[data-contrast="dark"] textarea { background: #000; color: #ff0; border-color: #ff0; }
 .exam-text { font-size: 16px; line-height: 1.7; }
 
-mark.hl { background: #ffe58a; color: inherit; border-radius: 2px; padding: 0 1px; }
-mark.hl-note { background: #ffe58a; border-bottom: 2px dotted #b86e00; cursor: pointer; }
-/* ── post-test review ── */
+mark.hl { background: #fff0a6; color: inherit; border-radius: 3px; padding: 0 1px; }
+mark.hl-note { background: #fff0a6; border-bottom: 2px dotted #b86e00; cursor: pointer; }
+/* ── post-test review ──
+ * Calm by design: a faint tint + a thin base line shows where an answer is, a tiny number
+ * says which question, the answer itself is bold on a slightly stronger tint, and key words
+ * are simply bold with a quiet dotted underline. Nothing shouts; everything is findable. */
 mark.ev, mark.ev-wrong {
-  color: inherit; border-radius: 5px; padding: 1px 2px; margin: 0 -2px;
+  color: inherit; border-radius: 4px; padding: 1px 1px 0; margin: 0 -1px;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   transition: background-color .25s, box-shadow .25s;
 }
-mark.ev { background: rgb(18 128 92 / 0.09); }
-mark.ev-wrong { background: rgb(237 21 21 / 0.07); }
+mark.ev { background: rgb(18 128 92 / 0.06); box-shadow: inset 0 -2px 0 rgb(18 128 92 / 0.45); }
+mark.ev-wrong { background: rgb(225 29 29 / 0.05); box-shadow: inset 0 -2px 0 rgb(225 29 29 / 0.42); }
 mark.ev[data-label]::before, mark.ev-wrong[data-label]::before {
-  content: attr(data-label); display: inline-block; margin-right: 5px; padding: 0 6px; border-radius: 999px;
-  font: 700 10.5px/17px var(--font-onest), Arial, sans-serif; letter-spacing: .02em; vertical-align: 2px;
-  color: #fff; background: #12805c;
+  content: attr(data-label); display: inline-grid; place-items: center; min-width: 17px; height: 15px; margin-right: 4px; padding: 0 4px;
+  border-radius: 4px; vertical-align: 3px;
+  font: 700 9.5px/1 var(--font-onest), Arial, sans-serif; letter-spacing: .02em;
+  color: #0b6b4b; background: rgb(18 128 92 / 0.14);
 }
-mark.ev-wrong[data-label]::before { background: #e11d1d; }
+mark.ev-wrong[data-label]::before { color: #b91010; background: rgb(225 29 29 / 0.12); }
 mark.kw-ev { background: transparent; color: inherit; font-weight: 700; }
-mark.ans { background: transparent; color: #0b6b4b; font-weight: 800; text-decoration: underline 2px; text-underline-offset: 4px; }
-mark.ev-wrong mark.ans, mark.ev-wrong.ans { color: #b91010; }
-mark.kw { color: inherit; font-weight: 700; background: linear-gradient(transparent 58%, rgb(255 214 10 / 0.55) 58%, rgb(255 214 10 / 0.55) 92%, transparent 92%); padding: 0 1px; }
-mark.active-ev { animation: ev-pulse 1.6s cubic-bezier(.2,.7,.2,1) 1; }
-mark.ev.active-ev { background: rgb(18 128 92 / 0.22); }
-mark.ev-wrong.active-ev { background: rgb(237 21 21 / 0.16); }
-@keyframes ev-pulse { 0% { box-shadow: 0 0 0 0 rgb(36 87 197 / .45); } 70% { box-shadow: 0 0 0 9px rgb(36 87 197 / 0); } 100% { box-shadow: 0 0 0 0 rgb(36 87 197 / 0); } }
+mark.ans { color: #0b5e42; font-weight: 800; background: rgb(18 128 92 / 0.14); border-radius: 3px; padding: 0 2px; }
+mark.ev-wrong mark.ans, mark.ev-wrong.ans { color: #a30f0f; background: rgb(225 29 29 / 0.12); }
+mark.kw { color: inherit; background: transparent; font-weight: 700; text-decoration: underline dotted 1.5px rgb(31 32 35 / 0.4); text-underline-offset: 4px; }
+mark.active-ev { animation: ev-pulse 1.4s cubic-bezier(.2,.7,.2,1) 1; }
+mark.ev.active-ev { background: rgb(18 128 92 / 0.14); }
+mark.ev-wrong.active-ev { background: rgb(225 29 29 / 0.11); }
+@keyframes ev-pulse { 0% { box-shadow: 0 0 0 0 rgb(31 32 35 / .25); } 100% { box-shadow: 0 0 0 8px rgb(31 32 35 / 0); } }
 .review-text { font-size: 16.5px; line-height: 1.85; color: #1f2023; }
 .review-text p { margin-bottom: 1.05em; }
 
 .blank-input {
   display: inline-block; min-width: 140px; max-width: 220px; height: 30px; padding: 0 8px; margin: 0 4px;
-  border: 1px solid #9a9a9a; border-radius: 3px; font: inherit; font-size: 15px; background: #fff; vertical-align: baseline;
+  border: 1.5px solid #8a8a8a; border-radius: 4px; font: inherit; font-size: 15px; background: #fff; vertical-align: baseline;
 }
+.blank-input::placeholder { color: #1f2023; font-weight: 700; text-align: center; opacity: .85; }
 .blank-input:focus { outline: 2px solid #2457c5; outline-offset: 0; border-color: #2457c5; }
-.qnum { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 5px; background: #fff; border: 1px solid #111; font-weight: 700; font-size: 13px; margin-right: 6px; }
+/* question numbers: every question gets the same box (as in the real computer-delivered test);
+   the question you are on is filled, answered ones get a soft tint */
+.qnum { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 28px; height: 24px; padding: 0 6px; margin-right: 8px;
+  background: #fff; border: 1.5px solid #1f2023; border-radius: 4px; font-weight: 700; font-size: 13.5px; line-height: 1; color: #1f2023; transition: background-color .15s, color .15s; }
+.q-answered .qnum { background: #f1f1ef; }
+.q-active .qnum { background: #1f2023; color: #fff; }
+.q-stem { font-weight: 600; color: #111; }
+.q-stem .qnum { margin-top: 1px; }
 
 /* ───────── motion ───────── */
 /* entrance: a little overshoot reads as "alive" without feeling slow */

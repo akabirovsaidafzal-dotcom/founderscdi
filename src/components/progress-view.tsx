@@ -6,7 +6,8 @@ import { CATEGORY_LABEL } from "@/lib/tests/engine";
 import type { AttemptResult } from "@/lib/tests/types";
 import { fmtDay, isoDay } from "@/lib/dates";
 import { Badge, BandPill, Card, CardHeader, SkillIcon, cx, skillTone } from "./ui";
-import { AccuracyBars, BandLineChart, Legend } from "./charts";
+import { AccuracyBars, Legend } from "./charts";
+import { BandLineChart } from "./band-chart";
 
 const COLOR = { listening: "#2457C5", reading: "#12805C", writing: "#B4471A" } as const;
 

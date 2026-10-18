@@ -29,7 +29,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/reports/student/
   const doc = h(
     Document,
     { title: `${label} - ${st.fullName}` },
-    h(Cover, { title: label, subtitle: range, name: st.fullName, studentId: st.publicId, score: trends.map((t) => t.current?.toFixed(1) ?? "-").join(" / "), date: fmtDay(r.to, { day: "numeric", month: "short", year: "numeric" }) }),
+    h(Cover, { title: label, subtitle: range, name: st.fullName, studentId: st.publicId, score: trends.map((t) => t.current?.toFixed(1) ?? "-").join(" / "), scoreLabel: "L / R / W", date: fmtDay(r.to, { day: "numeric", month: "short", year: "numeric" }) }),
     h(
       Page,
       { size: "A4", style: s.page },

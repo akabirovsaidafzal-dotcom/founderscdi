@@ -49,6 +49,9 @@ export function ExamRunner(p: Props) {
   const [phase, setPhase] = useState<Phase>("running");
   const [modal, setModal] = useState<null | "leave" | "submit" | "timeup" | "settings" | "notes" | "tabwarn">(null);
   const [fsGate, setFsGate] = useState(false);
+  const [away, setAway] = useState(false);
+  const [strikes, setStrikes] = useState(0);
+  const awayRef = useRef(false);
   const [saved, setSaved] = useState<"saved" | "saving" | "offline">("saved");
   const [size, setSize] = useState<"md" | "lg" | "xl">("md");
   const [contrast, setContrast] = useState<"std" | "dark">("std");
@@ -98,6 +101,14 @@ export function ExamRunner(p: Props) {
         const data = await r.json();
         dirty.current = false;
         setSaved("saved");
+        if (typeof data.violations === "number") setStrikes(data.violations);
+        if (data.status === "forfeited" && !submittedRef.current) {
+          submittedRef.current = true;
+          setPhase("done");
+          if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+          window.location.replace(`/student/history/${p.attemptId}?left=1`);
+          return;
+        }
         if (data.status && data.status !== "in_progress" && !submittedRef.current) {
           submittedRef.current = true;
           setPhase("done");
@@ -167,26 +178,50 @@ export function ExamRunner(p: Props) {
     if (left <= 0 && phase === "running") submit({ auto: true });
   }, [left, phase, submit]);
 
-  /* ───────── fullscreen lock ───────── */
+  /* ───────── exam-screen lock ─────────
+   * Browsers never let a page stop Esc from leaving full screen, so instead:
+   *  - in full screen the Esc key is locked (Chrome/Edge: Esc must then be held for ~2 s),
+   *  - the moment the exam is not the focused full-screen window (Esc, Alt+Tab, Win key,
+   *    another app or tab) the questions and passage are covered completely — nothing can be
+   *    looked up while reading them, and the timer keeps running,
+   *  - every time counts as a warning on the server; the 3rd ends the attempt with a score of 0.
+   */
+  const lockKeys = () => {
+    const kb = (navigator as Navigator & { keyboard?: { lock?: (keys: string[]) => Promise<void> } }).keyboard;
+    kb?.lock?.(["Escape"]).catch(() => {});
+  };
+  const leaveScreen = useCallback(() => {
+    if (submittedRef.current || awayRef.current) return;
+    awayRef.current = true;
+    setAway(true);
+    save({ violation: true });
+  }, [save]);
+  const returnToExam = async () => {
+    // ask for full screen again; if the browser refuses (some phones and embedded browsers), continue anyway —
+    // the warning has already been counted
+    if (p.requireFullscreen) await enterFullscreen();
+    lockKeys();
+    awayRef.current = false;
+    setAway(false);
+    setFsGate(false);
+  };
+
   useEffect(() => {
     const fsSupported = typeof document !== "undefined" && !!document.documentElement.requestFullscreen;
     // a resumed or refreshed exam must return to full screen first (the timer keeps running)
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (p.requireFullscreen && fsSupported && !document.fullscreenElement) setFsGate(true);
+    if (document.fullscreenElement) lockKeys();
     const onFs = () => {
       if (submittedRef.current) return;
-      if (!document.fullscreenElement && p.requireFullscreen) {
-        setModal("leave");
-        save({ violation: true });
-      } else {
-        setFsGate(false);
-        setModal((m) => (m === "leave" ? null : m));
-      }
+      if (document.fullscreenElement) lockKeys();
+      else if (p.requireFullscreen) leaveScreen();
     };
     const onVis = () => {
-      if (submittedRef.current) return;
-      if (document.visibilityState === "hidden") save({ violation: true });
-      else setModal((m) => m ?? "tabwarn");
+      if (!submittedRef.current && document.visibilityState === "hidden") leaveScreen();
+    };
+    const onBlur = () => {
+      if (!submittedRef.current && p.requireFullscreen) leaveScreen();
     };
     const onBefore = (e: BeforeUnloadEvent) => {
       if (submittedRef.current) return;
@@ -195,13 +230,15 @@ export function ExamRunner(p: Props) {
     };
     document.addEventListener("fullscreenchange", onFs);
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("blur", onBlur);
     window.addEventListener("beforeunload", onBefore);
     return () => {
       document.removeEventListener("fullscreenchange", onFs);
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("blur", onBlur);
       window.removeEventListener("beforeunload", onBefore);
     };
-  }, [p.requireFullscreen, save]);
+  }, [p.requireFullscreen, leaveScreen]);
 
   /* ───────── listening audio ───────── */
   useEffect(() => {
@@ -448,8 +485,8 @@ export function ExamRunner(p: Props) {
         </footer>
 
         {/* overlays */}
-        {fsGate && phase === "running" && !modal ? (
-          <Overlay>
+        {fsGate && phase === "running" && !modal && !away ? (
+          <Overlay solid>
             <Maximize size={28} className="mx-auto mb-3 text-[#ed1515]" />
             <h2 className="text-[20px] font-bold">This test runs in full screen</h2>
             <p className="mt-2 text-[14.5px] text-[#444]">Your timer is running. Return to full screen to continue.</p>
@@ -463,6 +500,34 @@ export function ExamRunner(p: Props) {
               Enter full screen
             </button>
           </Overlay>
+        ) : null}
+
+        {away && phase === "running" ? (
+          <div className="fixed inset-0 z-[90] grid place-items-center bg-[#0e0f12] p-4 text-white" role="alertdialog" aria-modal="true">
+            <div className="w-full max-w-[460px] text-center">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#ed1515]">
+                <AlertTriangle size={26} />
+              </div>
+              <h2 className="mt-5 text-[24px] font-bold">You left the exam screen</h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">
+                The test is hidden until you return. <b className="text-white">The timer has not stopped.</b>
+              </p>
+              <div className="mx-auto mt-6 flex max-w-[260px] justify-center gap-2">
+                {Array.from({ length: 3 }, (_, i) => (
+                  <span key={i} className={`h-2 flex-1 rounded-full ${i < strikes ? "bg-[#ed1515]" : "bg-white/15"}`} />
+                ))}
+              </div>
+              <p className="mt-2 text-[13px] font-semibold text-[#ff8a83]">
+                {strikes >= 2 ? "Final warning: leaving once more ends the exam with a score of 0." : `Warning ${Math.max(1, strikes)} of 3 · at 3 the exam ends with a score of 0`}
+              </p>
+              <button onClick={returnToExam} className="mt-7 h-12 w-full rounded-lg bg-white text-[15px] font-bold text-[#0e0f12] transition hover:bg-white/90">
+                Return to the exam
+              </button>
+              <button onClick={() => submit({ forfeit: true })} className="mt-2 h-11 w-full rounded-lg text-[13.5px] font-semibold text-white/50 transition hover:text-white">
+                Leave the exam and score 0
+              </button>
+            </div>
+          </div>
         ) : null}
 
         {modal === "leave" && phase === "running" ? (
@@ -701,9 +766,9 @@ function IconBtn({ title, onClick, children, badge }: { title: string; onClick: 
   );
 }
 
-function Overlay({ children, tone, onClose }: { children: React.ReactNode; tone?: "danger"; onClose?: () => void }) {
+function Overlay({ children, tone, solid, onClose }: { children: React.ReactNode; tone?: "danger"; solid?: boolean; onClose?: () => void }) {
   return (
-    <div className="fixed inset-0 z-[70] grid place-items-center bg-black/45 p-4" onMouseDown={(e) => onClose && e.target === e.currentTarget && onClose()}>
+    <div className={`fixed inset-0 z-[70] grid place-items-center p-4 ${solid ? "bg-[#0e0f12]" : "bg-black/45"}`} onMouseDown={(e) => onClose && e.target === e.currentTarget && onClose()}>
       <div className={`w-full max-w-[440px] rounded-lg bg-white p-6 text-center text-[#111] shadow-2xl ${tone === "danger" ? "border-t-4 border-[#ed1515]" : ""}`}>{children}</div>
     </div>
   );
