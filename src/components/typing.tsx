@@ -100,8 +100,13 @@ function Typer({ text, onBack, onSaved }: { text: T; onBack: () => void; onSaved
     const t = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(t);
   }, [start, done]);
-  useEffect(() => inputRef.current?.focus(), []);
-  useEffect(() => caretRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }), [typed.length]);
+  // block bodies: newer browsers return a Promise from scrollIntoView, which React would treat as a cleanup
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+  useEffect(() => {
+    caretRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [typed.length]);
 
   const correctChars = useMemo(() => {
     let c = 0;
