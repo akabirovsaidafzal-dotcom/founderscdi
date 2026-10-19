@@ -42,19 +42,19 @@ const LABELS: [IslandKey | "speaking", P][] = [
 ];
 
 const META: Record<IslandKey | "speaking", { name: string; short: string; land: string; icon: typeof BookOpen; color: string }> = {
-  reading: { name: "Reading Jungle", short: "Reading", land: "Rainforest · river and waterfall", icon: BookOpen, color: "#1F8A4C" },
-  listening: { name: "Listening Coast", short: "Listening", land: "Tropical beach · coral lagoon", icon: Headphones, color: "#0E87A8" },
-  writing: { name: "Writing Peaks", short: "Writing", land: "Ice crystal peaks · the IELTS Summit", icon: PenLine, color: "#2F6FB5" },
-  speaking: { name: "Speaking Lighthouse", short: "Speaking", land: "Lighthouse coast · Telegram bot", icon: Anchor, color: "#C2362B" },
+  reading: { name: "Reading Jungle", short: "Reading", land: "Rainforest · river and waterfall", icon: BookOpen, color: "#1f2023" },
+  listening: { name: "Listening Coast", short: "Listening", land: "Tropical beach · coral lagoon", icon: Headphones, color: "#3a3b40" },
+  writing: { name: "Writing Peaks", short: "Writing", land: "Ice crystal peaks · the IELTS Summit", icon: PenLine, color: "#c70f0f" },
+  speaking: { name: "Speaking Lighthouse", short: "Speaking", land: "Lighthouse coast · Telegram bot", icon: Anchor, color: "#ed1515" },
 };
 
 const STATUS: Record<Checkpoint["status"], { label: string; fill: string; ring: string }> = {
-  mastered: { label: "Mastered", fill: "#F2B33D", ring: "#B97E0C" },
-  needs: { label: "Needs practice", fill: "#FFF1E6", ring: "#E07A1F" },
-  completed: { label: "Completed", fill: "#12805C", ring: "#0B5E42" },
-  next: { label: "Up next", fill: "#ED1515", ring: "#B30F0F" },
-  todo: { label: "Coming up", fill: "#FFFFFF", ring: "#B9B4AC" },
-  skipped: { label: "Skipped", fill: "#EEEAE4", ring: "#B9B4AC" },
+  mastered: { label: "Mastered", fill: "#1f2023", ring: "#1f2023" },
+  needs: { label: "Needs practice", fill: "#f6dcd6", ring: "#c70f0f" },
+  completed: { label: "Completed", fill: "#6b6a70", ring: "#3a3b40" },
+  next: { label: "Up next", fill: "#ed1515", ring: "#c70f0f" },
+  todo: { label: "Coming up", fill: "#ffffff", ring: "#6b6a70" },
+  skipped: { label: "Skipped", fill: "#eeecea", ring: "#e2dfdb" },
 };
 
 type Panel = { type: "island"; key: IslandKey } | { type: "checkpoint"; key: IslandKey; cp: Checkpoint } | { type: "speaking" } | { type: "summit" } | null;
@@ -141,7 +141,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
                 key={k}
                 type="button"
                 onClick={() => (k === "speaking" ? sail() : setPanel({ type: "island", key: k }))}
-                className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-[12px] font-bold shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)] transition hover:scale-105 sm:flex"
+                className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-[12px] font-bold shadow-[0_6px_16px_-8px_rgb(31 32 35 / 0.5)] transition hover:scale-105 sm:flex"
                 style={{ ...pos(p), color: m.color }}
               >
                 <span className="grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: m.color }}>
@@ -169,8 +169,8 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         className="world-cp absolute z-10 -translate-x-1/2 -translate-y-1/2"
         style={pos(SUMMIT)}
       >
-        <span className={cx("grid h-6 w-6 place-items-center rounded-full border-2 shadow-md sm:h-9 sm:w-9 sm:border-[3px]", journey.summitReady ? "border-[#F2B33D] bg-[#FFF3D6]" : "border-[#C9D6E2] bg-white")}>
-          <Mountain className="h-3.5 w-3.5 sm:h-5 sm:w-5" color="#2F6FB5" />
+        <span className={cx("grid h-6 w-6 place-items-center rounded-full border-2 shadow-md sm:h-9 sm:w-9 sm:border-[3px]", journey.summitReady ? "border-[#ed1515] bg-[#eeecea]" : "border-[#e2dfdb] bg-white")}>
+          <Mountain className="h-3.5 w-3.5 sm:h-5 sm:w-5" color="#3a3b40" />
         </span>
         {latest ? (
           <span className="absolute -top-3 left-[70%] rounded-md bg-red px-1.5 py-0.5 font-display text-[10px] font-extrabold text-white shadow sm:-top-5 sm:text-[13px]">{latest.overall.toFixed(1)}</span>
@@ -184,13 +184,13 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         </span>
       </button>
       <button type="button" tabIndex={compact ? -1 : 0} aria-label="Boat to the Speaking lighthouse (Telegram)" onClick={sail} className={cx("world-boat absolute z-10 w-[7.5%] -translate-x-1/2 -translate-y-1/2", sailing && "sailing")} style={pos(BOAT)}>
-        <img src="/world/boat.webp" alt="" width={88} height={120} draggable={false} className="h-auto w-full drop-shadow-[0_6px_6px_rgba(0,0,0,0.25)]" />
+        <img src="/world/boat.webp" alt="" width={88} height={120} draggable={false} className="h-auto w-full drop-shadow-[0_6px_6px_rgb(31 32 35 / 0.25)]" />
       </button>
 
       {/* the student's character */}
       <div className="world-walker pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[92%]" style={pos(walkerAt)}>
         <span className="block h-[34px] sm:h-[64px]" style={{ aspectRatio: CHARACTERS[character].ratio }}>
-          <img src={CHARACTERS[character].full} alt="Your character" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgba(0,0,0,0.35)]", !compact && `char-${pose}`)} />
+          <img src={CHARACTERS[character].full} alt="Your character" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgb(31 32 35 / 0.35)]", !compact && `char-${pose}`)} />
         </span>
       </div>
 
@@ -203,12 +203,12 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="relative min-w-0">
-        <div className="relative overflow-hidden rounded-[22px] border border-line bg-[#CDEBFA] bg-[url(/world/sky.webp)] bg-cover bg-center p-1 shadow-soft sm:p-3">{map}</div>
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-[#e2dfdb] bg-[url(/world/sky.webp)] bg-cover bg-center p-1 shadow-soft sm:p-3">{map}</div>
         <Guide text={guideText} className="mt-2 flex sm:hidden" />
         <AnimatePresence>
           {toast ? (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute left-1/2 top-3 z-30 flex max-w-[92%] -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-lg" role="status">
-              <Sparkles size={14} className="shrink-0 text-[#F2B33D]" /> <span className="truncate">{toast}</span>
+              <Sparkles size={14} className="shrink-0 text-[#ed1515]" /> <span className="truncate">{toast}</span>
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -238,7 +238,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         </div>
       </div>
 
-      <aside className="min-w-0 rounded-[22px] border border-line bg-card p-5 shadow-soft xl:sticky xl:top-20 xl:max-h-[calc(100dvh-110px)] xl:overflow-y-auto">
+      <aside className="min-w-0 rounded-3xl border border-line bg-card p-5 shadow-soft xl:sticky xl:top-20 xl:max-h-[calc(100dvh-110px)] xl:overflow-y-auto">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={panelKey(panel)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
             {panel?.type === "island" ? <IslandPanel k={panel.key} journey={journey} onCp={(cp) => setPanel({ type: "checkpoint", key: panel.key, cp })} /> : null}
@@ -274,7 +274,7 @@ function Route({ pts, color, done }: { pts: P[]; color: string; done: number }) 
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d={d(pts)} stroke="#FFFFFF" strokeOpacity={0.8} strokeWidth={5} vectorEffect="non-scaling-stroke" />
-      <path d={d(pts)} stroke="#6B5B45" strokeOpacity={0.55} strokeWidth={2} strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+      <path d={d(pts)} stroke="#3a3b40" strokeOpacity={0.55} strokeWidth={2} strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
       {done > 0 ? <path d={d(pts.slice(0, done + 1))} stroke={color} strokeWidth={3.5} vectorEffect="non-scaling-stroke" /> : null}
     </g>
   );
@@ -287,10 +287,10 @@ function CheckpointDot({ cp, i, at, interactive, selected, onClick }: { cp: Chec
     <button type="button" tabIndex={interactive ? 0 : -1} aria-label={`${cp.title} — ${st.label}`} onClick={onClick} className="world-cp absolute z-10 -translate-x-1/2 -translate-y-1/2" style={pos(at)}>
       {cp.status === "next" ? <span className="world-pulse absolute inset-0 rounded-full bg-red/40" /> : null}
       <span
-        className={cx("relative grid h-[18px] w-[18px] place-items-center rounded-full border-2 text-[9px] font-extrabold shadow-[0_2px_4px_rgba(0,0,0,0.3)] sm:h-7 sm:w-7 sm:border-[3px] sm:text-[11px]", selected && "ring-2 ring-ink ring-offset-1")}
-        style={{ background: st.fill, borderColor: st.ring, color: light ? "#4B4A50" : "#fff" }}
+        className={cx("relative grid h-[18px] w-[18px] place-items-center rounded-full border-2 text-[9px] font-extrabold shadow-[0_2px_4px_rgb(31 32 35 / 0.3)] sm:h-7 sm:w-7 sm:border-[3px] sm:text-[11px]", selected && "ring-2 ring-ink ring-offset-1")}
+        style={{ background: st.fill, borderColor: st.ring, color: light ? "#3a3b40" : "#fff" }}
       >
-        {cp.status === "mastered" ? <Star className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" fill="#fff" /> : cp.status === "completed" ? <Check className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" strokeWidth={3} /> : cp.status === "needs" ? <RotateCcw className="h-2.5 w-2.5 sm:h-3 sm:w-3" color="#E07A1F" strokeWidth={3} /> : i + 1}
+        {cp.status === "mastered" ? <Star className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" fill="#fff" /> : cp.status === "completed" ? <Check className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" strokeWidth={3} /> : cp.status === "needs" ? <RotateCcw className="h-2.5 w-2.5 sm:h-3 sm:w-3" color="#ed1515" strokeWidth={3} /> : i + 1}
       </span>
     </button>
   );
@@ -330,7 +330,7 @@ function IslandPanel({ k, journey, onCp }: { k: IslandKey; journey: Journey; onC
                 <li key={cp.id}>
                   <button type="button" onClick={() => onCp(cp)} className={cx("flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition hover:bg-paper-2", cp.status === "next" && "bg-red-50")}>
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 text-[11px] font-bold" style={{ background: STATUS[cp.status].fill, borderColor: STATUS[cp.status].ring, color: ["completed", "next", "mastered"].includes(cp.status) ? "#fff" : "#6B6A70" }}>
-                      {cp.status === "mastered" ? <Star size={12} fill="#fff" /> : cp.status === "completed" ? <Check size={13} /> : cp.status === "needs" ? <RotateCcw size={12} color="#E07A1F" /> : i + 1}
+                      {cp.status === "mastered" ? <Star size={12} fill="#fff" /> : cp.status === "completed" ? <Check size={13} /> : cp.status === "needs" ? <RotateCcw size={12} color="#ed1515" /> : i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13.5px] font-semibold">{cp.title}</span>
@@ -393,8 +393,8 @@ function CheckpointPanel({ k, cp, onBack }: { k: IslandKey; cp: Checkpoint; onBa
           </div>
         </div>
       </dl>
-      {cp.status === "needs" ? <p className="mt-3 rounded-xl bg-[#FFF1E6] px-3 py-2 text-[12.5px] text-[#9A4F0C]">Not mastered yet — repeat it with the explanations, then move on.</p> : null}
-      {cp.status === "mastered" ? <p className="mt-3 rounded-xl bg-[#FFF8E6] px-3 py-2 text-[12.5px] text-[#8A5C06]">Mastered — great work. The next checkpoint builds on this.</p> : null}
+      {cp.status === "needs" ? <p className="mt-3 rounded-xl bg-[#eeecea] px-3 py-2 text-[12.5px] text-[#c70f0f]">Not mastered yet. Repeat it.</p> : null}
+      {cp.status === "mastered" ? <p className="mt-3 rounded-xl bg-[#eeecea] px-3 py-2 text-[12.5px] text-[#c70f0f]">Mastered.</p> : null}
       <Link href={cp.href} className="mt-4 flex h-11 items-center justify-center gap-2 rounded-xl bg-red text-[14px] font-bold text-white transition hover:bg-red-600">
         {done ? "Practise again" : "Start this task"} <ArrowRight size={16} />
       </Link>
@@ -406,7 +406,7 @@ function SpeakingPanel({ journey }: { journey: Journey }) {
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#C2362B] text-white">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#ed1515] text-white">
           <Anchor size={20} />
         </span>
         <div>
@@ -414,25 +414,22 @@ function SpeakingPanel({ journey }: { journey: Journey }) {
           <div className="text-[12.5px] text-muted">Lighthouse coast · reached by boat</div>
         </div>
       </div>
-      <p className="mt-4 text-[14px] leading-relaxed">
-        Speaking practice happens in the <b>Founders Speaking bot on Telegram</b>, not on this website — so its progress isn’t shown on the map.
-      </p>
+      <p className="mt-4 text-[14px] leading-relaxed">Speaking practice runs in the Founders Telegram bot.</p>
       <div className="mt-3 text-[11.5px] font-semibold uppercase tracking-wider text-muted">Your speaking focus</div>
       <ul className="mt-1.5 space-y-1">
         {journey.speaking.focus.map((f) => (
           <li key={f.id} className="flex items-center gap-2 text-[13.5px]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C2362B]" /> {f.label}
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ed1515]" /> {f.label}
           </li>
         ))}
       </ul>
       {journey.speaking.url ? (
-        <a href={journey.speaking.url} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-[#229ED9] text-[14px] font-bold text-white transition hover:brightness-110">
+        <a href={journey.speaking.url} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-[#3a3b40] text-[14px] font-bold text-white transition hover:brightness-110">
           Continue in Telegram <ExternalLink size={15} />
         </a>
       ) : (
-        <p className="mt-5 rounded-xl bg-paper px-3 py-2.5 text-[13px] text-muted">The Speaking bot link hasn’t been set up yet. Ask Founders reception — an admin adds it in Settings.</p>
+        <p className="mt-5 rounded-xl bg-paper px-3 py-2.5 text-[13px] text-muted">Speaking bot not set up yet.</p>
       )}
-      <p className="mt-2 text-center text-[11.5px] text-muted">Your place on the map is kept while you’re away.</p>
     </div>
   );
 }
@@ -444,7 +441,7 @@ function SummitPanel({ journey, latest, onRecorded, celebrating }: { journey: Jo
   const [v, setV] = useState<Record<string, string>>({ overall: "", listening: "", reading: "", writing: "", speaking: "", testDate: "" });
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const confetti = useMemo(() => Array.from({ length: 18 }, (_, i) => ({ left: 8 + ((i * 53) % 84), dx: ((i * 37) % 60) - 30, delay: (i % 6) * 0.07, color: ["#ED1515", "#F2B33D", "#2457C5", "#12805C"][i % 4] })), []);
+  const confetti = useMemo(() => Array.from({ length: 18 }, (_, i) => ({ left: 8 + ((i * 53) % 84), dx: ((i * 37) % 60) - 30, delay: (i % 6) * 0.07, color: ["#ED1515", "#ed1515", "#3a3b40", "#3a3b40"][i % 4] })), []);
 
   if (celebrating && latest)
     return (
@@ -463,7 +460,7 @@ function SummitPanel({ journey, latest, onRecorded, celebrating }: { journey: Jo
           {journey.target ? ` · your target was ${journey.target.toFixed(1)}` : ""}
         </p>
         <ComponentScores r={latest} />
-        <p className="mt-3 text-[11.5px] text-muted">Recorded by you — not an official verification.</p>
+        <p className="mt-3 text-[11.5px] text-muted">Self-reported.</p>
         <div className="mt-4 grid gap-2">
           <Link href="/student" className="flex h-10 items-center justify-center rounded-xl bg-ink text-[13.5px] font-semibold text-white">
             Back to dashboard
@@ -478,7 +475,7 @@ function SummitPanel({ journey, latest, onRecorded, celebrating }: { journey: Jo
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#2F6FB5] text-white">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#3a3b40] text-white">
           <Mountain size={20} />
         </span>
         <div>
@@ -517,7 +514,7 @@ function SummitPanel({ journey, latest, onRecorded, celebrating }: { journey: Jo
             });
           }}
         >
-          <p className="text-[13px] text-muted">Enter the scores from your IELTS Test Report Form. This is your own record — Founders doesn’t verify it.</p>
+          <p className="text-[13px] text-muted">From your IELTS Test Report Form.</p>
           <BandSelect label="Overall band" value={v.overall} onChange={(x) => setV({ ...v, overall: x })} required />
           <div className="grid grid-cols-2 gap-2">
             {(["listening", "reading", "writing", "speaking"] as const).map((k) => (
@@ -572,7 +569,7 @@ function ComponentScores({ r }: { r: IeltsResult }) {
 function Guide({ text, className }: { text: string; className?: string }) {
   return (
     <div className={cx("pointer-events-none z-20 items-end gap-1.5", className)}>
-      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[52px] drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)] sm:w-[78px] xl:w-[86px]" />
+      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[52px] drop-shadow-[0_8px_10px_rgb(31 32 35 / 0.25)] sm:w-[78px] xl:w-[86px]" />
       <AnimatePresence mode="wait">
         <motion.div
           key={text}
@@ -580,7 +577,7 @@ function Guide({ text, className }: { text: string; className?: string }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="mb-6 max-w-[230px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.35)] sm:mb-12"
+          className="mb-6 max-w-[230px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgb(31 32 35 / 0.35)] sm:mb-12"
         >
           {text}
         </motion.div>

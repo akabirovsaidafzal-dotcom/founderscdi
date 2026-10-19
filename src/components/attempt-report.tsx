@@ -86,14 +86,14 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
 
       {forfeited ? (
         <Notice tone="red" title="This attempt scored 0">
-          The exam was left before the time finished, so it was submitted with a score of 0. Your answers are still shown below so you can learn from them.
+          You left the exam early, so it scored 0. Your answers are below.
         </Notice>
       ) : null}
 
       {!isWriting && result ? (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <Card className="rise rise-1 relative overflow-hidden p-6">
-            <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.12),transparent_70%)]" />
+            <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.12),transparent_70%)]" />
             <div className="flex items-end gap-6">
               <div>
                 <div className="text-[12.5px] font-semibold text-muted">{result.projected ? "Estimated band" : "Band score"}</div>
@@ -107,7 +107,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
                 <div className="text-[12.5px] text-muted">correct answers</div>
               </div>
             </div>
-            {result.projected ? <p className="mt-3 text-[12.5px] text-muted">Projected to a full 40-question test — an estimate, not an official IELTS result.</p> : null}
+            {result.projected ? <p className="mt-3 text-[12.5px] text-muted">Projected to 40 questions. Not an official result.</p> : null}
             {prev && prev.band !== null && attempt.band !== null && !forfeited ? (
               <div className={cx("mt-4 flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-semibold", attempt.band >= prev.band ? "bg-green-50 text-green" : "bg-red-50 text-red-600")}>
                 {attempt.band >= prev.band ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
@@ -154,7 +154,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
             </div>
             {weakCats.length ? (
               <>
-                <p className="text-[13px] text-muted">Short practice built from the question types that cost you marks in this test.</p>
+                <p className="text-[13px] text-muted">Practice on the question types you missed.</p>
                 <div className="mt-3 space-y-2">
                   {weakCats.slice(0, 3).map((c) => (
                     <Link key={c.k} href={`/student/drills/${c.k}?from=${attempt.id}`} className="group flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3 transition hover:border-red/40 hover:bg-red-50/40">
@@ -170,7 +170,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
                 </div>
               </>
             ) : (
-              <p className="mt-1 text-[13.5px] text-muted">No weak question type stood out in this test. Try a harder test or a full mock next.</p>
+              <p className="mt-1 text-[13.5px] text-muted">No weak question type in this test.</p>
             )}
           </Card>
         </div>
@@ -197,7 +197,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
 
       {siblings.length > 1 ? (
         <Card>
-          <CardHeader title="All attempts of this test" subtitle="Every attempt is kept. Unlimited practice." />
+          <CardHeader title="All attempts of this test" />
           <div className="flex flex-wrap gap-2 p-5">
             {siblings.map((s) => (
               <Link
@@ -244,7 +244,7 @@ function WritingReport({
       {!assess.rows.length ? (
         <Notice tone="amber" title="Awaiting assessment">
           {aiConfigured()
-            ? "The AI estimate is being prepared. Your teacher will review it."
+            ? "AI estimate in progress."
             : "Your teacher will assess this writing. AI scoring will appear here once it’s connected."}{" "}
           All AI scores are estimates, not official IELTS results.
         </Notice>
@@ -278,7 +278,7 @@ function WritingReport({
                   <Badge tone="amber">Not assessed yet</Badge>
                 )}
               </div>
-              <div className="grid gap-0 lg:grid-cols-[1fr_1.3fr]">
+              <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
                 <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
                   <div className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-muted">Task</div>
                   <WritingPrompt content={content} task={n} />

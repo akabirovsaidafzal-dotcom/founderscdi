@@ -17,7 +17,7 @@ export function ProfileForms({ teachers, current }: { teachers: { id: string; na
   return (
     <div className="space-y-5">
       <Card>
-        <CardHeader title="My teacher" subtitle="Moved to another group? Choose your new teacher — your plan, history and points stay exactly as they are." />
+        <CardHeader title="My teacher" subtitle="Your plan, history and points stay." />
         <form action={tAction} className="flex flex-wrap items-end gap-3 p-5">
           <Field label="Teacher" className="min-w-[240px] flex-1">
             <Select name="teacherId" defaultValue={current.teacherId ?? ""}>

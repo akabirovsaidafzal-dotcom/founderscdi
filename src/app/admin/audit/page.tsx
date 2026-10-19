@@ -20,7 +20,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const actors = actorIds.length ? await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(inArray(schema.users.id, actorIds)) : [];
   return (
     <div>
-      <PageHeader eyebrow="System" title="Audit log" subtitle="Who did what and when — the last 300 events." />
+      <PageHeader eyebrow="System" title="Audit log" subtitle="Last 300 events." />
       <form className="mb-4">
         <input name="q" defaultValue={sp.q} placeholder="Filter by action, e.g. points, test.publish, student" className="h-11 w-full max-w-md rounded-2xl border border-line bg-card px-4 text-[14px] outline-none focus:border-ink" />
       </form>

@@ -66,7 +66,7 @@ export default async function DrillPage({ params, searchParams }: { params: Prom
       <PageHeader
         eyebrow="Focus drill"
         title={CATEGORY_LABEL[category]}
-        subtitle="Short, targeted practice on one question type — every answer comes with an explanation so you understand the pattern, not just the key."
+        subtitle="One question type, with explanations."
       />
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">

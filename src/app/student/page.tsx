@@ -79,7 +79,7 @@ export default async function StudentHome() {
 
       <WorldCard studentId={u.id} />
 
-      <div className="grid gap-5 xl:grid-cols-[1.55fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <Card className="rise rise-1 overflow-hidden">
           <CardHeader
             title="Today’s plan"
@@ -125,7 +125,7 @@ export default async function StudentHome() {
 
         <div className="grid gap-5">
           <Card className="rise rise-2 relative overflow-hidden p-5">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.16),transparent_70%)]" />
+            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.16),transparent_70%)]" />
             <div className="flex items-start justify-between">
               <div>
                 <div className="text-[12.5px] font-semibold text-muted">Free IELTS seat</div>
@@ -211,7 +211,7 @@ export default async function StudentHome() {
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card className="rise">
           <CardHeader title="Recent results" action={<LinkButton href="/student/history" variant="ghost" size="sm">History <ArrowRight size={14} /></LinkButton>} />
           {recent.length ? (
@@ -219,7 +219,7 @@ export default async function StudentHome() {
               {recent.map((r) => (
                 <li key={r.id}>
                   <Link href={`/student/history/${r.id}`} className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-paper">
-                    <div className={cx("grid h-9 w-9 shrink-0 place-items-center rounded-xl", r.skill === "listening" ? "bg-blue-50 text-listening" : r.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#fbeee7] text-writing")}>
+                    <div className={cx("grid h-9 w-9 shrink-0 place-items-center rounded-xl", r.skill === "listening" ? "bg-blue-50 text-listening" : r.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#f6dcd6] text-writing")}>
                       <SkillIcon skill={r.skill} className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -281,7 +281,7 @@ async function WorldCard({ studentId }: { studentId: string }) {
   return (
     <Card className="rise rise-1 overflow-hidden">
       <div className="grid md:grid-cols-[minmax(0,1.35fr)_minmax(260px,1fr)]">
-        <Link href="/student/world" className="group relative block bg-[#CDEBFA]" aria-label="Open the learning world map">
+        <Link href="/student/world" className="group relative block bg-[#e2dfdb]" aria-label="Open the learning world map">
           <div className="transition duration-500 group-hover:scale-[1.015]">
             <WorldMap journey={j} studentId={studentId} compact />
           </div>
@@ -306,7 +306,7 @@ async function WorldCard({ studentId }: { studentId: string }) {
               <div className="text-[12px] text-muted">{next.minutes} min</div>
             </div>
           ) : (
-            <p className="text-[13px] text-muted">{j.hasPlan ? "Every checkpoint in view is done — open the map to record your IELTS result at the summit." : "Build your plan to place checkpoints on the map."}</p>
+            <p className="text-[13px] text-muted">{j.hasPlan ? "All checkpoints done. Record your IELTS result at the summit." : "Build your plan to place checkpoints on the map."}</p>
           )}
           <div className="flex flex-wrap gap-2">
             {next ? <LinkButton href={next.href} size="sm">Start next task</LinkButton> : null}

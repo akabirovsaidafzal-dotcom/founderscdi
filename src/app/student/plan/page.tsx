@@ -14,7 +14,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
   const plan = await activePlan(u.id);
   if (!plan)
     return (
-      <EmptyState title="No plan yet" body="Answer a few questions and we’ll build your personal plan." action={<LinkButton href="/onboarding?redo=1">Build my plan</LinkButton>} />
+      <EmptyState title="No plan yet" body="Answer a few questions to build your plan." action={<LinkButton href="/onboarding?redo=1">Build my plan</LinkButton>} />
     );
   const offset = Number(sp.w ?? 0) || 0;
   const today = isoDay();
@@ -48,7 +48,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
       />
       {sp.new ? (
         <Notice tone="green" title="Your personal plan is ready" className="rise mb-5">
-          Each task explains why it’s there. Complete tasks to earn IELTSPoints — the plan updates as your results come in.
+          Complete tasks to earn IELTSPoints.
         </Notice>
       ) : null}
 
@@ -78,7 +78,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
         </Card>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <div>

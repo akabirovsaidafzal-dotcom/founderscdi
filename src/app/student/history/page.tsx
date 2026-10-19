@@ -51,7 +51,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
       <PageHeader
         eyebrow="Analysis"
         title="History of tests"
-        subtitle="Every attempt you’ve made — open any of them to compare your answers with the key, see the evidence in the text and practise the question types you missed. Unlimited."
+        subtitle="Every attempt with answers and evidence."
       />
       <div className="grid gap-5 xl:grid-cols-[1fr_340px]">
         <div className="min-w-0">
@@ -71,7 +71,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
                   <tr key={r.id}>
                     <Td>
                       <Link href={`/student/history/${r.id}`} className="flex items-center gap-3">
-                        <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-lg", r.skill === "listening" ? "bg-blue-50 text-listening" : r.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#fbeee7] text-writing")}>
+                        <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-lg", r.skill === "listening" ? "bg-blue-50 text-listening" : r.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#f6dcd6] text-writing")}>
                           <SkillIcon skill={r.skill} className="h-4 w-4" />
                         </span>
                         <span>
@@ -101,13 +101,13 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
               </Table>
             </Card>
           ) : (
-            <EmptyState icon={<HistoryIcon size={22} />} title="No attempts yet" body="Finished tests appear here with a full analysis." action={<LinkButton href="/student/tests">Go to tests</LinkButton>} />
+            <EmptyState icon={<HistoryIcon size={22} />} title="No attempts yet" body="No finished tests yet." action={<LinkButton href="/student/tests">Go to tests</LinkButton>} />
           )}
         </div>
         <div className="space-y-5">
           <Card className="p-5">
             <div className="mb-1 text-[14px] font-bold">Your mistake bank</div>
-            <p className="mb-4 text-[12.5px] text-muted">All wrong answers across your history, by question type. Tap one to practise it.</p>
+            <p className="mb-4 text-[12.5px] text-muted">Wrong answers by question type.</p>
             {mistakes.length ? (
               <div className="space-y-2">
                 {mistakes.slice(0, 8).map((m) => (

@@ -35,7 +35,7 @@ export default async function ProfilePage() {
             {u.groupName ? <div className="text-[13px] text-muted">Group: {u.groupName}</div> : null}
           </Card>
           <Card>
-            <CardHeader title="Teacher history" subtitle="Changing teacher never deletes your results." />
+            <CardHeader title="Teacher history" />
             <div className="divide-y divide-line px-5 pb-3 text-[13px]">
               {changes.map((c) => (
                 <div key={c.id} className="py-2.5">

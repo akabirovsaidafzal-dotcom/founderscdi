@@ -9,8 +9,8 @@ export default async function ImportPage() {
   await requireUser(["admin", "content_manager"]);
   return (
     <div>
-      <PageHeader eyebrow="Content" title="Bulk import tests" subtitle="Upload many tests at once. Every file is validated; tests with problems are saved as drafts with a list of what to fix." />
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
+      <PageHeader eyebrow="Content" title="Bulk import tests" subtitle="Files with problems are saved as drafts." />
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <ImportForm />
         <div className="space-y-5">
           <Card>

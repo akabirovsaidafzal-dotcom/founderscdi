@@ -82,7 +82,7 @@ export function ReviewViewer({
 
   return (
     <AnnotationProvider value={annotations} onChange={saveAnnotations}>
-      <div className="overflow-hidden rounded-[18px] border border-line bg-card shadow-soft">
+      <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-soft">
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
           {content.parts.map((p, i) => (
             <button
@@ -119,8 +119,8 @@ export function ReviewViewer({
           ) : null}
           <div className={cx("thin-scroll overflow-y-auto px-5 py-5 sm:px-7", paras.length ? "max-h-[78vh]" : "")}>
             {content.skill === "listening" && !paras.length ? (
-              <div className="mb-5 rounded-md border border-[#e6e3df] bg-[#faf9f7] px-3 py-2 text-[13px] text-[#6b6a70]" style={{ fontFamily: "var(--font-onest)" }}>
-                Key words are underlined in each question. When your teacher adds the transcript, the exact place each answer is spoken will be marked too.
+              <div className="mb-5 rounded-md border border-[#e2dfdb] bg-[#eeecea] px-3 py-2 text-[13px] text-[#6b6a70]" style={{ fontFamily: "var(--font-onest)" }}>
+                Key words are underlined.
               </div>
             ) : null}
             {groups.length ? (

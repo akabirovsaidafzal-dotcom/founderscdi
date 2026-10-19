@@ -8,7 +8,7 @@ const TITLES: Record<Portal, string> = { admin: "Admin sign-in", teacher: "Teach
 
 export async function generateMetadata({ params }: { params: Promise<{ role: string }> }) {
   const portal = ROLES[(await params).role];
-  return { title: portal ? TITLES[portal] : "Staff sign-in" };
+  return { title: portal ? TITLES[portal] : "Sign in", robots: { index: false, follow: false } };
 }
 
 export default async function StaffRolePage({ params }: { params: Promise<{ role: string }> }) {

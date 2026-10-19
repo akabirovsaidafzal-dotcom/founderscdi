@@ -42,8 +42,8 @@ export function CharacterPicker({ initial }: { initial: CharacterId | null }) {
               aria-checked={active}
               onClick={() => setChoice(id)}
               className={cx(
-                "group relative flex flex-col items-center overflow-hidden rounded-[24px] border-2 bg-[linear-gradient(180deg,#EEF6FB_0%,#FFFFFF_75%)] px-2 pb-4 pt-6 transition duration-200",
-                active ? "border-red shadow-[0_18px_40px_-22px_rgba(237,21,21,0.75)]" : "border-line hover:-translate-y-0.5 hover:border-ink/25",
+                "group relative flex flex-col items-center overflow-hidden rounded-3xl border-2 bg-[linear-gradient(180deg,#F7F6F4_0%,#FFFFFF_75%)] px-2 pb-4 pt-6 transition duration-200",
+                active ? "border-red shadow-[0_18px_40px_-22px_rgb(237 21 21 / 0.75)]" : "border-line hover:-translate-y-0.5 hover:border-ink/25",
               )}
             >
               <span className={cx("absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border-2 transition", active ? "border-red bg-red text-white" : "border-line bg-white text-transparent")}>

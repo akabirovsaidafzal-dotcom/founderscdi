@@ -77,10 +77,10 @@ export function ReadyScreen(p: {
         initial={{ opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
-        className="overflow-hidden rounded-[24px] border border-line bg-card shadow-card"
+        className="overflow-hidden rounded-3xl border border-line bg-card shadow-card"
       >
         <div className="relative overflow-hidden bg-ink px-7 py-8 text-white sm:px-10">
-          <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.55),transparent_65%)]" />
+          <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.55),transparent_65%)]" />
           <div className="relative flex items-center gap-3">
             <Image src="/brand/mark-white.png" alt="" width={26} height={28} />
             <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-white/60">
@@ -132,7 +132,7 @@ export function ReadyScreen(p: {
               onClick={start}
               disabled={busy}
               className={cx(
-                "group relative flex h-14 min-w-[240px] items-center justify-center gap-3 overflow-hidden rounded-2xl bg-red px-8 font-display text-[17px] font-extrabold tracking-wide text-white shadow-[0_16px_36px_-16px_rgb(237_21_21/0.9)] transition hover:bg-red-600 active:scale-[0.98] disabled:opacity-70",
+                "group relative flex h-14 min-w-[240px] items-center justify-center gap-3 overflow-hidden rounded-2xl bg-red px-8 font-display text-[17px] font-extrabold tracking-wide text-white shadow-xs transition hover:bg-red-600 active:scale-[0.98] disabled:opacity-70",
               )}
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />

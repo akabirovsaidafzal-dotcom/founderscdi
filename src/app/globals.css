@@ -1,50 +1,98 @@
 @import "tailwindcss";
 
 /*
- * Founders CDI design tokens.
- * Palette taken from foundersenglishschool.uz: ink #1F2023, Founders red #ED1515,
- * warm paper neutrals. One accent, used with intent.
+ * Founders UI — design tokens. Full spec: /DESIGN-SYSTEM.md
+ * Colours: only the 10 from foundersenglishschool.uz (plus alpha of them). Tailwind's default
+ * palette is switched off below, so any other colour class renders nothing.
  */
 :root {
-  --paper: #f7f6f4;
-  --paper-2: #eeece9;
-  --card: #ffffff;
-  --ink: #1f2023;
-  --ink-2: #3a3b40;
-  --muted: #6b6a70;
-  --line: #e6e3df;
-  --line-2: #d9d5d0;
+  /* brand palette */
   --red: #ed1515;
-  --red-600: #c70f0f;
-  --red-50: #fdeceb;
+  --red-deep: #c70f0f;
+  --ink: #1f2023;
+  --ink-soft: #3a3b40;
+  --mute: #6b6a70;
+  --paper: #f7f6f4;
+  --paper-deep: #eeecea;
+  --line: #e2dfdb;
   --blush: #f6dcd6;
-  --green: #12805c;
-  --green-50: #e6f4ee;
-  --amber: #b86e00;
-  --amber-50: #fdf3e1;
-  --blue: #2457c5;
-  --blue-50: #e9effc;
-  --listening: #2457c5;
-  --reading: #12805c;
-  --writing: #b4471a;
+  --card: #ffffff;
+
+  /* semantic roles (shadcn naming) */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--red);
+  --primary-foreground: var(--card);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --accent: var(--blush);
+  --accent-foreground: var(--red-deep);
+  --destructive: var(--red-deep);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: rgb(237 21 21 / 0.35);
+
+  /* legacy names kept so existing classes resolve to the palette */
+  --paper-2: var(--paper-deep);
+  --ink-2: var(--ink-soft);
+  --muted: var(--mute);
+  --line-2: rgb(31 32 35 / 0.16);
+  --red-600: var(--red-deep);
+  --red-50: var(--blush);
+  --green: var(--ink);
+  --green-50: var(--paper-deep);
+  --amber: var(--red-deep);
+  --amber-50: var(--blush);
+  --blue: var(--ink-soft);
+  --blue-50: var(--paper-deep);
+  --reading: var(--ink);
+  --listening: var(--ink-soft);
+  --writing: var(--red-deep);
+
+  /* radius (coss / shadcn base 10px) */
+  --radius: 0.625rem;
+
+  /* elevation: hairline + soft ink shadows only (coss) */
+  --shadow-xs: 0 1px 2px rgb(31 32 35 / 0.05);
   --shadow-sm: 0 1px 2px rgb(31 32 35 / 0.05), 0 1px 1px rgb(31 32 35 / 0.03);
   --shadow: 0 1px 2px rgb(31 32 35 / 0.04), 0 8px 24px -12px rgb(31 32 35 / 0.12);
   --shadow-lg: 0 24px 60px -24px rgb(31 32 35 / 0.28);
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-card: var(--card);
+  --color-*: initial;
+  --color-white: var(--card);
+  --color-black: var(--ink);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-mute: var(--mute);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-line: var(--line);
+  --color-blush: var(--blush);
+  --color-card: var(--card);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-paper-2: var(--paper-2);
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
-  --color-line: var(--line);
   --color-line-2: var(--line-2);
-  --color-red: var(--red);
   --color-red-600: var(--red-600);
   --color-red-50: var(--red-50);
-  --color-blush: var(--blush);
   --color-green: var(--green);
   --color-green-50: var(--green-50);
   --color-amber: var(--amber);
@@ -54,12 +102,21 @@
   --color-listening: var(--listening);
   --color-reading: var(--reading);
   --color-writing: var(--writing);
+
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-onest), ui-sans-serif, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 10px);
+
+  --shadow-xs: var(--shadow-xs);
   --shadow-card: var(--shadow);
   --shadow-soft: var(--shadow-sm);
   --shadow-pop: var(--shadow-lg);
-  --radius-xl2: 1.125rem;
 }
 
 html {
@@ -84,23 +141,23 @@ h1, h2, h3, h4, .font-display {
 
 ::selection { background: rgb(237 21 21 / 0.18); }
 
-:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); border-radius: 6px; }
 
 /* scrollbars that don't shout */
 .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 
 /* ───────── Exam (computer-delivered IELTS look) ───────── */
-.exam-root { background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
+.exam-root { background: #fff; color: #1f2023; font-family: Arial, Helvetica, sans-serif; }
 .exam-root h1, .exam-root h2, .exam-root h3 { font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; }
 .exam-root[data-size="lg"] .exam-text { font-size: 18px; }
 .exam-root[data-size="xl"] .exam-text { font-size: 20px; }
-.exam-root[data-contrast="dark"] { background: #000; color: #ff0; }
-.exam-root[data-contrast="dark"] .exam-panel { background: #000 !important; color: #ff0 !important; }
-.exam-root[data-contrast="dark"] input, .exam-root[data-contrast="dark"] select, .exam-root[data-contrast="dark"] textarea { background: #000; color: #ff0; border-color: #ff0; }
+.exam-root[data-contrast="dark"] { background: #1f2023; color: #eeecea; }
+.exam-root[data-contrast="dark"] .exam-panel { background: #1f2023 !important; color: #eeecea !important; }
+.exam-root[data-contrast="dark"] input, .exam-root[data-contrast="dark"] select, .exam-root[data-contrast="dark"] textarea { background: #1f2023; color: #eeecea; border-color: #eeecea; }
 .exam-text { font-size: 16px; line-height: 1.7; }
 
-mark.hl { background: #fff0a6; color: inherit; border-radius: 3px; padding: 0 1px; }
-mark.hl-note { background: #fff0a6; border-bottom: 2px dotted #b86e00; cursor: pointer; }
+mark.hl { background: var(--blush); color: inherit; border-radius: 3px; padding: 0 1px; }
+mark.hl-note { background: var(--blush); border-bottom: 2px dotted #c70f0f; cursor: pointer; }
 /* ── post-test review ──
  * Calm by design: a faint tint + a thin base line shows where an answer is, a tiny number
  * says which question, the answer itself is bold on a slightly stronger tint, and key words
@@ -110,39 +167,39 @@ mark.ev, mark.ev-wrong {
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   transition: background-color .25s, box-shadow .25s;
 }
-mark.ev { background: rgb(18 128 92 / 0.06); box-shadow: inset 0 -2px 0 rgb(18 128 92 / 0.45); }
-mark.ev-wrong { background: rgb(225 29 29 / 0.05); box-shadow: inset 0 -2px 0 rgb(225 29 29 / 0.42); }
+mark.ev { background: rgb(58 59 64 / 0.06); box-shadow: inset 0 -2px 0 rgb(58 59 64 / 0.45); }
+mark.ev-wrong { background: rgb(237 21 21 / 0.05); box-shadow: inset 0 -2px 0 rgb(237 21 21 / 0.42); }
 mark.ev[data-label]::before, mark.ev-wrong[data-label]::before {
   content: attr(data-label); display: inline-grid; place-items: center; min-width: 17px; height: 15px; margin-right: 4px; padding: 0 4px;
   border-radius: 4px; vertical-align: 3px;
   font: 700 9.5px/1 var(--font-onest), Arial, sans-serif; letter-spacing: .02em;
-  color: #0b6b4b; background: rgb(18 128 92 / 0.14);
+  color: #3a3b40; background: rgb(58 59 64 / 0.14);
 }
-mark.ev-wrong[data-label]::before { color: #b91010; background: rgb(225 29 29 / 0.12); }
+mark.ev-wrong[data-label]::before { color: #c70f0f; background: rgb(237 21 21 / 0.12); }
 mark.kw-ev { background: transparent; color: inherit; font-weight: 700; }
-mark.ans { color: #0b5e42; font-weight: 800; background: rgb(18 128 92 / 0.14); border-radius: 3px; padding: 0 2px; }
-mark.ev-wrong mark.ans, mark.ev-wrong.ans { color: #a30f0f; background: rgb(225 29 29 / 0.12); }
+mark.ans { color: #3a3b40; font-weight: 800; background: rgb(58 59 64 / 0.14); border-radius: 3px; padding: 0 2px; }
+mark.ev-wrong mark.ans, mark.ev-wrong.ans { color: #c70f0f; background: rgb(237 21 21 / 0.12); }
 mark.kw { color: inherit; background: transparent; font-weight: 700; text-decoration: underline dotted 1.5px rgb(31 32 35 / 0.4); text-underline-offset: 4px; }
 mark.active-ev { animation: ev-pulse 1.4s cubic-bezier(.2,.7,.2,1) 1; }
-mark.ev.active-ev { background: rgb(18 128 92 / 0.14); }
-mark.ev-wrong.active-ev { background: rgb(225 29 29 / 0.11); }
+mark.ev.active-ev { background: rgb(58 59 64 / 0.14); }
+mark.ev-wrong.active-ev { background: rgb(237 21 21 / 0.11); }
 @keyframes ev-pulse { 0% { box-shadow: 0 0 0 0 rgb(31 32 35 / .25); } 100% { box-shadow: 0 0 0 8px rgb(31 32 35 / 0); } }
 .review-text { font-size: 16.5px; line-height: 1.85; color: #1f2023; }
 .review-text p { margin-bottom: 1.05em; }
 
 .blank-input {
   display: inline-block; min-width: 140px; max-width: 220px; height: 30px; padding: 0 8px; margin: 0 4px;
-  border: 1.5px solid #8a8a8a; border-radius: 4px; font: inherit; font-size: 15px; background: #fff; vertical-align: baseline;
+  border: 1.5px solid #6b6a70; border-radius: 4px; font: inherit; font-size: 15px; background: #fff; vertical-align: baseline;
 }
 .blank-input::placeholder { color: #1f2023; font-weight: 700; text-align: center; opacity: .85; }
-.blank-input:focus { outline: 2px solid #2457c5; outline-offset: 0; border-color: #2457c5; }
+.blank-input:focus { outline: 2px solid #3a3b40; outline-offset: 0; border-color: #3a3b40; }
 /* question numbers: every question gets the same box (as in the real computer-delivered test);
    the question you are on is filled, answered ones get a soft tint */
 .qnum { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 28px; height: 24px; padding: 0 6px; margin-right: 8px;
   background: #fff; border: 1.5px solid #1f2023; border-radius: 4px; font-weight: 700; font-size: 13.5px; line-height: 1; color: #1f2023; transition: background-color .15s, color .15s; }
-.q-answered .qnum { background: #f1f1ef; }
+.q-answered .qnum { background: #eeecea; }
 .q-active .qnum { background: #1f2023; color: #fff; }
-.q-stem { font-weight: 600; color: #111; }
+.q-stem { font-weight: 600; color: #1f2023; }
 .q-stem .qnum { margin-top: 1px; }
 
 /* ───────── motion ───────── */
@@ -176,7 +233,7 @@ mark.ev-wrong.active-ev { background: rgb(225 29 29 / 0.11); }
 @keyframes float-y { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
-.skeleton { background: linear-gradient(90deg, var(--paper-2) 0px, #f6f4f1 80px, var(--paper-2) 160px); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; border-radius: 10px; }
+.skeleton { background: linear-gradient(90deg, var(--paper-2) 0px, #eeecea 80px, var(--paper-2) 160px); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; border-radius: 10px; }
 
 /* Flashcard flip */
 .flip { perspective: 1400px; }

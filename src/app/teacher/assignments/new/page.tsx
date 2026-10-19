@@ -24,7 +24,7 @@ export default async function NewAssignment({ searchParams }: { searchParams: Pr
   }
   return (
     <div>
-      <PageHeader eyebrow="Teaching" title={template ? "Duplicate assignment" : "New assignment"} subtitle="Assign a practice test, a single passage/part/task, or a restricted full exam mock with a date on the student’s calendar." />
+      <PageHeader eyebrow="Teaching" title={template ? "Duplicate assignment" : "New assignment"} subtitle="A test, a single part, or a full exam mock." />
       <AssignmentForm
         tests={tests}
         students={students}

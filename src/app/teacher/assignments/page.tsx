@@ -41,7 +41,7 @@ export default async function AssignmentsPage({ searchParams }: { searchParams: 
       <PageHeader
         eyebrow="Teaching"
         title="Assignments & exam mocks"
-        subtitle="Track who hasn’t started, who is in progress, who submitted and who missed the deadline."
+        subtitle="Not started, in progress, submitted, missed."
         action={
           <>
             <LinkButton href="/teacher/assignments/new?kind=exam_mock" variant="outline">

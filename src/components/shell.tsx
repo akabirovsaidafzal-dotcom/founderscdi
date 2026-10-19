@@ -64,9 +64,9 @@ export type ShellTheme = "student" | "teacher" | "admin" | "studio";
 /* Each portal has its own identity; the student site keeps the warm Founders paper look. */
 const THEMES: Record<ShellTheme, Record<string, string>> = {
   student: { "--sb": "var(--paper)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--paper-2)", "--sb-active": "#ffffff", "--sb-line": "var(--line)", "--accent": "var(--red)", "--accent-soft": "var(--red-50)" },
-  teacher: { "--sb": "#f3f8f7", "--sb-fg": "#0e2a27", "--sb-muted": "#5b716e", "--sb-hover": "#e3efed", "--sb-active": "#ffffff", "--sb-line": "#dbe8e6", "--accent": "#0f766e", "--accent-soft": "#e1f3f0" },
-  admin: { "--sb": "#111215", "--sb-fg": "#f5f5f4", "--sb-muted": "#8e8d93", "--sb-hover": "#1d1f24", "--sb-active": "#24262c", "--sb-line": "#24262c", "--accent": "#ff3b3b", "--accent-soft": "#2a1416" },
-  studio: { "--sb": "#16121f", "--sb-fg": "#f4f1fb", "--sb-muted": "#9a92ad", "--sb-hover": "#221c2f", "--sb-active": "#2b2340", "--sb-line": "#2b2340", "--accent": "#a78bfa", "--accent-soft": "#2b2340" },
+  teacher: { "--sb": "#eeecea", "--sb-fg": "#1f2023", "--sb-muted": "#3a3b40", "--sb-hover": "#e2dfdb", "--sb-active": "#ffffff", "--sb-line": "#e2dfdb", "--accent": "#3a3b40", "--accent-soft": "#eeecea" },
+  admin: { "--sb": "#1f2023", "--sb-fg": "#eeecea", "--sb-muted": "#6b6a70", "--sb-hover": "#1f2023", "--sb-active": "#1f2023", "--sb-line": "#1f2023", "--accent": "#ed1515", "--accent-soft": "#1f2023" },
+  studio: { "--sb": "#1f2023", "--sb-fg": "#eeecea", "--sb-muted": "#6b6a70", "--sb-hover": "#1f2023", "--sb-active": "#1f2023", "--sb-line": "#1f2023", "--accent": "#3a3b40", "--accent-soft": "#1f2023" },
 };
 
 export type NavItem = { href: string; label: string; icon: keyof typeof Icons; badge?: string | number; section?: string };

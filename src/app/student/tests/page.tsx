@@ -62,7 +62,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
       <PageHeader
         eyebrow="Practice"
         title="Tests"
-        subtitle="Every test stays here forever — take it in full, or practise one passage, part or task at a time. Unlimited attempts."
+        subtitle="Full tests, or one passage, part or task at a time."
         action={
           <LinkButton href="/student/mocks" variant="outline">
             <Lock size={15} /> Exam mocks
@@ -122,7 +122,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
                 Listening
               </Badge>
               <div className="mt-3 font-display text-[17px] font-extrabold">{CATEGORY_LABEL[cat]}</div>
-              <p className="mt-1 flex-1 text-[13px] text-muted">Question sets of this type pulled from real listening tests, with audio.</p>
+              <p className="mt-1 flex-1 text-[13px] text-muted">Real listening question sets, with audio.</p>
               <Link href={`/student/drills/${cat}`} className={buttonClass("dark", "sm", "mt-4 self-start")}>
                 Practise
               </Link>

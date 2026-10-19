@@ -65,9 +65,9 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
       <PageHeader
         eyebrow="Restricted"
         title="Exam mocks"
-        subtitle="Full CDI mocks (Listening → Reading → Writing) assigned by your teacher or the Founders team. They open on the scheduled day only and run exactly like the real exam."
+        subtitle="Full CDI mocks. They open on the scheduled day."
       />
-      <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           {upcoming.length ? (
             upcoming.map((m) => {
@@ -75,7 +75,7 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
               return (
                 <Card key={m.id} id={`mock-${m.id}`} className="overflow-hidden">
                   <div className="relative bg-ink px-6 py-5 text-white">
-                    <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.5),transparent_65%)]" />
+                    <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.5),transparent_65%)]" />
                     <div className="relative flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-white/60">
@@ -93,7 +93,7 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
                       const isNext = nextSection === s;
                       return (
                         <div key={s.testId} className="flex items-center gap-4 px-6 py-4">
-                          <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl", s.skill === "listening" ? "bg-blue-50 text-listening" : s.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#fbeee7] text-writing")}>
+                          <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl", s.skill === "listening" ? "bg-blue-50 text-listening" : s.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#f6dcd6] text-writing")}>
                             <SkillIcon skill={s.skill} className="h-5 w-5" />
                           </span>
                           <div className="min-w-0 flex-1">
@@ -124,7 +124,7 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
             <EmptyState
               icon={<Lock size={22} />}
               title="No exam mock assigned"
-              body="When your teacher assigns a full mock, it appears here with its date and a reminder. Meanwhile, every practice test is open in Tests."
+              body="No mocks assigned yet."
               action={
                 <Link href="/student/tests" className={buttonClass("dark", "md")}>
                   Practice tests

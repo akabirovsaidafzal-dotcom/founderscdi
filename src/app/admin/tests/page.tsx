@@ -42,7 +42,7 @@ export default async function TestBank({ searchParams }: { searchParams: Promise
       <PageHeader
         eyebrow="Content"
         title="Test bank"
-        subtitle="Every test is structured data with versions — edit, preview and publish without touching code. Attempts keep the exact version they were taken on."
+        subtitle="Edit, preview and publish tests."
         action={
           <>
             <Link href="/admin/tests/import" className={buttonClass("outline", "md")}>

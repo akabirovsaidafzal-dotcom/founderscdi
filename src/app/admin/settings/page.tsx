@@ -62,10 +62,10 @@ export default async function SettingsPage() {
   ];
   return (
     <div>
-      <PageHeader eyebrow="System" title="Settings" subtitle="Scoring rules, operations and integrations. API keys live only in server environment variables — never in the browser." />
+      <PageHeader eyebrow="System" title="Settings" subtitle="Scoring, operations and integrations." />
       <div className="grid gap-5 xl:grid-cols-2">
         <Card>
-          <CardHeader title="IELTSPoints earning rules" subtitle="Repeating the same test never pays twice; points are idempotent per activity." />
+          <CardHeader title="IELTSPoints earning rules" subtitle="Paid once per activity." />
           <form action={savePoints} className="grid gap-3 p-5 sm:grid-cols-2">
             {Object.entries(s.points).map(([k, v]) => (
               <Field key={k} label={POINT_LABELS[k] ?? k}>
@@ -95,7 +95,7 @@ export default async function SettingsPage() {
             <Field label="Telegram chat">
               <Input name="chatId" defaultValue={s.telegram.chatId} />
             </Field>
-            <Field label="Speaking practice bot" hint="The Founders Speaking Telegram bot, e.g. @FoundersSpeakingBot — opened by the boat on the student map">
+            <Field label="Speaking practice bot" hint="Telegram bot, e.g. @FoundersSpeakingBot">
               <Input name="speakingBot" defaultValue={s.speaking.botUrl} placeholder="@YourSpeakingBot" />
             </Field>
             <Field label="Auto-submit grace period (seconds)" hint="Answers sent this long after time ends still count">
@@ -108,7 +108,7 @@ export default async function SettingsPage() {
               </Select>
             </Field>
             <label className="flex items-center gap-2 text-[13.5px] sm:col-span-2">
-              <input type="checkbox" name="requireFullscreen" defaultChecked={s.exam.requireFullscreen} className="h-4 w-4" /> Lock tests in full screen (leaving = warning, confirmed leave scores 0)
+              <input type="checkbox" name="requireFullscreen" defaultChecked={s.exam.requireFullscreen} className="h-4 w-4" /> Lock tests in full screen (3rd exit scores 0)
             </label>
             <div className="sm:col-span-2">
               <Button variant="dark">Save</Button>
@@ -128,16 +128,6 @@ export default async function SettingsPage() {
               </div>
             ))}
           </div>
-        </Card>
-        <Card className="p-5 text-[13.5px] text-ink-2">
-          <div className="mb-2 text-[14px] font-bold text-ink">Data protection</div>
-          <ul className="list-disc space-y-1.5 pl-5">
-            <li>Permissions are enforced on the server for every page and API call; teachers only see their own students.</li>
-            <li>Answer keys never reach the browser during a test — they are stripped before the exam page is sent.</li>
-            <li>Attempts, plans, teacher changes and point transactions are never deleted; tests are versioned.</li>
-            <li>Every administrative action is written to the audit log.</li>
-            <li>Backups: enable daily backups / point-in-time recovery in your Postgres provider (Neon, Supabase or Vercel Postgres all include it).</li>
-          </ul>
         </Card>
       </div>
     </div>

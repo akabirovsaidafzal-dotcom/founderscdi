@@ -31,7 +31,7 @@ export default async function VocabularyPage() {
       <PageHeader
         eyebrow="Skills"
         title="Vocabulary"
-        subtitle="20 IELTS topics. Each has flashcards, definitions with Uzbek & Russian translations, and word-in-context reading practice. Write your own sentences and get an IELTS-style estimate."
+        subtitle="20 IELTS topics: flashcards, translations and words in context."
         action={
           <a href="/api/vocab/pdf" className={buttonClass("outline", "md")}>
             <Download size={16} /> All units (PDF)

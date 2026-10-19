@@ -29,8 +29,8 @@ export default async function WritingQueue() {
   const name = (id: string) => students.find((s) => s.id === id)?.fullName ?? "Student";
   return (
     <div>
-      <PageHeader eyebrow="Teaching" title="Writing reviews" subtitle="Assess Task Achievement/Response, Coherence & Cohesion, Lexical Resource and Grammar. Your grade is stored separately from any AI estimate." />
-      <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+      <PageHeader eyebrow="Teaching" title="Writing reviews" subtitle="Grade on the four IELTS criteria." />
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader title={`Waiting for you (${pending.length})`} subtitle="Oldest first" />
           <div className="p-2">

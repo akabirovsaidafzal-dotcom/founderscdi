@@ -11,7 +11,7 @@ export default async function ProgressPage() {
       <PageHeader
         eyebrow="Analysis"
         title="Progress tracker"
-        subtitle="How each section and each question type is moving — calculated only from different tests, so repeating a test you already know never counts as improvement."
+        subtitle="By section and question type. Repeated tests don’t count."
       />
       <StudentProgressView studentId={u.id} targetBand={u.targetBand} linkBase="/student" />
     </div>

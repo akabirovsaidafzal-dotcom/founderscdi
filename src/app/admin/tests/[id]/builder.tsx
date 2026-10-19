@@ -282,7 +282,7 @@ export function Builder(p: { testId: string; initial: TestContent; status: strin
             {issues.map((i, k) => (
               <IssueCard key={k} i={i} />
             ))}
-            {!issues.length ? <p className="text-[12.5px] text-muted">No problems found: every question has an answer, numbering is continuous and options match.</p> : null}
+            {!issues.length ? <p className="text-[12.5px] text-muted">No problems found.</p> : null}
           </div>
         </aside>
       </div>
@@ -328,7 +328,7 @@ function addQuestion(g: QuestionGroup, d: TestContent) {
 
 const Label = ({ children }: { children: React.ReactNode }) => <div className="mb-1.5 text-[12.5px] font-semibold text-ink-2">{children}</div>;
 const Box = ({ children, title, action }: { children: React.ReactNode; title: string; action?: React.ReactNode }) => (
-  <div className="mb-5 rounded-[18px] border border-line bg-card p-5 shadow-soft">
+  <div className="mb-5 rounded-2xl border border-line bg-card p-5 shadow-soft">
     <div className="mb-4 flex items-center justify-between">
       <div className="text-[15px] font-bold">{title}</div>
       {action}
@@ -426,7 +426,7 @@ function PartEditor({ c, pi, update, onDelete }: { c: TestContent; pi: number; u
             </div>
           </div>
           <div>
-            <Label>Transcript (optional) — lets the review highlight where each answer is spoken</Label>
+            <Label>Transcript (optional)</Label>
             <textarea className={cx(inputClass, "h-56 py-3")} value={pt.transcript ?? ""} onChange={(e) => update((d) => void (d.parts[pi].transcript = e.target.value || undefined))} />
           </div>
         </>
@@ -691,7 +691,7 @@ function QuestionEditor({ g, q, set, onDelete, onNext }: { g: QuestionGroup; q: 
         <textarea className={cx(inputClass, "h-20 py-2.5")} value={q.explanation ?? ""} onChange={(e) => set((x) => void (x.explanation = e.target.value || undefined))} placeholder="Why this is the answer — the student sees it in the review and the PDF." />
       </div>
       <div>
-        <Label>Evidence quote from the passage / transcript (optional — otherwise located automatically)</Label>
+        <Label>Evidence quote (optional)</Label>
         <input className={inputClass} value={q.evidence ?? ""} onChange={(e) => set((x) => void (x.evidence = e.target.value || undefined))} />
       </div>
     </Box>

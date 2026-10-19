@@ -79,7 +79,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
               <Button variant="dark">
                 <Upload size={15} /> Import students
               </Button>
-              <p className="text-[12px] text-muted">In Excel: File → Save As → CSV UTF-8. Teacher can be the full name or staff ID (e.g. T-01).</p>
+              <p className="text-[12px] text-muted">Save as CSV UTF-8. Teacher: full name or staff ID.</p>
             </form>
           </Card>
         </div>

@@ -27,7 +27,7 @@ export function PreviewRunner({ content }: { content: TestContent }) {
     );
   return (
     <AnnotationProvider value={[]} onChange={() => {}} enabled={false}>
-      <div className="overflow-hidden rounded-[18px] border border-line bg-card shadow-soft">
+      <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-soft">
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
           {content.parts.map((p, i) => (
             <button key={p.id} onClick={() => setPart(i)} className={cx("h-9 rounded-xl px-3.5 text-[13.5px] font-semibold", i === part ? "bg-ink text-white" : "text-muted hover:bg-paper-2")}>
@@ -58,8 +58,8 @@ export function PreviewRunner({ content }: { content: TestContent }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={pt.task.imageUrl} alt="" className="mb-3 max-h-80 rounded border" />
                 ) : null}
-                <Rich text={pt.task.instruction} className="mb-3 text-[#333]" />
-                <textarea className="h-60 w-full rounded border border-[#999] p-3" placeholder="Students type their answer here" />
+                <Rich text={pt.task.instruction} className="mb-3 text-[#3a3b40]" />
+                <textarea className="h-60 w-full rounded border border-[#6b6a70] p-3" placeholder="Students type their answer here" />
               </>
             ) : null}
             {pt.groups.map((g) => (

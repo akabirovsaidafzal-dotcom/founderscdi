@@ -22,7 +22,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
       <PageHeader
         eyebrow="Content"
         title="Library"
-        subtitle="Articles, videos, podcasts and sample essays for students. Save as draft, preview, publish now or schedule."
+        subtitle="Articles, videos, podcasts and sample essays."
         action={
           <Link href="/admin/content?new=1" className={buttonClass("primary", "md")}>
             <Plus size={16} /> Add material
@@ -128,7 +128,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
           </Table>
         </Card>
       ) : (
-        <EmptyState title="The library is empty" body="Add articles, videos, podcasts and sample essays — students see them under Library." action={<Link href="/admin/content?new=1" className={buttonClass("primary", "md")}>Add the first item</Link>} />
+        <EmptyState title="The library is empty" body="Shown to students under Library." action={<Link href="/admin/content?new=1" className={buttonClass("primary", "md")}>Add the first item</Link>} />
       )}
       <Card className="mt-5">
         <CardHeader title="Bulk upload (CSV)" subtitle="Columns: kind, title, summary, url, body, skills, level, band, minutes, status" />

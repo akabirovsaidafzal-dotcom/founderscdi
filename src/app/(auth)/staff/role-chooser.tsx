@@ -14,9 +14,9 @@ const OPTIONS: { portal: Portal; href: string; points: string[] }[] = [
 
 export function RoleChooser() {
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-[#0e0f12] text-white">
-      <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(237,21,21,0.22),transparent)] blur-2xl" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_60%_at_50%_30%,#000,transparent)]" />
+    <main className="relative min-h-dvh overflow-hidden bg-[#1f2023] text-white">
+      <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(237 21 21 / 0.22),transparent)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_60%_at_50%_30%,#1f2023,transparent)]" />
 
       <div className="relative mx-auto flex min-h-dvh max-w-[1080px] flex-col px-5 py-8 sm:px-8">
         <div className="flex items-center justify-between">
@@ -28,7 +28,7 @@ export function RoleChooser() {
 
         <div className="flex flex-1 flex-col justify-center py-10">
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="text-center">
-            <div className="text-[12px] font-bold uppercase tracking-[0.28em] text-[#ff5a52]">Founders CDI · Staff</div>
+            <div className="text-[12px] font-bold uppercase tracking-[0.28em] text-[#ed1515]">Founders CDI · Staff</div>
             <h1 className="mt-3 font-display text-[34px] font-extrabold leading-tight sm:text-[44px]">Who are you signing in as?</h1>
             <p className="mx-auto mt-3 max-w-md text-[15px] text-white/55">Each role has its own workspace. Choose yours to continue.</p>
           </motion.div>
@@ -45,7 +45,7 @@ export function RoleChooser() {
                 >
                   <Link
                     href={o.href}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-white/10 p-6 outline-none transition duration-300 hover:-translate-y-1 hover:border-white/25 focus-visible:ring-2 focus-visible:ring-white/60"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 p-6 outline-none transition duration-300 hover:-translate-y-1 hover:border-white/25 focus-visible:ring-2 focus-visible:ring-white/60"
                     style={{ background: p.bg }}
                   >
                     <span

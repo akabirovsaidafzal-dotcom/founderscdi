@@ -57,8 +57,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <Stage video={video} images={loginImages()} />
       <section className="relative flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.10),transparent_65%)]" />
-          <div className="absolute -bottom-40 left-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(31,32,35,0.06),transparent_65%)]" />
+          <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.10),transparent_65%)]" />
+          <div className="absolute -bottom-40 left-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgb(31 32 35 / 0.06),transparent_65%)]" />
         </div>
         <AuthPanel teachers={teachers} initialTab={tab === "register" ? "register" : "signin"} />
       </section>

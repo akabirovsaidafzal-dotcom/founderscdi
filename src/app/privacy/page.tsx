@@ -56,7 +56,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul>
         <li>
-          <b>You</b>, <b>your teacher</b> and <b>Founders administrators</b>. Content creators only see tests and learning materials, not students’ personal data.
+          <b>You</b>, <b>your teacher</b> and <b>Founders administrators</b>.
         </li>
         <li>
           The <b>Founders registration team</b> receives your name, Student ID, phone, Telegram username and teacher when you register for a Sunday mock.
@@ -94,8 +94,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "Security",
     body: (
       <p>
-        Passwords are hashed, connections are encrypted (HTTPS), staff areas are separate and every staff sign-in is logged. Each browser tab must be signed in on its own, so an open
-        tab never shows your account to someone else by accident.
+        Passwords are hashed, connections use HTTPS and each browser tab signs in separately.
       </p>
     ),
   },
@@ -116,8 +115,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 export default function PrivacyPage() {
   return (
     <main className="min-h-dvh bg-paper">
-      <header className="relative overflow-hidden bg-[#140607] px-5 pb-14 pt-8 text-white sm:px-8">
-        <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.4),transparent_65%)]" />
+      <header className="relative overflow-hidden bg-[#1f2023] px-5 pb-14 pt-8 text-white sm:px-8">
+        <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.4),transparent_65%)]" />
         <div className="relative mx-auto max-w-3xl">
           <div className="flex items-center justify-between">
             <Link href="/login" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/60 transition hover:text-white">
@@ -125,7 +124,7 @@ export default function PrivacyPage() {
             </Link>
             <Image src="/brand/mark-white.png" alt="Founders" width={26} height={28} />
           </div>
-          <div className="mt-10 text-[12px] font-bold uppercase tracking-[0.24em] text-[#ff6b63]">Founders CDI</div>
+          <div className="mt-10 text-[12px] font-bold uppercase tracking-[0.24em] text-[#ed1515]">Founders CDI</div>
           <h1 className="mt-2 font-display text-[36px] font-extrabold leading-tight sm:text-[44px]">Privacy Policy</h1>
           <p className="mt-2 text-[14px] text-white/60">Last updated {UPDATED}</p>
         </div>
@@ -133,7 +132,7 @@ export default function PrivacyPage() {
       <div className="mx-auto -mt-8 max-w-3xl px-5 pb-16 sm:px-8">
         <div className="space-y-4">
           {SECTIONS.map((s, i) => (
-            <section key={s.title} className="rise rounded-[20px] border border-line bg-card p-6 shadow-[0_1px_2px_rgb(31_32_35/0.04)] sm:p-7" style={{ animationDelay: `${i * 0.04}s` }}>
+            <section key={s.title} className="rise rounded-3xl border border-line bg-card p-6 shadow-[0_1px_2px_rgb(31_32_35_/_0.04)] sm:p-7" style={{ animationDelay: `${i * 0.04}s` }}>
               <h2 className="flex items-center gap-3 font-display text-[19px] font-extrabold">
                 <span className="grid h-7 w-7 place-items-center rounded-lg bg-red-50 text-[13px] text-red">{i + 1}</span>
                 {s.title}

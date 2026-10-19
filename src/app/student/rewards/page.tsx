@@ -37,10 +37,10 @@ export default async function RewardsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="IELTSPoints" title="Rewards" subtitle="Points are the Founders currency. Earn them by studying — the grand prize is a free official IELTS seat at 1,000 points." />
-      <div className="mb-6 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+      <PageHeader eyebrow="IELTSPoints" title="Rewards" subtitle="Earn points by studying. 1,000 points = a free official IELTS seat." />
+      <div className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card className="relative overflow-hidden p-6">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.16),transparent_70%)]" />
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.16),transparent_70%)]" />
           <div className="flex items-center gap-6">
             <Ring value={earned / 1000} size={120} stroke={10}>
               <div className="text-center">
@@ -68,7 +68,7 @@ export default async function RewardsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[11.5px] text-muted">Repeating the same test never pays twice — points reward new work and real improvement.</p>
+          <p className="mt-3 text-[11.5px] text-muted">Each test pays once.</p>
         </Card>
       </div>
 

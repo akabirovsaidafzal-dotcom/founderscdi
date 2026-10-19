@@ -34,7 +34,7 @@ export default async function TeacherStudents({ searchParams }: { searchParams: 
           <StudentsTable rows={rows} showTeacher={u.role === "admin"} />
         </Card>
       ) : (
-        <EmptyState title="No students found" body="Try another search, or ask students to choose you as their teacher in their profile." />
+        <EmptyState title="No students found" body="Try another search." />
       )}
     </div>
   );

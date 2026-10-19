@@ -9,7 +9,7 @@ import { Badge, BandPill, Card, CardHeader, SkillIcon, cx, skillTone } from "./u
 import { AccuracyBars, Legend } from "./charts";
 import { BandLineChart } from "./band-chart";
 
-const COLOR = { listening: "#2457C5", reading: "#12805C", writing: "#B4471A" } as const;
+const COLOR = { listening: "#3a3b40", reading: "#3a3b40", writing: "#c70f0f" } as const;
 
 /** Shared by the student's Progress tracker and the teacher/admin student profile. */
 export async function StudentProgressView({ studentId, targetBand, linkBase }: { studentId: string; targetBand: number | null; linkBase: "/student" | "/teacher" }) {
@@ -89,7 +89,7 @@ export async function StudentProgressView({ studentId, targetBand, linkBase }: {
         ))}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Card className="p-5">
           <div className="mb-1 text-[14px] font-bold">Accuracy by question type</div>
           <p className="mb-4 text-[12.5px] text-muted">All tests combined. ▲▼ compares your recent tests with earlier ones.</p>
@@ -101,7 +101,7 @@ export async function StudentProgressView({ studentId, targetBand, linkBase }: {
         </Card>
 
         <Card className="overflow-hidden">
-          <CardHeader title="Question-type tracker" subtitle="Each column is one test (oldest → newest). Colour = accuracy on that type in that test." />
+          <CardHeader title="Question-type tracker" subtitle="One column per test, oldest first. Colour = accuracy." />
           {cols.length ? (
             <div className="thin-scroll overflow-x-auto p-5">
               <table className="border-separate border-spacing-1 text-[12px]">
@@ -126,7 +126,7 @@ export async function StudentProgressView({ studentId, targetBand, linkBase }: {
                         const v = (c.result as AttemptResult | null)?.byCategory?.[k];
                         if (!v) return <td key={c.id} className="h-8 w-10 rounded-md bg-paper" />;
                         const acc = v.correct / Math.max(1, v.total);
-                        const bg = acc >= 0.8 ? "#12805C" : acc >= 0.6 ? "#E6A23C" : acc >= 0.4 ? "#F07B75" : "#ED1515";
+                        const bg = acc >= 0.8 ? "#3a3b40" : acc >= 0.6 ? "#ed1515" : acc >= 0.4 ? "#ed1515" : "#ED1515";
                         return (
                           <td key={c.id} className="h-8 w-10 rounded-md text-center font-bold text-white" style={{ background: bg }} title={`${CATEGORY_LABEL[k]}: ${v.correct}/${v.total} in ${c.title}`}>
                             {v.correct}/{v.total}

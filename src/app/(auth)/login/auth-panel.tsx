@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useActionState, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Eye, EyeOff, Loader2, Phone, ShieldCheck, UserRound } from "lucide-react";
+import { Eye, EyeOff, Loader2, Phone, UserRound } from "lucide-react";
 import { register, signIn, type AuthState } from "../actions";
 import { cx, inputClass } from "@/components/ui";
 import { useFinishSignIn } from "@/components/tab-lock";
@@ -18,7 +17,6 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
       <div className="mb-8 flex flex-col items-center text-center lg:items-start lg:text-left">
         <Image src="/brand/logo-red.png" alt="Founders English School" width={150} height={100} priority className="h-auto w-[132px]" />
         <h1 className="mt-6 font-display text-[28px] font-extrabold leading-tight">{tab === "signin" ? "Welcome back" : "Create your account"}</h1>
-        <p className="mt-1 text-[14px] text-muted">{tab === "signin" ? "Sign in to continue your IELTS preparation." : "It takes less than a minute."}</p>
       </div>
 
       <div className="relative mb-6 grid grid-cols-2 rounded-2xl border border-line bg-card p-1">
@@ -41,26 +39,12 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
         </motion.div>
       </AnimatePresence>
 
-      <Link
-        href="/staff"
-        className="group mt-7 flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 transition hover:border-ink/25 hover:shadow-card"
-      >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink text-white">
-          <BriefcaseBusiness size={16} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13.5px] font-semibold">Staff sign-in</span>
-          <span className="block text-[12px] text-muted">Admin, teachers and content creators</span>
-        </span>
-        <ArrowRight size={16} className="text-muted transition group-hover:translate-x-0.5 group-hover:text-ink" />
-      </Link>
-
       <p className="mt-6 text-center text-[12.5px] text-muted lg:text-left">
         <a className="font-semibold text-ink hover:text-red" href="/privacy">
           Privacy Policy
         </a>{" "}
-        · Need help? Call <a className="font-semibold text-ink hover:text-red" href="tel:+998712050333">+998 71 205 03 33</a> or{" "}
-        <a className="font-semibold text-ink hover:text-red" href="tel:+998712055333">+998 71 205 53 33</a>
+        · Need help? Call <a className="whitespace-nowrap font-semibold text-ink hover:text-red" href="tel:+998712050333">+998 71 205 03 33</a> or{" "}
+        <a className="whitespace-nowrap font-semibold text-ink hover:text-red" href="tel:+998712055333">+998 71 205 53 33</a>
       </p>
     </div>
   );
@@ -87,7 +71,7 @@ function SignInForm({ teachers }: { teachers: Teacher[] }) {
           <Labeled label="Full name" error={state?.field === "fullName" ? state.error : undefined}>
             <IconInput icon={<UserRound size={16} />} name="fullName" autoComplete="name" placeholder="e.g. Aziza Karimova" required />
           </Labeled>
-          <Labeled label="Your teacher" hint={state?.ambiguous ? undefined : "Helps us find you if names match."} error={state?.field === "teacherId" ? state.error : undefined}>
+          <Labeled label="Your teacher" error={state?.field === "teacherId" ? state.error : undefined}>
             <TeacherSelect teachers={teachers} />
           </Labeled>
         </>
@@ -128,7 +112,6 @@ function RegisterForm({ teachers }: { teachers: Teacher[] }) {
         </span>
         <span>
           <span className="block text-[14px] font-semibold">I study at Founders English School</span>
-          <span className="block text-[12.5px] text-muted">Your teacher will see your progress and can assign exam mocks.</span>
         </span>
       </button>
 
@@ -139,7 +122,7 @@ function RegisterForm({ teachers }: { teachers: Teacher[] }) {
       <AnimatePresence initial={false}>
         {founders ? (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-            <Labeled label="Your teacher" hint="You can change it later in your profile." error={state?.field === "teacherId" ? state.error : undefined}>
+            <Labeled label="Your teacher" error={state?.field === "teacherId" ? state.error : undefined}>
               <TeacherSelect teachers={teachers} required />
             </Labeled>
           </motion.div>
@@ -167,9 +150,6 @@ function RegisterForm({ teachers }: { teachers: Teacher[] }) {
 
       {state?.error && !state.field ? <p className="rounded-xl bg-red-50 px-3 py-2 text-[13px] text-red-600">{state.error}</p> : null}
       <Submit pending={pending || !!state?.ok}>Create account</Submit>
-      <p className="flex items-center gap-1.5 text-[12px] text-muted">
-        <ShieldCheck size={14} /> You’ll get a personal Student ID right away.
-      </p>
     </form>
   );
 }
@@ -240,7 +220,7 @@ function Submit({ pending, children }: { pending: boolean; children: React.React
   return (
     <button
       disabled={pending}
-      className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-red text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgb(237_21_21/0.9)] transition hover:bg-red-600 active:scale-[0.99] disabled:opacity-70"
+      className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-red text-[15px] font-semibold text-white shadow-xs transition hover:bg-red-600 active:scale-[0.99] disabled:opacity-70"
     >
       <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       {pending ? <Loader2 size={18} className="animate-spin" /> : null}

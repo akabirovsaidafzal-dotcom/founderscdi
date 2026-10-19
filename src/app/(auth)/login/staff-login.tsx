@@ -15,33 +15,33 @@ export const PORTAL = {
     name: "Admin Console",
     role: "Administrator",
     tagline: "Students, tests, mocks and operations — one command centre.",
-    bg: "#0b0c0e",
-    panel: "#121317",
-    accent: "#ff3b3b",
+    bg: "#1f2023",
+    panel: "#1f2023",
+    accent: "#ed1515",
     ink: "#ffffff",
-    glow: "rgba(237,21,21,0.30)",
+    glow: "rgb(237 21 21 / 0.30)",
     Icon: ShieldCheck,
   },
   teacher: {
     name: "Teacher Portal",
     role: "Teacher",
     tagline: "Your students, their plans, writing reviews and exam mocks.",
-    bg: "#05211d",
-    panel: "#0a2c27",
-    accent: "#2dd4bf",
-    ink: "#04231f",
-    glow: "rgba(20,184,166,0.28)",
+    bg: "#1f2023",
+    panel: "#1f2023",
+    accent: "#3a3b40",
+    ink: "#1f2023",
+    glow: "rgb(58 59 64 / 0.28)",
     Icon: GraduationCap,
   },
   studio: {
     name: "Creator Studio",
     role: "Content creator",
     tagline: "Build tests, vocabulary and library content — no code needed.",
-    bg: "#120d1f",
-    panel: "#1a1330",
-    accent: "#a78bfa",
-    ink: "#160f2a",
-    glow: "rgba(139,92,246,0.30)",
+    bg: "#1f2023",
+    panel: "#1f2023",
+    accent: "#3a3b40",
+    ink: "#1f2023",
+    glow: "rgb(58 59 64 / 0.30)",
     Icon: PenTool,
   },
 } as const;
@@ -55,7 +55,7 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
   return (
     <main className="relative min-h-dvh overflow-hidden text-white" style={{ background: p.bg }}>
       <div className="pointer-events-none absolute -left-40 -top-40 h-[640px] w-[640px] rounded-full blur-3xl" style={{ background: `radial-gradient(circle, ${p.glow}, transparent 65%)` }} />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.045] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(70%_70%_at_30%_40%,#000,transparent)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.045] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(70%_70%_at_30%_40%,#1f2023,transparent)]" />
 
       <div className="relative mx-auto grid min-h-dvh max-w-[1180px] items-center gap-10 px-5 py-8 lg:grid-cols-[1.05fr_minmax(380px,440px)] lg:gap-16 lg:px-10">
         {/* left: who this portal is for + a sealed preview (no data before sign-in) */}
@@ -90,7 +90,7 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
             </Link>
           ) : null}
 
-          <div className="rounded-[26px] border border-white/10 p-7 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]" style={{ background: p.panel }}>
+          <div className="rounded-3xl border border-white/10 p-7 shadow-[0_40px_90px_-40px_rgb(31 32 35 / 0.9)]" style={{ background: p.panel }}>
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-2xl" style={{ background: p.accent, color: p.ink }}>
                 <p.Icon size={20} />
@@ -137,7 +137,7 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
                 </span>
               </label>
               {state?.error ? (
-                <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} role="alert" className="mt-4 rounded-xl bg-[#ff3b3b]/15 px-3 py-2 text-[13px] leading-snug text-[#ffb3ad]">
+                <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} role="alert" className="mt-4 rounded-xl bg-[#ed1515]/15 px-3 py-2 text-[13px] leading-snug text-[#ed1515]">
                   {state.error}
                 </motion.p>
               ) : null}
@@ -191,7 +191,7 @@ function Vault({ portal, studentHref }: { portal: Portal; studentHref: string })
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-black/25 p-5">
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/25 p-5">
       <div className="flex items-center justify-between text-[11.5px] font-medium text-white/45">
         <span className="inline-flex items-center gap-2">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: p.accent }} /> Encrypted workspace
@@ -202,7 +202,7 @@ function Vault({ portal, studentHref }: { portal: Portal; studentHref: string })
       <div className="relative mt-4 space-y-2.5 font-mono text-[12.5px] leading-none tracking-[0.12em]">
         {ROWS.map((len, i) => (
           <div key={i} className="flex items-center gap-3">
-            <span className="h-2 w-2 shrink-0 rounded-sm" style={{ background: i % 2 ? "rgba(255,255,255,0.18)" : p.accent, opacity: i % 2 ? 1 : 0.6 }} />
+            <span className="h-2 w-2 shrink-0 rounded-sm" style={{ background: i % 2 ? "rgb(255 255 255 / 0.18)" : p.accent, opacity: i % 2 ? 1 : 0.6 }} />
             <span className="truncate text-white/30 blur-[0.4px]">{cipher(len, tick * 7 + i * 31)}</span>
           </div>
         ))}

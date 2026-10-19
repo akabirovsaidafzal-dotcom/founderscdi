@@ -73,7 +73,7 @@ export default async function AdminHome() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Founders CDI" title="Admin overview" subtitle="Students, tests, teachers and operations at a glance (last 30 days unless stated)." action={<LinkButton href="/admin/students?new=1">Add student</LinkButton>} />
+      <PageHeader eyebrow="Founders CDI" title="Admin overview" subtitle="Last 30 days." action={<LinkButton href="/admin/students?new=1">Add student</LinkButton>} />
       {Number(pend?.n) || Number(failed?.n) ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {Number(pend?.n) ? (
@@ -149,7 +149,7 @@ export default async function AdminHome() {
         </Card>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
           <CardHeader title="Teacher activity" subtitle="Last 30 days" />
           <Table head={["Teacher", "Students", "Writing assessed", "Assignments", "Needing attention"]}>

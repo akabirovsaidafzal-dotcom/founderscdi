@@ -69,9 +69,9 @@ export default async function TeacherHome() {
         </Card>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
-          <CardHeader title="Today’s priorities" subtitle="Ordered by impact: reviews first, then students slipping behind." />
+          <CardHeader title="Today’s priorities" subtitle="Reviews first, then students falling behind." />
           <div className="p-3">
             {actions.length ? (
               actions.slice(0, 10).map((a, i) => (
@@ -82,7 +82,7 @@ export default async function TeacherHome() {
                 </Link>
               ))
             ) : (
-              <EmptyState icon={<ClipboardCheck size={22} />} title="Nothing urgent" body="No pending reviews, declines or overdue work. A good day to assign a mock." />
+              <EmptyState icon={<ClipboardCheck size={22} />} title="Nothing urgent" body="Nothing pending." />
             )}
           </div>
         </Card>
@@ -148,7 +148,7 @@ export default async function TeacherHome() {
           <div className="p-5 text-[13px] text-muted">No submissions this week.</div>
         )}
       </Card>
-      {!students.length ? <EmptyState icon={<Users size={22} />} title="No students yet" body="Students choose you as their teacher when they register — they’ll appear here automatically." /> : null}
+      {!students.length ? <EmptyState icon={<Users size={22} />} title="No students yet" body="Students appear here when they choose you." /> : null}
       {attention.length > 6 ? (
         <p className="flex items-center gap-1.5 text-[12.5px] text-muted">
           <AlertTriangle size={13} /> {attention.length - 6} more students need attention — see My students.

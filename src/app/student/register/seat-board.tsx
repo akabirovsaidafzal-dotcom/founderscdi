@@ -116,7 +116,7 @@ export function SeatBoard({
       {s ? (
         <Card className="overflow-hidden">
           <div className="relative overflow-hidden bg-ink px-6 py-6 text-white sm:px-8">
-            <div className="pointer-events-none absolute -right-14 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.5),transparent_65%)]" />
+            <div className="pointer-events-none absolute -right-14 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.5),transparent_65%)]" />
             <div className="relative flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-white/60">
@@ -178,7 +178,7 @@ export function SeatBoard({
 
             {s.mine && botReady && !linked ? <TelegramConnect link={tgLink} onLinked={setLinked} onLink={setTgLink} /> : null}
             {s.mine && linked ? (
-              <div className="mb-4 flex items-center gap-2 rounded-xl bg-[#e8f4fd] px-4 py-2.5 text-[13px] font-medium text-[#1b6fa8]">
+              <div className="mb-4 flex items-center gap-2 rounded-xl bg-[#eeecea] px-4 py-2.5 text-[13px] font-medium text-[#3a3b40]">
                 <BellRing size={15} /> Telegram reminders are on — 2 days, 1 day, 12, 6 and 1 hour before.
               </div>
             ) : null}
@@ -246,7 +246,7 @@ export function SeatBoard({
             ) : (
               <div className="rounded-xl bg-paper px-4 py-3 text-[14px] text-muted">Registration for this date is closed.</div>
             )}
-            <p className="mt-4 text-[12.5px] text-muted">Seats update automatically every few seconds. Questions? +998 71 205 03 33</p>
+            <p className="mt-4 text-[12.5px] text-muted">Questions? +998 71 205 03 33</p>
           </div>
         </Card>
       ) : null}
@@ -277,9 +277,9 @@ function TelegramConnect({ link, onLinked, onLink }: { link: string | null; onLi
       .catch(() => {});
   }, [link, onLinked, onLink]);
   return (
-    <div className="mb-4 rounded-2xl border border-[#bfe0f5] bg-[#f2f9fe] p-4">
+    <div className="mb-4 rounded-2xl border border-[#e2dfdb] bg-[#eeecea] p-4">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#229ed9] text-white">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#3a3b40] text-white">
           <Send size={17} />
         </span>
         <div className="min-w-0 flex-1">
@@ -293,7 +293,7 @@ function TelegramConnect({ link, onLinked, onLink }: { link: string | null; onLi
               target="_blank"
               rel="noreferrer"
               aria-disabled={!link}
-              className={cx("inline-flex h-9 items-center gap-2 rounded-xl bg-[#229ed9] px-4 text-[13px] font-semibold text-white transition hover:brightness-110", !link && "pointer-events-none opacity-50")}
+              className={cx("inline-flex h-9 items-center gap-2 rounded-xl bg-[#3a3b40] px-4 text-[13px] font-semibold text-white transition hover:brightness-110", !link && "pointer-events-none opacity-50")}
             >
               <Send size={14} /> 1. Open bot &amp; press Start
             </a>

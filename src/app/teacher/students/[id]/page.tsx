@@ -118,7 +118,7 @@ async function PlanTab({ studentId, plan }: { studentId: string; plan: Awaited<R
   const versions = await db.select().from(schema.plans).where(eq(schema.plans.studentId, studentId)).orderBy(desc(schema.plans.version));
   const days = [...new Set(tasks.map((t) => t.dueDate))].slice(0, 21);
   return (
-    <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div>
@@ -172,7 +172,7 @@ async function PlanTab({ studentId, plan }: { studentId: string; plan: Awaited<R
       </Card>
       <div className="space-y-5">
         <Card>
-          <CardHeader title="Add a task" subtitle="Appears in the student’s plan with your note as the reason." />
+          <CardHeader title="Add a task" subtitle="Added to the student’s plan." />
           <form action={addTask} className="grid gap-3 p-5">
             <input type="hidden" name="studentId" value={studentId} />
             <Field label="Task">
@@ -441,7 +441,7 @@ async function AdminTab({ s, teachers, isAdmin }: { s: typeof schema.users.$infe
         </form>
       </Card>
       <Card>
-        <CardHeader title="Teacher" subtitle="History, plans, scores and points are always preserved." />
+        <CardHeader title="Teacher" subtitle="All data is kept." />
         <form action={reassignTeacher} className="flex flex-wrap items-end gap-3 p-5">
           <input type="hidden" name="studentId" value={s.id} />
           <Field label="Assign to" className="min-w-[220px] flex-1">
@@ -473,7 +473,7 @@ async function AdminTab({ s, teachers, isAdmin }: { s: typeof schema.users.$infe
       </Card>
       {isAdmin ? (
         <Card>
-          <CardHeader title="Account" subtitle="Admin only. Suspended students cannot sign in; all their data is kept." />
+          <CardHeader title="Account" subtitle="Admin only. Suspended students can’t sign in." />
           <div className="flex flex-wrap gap-2 p-5">
             <form action={setUserStatus}>
               <input type="hidden" name="id" value={s.id} />

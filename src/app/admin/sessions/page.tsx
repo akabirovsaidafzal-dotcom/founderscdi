@@ -35,24 +35,23 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
 
   return (
     <div>
-      <PageHeader eyebrow="Operations" title="Sunday offline mocks" subtitle="Seats are allocated atomically — a session can never be overbooked. Every registration is sent to @FOUNDERS_IELTS_REGISTRATION; failures are retried and logged below." />
+      <PageHeader eyebrow="Operations" title="Sunday offline mocks" subtitle="Registrations go to @FOUNDERS_IELTS_REGISTRATION." />
       <FlashNotice />
       <Card className="mb-5 p-5">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#229ed9] text-white">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#3a3b40] text-white">
             <Send size={18} />
           </span>
           <div className="min-w-0 flex-1">
             <div className="text-[14.5px] font-bold">Fully automatic</div>
             <p className="text-[12.5px] text-muted">
-              Seats are confirmed instantly. Each registration goes to the inbox; the list goes 1 day before and the <b>final list when registration closes</b> (1 hour before).
-              Students get Telegram reminders 2 days, 1 day, 12, 6 and 1 hour before. Inbox: <b className="text-ink">{/^-?\d+$/.test(inbox) ? "connected chat" : inbox}</b>
+              Lists: 1 day before and 1 hour before. Reminders: 48, 24, 12, 6 and 1 h. Inbox: <b className="text-ink">{/^-?\d+$/.test(inbox) ? "connected chat" : inbox}</b>
               {tokenSet ? null : <span className="text-red-600"> · TELEGRAM_BOT_TOKEN is not set yet</span>}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {inboxLink ? (
-              <a href={inboxLink} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#229ed9] px-3.5 text-[13px] font-semibold text-white hover:brightness-110">
+              <a href={inboxLink} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#3a3b40] px-3.5 text-[13px] font-semibold text-white hover:brightness-110">
                 Connect inbox in Telegram
               </a>
             ) : null}

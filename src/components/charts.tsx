@@ -70,7 +70,7 @@ export function ActivityHeatmap({ days }: { days: { day: string; value: number }
     <div className="grid grid-flow-col grid-rows-7 gap-[3px]">
       {days.map((d) => {
         const v = d.value;
-        const bg = v === 0 ? "var(--paper-2)" : v < 2 ? "#f7c3c0" : v < 4 ? "#f07b75" : "var(--red)";
+        const bg = v === 0 ? "var(--paper-2)" : v < 2 ? "#f6dcd6" : v < 4 ? "#ed1515" : "var(--red)";
         return <div key={d.day} title={`${d.day}: ${v} activit${v === 1 ? "y" : "ies"}`} className="h-3 w-3 rounded-[3px]" style={{ background: bg }} />;
       })}
     </div>

@@ -24,7 +24,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
 
   return (
     <div>
-      <PageHeader eyebrow="Content" title="Vocabulary & typing" subtitle="Edit the 20 topic units (flashcards, definitions & translations, word-in-context all come from the same word list) and the typing-practice essays." />
+      <PageHeader eyebrow="Content" title="Vocabulary & typing" subtitle="20 topic units and typing essays." />
       <Tabs
         active={tab}
         items={[
@@ -187,7 +187,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
           ) : null}
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <Card className="h-fit p-2">
             {[6, 7, 8, 9].map((b) => (
               <div key={b} className="mb-2">

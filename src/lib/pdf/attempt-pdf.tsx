@@ -120,7 +120,7 @@ function Summary(p: Props) {
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <View style={{ flex: 1, borderWidth: 1, borderColor: accent ? C.red : C.line, borderRadius: 8, padding: 12, backgroundColor: accent ? "#FFF6F5" : "#FFFFFF" }}>
+    <View style={{ flex: 1, borderWidth: 1, borderColor: accent ? C.red : C.line, borderRadius: 8, padding: 12, backgroundColor: accent ? "#f6dcd6" : "#FFFFFF" }}>
       <Text style={{ fontSize: 8, color: C.muted, letterSpacing: 1 }}>{label.toUpperCase()}</Text>
       <Text style={{ fontSize: 22, fontFamily: "Helvetica-Bold", marginTop: 3, color: accent ? C.red : C.ink }}>{value}</Text>
     </View>
@@ -193,7 +193,7 @@ function PartPages({ part, analysis, ...p }: Props & { part: Part; analysis: boo
           <>
             <Text style={[s.small, { marginBottom: 4 }]}>Write at least {part.task.minWords ?? (part.task.number === 1 ? 150 : 250)} words.</Text>
             {Array.from({ length: 24 }).map((_, i) => (
-              <View key={i} style={{ borderBottomWidth: 0.6, borderColor: "#D9D6D2", height: 25 }} />
+              <View key={i} style={{ borderBottomWidth: 0.6, borderColor: "#e2dfdb", height: 25 }} />
             ))}
           </>
         )}
@@ -278,11 +278,11 @@ function GroupBlock({ g, analysis, answers, review }: { g: QuestionGroup; analys
         </View>
       ) : null}
       {g.table ? (
-        <View style={{ marginBottom: 10, borderWidth: 0.8, borderColor: "#BDBAB5" }} wrap={false}>
+        <View style={{ marginBottom: 10, borderWidth: 0.8, borderColor: "#6b6a70" }} wrap={false}>
           {[g.table.headers, ...g.table.rows].map((row, ri) => (
-            <View key={ri} style={{ flexDirection: "row", borderTopWidth: ri ? 0.8 : 0, borderColor: "#BDBAB5", backgroundColor: ri === 0 ? C.paper : "#FFFFFF" }}>
+            <View key={ri} style={{ flexDirection: "row", borderTopWidth: ri ? 0.8 : 0, borderColor: "#6b6a70", backgroundColor: ri === 0 ? C.paper : "#FFFFFF" }}>
               {row.map((c, ci) => (
-                <Text key={ci} style={{ flex: 1, padding: 4, fontSize: 9, borderLeftWidth: ci ? 0.8 : 0, borderColor: "#BDBAB5", fontFamily: ri === 0 ? "Helvetica-Bold" : "Helvetica" }}>
+                <Text key={ci} style={{ flex: 1, padding: 4, fontSize: 9, borderLeftWidth: ci ? 0.8 : 0, borderColor: "#6b6a70", fontFamily: ri === 0 ? "Helvetica-Bold" : "Helvetica" }}>
                   {strip(c).replace(/\[BLANK\]/g, BLANK)}
                 </Text>
               ))}
@@ -293,7 +293,7 @@ function GroupBlock({ g, analysis, answers, review }: { g: QuestionGroup; analys
       {g.flowchart
         ? g.flowchart.steps.map((st, i) => (
             <View key={i} style={{ alignItems: "center" }} wrap={false}>
-              <Text style={{ textAlign: "center", borderWidth: 0.8, borderColor: "#BDBAB5", borderRadius: 4, padding: 5, width: "80%", fontSize: 9.5 }}>
+              <Text style={{ textAlign: "center", borderWidth: 0.8, borderColor: "#6b6a70", borderRadius: 4, padding: 5, width: "80%", fontSize: 9.5 }}>
                 {strip(st.text).replace(/\[BLANK\]/g, BLANK)}
               </Text>
               {i < g.flowchart!.steps.length - 1 ? <Text style={{ color: C.muted, fontSize: 9 }}>v</Text> : null}
@@ -319,7 +319,7 @@ function GroupBlock({ g, analysis, answers, review }: { g: QuestionGroup; analys
                     <Text style={{ flex: 1 }}>{pdfText(o.text)}</Text>
                   </View>
                 ))}
-                {!analysis ? <Text style={{ marginTop: 3, color: "#9A9894", fontSize: 9 }}>Answer: ________________________</Text> : null}
+                {!analysis ? <Text style={{ marginTop: 3, color: "#6b6a70", fontSize: 9 }}>Answer: ________________________</Text> : null}
               </View>
             </View>
             {analysis && r ? <ResultCard r={r} given={givenText} /> : null}
@@ -333,7 +333,7 @@ function GroupBlock({ g, analysis, answers, review }: { g: QuestionGroup; analys
 function ResultCard({ r, given }: { r: ReviewItem; given: string }) {
   const tone = r.isCorrect ? C.green : C.red;
   return (
-    <View style={{ marginLeft: 27, marginTop: 4, borderLeftWidth: 3, borderColor: tone, backgroundColor: r.isCorrect ? "#F2FAF6" : "#FEF5F4", borderRadius: 3, paddingVertical: 5, paddingHorizontal: 8 }}>
+    <View style={{ marginLeft: 27, marginTop: 4, borderLeftWidth: 3, borderColor: tone, backgroundColor: r.isCorrect ? "#eeecea" : "#f6dcd6", borderRadius: 3, paddingVertical: 5, paddingHorizontal: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <Text style={{ fontSize: 8, fontFamily: "Helvetica-Bold", color: tone, letterSpacing: 0.8, width: 70 }}>{r.isCorrect ? "CORRECT" : given ? "INCORRECT" : "NO ANSWER"}</Text>
         <Text style={{ fontSize: 9.5, flex: 1 }}>
@@ -366,7 +366,7 @@ function AnswerKey(p: Props) {
     <Page size="A4" style={s.page}>
       <Header title={p.title} section="Answer key" />
       <Text style={s.h1}>Answer key</Text>
-      <Text style={[s.small, { marginBottom: 12 }]}>Check your answers only after you finish the whole paper. Alternative answers are separated by a slash.</Text>
+      <Text style={[s.small, { marginBottom: 12 }]}>Alternative answers are separated by a slash.</Text>
       <View style={{ flexDirection: "row", gap: 20 }}>
         {cols.map((c, ci) => (
           <View key={ci} style={{ flex: 1 }}>

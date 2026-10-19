@@ -45,7 +45,7 @@ export default async function AssessPage({ params, searchParams }: { params: Pro
       </div>
       {sp.saved ? (
         <Notice tone="green" title={`Task ${sp.saved} assessment saved`} className="mb-5">
-          The student has been notified. Earlier assessments and any AI estimate remain in the history.
+          The student has been notified.
         </Notice>
       ) : null}
       <div className="space-y-6">
@@ -76,7 +76,7 @@ export default async function AssessPage({ params, searchParams }: { params: Pro
                     ) : null}
                   </span>
                 </div>
-                <div className="grid lg:grid-cols-[1fr_1.15fr]">
+                <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
                   <div className="space-y-4 border-b border-line p-5 lg:border-b-0 lg:border-r">
                     <WritingPrompt content={loaded.content} task={n} />
                     <div className="whitespace-pre-wrap rounded-xl bg-paper p-4 text-[14.5px] leading-relaxed" style={{ fontFamily: "Arial, sans-serif" }}>

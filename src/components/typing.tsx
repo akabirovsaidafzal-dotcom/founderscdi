@@ -40,7 +40,7 @@ export function TypingPractice({ texts, initialBand, initialText, history }: { t
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
                 onClick={() => setActive(t)}
-                className="group rounded-[18px] border border-line bg-card p-5 text-left shadow-soft transition hover:-translate-y-0.5 hover:shadow-card"
+                className="group rounded-2xl border border-line bg-card p-5 text-left shadow-soft transition hover:-translate-y-0.5 hover:shadow-card"
               >
                 <div className="flex items-center justify-between">
                   <Badge tone="red">Band {t.band}</Badge>
@@ -78,7 +78,7 @@ export function TypingPractice({ texts, initialBand, initialText, history }: { t
             <Sparkline values={[...hist].reverse().map((h) => h.wpm)} width={260} height={50} />
           </div>
         ) : null}
-        <p className="mt-4 text-[12.5px] text-muted">Aim for 35+ WPM with 95% accuracy: that leaves real thinking time in a 60-minute writing test.</p>
+        <p className="mt-4 text-[12.5px] text-muted">Aim for 35+ WPM at 95% accuracy.</p>
       </Card>
     </div>
   );
@@ -155,7 +155,7 @@ function Typer({ text, onBack, onSaved }: { text: T; onBack: () => void; onSaved
         <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
           <Card className="overflow-hidden">
             <div className="relative bg-ink px-8 py-8 text-white">
-              <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(237,21,21,0.5),transparent_65%)]" />
+              <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.5),transparent_65%)]" />
               <div className="relative flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-white/60">
                 <Trophy size={14} /> {text.title} · Band {text.band}
               </div>
@@ -164,11 +164,11 @@ function Typer({ text, onBack, onSaved }: { text: T; onBack: () => void; onSaved
                 <Big label="accuracy" value={`${done.accuracy.toFixed(1)}%`} />
                 <Big label="time" value={`${Math.floor(done.sec / 60)}:${String(done.sec % 60).padStart(2, "0")}`} />
               </div>
-              {done.points ? <div className="relative mt-4 text-[13px] font-semibold text-[#ff8a85]">+{done.points} IELTSPoints</div> : null}
+              {done.points ? <div className="relative mt-4 text-[13px] font-semibold text-[#ed1515]">+{done.points} IELTSPoints</div> : null}
             </div>
             <div className="p-6">
               <div className="mb-1 font-display text-[18px] font-extrabold">C1 verbs in this essay</div>
-              <p className="mb-4 text-[13px] text-muted">These advanced verbs lift Lexical Resource. Try using two of them in your next essay.</p>
+              <p className="mb-4 text-[13px] text-muted">Use two of these in your next essay.</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {text.verbs.map((v) => (
                   <div key={v.lemma} className="rounded-xl border border-line px-4 py-3">
@@ -229,7 +229,7 @@ function Typer({ text, onBack, onSaved }: { text: T; onBack: () => void; onSaved
                 <span
                   key={i}
                   ref={i === typed.length ? caretRef : undefined}
-                  className={cx("type-char", state === "ok" ? "text-ink" : state === "bad" ? "rounded-sm bg-red-50 text-red" : "text-[#b9b5ae]", i === typed.length && "type-caret")}
+                  className={cx("type-char", state === "ok" ? "text-ink" : state === "bad" ? "rounded-sm bg-red-50 text-red" : "text-[#6b6a70]", i === typed.length && "type-caret")}
                 >
                   {state === "bad" && ch === " " ? "·" : ch}
                 </span>

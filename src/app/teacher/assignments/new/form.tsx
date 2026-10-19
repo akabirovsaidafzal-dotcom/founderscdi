@@ -23,7 +23,7 @@ export function AssignmentForm({ tests, students, preselect, initialKind, templa
   const tmpl = (sk: string) => template?.items.find((i) => tests.find((t) => t.id === i.testId)?.skill === sk)?.testId ?? "";
 
   return (
-    <form action={createAssignment} className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
+    <form action={createAssignment} className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="target" value={target} />
       <div className="space-y-5">

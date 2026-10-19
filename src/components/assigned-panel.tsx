@@ -17,10 +17,10 @@ export function AssignedPanel({ items, compact }: { items: A[]; compact?: boolea
   const list = compact ? active.slice(0, 4) : [...active, ...done];
   if (!list.length) return null;
   return (
-    <section className="rise overflow-hidden rounded-[22px] border border-red/15 bg-gradient-to-br from-card via-card to-red-50/60 shadow-soft">
+    <section className="rise overflow-hidden rounded-3xl border border-red/15 bg-gradient-to-br from-card via-card to-red-50/60 shadow-soft">
       <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-5">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-red text-white shadow-[0_8px_18px_-8px_rgb(237_21_21/0.8)]">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-red text-white shadow-xs">
             <ClipboardList size={17} />
           </span>
           <div>
@@ -49,7 +49,7 @@ export function AssignedPanel({ items, compact }: { items: A[]; compact?: boolea
                   a.overdue ? "border-red/30" : finished ? "border-green/25" : "border-line",
                 )}
               >
-                <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl", isMock ? "bg-ink text-white" : first.skill === "listening" ? "bg-blue-50 text-listening" : first.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#fbeee7] text-writing")}>
+                <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl", isMock ? "bg-ink text-white" : first.skill === "listening" ? "bg-blue-50 text-listening" : first.skill === "reading" ? "bg-green-50 text-reading" : "bg-[#f6dcd6] text-writing")}>
                   {isMock ? <Lock size={17} /> : <SkillIcon skill={first.skill} className="h-[18px] w-[18px]" />}
                 </span>
                 <span className="min-w-0 flex-1">

@@ -91,7 +91,7 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   const allowed: Record<string, string[]> = { student: ["student"], admin: ["admin"], teacher: ["teacher", "admin"], studio: ["content_manager", "admin"] };
   if (!allowed[portal]?.includes(user.role)) {
     const page: Record<string, string> = { student: "the student sign-in", teacher: "Staff sign-in → Teacher", content_manager: "Staff sign-in → Creator", admin: "Staff sign-in → Admin" };
-    if (portal === "student") return { error: "This is a staff account. Please use “Staff sign-in” below.", field: "password" };
+    if (portal === "student") return { error: "Name/ID or password is not correct.", field: "password" };
     return { error: `This account can’t open the ${portal === "studio" ? "Creator" : portal === "admin" ? "Admin" : "Teacher"} portal. Please use ${page[user.role]}.` };
   }
   const sid = await startSession(user);

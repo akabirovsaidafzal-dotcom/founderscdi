@@ -31,9 +31,9 @@ export default async function RewardsAdmin() {
   return (
     <div>
       <PageHeader eyebrow="Operations" title="IELTSPoints & rewards" subtitle={`${Number(tot?.earned ?? 0).toLocaleString()} points earned in total · ${Number(tot?.spent ?? 0).toLocaleString()} spent. Earning rules are in Settings; every change is in the transaction log.`} action={<Link href="/admin/settings" className="text-[13px] font-semibold text-red">Earning rules →</Link>} />
-      <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
-          <CardHeader title="Redemption requests" subtitle="Points are held when requested; rejecting refunds them automatically." />
+          <CardHeader title="Redemption requests" subtitle="Rejecting refunds the points." />
           <Table head={["Student", "Reward", "Cost", "Status", "Requested", ""]}>
             {reds.map(({ r, title, name, publicId }) => (
               <tr key={r.id}>
@@ -113,7 +113,7 @@ export default async function RewardsAdmin() {
         </div>
       </div>
       <Card className="mt-5 overflow-hidden">
-        <CardHeader title="Latest transactions" subtitle="Audited ledger — duplicates are blocked by design." />
+        <CardHeader title="Latest transactions" subtitle="Every point change." />
         <Table head={["Student", "Reason", "Amount", "Note", "When"]}>
           {tx.map(({ t, name }) => (
             <tr key={t.id}>

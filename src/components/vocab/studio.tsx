@@ -184,7 +184,7 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
         <motion.div key={card.id} initial={{ opacity: 0, x: 40, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -60, rotate: -3 }} transition={{ duration: 0.25 }}>
           <div className="flip h-[340px] cursor-pointer select-none sm:h-[360px]" data-flipped={flipped} onClick={() => setFlipped((f) => !f)}>
             <div className="flip-inner">
-              <div className="flip-face flex flex-col items-center justify-center rounded-[24px] border border-line bg-card p-8 text-center shadow-card">
+              <div className="flip-face flex flex-col items-center justify-center rounded-3xl border border-line bg-card p-8 text-center shadow-card">
                 <Badge tone="neutral" className="absolute left-5 top-5">
                   {card.level}
                 </Badge>
@@ -203,7 +203,7 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
                 </button>
                 <div className="absolute bottom-5 text-[12px] text-muted">Tap or press Space to flip</div>
               </div>
-              <div className="flip-face flip-back flex flex-col justify-center rounded-[24px] border border-ink bg-ink p-8 text-white shadow-card">
+              <div className="flip-face flip-back flex flex-col justify-center rounded-3xl border border-ink bg-ink p-8 text-white shadow-card">
                 <div className="text-[12px] font-semibold uppercase tracking-widest text-white/50">{card.word}</div>
                 <div className="mt-2 font-display text-[22px] font-bold leading-snug sm:text-[24px]">{card.definition}</div>
                 <div className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-[14.5px] italic leading-relaxed text-white/90">“{card.example}”</div>
@@ -395,7 +395,7 @@ function highlightWord(text: string, word: string) {
   return (
     <>
       {text.slice(0, m.index)}
-      <mark className="rounded bg-[#ffe58a] px-0.5 font-bold text-ink">{m[0]}</mark>
+      <mark className="rounded bg-blush px-0.5 font-bold text-ink">{m[0]}</mark>
       {text.slice(m.index + m[0].length)}
     </>
   );
@@ -419,7 +419,7 @@ function Context({ words, record, onDone }: { words: Word[]; record: (id: string
         <div className="font-display text-[44px] font-extrabold">
           {score}/{order.length}
         </div>
-        <p className="mt-1 text-[14px] text-muted">Guessing meaning from context is exactly what Reading questions test — great practice for coherence and cohesion.</p>
+        <p className="mt-1 text-[14px] text-muted">Guess the meaning from context.</p>
         <Button
           className="mt-5"
           variant="dark"
@@ -518,10 +518,10 @@ function Sentences({ words, initial }: { words: Word[]; initial: Sentence[] }) {
   };
   const avg = list.length ? list.reduce((a, s) => a + s.band, 0) / list.length : null;
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <Card className="p-5">
         <div className="text-[14px] font-bold">Use a word in your own sentence</div>
-        <p className="mt-0.5 text-[12.5px] text-muted">You get an IELTS-style estimate with tips. Example: “The new rule has been implemented.” → about 5.5.</p>
+        <p className="mt-0.5 text-[12.5px] text-muted">You get an IELTS-style estimate with tips.</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {words.map((x) => (
             <button key={x.id} onClick={() => setWordId(x.id)} className={cx("rounded-lg border px-2.5 py-1 text-[13px] font-semibold", x.id === wordId ? "border-ink bg-ink text-white" : "border-line hover:border-line-2")}>

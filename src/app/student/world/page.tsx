@@ -16,7 +16,7 @@ export default async function WorldPage() {
       <PageHeader
         eyebrow="Your journey"
         title="Founders Learning World"
-        subtitle="One island, four skills. Your character moves forward only when you complete real tasks from your plan."
+        subtitle="Complete plan tasks to move forward."
         action={
           <Link href="/student/world/avatar" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-card pl-1.5 pr-3.5 text-[13.5px] font-semibold transition hover:border-ink/30">
             <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-lg bg-paper-2">

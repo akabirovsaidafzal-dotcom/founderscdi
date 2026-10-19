@@ -23,9 +23,9 @@ export default async function StaffPage() {
     .orderBy(schema.users.role, schema.users.fullName);
   return (
     <div>
-      <PageHeader eyebrow="People" title="Teachers & staff" subtitle="Roles: Super admin — everything. Teacher — their own students, plans, assignments, writing and reports (no scoring rules, keys or rewards). Content manager — tests, vocabulary and library only, no student records." />
+      <PageHeader eyebrow="People" title="Teachers & staff" subtitle="Super admin: everything · Teacher: own students · Content manager: tests, vocabulary, library." />
       <FlashNotice />
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
           <Table head={["Name", "Role", "Username / ID", "Students", "Last active", "Access", ""]}>
             {staff.map(({ u, students }) => (
@@ -81,7 +81,7 @@ export default async function StaffPage() {
             <Field label="Full name">
               <Input name="fullName" required />
             </Field>
-            <Field label="Username" hint="Used to sign in (lowercase, e.g. madina.rahimova)">
+            <Field label="Username" hint="Lowercase, e.g. madina.rahimova">
               <Input name="username" required pattern="[a-z0-9._-]{3,}" />
             </Field>
             <Field label="Role">

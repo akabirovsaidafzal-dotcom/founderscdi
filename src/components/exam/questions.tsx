@@ -58,7 +58,7 @@ export function GroupView(p: GroupProps) {
       {g.title ? <div className="mb-3 text-center text-[16px] font-bold">{g.title}</div> : null}
       {g.imageUrl && g.render !== "MAP_LABELING" ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={g.imageUrl} alt="" className="mx-auto mb-4 max-h-[420px] w-auto max-w-full rounded border border-[#ddd]" />
+        <img src={g.imageUrl} alt="" className="mx-auto mb-4 max-h-[420px] w-auto max-w-full rounded border border-[#e2dfdb]" />
       ) : null}
       <Body {...p} />
     </section>
@@ -98,21 +98,21 @@ function QBox({ q, p, children }: { q: Question; p: GroupProps; children: React.
       data-qid={q.id}
       onFocusCapture={() => p.onFocusQ?.(q.id)}
       onClick={() => p.onFocusQ?.(q.id)}
-      className={`relative mb-5 scroll-mt-24 rounded-md transition-colors ${active && !p.review ? "q-active bg-[#eef3fd] outline outline-1 outline-[#c9d8f6]" : ""} ${p.answers[q.id] ? "q-answered" : ""} ${p.review ? "pl-1" : ""}`}
+      className={`relative mb-5 scroll-mt-24 rounded-md transition-colors ${active && !p.review ? "q-active bg-[#eeecea] outline outline-1 outline-[#e2dfdb]" : ""} ${p.answers[q.id] ? "q-answered" : ""} ${p.review ? "pl-1" : ""}`}
     >
       {children}
       {r ? <ReviewLine r={r} q={q} onEvidence={p.onEvidence} /> : null}
-      {p.flags?.has(q.id) && !p.review ? <span className="absolute -left-3 top-1 h-3 w-1.5 rounded bg-[#b86e00]" title="Marked for review" /> : null}
+      {p.flags?.has(q.id) && !p.review ? <span className="absolute -left-3 top-1 h-3 w-1.5 rounded bg-[#c70f0f]" title="Marked for review" /> : null}
     </div>
   );
 }
 
 function ReviewLine({ r, q, onEvidence }: { r: ReviewItem; q: Question; onEvidence?: (id: string) => void }) {
-  const tone = r.isCorrect ? "#12805c" : "#e11d1d";
+  const tone = r.isCorrect ? "#3a3b40" : "#ed1515";
   return (
     <div
-      className="mt-3 overflow-hidden rounded-xl border bg-white shadow-[0_1px_2px_rgba(31,32,35,.04)]"
-      style={{ fontFamily: "var(--font-onest), Arial, sans-serif", borderColor: r.isCorrect ? "#cfe9dd" : "#f6d0cc" }}
+      className="mt-3 overflow-hidden rounded-xl border bg-white shadow-[0_1px_2px_rgb(31 32 35 / .04)]"
+      style={{ fontFamily: "var(--font-onest), Arial, sans-serif", borderColor: r.isCorrect ? "#e2dfdb" : "#f6dcd6" }}
     >
       <div className="flex">
         <div className="w-1 shrink-0" style={{ background: tone }} />
@@ -123,24 +123,24 @@ function ReviewLine({ r, q, onEvidence }: { r: ReviewItem; q: Question; onEviden
               {r.isCorrect ? "Correct" : r.given ? "Incorrect" : "Not answered"}
             </span>
             {r.hasEvidence && onEvidence ? (
-              <button onClick={() => onEvidence(q.id)} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#d6e2fb] bg-[#f4f7fe] px-3 py-1 text-[12px] font-semibold text-[#2457c5] transition hover:bg-[#e8effd] active:scale-95">
+              <button onClick={() => onEvidence(q.id)} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#e2dfdb] bg-[#eeecea] px-3 py-1 text-[12px] font-semibold text-[#3a3b40] transition hover:bg-[#e2dfdb] active:scale-95">
                 <Search size={12} /> Show in text
               </button>
             ) : null}
           </div>
           {!r.isCorrect ? (
             <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg bg-[#fdf2f1] px-3 py-2">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#b91010]/70">Your answer</div>
-                <div className="mt-0.5 text-[15px] font-semibold text-[#b91010]">{r.given ? <span className="line-through decoration-[1.5px]">{r.given}</span> : <span className="font-normal italic text-[#9a9a9a]">left blank</span>}</div>
+              <div className="rounded-lg bg-[#f6dcd6] px-3 py-2">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#c70f0f]/70">Your answer</div>
+                <div className="mt-0.5 text-[15px] font-semibold text-[#c70f0f]">{r.given ? <span className="line-through decoration-[1.5px]">{r.given}</span> : <span className="font-normal italic text-[#6b6a70]">left blank</span>}</div>
               </div>
-              <div className="rounded-lg bg-[#eef8f3] px-3 py-2">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#0b6b4b]/70">Correct answer</div>
-                <div className="mt-0.5 text-[15px] font-extrabold text-[#0b6b4b]">{r.correct}</div>
+              <div className="rounded-lg bg-[#eeecea] px-3 py-2">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#3a3b40]/70">Correct answer</div>
+                <div className="mt-0.5 text-[15px] font-extrabold text-[#3a3b40]">{r.correct}</div>
               </div>
             </div>
           ) : null}
-          {r.note ? <div className="mt-2 text-[12.5px] font-semibold text-[#b86e00]">⚠ {r.note}</div> : null}
+          {r.note ? <div className="mt-2 text-[12.5px] font-semibold text-[#c70f0f]">⚠ {r.note}</div> : null}
           {r.explanation ? <Explain text={r.explanation} /> : null}
         </div>
       </div>
@@ -170,14 +170,14 @@ function Explain({ text }: { text: string }) {
 }
 
 function Num({ n, flagged }: { n: number | string; flagged?: boolean }) {
-  return <span className={`qnum ${flagged ? "!border-[#b86e00]" : ""}`}>{n}</span>;
+  return <span className={`qnum ${flagged ? "!border-[#c70f0f]" : ""}`}>{n}</span>;
 }
 
 function Radio({ checked, disabled, onChange, label, letter, state }: { checked: boolean; disabled?: boolean; onChange: () => void; label: React.ReactNode; letter?: string; state?: "right" | "wrong" | null }) {
   return (
     <label
       className={`flex cursor-pointer items-start gap-2.5 rounded px-2 py-1.5 text-[15px] ${disabled ? "cursor-default" : "hover:bg-black/[0.035]"} ${
-        state === "right" ? "bg-[#e6f4ee]" : state === "wrong" ? "bg-[#fdeceb]" : ""
+        state === "right" ? "bg-[#eeecea]" : state === "wrong" ? "bg-[#f6dcd6]" : ""
       }`}
     >
       <input type="radio" className="mt-[5px] h-4 w-4 accent-[#1f2023]" checked={checked} disabled={disabled} onChange={onChange} />
@@ -277,7 +277,7 @@ function McqMulti(p: GroupProps) {
                 return (
                   <label
                     key={o.id}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded px-2 py-1.5 text-[15px] ${state === "right" ? "bg-[#e6f4ee]" : state === "wrong" ? "bg-[#fdeceb]" : "hover:bg-black/[0.035]"}`}
+                    className={`flex cursor-pointer items-start gap-2.5 rounded px-2 py-1.5 text-[15px] ${state === "right" ? "bg-[#eeecea]" : state === "wrong" ? "bg-[#f6dcd6]" : "hover:bg-black/[0.035]"}`}
                   >
                     <input
                       type="checkbox"
@@ -305,7 +305,7 @@ function McqMulti(p: GroupProps) {
 function OptionsBox({ g }: { g: QuestionGroup }) {
   if (!g.options?.length) return null;
   return (
-    <div className="mb-4 inline-block min-w-[60%] max-w-full rounded border border-[#bbb] bg-white px-4 py-3">
+    <div className="mb-4 inline-block min-w-[60%] max-w-full rounded border border-[#6b6a70] bg-white px-4 py-3">
       {g.optionsLabel ? <div className="mb-1.5 text-[15px] font-bold">{g.optionsLabel}</div> : null}
       <table className="exam-text text-[15px]">
         <tbody>
@@ -333,7 +333,7 @@ function SelectAnswer({ q, p, compact }: { q: Question; p: GroupProps; compact?:
       onFocus={() => p.onFocusQ?.(q.id)}
       aria-label={`Answer for question ${q.number}`}
       className={`h-[30px] rounded-[3px] border bg-white px-2 text-[14px] ${compact ? "min-w-[64px]" : "min-w-[90px]"} ${
-        r ? (r.isCorrect ? "border-[#12805c] bg-[#e6f4ee]" : "border-[#ed1515] bg-[#fdeceb]") : "border-[#9a9a9a]"
+        r ? (r.isCorrect ? "border-[#3a3b40] bg-[#eeecea]" : "border-[#ed1515] bg-[#f6dcd6]") : "border-[#6b6a70]"
       }`}
     >
       <option value="">{q.number}</option>
@@ -375,7 +375,7 @@ function MapGrid(p: GroupProps) {
     <>
       {g.imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={g.imageUrl} alt="Map / plan" className="mb-4 max-h-[460px] w-auto max-w-full rounded border border-[#ddd]" />
+        <img src={g.imageUrl} alt="Map / plan" className="mb-4 max-h-[460px] w-auto max-w-full rounded border border-[#e2dfdb]" />
       ) : null}
       <div className="overflow-x-auto">
         <table className="border-collapse text-[14.5px]">
@@ -383,7 +383,7 @@ function MapGrid(p: GroupProps) {
             <tr>
               <th />
               {letters.map((l) => (
-                <th key={l} className="w-9 border border-[#bbb] bg-[#f3f3f3] py-1 text-center font-bold">
+                <th key={l} className="w-9 border border-[#6b6a70] bg-[#eeecea] py-1 text-center font-bold">
                   {l}
                 </th>
               ))}
@@ -394,17 +394,17 @@ function MapGrid(p: GroupProps) {
               const v = p.answers[q.id];
               const r = p.review?.[q.id];
               return (
-                <tr key={q.id} id={`q-${q.id}`} data-qid={q.id} className={`scroll-mt-24 ${p.activeQ === q.id && !p.review ? "q-active bg-[#eef3fd]" : ""} ${v ? "q-answered" : ""}`} onClick={() => p.onFocusQ?.(q.id)}>
-                  <td className="border border-[#bbb] px-2 py-1.5 pr-4">
+                <tr key={q.id} id={`q-${q.id}`} data-qid={q.id} className={`scroll-mt-24 ${p.activeQ === q.id && !p.review ? "q-active bg-[#eeecea]" : ""} ${v ? "q-answered" : ""}`} onClick={() => p.onFocusQ?.(q.id)}>
+                  <td className="border border-[#6b6a70] px-2 py-1.5 pr-4">
                     <span className="qnum">{q.number}</span>
                     <span className="font-semibold">{q.text}</span>
-                    {r && !r.isCorrect ? <span className="ml-2 text-[12.5px] font-bold text-[#12805c]">→ {r.correct}</span> : null}
+                    {r && !r.isCorrect ? <span className="ml-2 text-[12.5px] font-bold text-[#3a3b40]">→ {r.correct}</span> : null}
                   </td>
                   {letters.map((l) => {
                     const right = r && r.correct === l;
                     const wrong = r && v === l && !r.isCorrect;
                     return (
-                      <td key={l} className={`border border-[#bbb] text-center ${right ? "bg-[#e6f4ee]" : wrong ? "bg-[#fdeceb]" : ""}`}>
+                      <td key={l} className={`border border-[#6b6a70] text-center ${right ? "bg-[#eeecea]" : wrong ? "bg-[#f6dcd6]" : ""}`}>
                         <input type="radio" aria-label={`Q${q.number} ${l}`} className="h-4 w-4 accent-[#1f2023]" disabled={!!p.review} checked={v === l} onChange={() => p.setAnswer(q.id, l)} />
                       </td>
                     );
@@ -427,7 +427,7 @@ function BlankInput({ q, p }: { q: Question; p: GroupProps }) {
   if (p.group.options?.length && (p.group.render === "FLOW_CHART" || p.group.render === "COMPLETION")) return <SelectAnswer q={q} p={p} compact />;
   return (
     <input
-      className={`blank-input ${r ? (r.isCorrect ? "!border-[#12805c] !bg-[#e6f4ee]" : "!border-[#ed1515] !bg-[#fdeceb]") : ""}`}
+      className={`blank-input ${r ? (r.isCorrect ? "!border-[#3a3b40] !bg-[#eeecea]" : "!border-[#ed1515] !bg-[#f6dcd6]") : ""}`}
       value={v}
       placeholder={String(q.number)}
       disabled={!!p.review}
@@ -466,7 +466,7 @@ function Completion(p: GroupProps) {
   return (
     <>
       <OptionsBox g={g} />
-      <div className={g.category === "SUMMARY_COMPLETION" && g.questions.length > 2 ? "rounded border border-[#ddd] bg-white px-4 py-3" : ""}>
+      <div className={g.category === "SUMMARY_COMPLETION" && g.questions.length > 2 ? "rounded border border-[#e2dfdb] bg-white px-4 py-3" : ""}>
         {g.questions.map((q) => (
           <QBox key={q.id} q={q} p={p}>
             <StemWithBlank text={q.text}>
@@ -525,7 +525,7 @@ function TableCompletion(p: GroupProps) {
         <thead>
           <tr>
             {g.table!.headers.map((h, i) => (
-              <th key={i} className="border border-[#999] bg-[#f3f3f3] px-2 py-1.5 text-left font-bold">
+              <th key={i} className="border border-[#6b6a70] bg-[#eeecea] px-2 py-1.5 text-left font-bold">
                 {h}
               </th>
             ))}
@@ -535,7 +535,7 @@ function TableCompletion(p: GroupProps) {
           {rows.map((row, ri) => (
             <tr key={ri}>
               {row.map((pieces, ci) => (
-                <td key={ci} className="border border-[#999] px-2 py-1.5 align-top">
+                <td key={ci} className="border border-[#6b6a70] px-2 py-1.5 align-top">
                   <Gaps pieces={pieces} p={p} />
                 </td>
               ))}
@@ -561,10 +561,10 @@ function FlowChart(p: GroupProps) {
         {g.flowchart!.title ? <div className="mb-2 text-center text-[15px] font-bold">{g.flowchart!.title}</div> : null}
         {steps.map((pieces, i) => (
           <Fragment key={i}>
-            <div className="rounded border border-[#999] bg-white px-3 py-2 text-center text-[15px]">
+            <div className="rounded border border-[#6b6a70] bg-white px-3 py-2 text-center text-[15px]">
               <Gaps pieces={pieces} p={p} />
             </div>
-            {i < steps.length - 1 ? <div className="py-1 text-center text-[18px] leading-none text-[#666]">↓</div> : null}
+            {i < steps.length - 1 ? <div className="py-1 text-center text-[18px] leading-none text-[#3a3b40]">↓</div> : null}
           </Fragment>
         ))}
       </div>

@@ -19,7 +19,7 @@ export default async function TypingPage({ searchParams }: { searchParams: Promi
       <PageHeader
         eyebrow="Skills"
         title="Typing practice"
-        subtitle="Type over a model IELTS essay at your target band. Faster, more accurate typing gives you more thinking time on the computer-delivered test — and you absorb Band-level phrasing as you go."
+        subtitle="Type a model essay at your target band."
       />
       <TypingPractice
         texts={texts.map((t) => ({ id: t.id, band: t.band, title: t.title, prompt: t.prompt, body: t.body, taskType: t.taskType, verbs: findC1Verbs(t.body) }))}

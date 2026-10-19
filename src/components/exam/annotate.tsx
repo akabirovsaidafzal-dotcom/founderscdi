@@ -223,7 +223,7 @@ export function AnnotationProvider({
                   autoFocus
                   value={noteEdit.text}
                   onChange={(e) => setNoteEdit({ ...noteEdit, text: e.target.value })}
-                  className="h-32 w-full resize-none rounded-md border border-[#999] p-2 text-[14px] outline-none focus:border-[#2457c5]"
+                  className="h-32 w-full resize-none rounded-md border border-[#6b6a70] p-2 text-[14px] outline-none focus:border-[#3a3b40]"
                   placeholder="Type your note…"
                 />
                 <div className="mt-3 flex justify-between">
@@ -232,7 +232,7 @@ export function AnnotationProvider({
                       onChange(valueRef.current.filter((a) => a.id !== noteEdit.id));
                       setNoteEdit(null);
                     }}
-                    className="flex items-center gap-1 rounded-md px-3 py-1.5 text-[13px] text-[#c70f0f] hover:bg-[#fdeceb]"
+                    className="flex items-center gap-1 rounded-md px-3 py-1.5 text-[13px] text-[#c70f0f] hover:bg-[#f6dcd6]"
                   >
                     <Trash2 size={14} /> Delete note
                   </button>

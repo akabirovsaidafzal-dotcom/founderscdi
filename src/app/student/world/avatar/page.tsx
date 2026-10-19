@@ -14,7 +14,7 @@ export default async function AvatarPage() {
   const saved = normalizeCharacter((row?.meta as Record<string, unknown> | null)?.avatar);
   return (
     <div>
-      <PageHeader eyebrow="Learning world" title={saved ? "Your character" : "Choose your character"} subtitle="Pick who travels across the Founders island with you." />
+      <PageHeader eyebrow="Learning world" title={saved ? "Your character" : "Choose your character"} />
       <CharacterPicker initial={saved} />
     </div>
   );

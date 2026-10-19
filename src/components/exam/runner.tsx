@@ -307,24 +307,24 @@ export function ExamRunner(p: Props) {
     <AnnotationProvider value={annotations} onChange={setAnnotations} enabled={phase === "running"}>
       <div className="exam-root fixed inset-0 flex flex-col" data-size={size} data-contrast={contrast}>
         {/* top bar */}
-        <header className="exam-panel flex h-14 shrink-0 items-center gap-3 border-b border-[#cfcfcf] bg-white px-3 sm:px-5">
+        <header className="exam-panel flex h-14 shrink-0 items-center gap-3 border-b border-[#e2dfdb] bg-white px-3 sm:px-5">
           <Image src="/brand/mark-red.png" alt="Founders" width={22} height={24} />
           <div className="hidden leading-tight sm:block">
             <div className="text-[13px] font-bold tracking-wide">{p.mockTitle ? p.mockTitle.toUpperCase() : SKILL_LABEL[skill].toUpperCase()}</div>
-            <div className="text-[11.5px] text-[#555]">
+            <div className="text-[11.5px] text-[#3a3b40]">
               Test taker: {p.candidate.name} · {p.candidate.id}
             </div>
           </div>
           <div className="flex-1" />
           <div
-            className={`flex h-9 items-center gap-2 rounded-md px-3 text-[15px] font-bold tabular-nums ${lastFive ? "bg-[#fdeceb] text-[#c70f0f]" : "text-[#111]"}`}
+            className={`flex h-9 items-center gap-2 rounded-md px-3 text-[15px] font-bold tabular-nums ${lastFive ? "bg-[#f6dcd6] text-[#c70f0f]" : "text-[#1f2023]"}`}
             role="timer"
             aria-live="off"
           >
             {timeText}
           </div>
           <div className="flex-1" />
-          <span className="hidden items-center gap-1 text-[11.5px] text-[#666] md:flex" title={saved === "offline" ? "Connection lost — answers are kept and will be saved when you are back online" : "Answers saved"}>
+          <span className="hidden items-center gap-1 text-[11.5px] text-[#3a3b40] md:flex" title={saved === "offline" ? "Connection lost — answers are kept and will be saved when you are back online" : "Answers saved"}>
             {saved === "offline" ? <WifiOff size={14} className="text-[#c70f0f]" /> : <Wifi size={14} />}
             {saved === "saving" ? "Saving…" : saved === "offline" ? "Offline" : "Saved"}
           </span>
@@ -343,7 +343,7 @@ export function ExamRunner(p: Props) {
         </header>
 
         {skill === "listening" && p.audioUrl && !p.fullScope ? (
-          <div className="exam-panel shrink-0 border-b border-[#e3e3e3] bg-[#fafafa] px-4 py-1.5">
+          <div className="exam-panel shrink-0 border-b border-[#e2dfdb] bg-[#eeecea] px-4 py-1.5">
             <audio ref={audioRef} src={part?.audioUrl ?? p.audioUrl} preload="auto" controls controlsList="nodownload noplaybackrate" className="h-9 w-full" onError={() => setAudioError(true)} />
           </div>
         ) : null}
@@ -355,7 +355,7 @@ export function ExamRunner(p: Props) {
               <div className="exam-panel thin-scroll h-full overflow-y-auto bg-white px-5 py-5 sm:px-8">
                 <PartBox title={`Part ${part.number}`}>Read the text and answer {range}.</PartBox>
                 <h2 className="mb-1 text-[20px] font-bold">{part.passage?.title}</h2>
-                {part.passage?.subtitle ? <div className="mb-3 italic text-[#444]">{part.passage.subtitle}</div> : null}
+                {part.passage?.subtitle ? <div className="mb-3 italic text-[#3a3b40]">{part.passage.subtitle}</div> : null}
                 {(part.passage?.content ?? "")
                   .split(/\n\s*\n|\n/)
                   .filter((x) => x.trim())
@@ -376,8 +376,8 @@ export function ExamRunner(p: Props) {
               <div className="mx-auto max-w-[920px] px-5 py-5 sm:px-8">
                 <PartBox title={`Part ${part.number}`}>Listen and answer {range}.</PartBox>
                 {audioError || (skill === "listening" && !p.audioUrl) ? (
-                  <div className="mb-5 flex items-center gap-2 rounded-md border border-[#ed1515] bg-[#fdeceb] px-4 py-3 text-[14px] text-[#c70f0f]">
-                    <AlertTriangle size={18} /> The recording for this test could not be loaded. Please tell your teacher — you can submit now and retake the test later.
+                  <div className="mb-5 flex items-center gap-2 rounded-md border border-[#ed1515] bg-[#f6dcd6] px-4 py-3 text-[14px] text-[#c70f0f]">
+                    <AlertTriangle size={18} /> The recording couldn’t load. Tell your teacher; you can submit and retake later.
                   </div>
                 ) : null}
                 {audioBlocked && !audioError ? (
@@ -406,9 +406,9 @@ export function ExamRunner(p: Props) {
                 <AnnotText as="div" target={`${part.id}:prompt`} text={part.task.prompt} className="exam-text mb-4 whitespace-pre-line font-semibold" />
                 {part.task.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={part.task.imageUrl} alt="Task 1 visual" className="mb-4 max-h-[460px] w-auto max-w-full rounded border border-[#ddd]" />
+                  <img src={part.task.imageUrl} alt="Task 1 visual" className="mb-4 max-h-[460px] w-auto max-w-full rounded border border-[#e2dfdb]" />
                 ) : null}
-                <Rich text={part.task.instruction} className="exam-text text-[#333]" />
+                <Rich text={part.task.instruction} className="exam-text text-[#3a3b40]" />
               </div>
               <div className="exam-panel flex h-full flex-col bg-white px-5 py-5 sm:px-8">
                 <textarea
@@ -417,10 +417,10 @@ export function ExamRunner(p: Props) {
                   spellCheck={false}
                   autoCorrect="off"
                   autoCapitalize="off"
-                  className="exam-text min-h-0 flex-1 resize-none rounded border border-[#9a9a9a] p-3 outline-none focus:border-[#2457c5]"
+                  className="exam-text min-h-0 flex-1 resize-none rounded border border-[#6b6a70] p-3 outline-none focus:border-[#3a3b40]"
                   aria-label={`Task ${part.task.number} answer`}
                 />
-                <div className="mt-2 text-right text-[13px] text-[#444]">
+                <div className="mt-2 text-right text-[13px] text-[#3a3b40]">
                   Word count: <b>{wc((answers[`task${part.task.number}`] as string) ?? "")}</b>
                 </div>
               </div>
@@ -429,7 +429,7 @@ export function ExamRunner(p: Props) {
         </div>
 
         {/* bottom navigation */}
-        <footer className="exam-panel flex h-[58px] shrink-0 items-center gap-2 border-t border-[#cfcfcf] bg-white px-2 sm:px-4">
+        <footer className="exam-panel flex h-[58px] shrink-0 items-center gap-2 border-t border-[#e2dfdb] bg-white px-2 sm:px-4">
           <div className="thin-scroll flex min-w-0 flex-1 items-center gap-4 overflow-x-auto">
             {parts.map((pt, pi) => {
               const qs = nav.filter((n) => n.partIndex === pi);
@@ -440,10 +440,10 @@ export function ExamRunner(p: Props) {
                 <div key={pt.id} className="flex shrink-0 items-center gap-1.5">
                   <button
                     onClick={() => setPartIndex(pi)}
-                    className={`whitespace-nowrap rounded px-2 py-1 text-[13.5px] font-bold ${current ? "text-[#111]" : "text-[#666] hover:bg-black/5"}`}
+                    className={`whitespace-nowrap rounded px-2 py-1 text-[13.5px] font-bold ${current ? "text-[#1f2023]" : "text-[#3a3b40] hover:bg-black/5"}`}
                   >
                     {isWriting ? `Part ${pt.task?.number ?? pi + 1}` : `Part ${pt.number}`}
-                    {!current || isWriting ? <span className="ml-1 font-normal text-[#777]">{done} of {total}</span> : null}
+                    {!current || isWriting ? <span className="ml-1 font-normal text-[#3a3b40]">{done} of {total}</span> : null}
                   </button>
                   {current && !isWriting
                     ? qs.map((n) => (
@@ -451,12 +451,12 @@ export function ExamRunner(p: Props) {
                           key={`${n.qid}-${n.number}`}
                           onClick={() => goTo(n.qid)}
                           className={`relative h-7 min-w-7 rounded-[3px] border px-1 text-[12.5px] font-semibold ${
-                            activeQ === n.qid ? "border-[#2457c5] ring-2 ring-[#2457c5]/30" : "border-[#9a9a9a]"
-                          } ${answered(n.qid) ? "bg-[#1f2023] text-white" : "bg-white text-[#111]"}`}
+                            activeQ === n.qid ? "border-[#3a3b40] ring-2 ring-[#3a3b40]/30" : "border-[#6b6a70]"
+                          } ${answered(n.qid) ? "bg-[#1f2023] text-white" : "bg-white text-[#1f2023]"}`}
                           aria-label={`Question ${n.number}${answered(n.qid) ? ", answered" : ""}${flags.has(n.qid) ? ", marked for review" : ""}`}
                         >
                           {n.number}
-                          {flags.has(n.qid) ? <span className="absolute -top-1.5 right-0 h-2.5 w-2.5 rounded-full border border-white bg-[#b86e00]" /> : null}
+                          {flags.has(n.qid) ? <span className="absolute -top-1.5 right-0 h-2.5 w-2.5 rounded-full border border-white bg-[#c70f0f]" /> : null}
                         </button>
                       ))
                     : null}
@@ -465,11 +465,11 @@ export function ExamRunner(p: Props) {
             })}
           </div>
           {!isWriting ? (
-            <button onClick={toggleFlag} disabled={!activeQ} className={`hidden h-9 items-center gap-1.5 rounded px-3 text-[13px] font-semibold sm:flex ${activeQ && flags.has(activeQ) ? "bg-[#fdf3e1] text-[#b86e00]" : "text-[#444] hover:bg-black/5"} disabled:opacity-40`}>
+            <button onClick={toggleFlag} disabled={!activeQ} className={`hidden h-9 items-center gap-1.5 rounded px-3 text-[13px] font-semibold sm:flex ${activeQ && flags.has(activeQ) ? "bg-[#eeecea] text-[#c70f0f]" : "text-[#3a3b40] hover:bg-black/5"} disabled:opacity-40`}>
               <Flag size={15} /> Review
             </button>
           ) : null}
-          <button onClick={() => step(-1)} className="grid h-9 w-9 place-items-center rounded bg-[#e9e9e9] hover:bg-[#ddd]" aria-label="Previous">
+          <button onClick={() => step(-1)} className="grid h-9 w-9 place-items-center rounded bg-[#e2dfdb] hover:bg-[#e2dfdb]" aria-label="Previous">
             <ChevronLeft size={18} />
           </button>
           <button onClick={() => step(1)} className="grid h-9 w-9 place-items-center rounded bg-[#1f2023] text-white hover:bg-black" aria-label="Next">
@@ -489,7 +489,7 @@ export function ExamRunner(p: Props) {
           <Overlay solid>
             <Maximize size={28} className="mx-auto mb-3 text-[#ed1515]" />
             <h2 className="text-[20px] font-bold">This test runs in full screen</h2>
-            <p className="mt-2 text-[14.5px] text-[#444]">Your timer is running. Return to full screen to continue.</p>
+            <p className="mt-2 text-[14.5px] text-[#3a3b40]">Your timer is running. Return to full screen to continue.</p>
             <button
               onClick={async () => {
                 await enterFullscreen(); // if the browser refuses, continue without the lock
@@ -503,7 +503,7 @@ export function ExamRunner(p: Props) {
         ) : null}
 
         {away && phase === "running" ? (
-          <div className="fixed inset-0 z-[90] grid place-items-center bg-[#0e0f12] p-4 text-white" role="alertdialog" aria-modal="true">
+          <div className="fixed inset-0 z-[90] grid place-items-center bg-[#1f2023] p-4 text-white" role="alertdialog" aria-modal="true">
             <div className="w-full max-w-[460px] text-center">
               <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#ed1515]">
                 <AlertTriangle size={26} />
@@ -517,10 +517,10 @@ export function ExamRunner(p: Props) {
                   <span key={i} className={`h-2 flex-1 rounded-full ${i < strikes ? "bg-[#ed1515]" : "bg-white/15"}`} />
                 ))}
               </div>
-              <p className="mt-2 text-[13px] font-semibold text-[#ff8a83]">
+              <p className="mt-2 text-[13px] font-semibold text-[#ed1515]">
                 {strikes >= 2 ? "Final warning: leaving once more ends the exam with a score of 0." : `Warning ${Math.max(1, strikes)} of 3 · at 3 the exam ends with a score of 0`}
               </p>
-              <button onClick={returnToExam} className="mt-7 h-12 w-full rounded-lg bg-white text-[15px] font-bold text-[#0e0f12] transition hover:bg-white/90">
+              <button onClick={returnToExam} className="mt-7 h-12 w-full rounded-lg bg-white text-[15px] font-bold text-[#1f2023] transition hover:bg-white/90">
                 Return to the exam
               </button>
               <button onClick={() => submit({ forfeit: true })} className="mt-2 h-11 w-full rounded-lg text-[13.5px] font-semibold text-white/50 transition hover:text-white">
@@ -534,7 +534,7 @@ export function ExamRunner(p: Props) {
           <Overlay tone="danger">
             <AlertTriangle size={30} className="mx-auto mb-3 text-[#ed1515]" />
             <h2 className="text-[20px] font-bold">You left full-screen mode</h2>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-[#444]">
+            <p className="mt-2 text-[14.5px] leading-relaxed text-[#3a3b40]">
               Leaving the exam is not allowed. <b>If you leave now, this attempt will be submitted with a score of 0.</b> The timer has not stopped.
             </p>
             <div className="mt-5 grid gap-2">
@@ -547,7 +547,7 @@ export function ExamRunner(p: Props) {
               >
                 Return to the exam
               </button>
-              <button onClick={() => submit({ forfeit: true })} className="h-11 rounded-md border border-[#ed1515] text-[14.5px] font-bold text-[#c70f0f] hover:bg-[#fdeceb]">
+              <button onClick={() => submit({ forfeit: true })} className="h-11 rounded-md border border-[#ed1515] text-[14.5px] font-bold text-[#c70f0f] hover:bg-[#f6dcd6]">
                 Leave the exam and score 0
               </button>
             </div>
@@ -556,9 +556,9 @@ export function ExamRunner(p: Props) {
 
         {modal === "tabwarn" && phase === "running" ? (
           <Overlay>
-            <AlertTriangle size={28} className="mx-auto mb-3 text-[#b86e00]" />
+            <AlertTriangle size={28} className="mx-auto mb-3 text-[#c70f0f]" />
             <h2 className="text-[19px] font-bold">Stay on the exam screen</h2>
-            <p className="mt-2 text-[14.5px] text-[#444]">Switching to another window or tab has been recorded. Your timer kept running.</p>
+            <p className="mt-2 text-[14.5px] text-[#3a3b40]">Leaving the test was recorded. The timer kept running.</p>
             <button onClick={() => setModal(null)} className="mt-5 h-11 w-full rounded-md bg-[#1f2023] text-[15px] font-bold text-white">
               Continue the test
             </button>
@@ -568,7 +568,7 @@ export function ExamRunner(p: Props) {
         {modal === "submit" && phase === "running" ? (
           <Overlay>
             <h2 className="text-[20px] font-bold">Submit your answers?</h2>
-            <p className="mt-2 text-[14.5px] text-[#444]">
+            <p className="mt-2 text-[14.5px] text-[#3a3b40]">
               {isWriting
                 ? `Task 1: ${wc((answers.task1 as string) ?? "")} words · Task 2: ${wc((answers.task2 as string) ?? "")} words.`
                 : unanswered
@@ -577,7 +577,7 @@ export function ExamRunner(p: Props) {
               You still have {timeText.replace(" left", "")} left.
             </p>
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <button onClick={() => setModal(null)} className="h-11 rounded-md bg-[#e9e9e9] text-[14.5px] font-bold">
+              <button onClick={() => setModal(null)} className="h-11 rounded-md bg-[#e2dfdb] text-[14.5px] font-bold">
                 Keep working
               </button>
               <button onClick={() => submit({})} className="h-11 rounded-md bg-[#ed1515] text-[14.5px] font-bold text-white">
@@ -589,7 +589,7 @@ export function ExamRunner(p: Props) {
 
         {phase === "submitting" ? (
           <Overlay>
-            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-[3px] border-[#ddd] border-t-[#ed1515]" />
+            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-[3px] border-[#e2dfdb] border-t-[#ed1515]" />
             <h2 className="text-[18px] font-bold">Submitting your answers…</h2>
           </Overlay>
         ) : null}
@@ -599,17 +599,17 @@ export function ExamRunner(p: Props) {
             {modal === "timeup" ? (
               <>
                 <h2 className="text-[20px] font-bold">Time is up</h2>
-                <p className="mt-2 text-[14.5px] text-[#444]">Your answers were submitted automatically.</p>
+                <p className="mt-2 text-[14.5px] text-[#3a3b40]">Your answers were submitted automatically.</p>
               </>
             ) : (
               <>
-                <Check size={30} className="mx-auto mb-2 text-[#12805c]" />
+                <Check size={30} className="mx-auto mb-2 text-[#3a3b40]" />
                 <h2 className="text-[20px] font-bold">Section complete</h2>
               </>
             )}
             {p.next ? (
               <>
-                <p className="mt-3 text-[14.5px] text-[#444]">
+                <p className="mt-3 text-[14.5px] text-[#3a3b40]">
                   Next section: <b>{p.next.title}</b> ({p.next.minutes} minutes). The timer starts when you press START.
                 </p>
                 <NextSection next={p.next} />
@@ -626,22 +626,22 @@ export function ExamRunner(p: Props) {
           <Overlay onClose={() => setModal(null)}>
             <h2 className="mb-4 text-left text-[18px] font-bold">Screen settings</h2>
             <div className="mb-4 text-left">
-              <div className="mb-2 text-[13px] font-bold text-[#555]">Text size</div>
+              <div className="mb-2 text-[13px] font-bold text-[#3a3b40]">Text size</div>
               <div className="grid grid-cols-3 gap-2">
                 {(["md", "lg", "xl"] as const).map((s) => (
-                  <button key={s} onClick={() => setSize(s)} className={`h-10 rounded-md border text-[14px] font-semibold ${size === s ? "border-[#1f2023] bg-[#1f2023] text-white" : "border-[#ccc]"}`}>
+                  <button key={s} onClick={() => setSize(s)} className={`h-10 rounded-md border text-[14px] font-semibold ${size === s ? "border-[#1f2023] bg-[#1f2023] text-white" : "border-[#e2dfdb]"}`}>
                     {s === "md" ? "Standard" : s === "lg" ? "Large" : "Extra large"}
                   </button>
                 ))}
               </div>
             </div>
             <div className="text-left">
-              <div className="mb-2 text-[13px] font-bold text-[#555]">Colours</div>
+              <div className="mb-2 text-[13px] font-bold text-[#3a3b40]">Colours</div>
               <div className="grid grid-cols-2 gap-2">
-                <button onClick={() => setContrast("std")} className={`h-10 rounded-md border text-[14px] font-semibold ${contrast === "std" ? "border-[#1f2023] ring-2 ring-[#1f2023]" : "border-[#ccc]"}`}>
+                <button onClick={() => setContrast("std")} className={`h-10 rounded-md border text-[14px] font-semibold ${contrast === "std" ? "border-[#1f2023] ring-2 ring-[#1f2023]" : "border-[#e2dfdb]"}`}>
                   Black on white
                 </button>
-                <button onClick={() => setContrast("dark")} className={`h-10 rounded-md border bg-black text-[14px] font-semibold text-[#ff0] ${contrast === "dark" ? "ring-2 ring-[#2457c5]" : ""}`}>
+                <button onClick={() => setContrast("dark")} className={`h-10 rounded-md border bg-black text-[14px] font-semibold text-[#eeecea] ${contrast === "dark" ? "ring-2 ring-[#3a3b40]" : ""}`}>
                   Yellow on black
                 </button>
               </div>
@@ -655,19 +655,19 @@ export function ExamRunner(p: Props) {
         {modal === "notes" ? (
           <Overlay onClose={() => setModal(null)}>
             <h2 className="mb-1 text-left text-[18px] font-bold">Your notes</h2>
-            <p className="mb-3 text-left text-[13px] text-[#666]">Select any text in the passage or questions and choose “Note”.</p>
+            <p className="mb-3 text-left text-[13px] text-[#3a3b40]">Select any text in the passage or questions and choose “Note”.</p>
             <div className="thin-scroll max-h-[50vh] space-y-2 overflow-y-auto text-left">
               {annotations.filter((a) => a.kind === "note").length ? (
                 annotations
                   .filter((a) => a.kind === "note")
                   .map((a) => (
-                    <div key={a.id} className="rounded-md border border-[#e3e3e3] p-2.5 text-[13.5px]">
-                      <div className="text-[11.5px] font-bold uppercase text-[#888]">{a.target.startsWith("q:") ? "Question" : "Passage"}</div>
-                      {a.note || <span className="italic text-[#999]">(empty note)</span>}
+                    <div key={a.id} className="rounded-md border border-[#e2dfdb] p-2.5 text-[13.5px]">
+                      <div className="text-[11.5px] font-bold uppercase text-[#6b6a70]">{a.target.startsWith("q:") ? "Question" : "Passage"}</div>
+                      {a.note || <span className="italic text-[#6b6a70]">(empty note)</span>}
                     </div>
                   ))
               ) : (
-                <div className="py-6 text-center text-[13.5px] text-[#888]">No notes yet.</div>
+                <div className="py-6 text-center text-[13.5px] text-[#6b6a70]">No notes yet.</div>
               )}
             </div>
             <button onClick={() => setModal(null)} className="mt-4 h-10 w-full rounded-md bg-[#1f2023] text-[14px] font-bold text-white">
@@ -711,7 +711,7 @@ function NextSection({ next }: { next: NonNullable<Props["next"]> }) {
       >
         {busy ? "Starting…" : "START EXAM"}
       </button>
-      <button onClick={() => router.replace("/student/mocks")} className="mt-2 h-10 w-full rounded-md text-[13.5px] font-semibold text-[#555] hover:bg-black/5">
+      <button onClick={() => router.replace("/student/mocks")} className="mt-2 h-10 w-full rounded-md text-[13.5px] font-semibold text-[#3a3b40] hover:bg-black/5">
         Take a break — continue later
       </button>
     </>
@@ -740,36 +740,36 @@ function SplitPanes({ split, setSplit, children }: { split: number; setSplit: (n
       <div className="min-h-0 flex-1 md:flex-none" style={{ flexBasis: `${split}%` }}>
         {children[0]}
       </div>
-      <div onPointerDown={drag} className="group relative hidden w-2 shrink-0 cursor-col-resize bg-[#e5e5e5] md:block" role="separator" aria-orientation="vertical">
-        <div className="absolute left-1/2 top-1/2 h-10 w-1 -translate-x-1/2 -translate-y-1/2 rounded bg-[#aaa] group-hover:bg-[#666]" />
+      <div onPointerDown={drag} className="group relative hidden w-2 shrink-0 cursor-col-resize bg-[#e2dfdb] md:block" role="separator" aria-orientation="vertical">
+        <div className="absolute left-1/2 top-1/2 h-10 w-1 -translate-x-1/2 -translate-y-1/2 rounded bg-[#6b6a70] group-hover:bg-[#3a3b40]" />
       </div>
-      <div className="min-h-0 flex-1 border-t border-[#e5e5e5] md:border-t-0">{children[1]}</div>
+      <div className="min-h-0 flex-1 border-t border-[#e2dfdb] md:border-t-0">{children[1]}</div>
     </div>
   );
 }
 
 function PartBox({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-5 rounded-sm border border-[#d6d6d6] bg-[#f3f3f3] px-4 py-3">
+    <div className="mb-5 rounded-sm border border-[#e2dfdb] bg-[#eeecea] px-4 py-3">
       <div className="text-[16px] font-bold">{title}</div>
-      <div className="text-[14.5px] text-[#333]">{children}</div>
+      <div className="text-[14.5px] text-[#3a3b40]">{children}</div>
     </div>
   );
 }
 
 function IconBtn({ title, onClick, children, badge }: { title: string; onClick: () => void; children: React.ReactNode; badge?: number }) {
   return (
-    <button title={title} aria-label={title} onClick={onClick} className="relative grid h-9 w-9 place-items-center rounded-md text-[#333] hover:bg-black/5">
+    <button title={title} aria-label={title} onClick={onClick} className="relative grid h-9 w-9 place-items-center rounded-md text-[#3a3b40] hover:bg-black/5">
       {children}
-      {badge ? <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#b86e00] px-1 text-[10px] font-bold text-white">{badge}</span> : null}
+      {badge ? <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#c70f0f] px-1 text-[10px] font-bold text-white">{badge}</span> : null}
     </button>
   );
 }
 
 function Overlay({ children, tone, solid, onClose }: { children: React.ReactNode; tone?: "danger"; solid?: boolean; onClose?: () => void }) {
   return (
-    <div className={`fixed inset-0 z-[70] grid place-items-center p-4 ${solid ? "bg-[#0e0f12]" : "bg-black/45"}`} onMouseDown={(e) => onClose && e.target === e.currentTarget && onClose()}>
-      <div className={`w-full max-w-[440px] rounded-lg bg-white p-6 text-center text-[#111] shadow-2xl ${tone === "danger" ? "border-t-4 border-[#ed1515]" : ""}`}>{children}</div>
+    <div className={`fixed inset-0 z-[70] grid place-items-center p-4 ${solid ? "bg-[#1f2023]" : "bg-black/45"}`} onMouseDown={(e) => onClose && e.target === e.currentTarget && onClose()}>
+      <div className={`w-full max-w-[440px] rounded-lg bg-white p-6 text-center text-[#1f2023] shadow-2xl ${tone === "danger" ? "border-t-4 border-[#ed1515]" : ""}`}>{children}</div>
     </div>
   );
 }

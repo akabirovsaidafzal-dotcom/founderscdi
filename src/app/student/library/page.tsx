@@ -9,9 +9,9 @@ import { youtubeId } from "@/lib/media";
 export const metadata = { title: "Library" };
 
 const COVER: Record<string, string> = {
-  video: "linear-gradient(135deg,#b31212 0%,#ed1515 55%,#ff6b4a 100%)",
-  podcast: "linear-gradient(135deg,#1d2b6b 0%,#2457c5 60%,#5b8def 100%)",
-  article: "linear-gradient(135deg,#0b5e42 0%,#12805c 60%,#3fb68b 100%)",
+  video: "linear-gradient(135deg,#c70f0f 0%,#ed1515 55%,#ed1515 100%)",
+  podcast: "linear-gradient(135deg,#3a3b40 0%,#3a3b40 60%,#3a3b40 100%)",
+  article: "linear-gradient(135deg,#3a3b40 0%,#3a3b40 60%,#3a3b40 100%)",
   essay: "linear-gradient(135deg,#1f2023 0%,#3a3b40 100%)",
 };
 const SOURCE_LABEL = (name: string | undefined, kind: string) => (name ? name.split("·")[0].trim() : kind === "essay" ? "Model essay" : "Founders");
@@ -41,7 +41,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
 
   return (
     <div>
-      <PageHeader eyebrow="Skills" title="Library" subtitle="Articles, videos, podcasts and model essays chosen by Founders teachers — read, watch and listen your way to a higher band." />
+      <PageHeader eyebrow="Skills" title="Library" subtitle="Articles, videos, podcasts and model essays." />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <Tabs
           active={k}
@@ -106,7 +106,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <EmptyState
           icon={<LibraryIcon size={22} />}
           title={sp.q ? `Nothing matches “${sp.q}”` : `No ${KINDS[k].label.toLowerCase()} yet`}
-          body="Founders teachers are adding materials. New items appear here as soon as they’re published."
+          body="Nothing published yet."
         />
       )}
     </div>

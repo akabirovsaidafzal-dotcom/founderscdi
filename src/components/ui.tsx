@@ -8,16 +8,16 @@ export const cx = clsx;
 type BtnVariant = "primary" | "dark" | "outline" | "ghost" | "soft" | "danger";
 type BtnSize = "sm" | "md" | "lg";
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[background,color,box-shadow,transform] duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-px active:translate-y-0 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap";
 const btnVariants: Record<BtnVariant, string> = {
-  primary: "shine bg-red text-white hover:bg-red-600 shadow-[0_6px_16px_-8px_rgb(237_21_21/0.7)] hover:shadow-[0_10px_22px_-10px_rgb(237_21_21/0.85)]",
-  dark: "bg-ink text-white hover:bg-ink-2",
-  outline: "border border-line-2 bg-card text-ink hover:border-ink/40",
-  ghost: "text-ink-2 hover:bg-paper-2",
-  soft: "bg-paper-2 text-ink hover:bg-line",
-  danger: "bg-red-50 text-red-600 hover:bg-blush",
+  primary: "bg-red text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.16),0_1px_2px_rgb(31_32_35_/_0.08)] hover:bg-red-deep",
+  dark: "bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.12)] hover:bg-ink-soft",
+  outline: "border border-line bg-card text-ink shadow-xs hover:bg-paper",
+  ghost: "text-ink-soft hover:bg-paper-deep hover:text-ink",
+  soft: "bg-paper-deep text-ink hover:bg-line",
+  danger: "bg-blush text-red-deep hover:bg-blush/70",
 };
-const btnSizes: Record<BtnSize, string> = { sm: "h-8 px-3 text-[13px]", md: "h-10 px-4 text-sm", lg: "h-12 px-6 text-[15px]" };
+const btnSizes: Record<BtnSize, string> = { sm: "h-8 px-3 text-[13px]", md: "h-9 px-4 text-sm", lg: "h-11 px-5 text-[15px]" };
 
 export function buttonClass(variant: BtnVariant = "primary", size: BtnSize = "md", className?: string) {
   return cx(btnBase, btnVariants[variant], btnSizes[size], className);
@@ -33,7 +33,7 @@ export function LinkButton({ variant = "primary", size = "md", className, ...p }
 
 /* ───────── Surfaces ───────── */
 export function Card({ className, ...p }: ComponentProps<"div">) {
-  return <div {...p} className={cx("rounded-[18px] border border-line bg-card shadow-soft", className)} />;
+  return <div {...p} className={cx("rounded-2xl border border-line bg-card shadow-xs", className)} />;
 }
 
 export function CardHeader({ title, subtitle, action, className }: { title: ReactNode; subtitle?: ReactNode; action?: ReactNode; className?: string }) {
@@ -72,7 +72,7 @@ const tones: Record<Tone, string> = {
   dark: "bg-ink text-white",
   listening: "bg-blue-50 text-listening",
   reading: "bg-green-50 text-reading",
-  writing: "bg-[#fbeee7] text-writing",
+  writing: "bg-[#f6dcd6] text-writing",
 };
 export function Badge({ tone = "neutral", className, ...p }: ComponentProps<"span"> & { tone?: Tone }) {
   return <span {...p} className={cx("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold", tones[tone], className)} />;
@@ -92,7 +92,7 @@ export function Stat({ label, value, hint, className }: { label: ReactNode; valu
 
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: ReactNode; body?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-line-2 bg-card/60 px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-2 bg-card/60 px-6 py-14 text-center">
       {icon ? <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-paper-2 text-muted">{icon}</div> : null}
       <div className="font-display text-[16px] font-bold">{title}</div>
       {body ? <p className="mt-1 max-w-md text-[13.5px] text-muted">{body}</p> : null}
@@ -147,7 +147,7 @@ export function Field({ label, hint, error, children, className }: { label: Reac
 }
 
 export const inputClass =
-  "h-11 w-full rounded-xl border border-line-2 bg-card px-3.5 text-[14.5px] text-ink placeholder:text-muted/70 transition focus:border-ink focus:outline-none focus:ring-4 focus:ring-ink/5";
+  "h-10 w-full rounded-lg border border-input bg-card px-3 text-[14.5px] text-ink shadow-xs placeholder:text-mute/70 transition-[border-color,box-shadow] focus:border-red/60 focus:outline-none focus:ring-[3px] focus:ring-ring";
 
 export function Input(p: ComponentProps<"input">) {
   return <input {...p} className={cx(inputClass, p.className)} />;
@@ -161,14 +161,14 @@ export function Textarea(p: ComponentProps<"textarea">) {
 
 export function Tabs({ items, active }: { items: { href: string; label: ReactNode; key: string; count?: number }[]; active: string }) {
   return (
-    <div className="mb-5 flex gap-1 overflow-x-auto rounded-2xl border border-line bg-card p-1 thin-scroll">
+    <div className="mb-5 flex gap-1 overflow-x-auto rounded-xl border border-line bg-card p-1 shadow-xs thin-scroll">
       {items.map((t) => (
         <Link
           key={t.key}
           href={t.href}
           scroll={false}
           className={cx(
-            "flex h-9 shrink-0 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold transition",
+            "flex h-8 shrink-0 items-center gap-2 rounded-lg px-3.5 text-[13.5px] font-semibold transition",
             active === t.key ? "bg-ink text-white" : "text-muted hover:bg-paper-2 hover:text-ink",
           )}
         >
