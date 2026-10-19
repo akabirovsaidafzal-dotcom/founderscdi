@@ -71,7 +71,7 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
           </div>
         </div>
       </Card>
-      <div className="grid gap-5 xl:grid-cols-[300px_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
         <div className="space-y-2">
           {sessions.map((s) => (
             <Link key={s.id} href={`/admin/sessions?s=${s.id}`} className={cx("block rounded-2xl border p-3.5 transition", cur?.id === s.id ? "border-ink bg-card shadow-card" : "border-line bg-card/60 hover:border-line-2", s.date < isoDay() && "opacity-60")}>

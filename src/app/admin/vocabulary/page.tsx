@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { Badge, Button, Card, CardHeader, Field, Input, PageHeader, Select, Tabs, Textarea, buttonClass, cx } from "@/components/ui";
 import { deleteWord, importWords, saveTypingText, saveUnit, saveWord } from "./actions";
+import { VocabTools } from "./vocab-tools";
+import { aiEnabled } from "@/lib/ai";
 
 export const metadata = { title: "Vocabulary & typing" };
 
@@ -33,7 +35,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
         ]}
       />
       {tab === "vocab" ? (
-        <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
+        <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
           <Card className="h-fit p-2">
             {units.map(({ u, n }) => (
               <Link key={u.id} href={`/admin/vocabulary?unit=${u.id}`} className={cx("flex items-center justify-between rounded-xl px-3 py-2 text-[13.5px]", unit?.id === u.id ? "bg-ink text-white" : "hover:bg-paper-2")}>
@@ -59,7 +61,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                     </a>
                   }
                 />
-                <form action={saveUnit} className="grid gap-3 p-5 sm:grid-cols-[1fr_1fr_160px_140px]">
+                <form action={saveUnit} className="grid gap-3 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_160px_140px]">
                   <input type="hidden" name="id" value={unit.id} />
                   <Field label="Title">
                     <Input name="title" defaultValue={unit.title} />
@@ -83,13 +85,17 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                   </div>
                 </form>
               </Card>
+              <VocabTools unitId={unit.id} unitTitle={unit.topic || unit.title} ai={aiEnabled()} />
               {words.map((w) => (
                 <Card key={w.id} className="p-4">
-                  <form action={saveWord} className="grid gap-3 md:grid-cols-6">
+                  <form action={saveWord} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
                     <input type="hidden" name="id" value={w.id} />
                     <input type="hidden" name="unitId" value={unit.id} />
-                    <Field label="Word" className="md:col-span-2">
+                    <Field label="Word">
                       <Input name="word" defaultValue={w.word} />
+                    </Field>
+                    <Field label="Pronunciation (IPA)">
+                      <Input name="ipa" defaultValue={w.ipa} placeholder="/ˈwɜːd/" />
                     </Field>
                     <Field label="Part of speech">
                       <Input name="pos" defaultValue={w.pos} />
@@ -107,19 +113,19 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                     <Field label="Russian">
                       <Input name="ru" defaultValue={w.ru} />
                     </Field>
-                    <Field label="Definition" className="md:col-span-3">
+                    <Field label="Definition" className="sm:col-span-2 lg:col-span-3">
                       <Input name="definition" defaultValue={w.definition} />
                     </Field>
-                    <Field label="Example sentence" className="md:col-span-3">
+                    <Field label="Example sentence" className="sm:col-span-2 lg:col-span-3">
                       <Input name="example" defaultValue={w.example} />
                     </Field>
-                    <Field label="Context text (word-in-context question)" className="md:col-span-4">
+                    <Field label="Context text (word-in-context question)" className="sm:col-span-2 lg:col-span-3 2xl:col-span-4">
                       <Textarea name="context" rows={2} defaultValue={w.context} />
                     </Field>
-                    <Field label="Collocations (comma-separated)" className="md:col-span-2">
+                    <Field label="Collocations (comma-separated)" className="sm:col-span-2 lg:col-span-3 2xl:col-span-2">
                       <Textarea name="collocations" rows={2} defaultValue={w.collocations.join(", ")} />
                     </Field>
-                    <div className="flex gap-2 md:col-span-6">
+                    <div className="flex gap-2 sm:col-span-2 lg:col-span-3 2xl:col-span-6">
                       <Button size="sm" variant="dark">
                         Save
                       </Button>
@@ -150,7 +156,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Definition" className="md:col-span-3">
+                  <Field label="Definition" className="sm:col-span-2 lg:col-span-3">
                     <Input name="definition" required />
                   </Field>
                   <Field label="Uzbek">

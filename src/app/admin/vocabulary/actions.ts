@@ -9,6 +9,7 @@ import { newId } from "@/lib/ids";
 import { audit } from "@/lib/audit";
 import { parseCsv } from "@/lib/csv";
 import { slugify } from "@/lib/testbank";
+import { lookupPron } from "@/lib/pronounce";
 
 const staff = () => requireUser(["admin", "content_manager"]);
 
@@ -44,6 +45,7 @@ export async function saveWord(form: FormData) {
   const unitId = String(form.get("unitId"));
   const v = {
     word: String(form.get("word") ?? "").trim(),
+    ipa: String(form.get("ipa") ?? "").trim().slice(0, 80),
     pos: String(form.get("pos") ?? "").trim() || "noun",
     definition: String(form.get("definition") ?? "").trim(),
     uz: String(form.get("uz") ?? "").trim(),
@@ -54,6 +56,7 @@ export async function saveWord(form: FormData) {
     level: String(form.get("level") ?? "B2"),
   };
   if (!v.word || !v.definition) throw new Error("Word and definition are required");
+  if (!v.ipa) v.ipa = (await lookupPron(v.word)).ipa;
   if (id) await db.update(schema.vocabWords).set(v).where(eq(schema.vocabWords.id, id));
   else {
     const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.vocabWords).where(eq(schema.vocabWords.unitId, unitId));

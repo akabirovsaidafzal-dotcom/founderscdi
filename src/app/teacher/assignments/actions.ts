@@ -106,7 +106,7 @@ export async function remindAssignment(form: FormData) {
   const id = String(form.get("id"));
   const db = await getDb();
   const [a] = await db.select().from(schema.assignments).where(eq(schema.assignments.id, id));
-  if (!a) return;
+  if (!a || (u.role !== "admin" && a.createdBy !== u.id)) throw new Error("Not allowed");
   const open = await db
     .select()
     .from(schema.assignmentStudents)

@@ -13,7 +13,7 @@ export function ensureFonts() {
 /** Text for the Geist font: keep Cyrillic, map the Uzbek okina to a supported quote. */
 export const uniText = (s: string | null | undefined) => (s ?? "").replace(/[ʻʼ]/g, "‘");
 
-export const C = { ink: "#1F2023", red: "#ED1515", muted: "#6B6A70", line: "#e2dfdb", paper: "#F7F6F4", green: "#3a3b40", greenBg: "#eeecea", redBg: "#f6dcd6", amber: "#c70f0f" };
+export const C = { ink: "#1F2023", red: "#ED1515", muted: "#6B6A70", line: "#e2dfdb", paper: "#F7F6F4", green: "#15803D", greenBg: "#DCFCE7", redBg: "#FDE4E4", amber: "#A16207", amberBg: "#FEF9C3" };
 
 let logoCache: Buffer | null = null;
 export function logoPng() {

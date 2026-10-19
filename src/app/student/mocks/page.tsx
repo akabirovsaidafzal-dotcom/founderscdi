@@ -75,7 +75,7 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
               return (
                 <Card key={m.id} id={`mock-${m.id}`} className="overflow-hidden">
                   <div className="relative bg-ink px-6 py-5 text-white">
-                    <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.5),transparent_65%)]" />
+                    <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.5),transparent_65%)]" />
                     <div className="relative flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-white/60">

@@ -80,7 +80,7 @@ export function ReadyScreen(p: {
         className="overflow-hidden rounded-3xl border border-line bg-card shadow-card"
       >
         <div className="relative overflow-hidden bg-ink px-7 py-8 text-white sm:px-10">
-          <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.55),transparent_65%)]" />
+          <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.55),transparent_65%)]" />
           <div className="relative flex items-center gap-3">
             <Image src="/brand/mark-white.png" alt="" width={26} height={28} />
             <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-white/60">

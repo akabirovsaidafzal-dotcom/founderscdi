@@ -1,5 +1,9 @@
 "use server";
 
+import { portalFromHost } from "@/lib/portals";
+
+const DEFAULT_STAFF_PASSWORDS = ["superadmin123", "teacher123", "creator123", "admin123", "password", "12345678"];
+
 import { and, eq, or, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
@@ -87,12 +91,18 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   if (user.status !== "active") return { error: "This account is suspended. Please contact Founders reception." };
   // which sign-in page was used: the staff pages send it in the form, subdomains in a header
   const fromForm = String(form.get("portal") ?? "");
-  const portal = ["admin", "teacher", "studio"].includes(fromForm) ? fromForm : ((await headers()).get("x-portal") ?? "student");
+  const portal = ["admin", "teacher", "studio"].includes(fromForm) ? fromForm : portalFromHost((await headers()).get("host"));
   const allowed: Record<string, string[]> = { student: ["student"], admin: ["admin"], teacher: ["teacher", "admin"], studio: ["content_manager", "admin"] };
   if (!allowed[portal]?.includes(user.role)) {
     const page: Record<string, string> = { student: "the student sign-in", teacher: "Staff sign-in → Teacher", content_manager: "Staff sign-in → Creator", admin: "Staff sign-in → Admin" };
     if (portal === "student") return { error: "Name/ID or password is not correct.", field: "password" };
     return { error: `This account can’t open the ${portal === "studio" ? "Creator" : portal === "admin" ? "Admin" : "Teacher"} portal. Please use ${page[user.role]}.` };
+  }
+  // staff still on a well-known default password get a warning banner until they change it
+  const weak = user.role !== "student" && (DEFAULT_STAFF_PASSWORDS.includes(password) || password.length < 8);
+  if (weak !== (user.meta?.weakPassword === true)) {
+    const db = await getDb();
+    await db.update(schema.users).set({ meta: sql`coalesce(${schema.users.meta}, '{}'::jsonb) || jsonb_build_object('weakPassword', ${weak}::boolean)` }).where(eq(schema.users.id, user.id));
   }
   const sid = await startSession(user);
   await audit(user.id, "auth.sign_in", "user", user.id);
@@ -176,6 +186,6 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
 export async function signOut() {
   const u = await getUser();
   await endSession();
-  const onPortalSite = ((await headers()).get("x-portal") ?? "student") !== "student";
+  const onPortalSite = portalFromHost((await headers()).get("host")) !== "student";
   redirect(u && u.role !== "student" && !onPortalSite ? "/staff" : "/login");
 }

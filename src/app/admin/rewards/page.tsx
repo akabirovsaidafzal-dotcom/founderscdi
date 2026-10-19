@@ -70,7 +70,7 @@ export default async function RewardsAdmin() {
             <Card key={r.id} className="p-4">
               <form action={saveReward} className="grid gap-2">
                 <input type="hidden" name="id" value={r.id} />
-                <div className="grid grid-cols-[1fr_100px] gap-2">
+                <div className="grid grid-cols-[minmax(0,1fr)_100px] gap-2">
                   <Input name="title" defaultValue={r.title} />
                   <Input name="cost" type="number" defaultValue={r.cost} />
                 </div>

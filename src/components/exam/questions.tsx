@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { Check, Search, X } from "lucide-react";
+import { Check, Search, X, Minus } from "lucide-react";
 import type { Answers, Question, QuestionGroup } from "@/lib/tests/types";
 import { AnnotText, Rich, inline, type Layer } from "./annotate";
 
@@ -108,18 +108,19 @@ function QBox({ q, p, children }: { q: Question; p: GroupProps; children: React.
 }
 
 function ReviewLine({ r, q, onEvidence }: { r: ReviewItem; q: Question; onEvidence?: (id: string) => void }) {
-  const tone = r.isCorrect ? "#3a3b40" : "#ed1515";
+  const blank = !r.isCorrect && !r.given;
+  const tone = r.isCorrect ? "var(--ok)" : blank ? "var(--skip-line)" : "var(--bad)";
   return (
     <div
-      className="mt-3 overflow-hidden rounded-xl border bg-white shadow-[0_1px_2px_rgb(31 32 35 / .04)]"
-      style={{ fontFamily: "var(--font-onest), Arial, sans-serif", borderColor: r.isCorrect ? "#e2dfdb" : "#f6dcd6" }}
+      className="mt-3 overflow-hidden rounded-xl border bg-white shadow-[0_1px_2px_rgb(31_32_35/.04)]"
+      style={{ fontFamily: "var(--font-onest), Arial, sans-serif", borderColor: r.isCorrect ? "var(--ok-line)" : blank ? "var(--skip-line)" : "var(--bad-line)" }}
     >
       <div className="flex">
         <div className="w-1 shrink-0" style={{ background: tone }} />
         <div className="min-w-0 flex-1 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold text-white" style={{ background: tone }}>
-              {r.isCorrect ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold" style={{ background: tone, color: blank ? "#1f2023" : "#fff" }}>
+              {r.isCorrect ? <Check size={12} strokeWidth={3} /> : blank ? <Minus size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
               {r.isCorrect ? "Correct" : r.given ? "Incorrect" : "Not answered"}
             </span>
             {r.hasEvidence && onEvidence ? (
@@ -130,13 +131,13 @@ function ReviewLine({ r, q, onEvidence }: { r: ReviewItem; q: Question; onEviden
           </div>
           {!r.isCorrect ? (
             <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg bg-[#f6dcd6] px-3 py-2">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#c70f0f]/70">Your answer</div>
-                <div className="mt-0.5 text-[15px] font-semibold text-[#c70f0f]">{r.given ? <span className="line-through decoration-[1.5px]">{r.given}</span> : <span className="font-normal italic text-[#6b6a70]">left blank</span>}</div>
+              <div className={`rounded-lg px-3 py-2 ${blank ? "bg-skip-bg" : "bg-bad-bg"}`}>
+                <div className={`text-[10.5px] font-bold uppercase tracking-[0.12em] ${blank ? "text-skip" : "text-bad"}`}>Your answer</div>
+                <div className="mt-0.5 text-[15px] font-semibold text-bad">{r.given ? <span className="line-through decoration-[1.5px]">{r.given}</span> : <span className="font-normal italic text-skip">left blank</span>}</div>
               </div>
-              <div className="rounded-lg bg-[#eeecea] px-3 py-2">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#3a3b40]/70">Correct answer</div>
-                <div className="mt-0.5 text-[15px] font-extrabold text-[#3a3b40]">{r.correct}</div>
+              <div className="rounded-lg bg-ok-bg px-3 py-2">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-ok">Correct answer</div>
+                <div className="mt-0.5 text-[15px] font-extrabold text-ok">{r.correct}</div>
               </div>
             </div>
           ) : null}
@@ -177,7 +178,7 @@ function Radio({ checked, disabled, onChange, label, letter, state }: { checked:
   return (
     <label
       className={`flex cursor-pointer items-start gap-2.5 rounded px-2 py-1.5 text-[15px] ${disabled ? "cursor-default" : "hover:bg-black/[0.035]"} ${
-        state === "right" ? "bg-[#eeecea]" : state === "wrong" ? "bg-[#f6dcd6]" : ""
+        state === "right" ? "bg-ok-bg ring-1 ring-ok-line" : state === "wrong" ? "bg-bad-bg ring-1 ring-bad-line" : ""
       }`}
     >
       <input type="radio" className="mt-[5px] h-4 w-4 accent-[#1f2023]" checked={checked} disabled={disabled} onChange={onChange} />
@@ -277,7 +278,7 @@ function McqMulti(p: GroupProps) {
                 return (
                   <label
                     key={o.id}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded px-2 py-1.5 text-[15px] ${state === "right" ? "bg-[#eeecea]" : state === "wrong" ? "bg-[#f6dcd6]" : "hover:bg-black/[0.035]"}`}
+                    className={`flex cursor-pointer items-start gap-2.5 rounded px-2 py-1.5 text-[15px] ${state === "right" ? "bg-ok-bg ring-1 ring-ok-line" : state === "wrong" ? "bg-bad-bg ring-1 ring-bad-line" : "hover:bg-black/[0.035]"}`}
                   >
                     <input
                       type="checkbox"
@@ -333,7 +334,7 @@ function SelectAnswer({ q, p, compact }: { q: Question; p: GroupProps; compact?:
       onFocus={() => p.onFocusQ?.(q.id)}
       aria-label={`Answer for question ${q.number}`}
       className={`h-[30px] rounded-[3px] border bg-white px-2 text-[14px] ${compact ? "min-w-[64px]" : "min-w-[90px]"} ${
-        r ? (r.isCorrect ? "border-[#3a3b40] bg-[#eeecea]" : "border-[#ed1515] bg-[#f6dcd6]") : "border-[#6b6a70]"
+        r ? (r.isCorrect ? "border-ok bg-ok-bg" : r.given ? "border-bad bg-bad-bg" : "border-skip-line bg-skip-bg") : "border-[#6b6a70]"
       }`}
     >
       <option value="">{q.number}</option>
@@ -398,7 +399,7 @@ function MapGrid(p: GroupProps) {
                   <td className="border border-[#6b6a70] px-2 py-1.5 pr-4">
                     <span className="qnum">{q.number}</span>
                     <span className="font-semibold">{q.text}</span>
-                    {r && !r.isCorrect ? <span className="ml-2 text-[12.5px] font-bold text-[#3a3b40]">→ {r.correct}</span> : null}
+                    {r && !r.isCorrect ? <span className="ml-2 text-[12.5px] font-bold text-ok">→ {r.correct}</span> : null}
                   </td>
                   {letters.map((l) => {
                     const right = r && r.correct === l;
@@ -427,7 +428,7 @@ function BlankInput({ q, p }: { q: Question; p: GroupProps }) {
   if (p.group.options?.length && (p.group.render === "FLOW_CHART" || p.group.render === "COMPLETION")) return <SelectAnswer q={q} p={p} compact />;
   return (
     <input
-      className={`blank-input ${r ? (r.isCorrect ? "!border-[#3a3b40] !bg-[#eeecea]" : "!border-[#ed1515] !bg-[#f6dcd6]") : ""}`}
+      className={`blank-input ${r ? (r.isCorrect ? "!border-ok !bg-ok-bg" : r.given ? "!border-bad !bg-bad-bg" : "!border-skip-line !bg-skip-bg") : ""}`}
       value={v}
       placeholder={String(q.number)}
       disabled={!!p.review}

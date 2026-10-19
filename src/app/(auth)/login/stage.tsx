@@ -27,7 +27,7 @@ export function Stage({ video, images }: { video: string; images: string[] }) {
   const glowX = useTransform(mx, [-1, 1], ["35%", "65%"]);
   const glowY = useTransform(my, [-1, 1], ["35%", "65%"]);
   const atmosphere = useTransform([glowX, glowY], ([x, y]) => `radial-gradient(60% 55% at ${x} ${y}, rgb(237 21 21 / 0.42), transparent 70%)`);
-  const glare = useTransform(mx, [-1, 1], ["linear-gradient(115deg,rgb(255 255 255 / 0.10),transparent 40%)", "linear-gradient(245deg,rgb(255 255 255 / 0.10),transparent 40%)"]);
+  const glare = useTransform(mx, [-1, 1], ["linear-gradient(115deg,rgb(255_255_255/0.10),transparent 40%)", "linear-gradient(245deg,rgb(255_255_255/0.10),transparent 40%)"]);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -55,7 +55,7 @@ export function Stage({ video, images }: { video: string; images: string[] }) {
     <aside ref={ref} className="relative isolate overflow-hidden bg-[#1f2023] px-5 pb-6 pt-5 text-white sm:px-10 lg:min-h-dvh lg:px-12 lg:py-10 xl:px-16">
       {/* atmosphere */}
       <motion.div className="pointer-events-none absolute inset-0 -z-10" style={{ background: atmosphere }} />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_100%_100%,rgb(31 32 35 / 0.65),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_100%_100%,rgb(31_32_35/0.65),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(70%_60%_at_50%_45%,#1f2023,transparent)]" />
 
       <div className="flex h-full flex-col">
@@ -82,11 +82,11 @@ export function Stage({ video, images }: { video: string; images: string[] }) {
               className="relative"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <div className="absolute -inset-10 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgb(237 21 21 / 0.45),transparent)] blur-2xl" />
-              <div className="overflow-hidden rounded-3xl border border-white/15 bg-black p-[6px] shadow-[0_40px_90px_-30px_rgb(31 32 35 / 0.9),inset_0_1px_0_rgb(255 255 255 / 0.15)]">
+              <div className="absolute -inset-10 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgb(237_21_21/0.45),transparent)] blur-2xl" />
+              <div className="overflow-hidden rounded-3xl border border-white/15 bg-black p-[6px] shadow-[0_40px_90px_-30px_rgb(31_32_35/0.9),inset_0_1px_0_rgb(255_255_255/0.15)]">
                 <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: "1804 / 1080" }}>
                   <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" src={video} autoPlay muted={muted} loop playsInline preload="auto" />
-                  <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgb(31 32 35 / 0.45))]" />
+                  <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgb(31_32_35/0.45))]" />
                   <button
                     onClick={() => setMuted((m) => !m)}
                     className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-black/45 text-white/90 backdrop-blur transition hover:scale-110 hover:bg-black/65"
@@ -145,7 +145,7 @@ function Floater({ src, slot, index }: { src: string; slot: (typeof SLOTS)[numbe
         style={{ willChange: "transform" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" className="h-auto w-full drop-shadow-[0_28px_30px_rgb(31 32 35 / 0.55)]" draggable={false} />
+        <img src={src} alt="" className="h-auto w-full drop-shadow-[0_28px_30px_rgb(31_32_35/0.55)]" draggable={false} />
       </motion.div>
     </motion.div>
   );

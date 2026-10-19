@@ -26,6 +26,7 @@ import {
   Menu,
   PenLine,
   ScrollText,
+  FileCog,
   Settings,
   Ticket,
   TrendingUp,
@@ -51,6 +52,7 @@ const Icons = {
   Library,
   PenLine,
   ScrollText,
+  FileCog,
   Settings,
   Ticket,
   TrendingUp,
@@ -163,7 +165,7 @@ export function Shell({
   );
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[256px_1fr]" style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
+    <div className="min-h-dvh lg:grid lg:grid-cols-[256px_minmax(0,1fr)]" style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
       <aside className="sticky top-0 hidden h-dvh border-r border-[var(--sb-line)] bg-[var(--sb)] lg:block">{sidebar}</aside>
       <AnimatePresence>
         {open ? (

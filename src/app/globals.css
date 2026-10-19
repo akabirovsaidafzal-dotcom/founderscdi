@@ -18,6 +18,17 @@
   --blush: #f6dcd6;
   --card: #ffffff;
 
+  /* answer states: the one exception to the palette, used only where students check answers */
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-line: #86efac;
+  --skip: #a16207;
+  --skip-bg: #fef9c3;
+  --skip-line: #facc15;
+  --bad: #c70f0f;
+  --bad-bg: #fde4e4;
+  --bad-line: #f5a3a3;
+
   /* semantic roles (shadcn naming) */
   --background: var(--paper);
   --foreground: var(--ink);
@@ -39,10 +50,10 @@
   --line-2: rgb(31 32 35 / 0.16);
   --red-600: var(--red-deep);
   --red-50: var(--blush);
-  --green: var(--ink);
-  --green-50: var(--paper-deep);
-  --amber: var(--red-deep);
-  --amber-50: var(--blush);
+  --green: var(--ok);
+  --green-50: var(--ok-bg);
+  --amber: var(--skip);
+  --amber-50: var(--skip-bg);
   --blue: var(--ink-soft);
   --blue-50: var(--paper-deep);
   --reading: var(--ink);
@@ -74,6 +85,15 @@
   --color-paper-deep: var(--paper-deep);
   --color-line: var(--line);
   --color-blush: var(--blush);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-line: var(--ok-line);
+  --color-skip: var(--skip);
+  --color-skip-bg: var(--skip-bg);
+  --color-skip-line: var(--skip-line);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-line: var(--bad-line);
   --color-card: var(--card);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -162,28 +182,29 @@ mark.hl-note { background: var(--blush); border-bottom: 2px dotted #c70f0f; curs
  * Calm by design: a faint tint + a thin base line shows where an answer is, a tiny number
  * says which question, the answer itself is bold on a slightly stronger tint, and key words
  * are simply bold with a quiet dotted underline. Nothing shouts; everything is findable. */
-mark.ev, mark.ev-wrong {
+mark.ev, mark.ev-wrong, mark.ev-skip {
   color: inherit; border-radius: 4px; padding: 1px 1px 0; margin: 0 -1px;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   transition: background-color .25s, box-shadow .25s;
 }
-mark.ev { background: rgb(58 59 64 / 0.06); box-shadow: inset 0 -2px 0 rgb(58 59 64 / 0.45); }
-mark.ev-wrong { background: rgb(237 21 21 / 0.05); box-shadow: inset 0 -2px 0 rgb(237 21 21 / 0.42); }
-mark.ev[data-label]::before, mark.ev-wrong[data-label]::before {
+mark.ev { background: var(--ok-bg); box-shadow: inset 0 -2px 0 var(--ok); }
+mark.ev-wrong { background: var(--bad-bg); box-shadow: inset 0 -2px 0 var(--bad); }
+mark.ev-skip { background: var(--skip-bg); box-shadow: inset 0 -2px 0 var(--skip-line); }
+mark.ev[data-label]::before, mark.ev-wrong[data-label]::before, mark.ev-skip[data-label]::before {
   content: attr(data-label); display: inline-grid; place-items: center; min-width: 17px; height: 15px; margin-right: 4px; padding: 0 4px;
   border-radius: 4px; vertical-align: 3px;
   font: 700 9.5px/1 var(--font-onest), Arial, sans-serif; letter-spacing: .02em;
-  color: #3a3b40; background: rgb(58 59 64 / 0.14);
+  color: #fff; background: var(--ok);
 }
-mark.ev-wrong[data-label]::before { color: #c70f0f; background: rgb(237 21 21 / 0.12); }
+mark.ev-wrong[data-label]::before { background: var(--bad); }
+mark.ev-skip[data-label]::before { color: var(--ink); background: var(--skip-line); }
 mark.kw-ev { background: transparent; color: inherit; font-weight: 700; }
-mark.ans { color: #3a3b40; font-weight: 800; background: rgb(58 59 64 / 0.14); border-radius: 3px; padding: 0 2px; }
-mark.ev-wrong mark.ans, mark.ev-wrong.ans { color: #c70f0f; background: rgb(237 21 21 / 0.12); }
+mark.ans { color: var(--ok); font-weight: 800; background: rgb(21 128 61 / 0.14); border-radius: 3px; padding: 0 2px; }
+mark.ev-wrong mark.ans, mark.ev-wrong.ans, mark.ev-skip mark.ans { color: var(--ok); background: #fff; box-shadow: inset 0 0 0 1.5px var(--ok); }
 mark.kw { color: inherit; background: transparent; font-weight: 700; text-decoration: underline dotted 1.5px rgb(31 32 35 / 0.4); text-underline-offset: 4px; }
-mark.active-ev { animation: ev-pulse 1.4s cubic-bezier(.2,.7,.2,1) 1; }
-mark.ev.active-ev { background: rgb(58 59 64 / 0.14); }
-mark.ev-wrong.active-ev { background: rgb(237 21 21 / 0.11); }
-@keyframes ev-pulse { 0% { box-shadow: 0 0 0 0 rgb(31 32 35 / .25); } 100% { box-shadow: 0 0 0 8px rgb(31 32 35 / 0); } }
+mark.ev.active-ev { box-shadow: inset 0 -3px 0 var(--ok), 0 0 0 2px var(--ok-line); }
+mark.ev-wrong.active-ev { box-shadow: inset 0 -3px 0 var(--bad), 0 0 0 2px var(--bad-line); }
+mark.ev-skip.active-ev { box-shadow: inset 0 -3px 0 var(--skip), 0 0 0 2px var(--skip-line); }
 .review-text { font-size: 16.5px; line-height: 1.85; color: #1f2023; }
 .review-text p { margin-bottom: 1.05em; }
 

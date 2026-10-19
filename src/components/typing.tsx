@@ -21,7 +21,7 @@ export function TypingPractice({ texts, initialBand, initialText, history }: { t
   if (active) return <Typer key={active.id} text={active} onBack={() => setActive(null)} onSaved={(h) => setHist((x) => [h, ...x])} />;
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
       <div>
         <div className="mb-5 flex gap-1 rounded-2xl border border-line bg-card p-1">
           {[6, 7, 8, 9].map((b) => (
@@ -155,7 +155,7 @@ function Typer({ text, onBack, onSaved }: { text: T; onBack: () => void; onSaved
         <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
           <Card className="overflow-hidden">
             <div className="relative bg-ink px-8 py-8 text-white">
-              <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.5),transparent_65%)]" />
+              <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.5),transparent_65%)]" />
               <div className="relative flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-white/60">
                 <Trophy size={14} /> {text.title} · Band {text.band}
               </div>

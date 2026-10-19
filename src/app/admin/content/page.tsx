@@ -131,9 +131,9 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
         <EmptyState title="The library is empty" body="Shown to students under Library." action={<Link href="/admin/content?new=1" className={buttonClass("primary", "md")}>Add the first item</Link>} />
       )}
       <Card className="mt-5">
-        <CardHeader title="Bulk upload (CSV)" subtitle="Columns: kind, title, summary, url, body, skills, level, band, minutes, status" />
+        <CardHeader title="Import" subtitle="JSON from the File converter, or CSV: kind, title, summary, url, body, skills, level, band, minutes, status" />
         <form action={importLibrary} className="flex flex-wrap items-center gap-3 p-5">
-          <input type="file" name="file" accept=".csv" required className="text-[13px]" />
+          <input type="file" name="file" accept=".csv,.json" required className="text-[13px]" />
           <Button variant="dark" size="sm">
             <Upload size={14} /> Import
           </Button>

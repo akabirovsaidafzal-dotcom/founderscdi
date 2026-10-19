@@ -27,7 +27,11 @@ Tailwind's default palette is switched off (`--color-*: initial`), so `bg-green-
 Semantic roles (shadcn names): `background` paper · `foreground` ink · `primary` red · `secondary` paper-deep ·
 `accent` blush · `destructive` red-deep · `border`/`input` line · `ring` red at 35 %.
 
-States without extra hues: **success** ink, **warning** red-deep on blush, **error** red-deep, **info** ink-soft on paper-deep.
+**Answer-state exception.** Wherever a student checks answers (test review, PDF analysis, quizzes, flashcards, drills), three extra colours are used so states can't be confused:
+correct `ok` #15803D on `ok-bg` #DCFCE7 · not answered `skip` #A16207 on `skip-bg` #FEF9C3 (line #FACC15) · wrong `bad` #C70F0F on `bad-bg` #FDE4E4.
+Outside answers they appear only as small status badges (green = done/published, yellow = pending).
+
+Other states use the palette: **warning** red-deep on blush, **error** red-deep, **info** ink-soft on paper-deep.
 Skills: reading ink · listening ink-soft · writing red-deep · speaking red.
 
 ## 2. Type

@@ -159,7 +159,7 @@ export function Builder(p: { testId: string; initial: TestContent; status: strin
       </div>
       {msg ? <div className={cx("mx-4 mt-3 rounded-xl px-4 py-2.5 text-[13.5px] font-medium sm:mx-6 lg:mx-8", msg.tone === "green" ? "bg-green-50 text-green" : "bg-red-50 text-red-600")}>{msg.text}</div> : null}
 
-      <div className="grid min-h-[calc(100dvh-8rem)] lg:grid-cols-[280px_1fr_300px]">
+      <div className="grid min-h-[calc(100dvh-8rem)] lg:grid-cols-[280px_minmax(0,1fr)_300px]">
         {/* outline */}
         <aside className="thin-scroll border-b border-line bg-card/60 p-3 lg:sticky lg:top-[7.5rem] lg:h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-r">
           <button onClick={() => setSel({ kind: "test" })} className={cx("mb-2 w-full rounded-lg px-3 py-2 text-left text-[13px] font-bold", isSel({ kind: "test" }) ? "bg-ink text-white" : "hover:bg-paper-2")}>
@@ -608,7 +608,7 @@ function QuestionEditor({ g, q, set, onDelete, onNext }: { g: QuestionGroup; q: 
         </div>
       }
     >
-      <div className="grid gap-4 sm:grid-cols-[120px_1fr]">
+      <div className="grid gap-4 sm:grid-cols-[120px_minmax(0,1fr)]">
         <div>
           <Label>Number</Label>
           <input type="number" className={inputClass} value={q.number} onChange={(e) => set((x) => {
@@ -674,7 +674,7 @@ function QuestionEditor({ g, q, set, onDelete, onNext }: { g: QuestionGroup; q: 
           )}
         </div>
         {g.render === "COMPLETION" || g.render === "TABLE_COMPLETION" || g.render === "FLOW_CHART" ? (
-          <div className="grid grid-cols-[1fr_100px] gap-3">
+          <div className="grid grid-cols-[minmax(0,1fr)_100px] gap-3">
             <div>
               <Label>Also accept (comma-separated)</Label>
               <input className={inputClass} value={(q.alternatives ?? []).join(", ")} onChange={(e) => set((x) => void (x.alternatives = e.target.value.split(",").map((s) => s.trim()).filter(Boolean)))} placeholder="colour, color" />

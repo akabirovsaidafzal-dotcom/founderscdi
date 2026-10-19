@@ -10,6 +10,7 @@ export const TEACHER_NAV: NavItem[] = [
   { href: "/teacher/assignments", label: "Assignments & mocks", icon: "ClipboardList" },
   { href: "/teacher/writing", label: "Writing reviews", icon: "PenLine" },
   { href: "/teacher/reports", label: "Reports", icon: "BarChart3" },
+  { href: "/teacher/account", label: "Account", icon: "UserRound" },
 ];
 
 export const ADMIN_NAV: NavItem[] = [
@@ -21,17 +22,21 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/teacher/reports", label: "Reports", icon: "BarChart3", section: "Teaching" },
   { href: "/admin/tests", label: "Test bank", icon: "Layers", section: "Content" },
   { href: "/admin/content", label: "Library", icon: "Library", section: "Content" },
+  { href: "/admin/convert", label: "File converter", icon: "FileCog", section: "Content" },
   { href: "/admin/vocabulary", label: "Vocabulary & typing", icon: "BookA", section: "Content" },
   { href: "/admin/sessions", label: "Sunday mocks", icon: "Armchair", section: "Operations" },
   { href: "/admin/rewards", label: "IELTSPoints & rewards", icon: "Gift", section: "Operations" },
   { href: "/admin/settings", label: "Settings", icon: "Settings", section: "System" },
   { href: "/admin/audit", label: "Audit log", icon: "ScrollText", section: "System" },
+  { href: "/admin/account", label: "Account", icon: "Settings", section: "System" },
 ];
 
 export const CONTENT_NAV: NavItem[] = [
   { href: "/admin/tests", label: "Test bank", icon: "Layers" },
   { href: "/admin/content", label: "Library", icon: "Library" },
+  { href: "/admin/convert", label: "File converter", icon: "FileCog" },
   { href: "/admin/vocabulary", label: "Vocabulary & typing", icon: "BookA" },
+  { href: "/admin/account", label: "Account", icon: "UserRound" },
 ];
 
 export const navFor = (u: SessionUser) => (u.role === "admin" ? ADMIN_NAV : u.role === "content_manager" ? CONTENT_NAV : TEACHER_NAV);

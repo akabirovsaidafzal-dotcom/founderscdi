@@ -90,7 +90,7 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
             </Link>
           ) : null}
 
-          <div className="rounded-3xl border border-white/10 p-7 shadow-[0_40px_90px_-40px_rgb(31 32 35 / 0.9)]" style={{ background: p.panel }}>
+          <div className="rounded-3xl border border-white/10 p-7 shadow-[0_40px_90px_-40px_rgb(31_32_35/0.9)]" style={{ background: p.panel }}>
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-2xl" style={{ background: p.accent, color: p.ink }}>
                 <p.Icon size={20} />

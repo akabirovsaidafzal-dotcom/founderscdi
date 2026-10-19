@@ -141,7 +141,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
                 key={k}
                 type="button"
                 onClick={() => (k === "speaking" ? sail() : setPanel({ type: "island", key: k }))}
-                className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-[12px] font-bold shadow-[0_6px_16px_-8px_rgb(31 32 35 / 0.5)] transition hover:scale-105 sm:flex"
+                className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-[12px] font-bold shadow-[0_6px_16px_-8px_rgb(31_32_35/0.5)] transition hover:scale-105 sm:flex"
                 style={{ ...pos(p), color: m.color }}
               >
                 <span className="grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: m.color }}>
@@ -184,13 +184,13 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         </span>
       </button>
       <button type="button" tabIndex={compact ? -1 : 0} aria-label="Boat to the Speaking lighthouse (Telegram)" onClick={sail} className={cx("world-boat absolute z-10 w-[7.5%] -translate-x-1/2 -translate-y-1/2", sailing && "sailing")} style={pos(BOAT)}>
-        <img src="/world/boat.webp" alt="" width={88} height={120} draggable={false} className="h-auto w-full drop-shadow-[0_6px_6px_rgb(31 32 35 / 0.25)]" />
+        <img src="/world/boat.webp" alt="" width={88} height={120} draggable={false} className="h-auto w-full drop-shadow-[0_6px_6px_rgb(31_32_35/0.25)]" />
       </button>
 
       {/* the student's character */}
       <div className="world-walker pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[92%]" style={pos(walkerAt)}>
         <span className="block h-[34px] sm:h-[64px]" style={{ aspectRatio: CHARACTERS[character].ratio }}>
-          <img src={CHARACTERS[character].full} alt="Your character" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgb(31 32 35 / 0.35)]", !compact && `char-${pose}`)} />
+          <img src={CHARACTERS[character].full} alt="Your character" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgb(31_32_35/0.35)]", !compact && `char-${pose}`)} />
         </span>
       </div>
 
@@ -287,7 +287,7 @@ function CheckpointDot({ cp, i, at, interactive, selected, onClick }: { cp: Chec
     <button type="button" tabIndex={interactive ? 0 : -1} aria-label={`${cp.title} — ${st.label}`} onClick={onClick} className="world-cp absolute z-10 -translate-x-1/2 -translate-y-1/2" style={pos(at)}>
       {cp.status === "next" ? <span className="world-pulse absolute inset-0 rounded-full bg-red/40" /> : null}
       <span
-        className={cx("relative grid h-[18px] w-[18px] place-items-center rounded-full border-2 text-[9px] font-extrabold shadow-[0_2px_4px_rgb(31 32 35 / 0.3)] sm:h-7 sm:w-7 sm:border-[3px] sm:text-[11px]", selected && "ring-2 ring-ink ring-offset-1")}
+        className={cx("relative grid h-[18px] w-[18px] place-items-center rounded-full border-2 text-[9px] font-extrabold shadow-[0_2px_4px_rgb(31_32_35/0.3)] sm:h-7 sm:w-7 sm:border-[3px] sm:text-[11px]", selected && "ring-2 ring-ink ring-offset-1")}
         style={{ background: st.fill, borderColor: st.ring, color: light ? "#3a3b40" : "#fff" }}
       >
         {cp.status === "mastered" ? <Star className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" fill="#fff" /> : cp.status === "completed" ? <Check className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" strokeWidth={3} /> : cp.status === "needs" ? <RotateCcw className="h-2.5 w-2.5 sm:h-3 sm:w-3" color="#ed1515" strokeWidth={3} /> : i + 1}
@@ -569,7 +569,7 @@ function ComponentScores({ r }: { r: IeltsResult }) {
 function Guide({ text, className }: { text: string; className?: string }) {
   return (
     <div className={cx("pointer-events-none z-20 items-end gap-1.5", className)}>
-      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[52px] drop-shadow-[0_8px_10px_rgb(31 32 35 / 0.25)] sm:w-[78px] xl:w-[86px]" />
+      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[52px] drop-shadow-[0_8px_10px_rgb(31_32_35/0.25)] sm:w-[78px] xl:w-[86px]" />
       <AnimatePresence mode="wait">
         <motion.div
           key={text}
@@ -577,7 +577,7 @@ function Guide({ text, className }: { text: string; className?: string }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="mb-6 max-w-[230px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgb(31 32 35 / 0.35)] sm:mb-12"
+          className="mb-6 max-w-[230px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgb(31_32_35/0.35)] sm:mb-12"
         >
           {text}
         </motion.div>

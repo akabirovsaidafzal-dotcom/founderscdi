@@ -63,19 +63,22 @@ export function ReviewViewer({
     <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-2">
       <span className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Key</span>
       <LegendChip>
-        <mark className="ev" data-label="1">sentence</mark> where answer 1 is
+        <mark className="ev" data-label="1">sentence</mark> correct
       </LegendChip>
       <LegendChip>
-        <mark className="ev-wrong" data-label="2">sentence</mark> a question you missed
+        <mark className="ev-wrong" data-label="2">sentence</mark> wrong
       </LegendChip>
       <LegendChip>
-        <mark className="ans">answer</mark> the answer itself
+        <mark className="ev-skip" data-label="3">sentence</mark> not answered
       </LegendChip>
       <LegendChip>
-        <mark className="kw">key word</mark> words to look for
+        <mark className="ans">answer</mark> answer
       </LegendChip>
       <LegendChip>
-        <mark className="hl px-1">text</mark> your highlights
+        <mark className="kw">word</mark> key word
+      </LegendChip>
+      <LegendChip>
+        <mark className="hl px-1">text</mark> your highlight
       </LegendChip>
     </div>
   );

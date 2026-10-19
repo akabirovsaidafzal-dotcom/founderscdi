@@ -93,7 +93,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
       {!isWriting && result ? (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <Card className="rise rise-1 relative overflow-hidden p-6">
-            <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.12),transparent_70%)]" />
+            <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.12),transparent_70%)]" />
             <div className="flex items-end gap-6">
               <div>
                 <div className="text-[12.5px] font-semibold text-muted">{result.projected ? "Estimated band" : "Band score"}</div>
@@ -115,9 +115,9 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
               </div>
             ) : null}
             <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-              <MiniStat label="Correct" value={forfeited ? "0" : String(result.raw)} tone="text-green" />
-              <MiniStat label="Wrong" value={String(result.items.filter((i) => !i.isCorrect && i.given?.trim()).length)} tone="text-red-600" />
-              <MiniStat label="Blank" value={String(blanks)} tone="text-muted" />
+              <MiniStat label="Correct" value={forfeited ? "0" : String(result.raw)} tone="text-ok bg-ok-bg" />
+              <MiniStat label="Wrong" value={String(result.items.filter((i) => !i.isCorrect && i.given?.trim()).length)} tone="text-bad bg-bad-bg" />
+              <MiniStat label="Blank" value={String(blanks)} tone="text-skip bg-skip-bg" />
             </div>
           </Card>
 
@@ -218,9 +218,9 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
 
 function MiniStat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
-    <div className="rounded-xl bg-paper py-2.5">
-      <div className={cx("font-display tabular text-[20px] font-extrabold", tone)}>{value}</div>
-      <div className="text-[11.5px] text-muted">{label}</div>
+    <div className={cx("rounded-xl py-2.5", tone)}>
+      <div className="font-display tabular text-[20px] font-extrabold">{value}</div>
+      <div className="text-[11.5px] font-medium opacity-80">{label}</div>
     </div>
   );
 }

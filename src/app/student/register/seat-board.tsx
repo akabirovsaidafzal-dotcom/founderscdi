@@ -89,7 +89,7 @@ export function SeatBoard({
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
       <div className="space-y-2">
         {sessions.map((x) => (
           <button
@@ -116,7 +116,7 @@ export function SeatBoard({
       {s ? (
         <Card className="overflow-hidden">
           <div className="relative overflow-hidden bg-ink px-6 py-6 text-white sm:px-8">
-            <div className="pointer-events-none absolute -right-14 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.5),transparent_65%)]" />
+            <div className="pointer-events-none absolute -right-14 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.5),transparent_65%)]" />
             <div className="relative flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-white/60">

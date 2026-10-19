@@ -47,7 +47,7 @@ export default async function UnitPage({ params, searchParams }: { params: Promi
         unitId={unit.id}
         initialMode={mode as "flashcards"}
         taskId={sp.task ?? null}
-        words={words.map((w) => ({ id: w.id, word: w.word, pos: w.pos, definition: w.definition, uz: w.uz, ru: w.ru, example: w.example, context: w.context, collocations: w.collocations, level: w.level }))}
+        words={words.map((w) => ({ id: w.id, word: w.word, ipa: w.ipa, pos: w.pos, definition: w.definition, uz: w.uz, ru: w.ru, example: w.example, context: w.context, collocations: w.collocations, level: w.level }))}
         progress={Object.fromEntries(prog.map((p) => [p.wordId, { box: p.box, correct: p.correct, wrong: p.wrong }]))}
         sentences={sentences.map((s) => ({ id: s.id, wordId: s.wordId, sentence: s.sentence, band: s.band, feedback: s.feedback, createdAt: s.createdAt.toISOString() }))}
         next={units[i + 1] ?? null}

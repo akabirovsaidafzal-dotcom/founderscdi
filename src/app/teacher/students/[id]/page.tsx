@@ -373,7 +373,7 @@ async function PointsTab({ studentId, isAdmin }: { studentId: string; isAdmin: b
   const db = await getDb();
   const tx = await db.select().from(schema.pointTransactions).where(eq(schema.pointTransactions.studentId, studentId)).orderBy(desc(schema.pointTransactions.createdAt)).limit(50);
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
       <Card>
         <CardHeader title="Points history" />
         <div className="divide-y divide-line px-5 pb-3">

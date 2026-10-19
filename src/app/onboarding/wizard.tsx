@@ -54,7 +54,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
 
   return (
     <main className="relative min-h-dvh overflow-hidden">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.14),transparent_65%)]" />
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.14),transparent_65%)]" />
       <div className="relative mx-auto flex min-h-dvh max-w-[760px] flex-col px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between">
           <Image src="/brand/logo-red.png" alt="Founders" width={96} height={64} className="h-auto w-[86px]" />
@@ -327,7 +327,7 @@ function Choice({ active, children, onClick, className }: { active: boolean; chi
       onClick={onClick}
       className={cx(
         "flex h-11 items-center gap-2 rounded-xl border px-4 text-[14px] font-medium transition-all duration-150 active:scale-[0.97]",
-        active ? "border-ink bg-ink text-white shadow-[0_8px_20px_-12px_rgb(31 32 35 / 0.6)]" : "border-line bg-card text-ink hover:border-line-2",
+        active ? "border-ink bg-ink text-white shadow-[0_8px_20px_-12px_rgb(31_32_35/0.6)]" : "border-line bg-card text-ink hover:border-line-2",
         className,
       )}
     >

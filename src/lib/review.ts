@@ -44,7 +44,7 @@ export function buildReview(content: TestContent, result: AttemptResult | null) 
           list.push({
             start: ev.start,
             end: ev.end,
-            className: allRight ? "ev" : "ev-wrong",
+            className: allRight ? "ev" : items.every((i) => !i.given?.trim()) ? "ev-skip" : "ev-wrong",
             title: `Question ${q.number}${ev.confidence === "medium" ? " · likely location" : ""}`,
             qid: q.id,
             label: `${q.number}`,

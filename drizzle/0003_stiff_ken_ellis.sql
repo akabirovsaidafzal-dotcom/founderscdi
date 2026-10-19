@@ -1,0 +1,1 @@
+ALTER TABLE "vocab_words" ADD COLUMN "ipa" text DEFAULT '' NOT NULL;

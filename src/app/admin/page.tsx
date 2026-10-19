@@ -104,7 +104,7 @@ export default async function AdminHome() {
         </Card>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_1fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <Card className="p-5">
           <div className="mb-4 text-[14px] font-bold">Average bands</div>
           {(["listening", "reading", "writing"] as const).map((k) => {

@@ -1,5 +1,7 @@
 "use client";
 
+import { Pronounce } from "@/components/vocab/ipa";
+
 import { useRef, useState } from "react";
 import { Check, Clock, Download, FileText, ListChecks, PenLine, RotateCcw, Sparkles, X } from "lucide-react";
 import type { LibraryExtras } from "@/lib/db/schema";
@@ -88,8 +90,13 @@ export function StudyPack({ id, extras, audioUrl, kind }: { id: string; extras: 
           </div>
           <div className="mt-4 divide-y divide-line">
             {extras.vocab.map((v) => (
-              <div key={v.word} className="grid gap-1 px-6 py-3 sm:grid-cols-[200px_1fr]">
-                <div className="text-[15px] font-bold">{v.word}</div>
+              <div key={v.word} className="grid gap-1 px-6 py-3 sm:grid-cols-[200px_minmax(0,1fr)]">
+                <div>
+                  <div className="text-[15px] font-bold">{v.word}</div>
+                  <div className="mt-0.5">
+                    <Pronounce word={v.word} size="sm" />
+                  </div>
+                </div>
                 <div>
                   <div className="text-[14.5px]">{v.meaning}</div>
                   {v.example ? <div className="mt-0.5 text-[13.5px] italic text-muted">“{v.example}”</div> : null}

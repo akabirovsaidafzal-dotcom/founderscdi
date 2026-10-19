@@ -40,7 +40,7 @@ export default async function RewardsPage() {
       <PageHeader eyebrow="IELTSPoints" title="Rewards" subtitle="Earn points by studying. 1,000 points = a free official IELTS seat." />
       <div className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card className="relative overflow-hidden p-6">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.16),transparent_70%)]" />
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.16),transparent_70%)]" />
           <div className="flex items-center gap-6">
             <Ring value={earned / 1000} size={120} stroke={10}>
               <div className="text-center">

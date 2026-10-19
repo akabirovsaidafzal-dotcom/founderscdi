@@ -26,3 +26,8 @@ export function portalOf(host: string): { portal: Portal; main: string } | null 
   if (m) return { portal: m[2] === "creator" ? "studio" : (m[2] as Portal), main: `${m[1]}.vercel.app${port}` };
   return null;
 }
+
+/** The portal a request belongs to, from its Host header (client-sent x-portal headers are ignored). */
+export function portalFromHost(host: string | null | undefined): "student" | Portal {
+  return portalOf((host ?? "").toLowerCase())?.portal ?? "student";
+}

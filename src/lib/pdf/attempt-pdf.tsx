@@ -331,9 +331,9 @@ function GroupBlock({ g, analysis, answers, review }: { g: QuestionGroup; analys
 }
 
 function ResultCard({ r, given }: { r: ReviewItem; given: string }) {
-  const tone = r.isCorrect ? C.green : C.red;
+  const tone = r.isCorrect ? C.green : given ? C.red : C.amber;
   return (
-    <View style={{ marginLeft: 27, marginTop: 4, borderLeftWidth: 3, borderColor: tone, backgroundColor: r.isCorrect ? "#eeecea" : "#f6dcd6", borderRadius: 3, paddingVertical: 5, paddingHorizontal: 8 }}>
+    <View style={{ marginLeft: 27, marginTop: 4, borderLeftWidth: 3, borderColor: tone, backgroundColor: r.isCorrect ? C.greenBg : given ? C.redBg : C.amberBg, borderRadius: 3, paddingVertical: 5, paddingHorizontal: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <Text style={{ fontSize: 8, fontFamily: "Helvetica-Bold", color: tone, letterSpacing: 0.8, width: 70 }}>{r.isCorrect ? "CORRECT" : given ? "INCORRECT" : "NO ANSWER"}</Text>
         <Text style={{ fontSize: 9.5, flex: 1 }}>

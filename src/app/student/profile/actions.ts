@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { requireUser, hashPassword, verifyPassword } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
@@ -47,10 +47,16 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
   const u = await requireUser();
   const cur = String(form.get("current") ?? "");
   const next = String(form.get("next") ?? "");
-  if (next.length < 6) return { error: "Use at least 6 characters." };
+  const staff = u.role !== "student";
+  if (next.length < (staff ? 8 : 6)) return { error: `Use at least ${staff ? 8 : 6} characters.` };
+  if (staff && /^(superadmin|teacher|creator|admin)\d*$/i.test(next)) return { error: "Choose a password that isn’t based on your role." };
+  if (next === cur) return { error: "The new password is the same as the current one." };
   if (!(await verifyPassword(cur, u.passwordHash))) return { error: "Current password is not correct." };
   const db = await getDb();
-  await db.update(schema.users).set({ passwordHash: await hashPassword(next) }).where(eq(schema.users.id, u.id));
+  await db
+    .update(schema.users)
+    .set({ passwordHash: await hashPassword(next), meta: sql`coalesce(${schema.users.meta}, '{}'::jsonb) - 'weakPassword'` })
+    .where(eq(schema.users.id, u.id));
   await audit(u.id, "auth.password_change", "user", u.id);
   return { ok: "Password changed." };
 }

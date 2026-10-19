@@ -397,6 +397,7 @@ export const vocabWords = pgTable(
     id: text("id").primaryKey(),
     unitId: text("unit_id").notNull(),
     word: text("word").notNull(),
+    ipa: text("ipa").notNull().default(""), // pronunciation, e.g. /ˈsʌs.tən.ə.bəl/
     pos: text("pos").notNull(),
     definition: text("definition").notNull(),
     uz: text("uz").notNull(),

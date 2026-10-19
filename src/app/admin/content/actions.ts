@@ -7,6 +7,7 @@ import { getDb, schema } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { audit } from "@/lib/audit";
 import { parseCsv } from "@/lib/csv";
+import { z } from "zod";
 
 const KINDS = ["article", "video", "podcast", "essay"] as const;
 
@@ -49,13 +50,66 @@ export async function deleteLibraryItem(form: FormData) {
 }
 
 /** CSV columns: kind, title, summary, url, body, skills (comma), level, band, minutes, status */
+const LibraryJson = z.object({
+  kind: z.enum(KINDS).catch("article"),
+  title: z.string().trim().min(1).max(300),
+  summary: z.string().max(2000).catch(""),
+  body: z.string().max(200_000).nullish(),
+  url: z.string().max(2000).nullish(),
+  skills: z.array(z.string().max(20)).max(4).catch([]),
+  level: z.string().max(10).nullish(),
+  band: z.number().min(0).max(9).nullish().catch(null),
+  minutes: z.number().int().min(0).max(600).nullish().catch(null),
+  status: z.enum(["draft", "published"]).catch("draft"),
+  extras: z
+    .object({
+      keyPoints: z.array(z.string()).max(30).optional(),
+      timeline: z.array(z.object({ t: z.string(), label: z.string() })).max(80).optional(),
+      vocab: z.array(z.object({ word: z.string(), meaning: z.string(), example: z.string().optional() })).max(60).optional(),
+      quiz: z.array(z.object({ q: z.string(), options: z.array(z.string()).max(8), answer: z.number().int(), why: z.string().optional() })).max(30).optional(),
+      writingTask: z.string().optional(),
+    })
+    .catch({}),
+});
+
 export async function importLibrary(form: FormData) {
   const u = await requireUser(["admin", "content_manager"]);
   const file = form.get("file") as File | null;
-  if (!file?.size) throw new Error("Choose a CSV file");
-  const rows = parseCsv(await file.text());
+  if (!file?.size) throw new Error("Choose a CSV or JSON file");
   const db = await getDb();
   let n = 0;
+  if (/\.json$/i.test(file.name)) {
+    let raw: unknown;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      throw new Error("This JSON file can't be read.");
+    }
+    for (const item of Array.isArray(raw) ? raw : [raw]) {
+      const r = LibraryJson.safeParse(item);
+      if (!r.success) continue;
+      const d = r.data;
+      await db.insert(schema.libraryItems).values({
+        id: newId("lib"),
+        kind: d.kind,
+        title: d.title,
+        summary: d.summary,
+        body: d.body || null,
+        url: d.url && /^https?:\/\//i.test(d.url) ? d.url : null,
+        skills: d.skills,
+        level: d.level || null,
+        band: d.band ?? null,
+        minutes: d.minutes ?? null,
+        extras: d.extras,
+        status: d.status,
+        createdBy: u.id,
+      });
+      n++;
+    }
+    await audit(u.id, "library.import", "library_item", null, { count: n, format: "json" });
+    redirect("/admin/content");
+  }
+  const rows = parseCsv(await file.text());
   for (const r of rows) {
     if (!r.title) continue;
     await db.insert(schema.libraryItems).values({

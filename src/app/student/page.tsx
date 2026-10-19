@@ -125,7 +125,7 @@ export default async function StudentHome() {
 
         <div className="grid gap-5">
           <Card className="rise rise-2 relative overflow-hidden p-5">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.16),transparent_70%)]" />
+            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.16),transparent_70%)]" />
             <div className="flex items-start justify-between">
               <div>
                 <div className="text-[12.5px] font-semibold text-muted">Free IELTS seat</div>

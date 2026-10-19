@@ -298,9 +298,10 @@ export function ExamRunner(p: Props) {
   const toggleFlag = () => activeQ && setFlags((f) => (f.has(activeQ) ? new Set([...f].filter((x) => x !== activeQ)) : new Set([...f, activeQ])));
   const unanswered = nav.filter((n, i) => nav.findIndex((y) => y.qid === n.qid) === i).filter((n) => !answered(n.qid)).length;
 
-  const mins = Math.ceil(left / 60000);
   const lastFive = left <= 5 * 60000;
-  const timeText = lastFive ? `${String(Math.floor(left / 60000)).padStart(2, "0")}:${String(Math.floor((left % 60000) / 1000)).padStart(2, "0")}` : `${mins} minute${mins === 1 ? "" : "s"} left`;
+  const secs = Math.max(0, Math.ceil(left / 1000));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const timeText = secs >= 3600 ? `${Math.floor(secs / 3600)}:${pad(Math.floor((secs % 3600) / 60))}:${pad(secs % 60)}` : `${pad(Math.floor(secs / 60))}:${pad(secs % 60)}`;
   const range = part ? partRange(part) : "";
 
   return (

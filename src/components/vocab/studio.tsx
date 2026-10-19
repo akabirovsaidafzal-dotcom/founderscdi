@@ -1,27 +1,19 @@
 "use client";
 
+import { Ipa, speak } from "./ipa";
+
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, Eye, EyeOff, Layers, ListChecks, PenLine, RotateCcw, Shuffle, Sparkles, Table2, Volume2, X } from "lucide-react";
 import { Badge, BandPill, Button, Card, cx } from "@/components/ui";
 
-type Word = { id: string; word: string; pos: string; definition: string; uz: string; ru: string; example: string; context: string; collocations: string[]; level: string };
+type Word = { id: string; word: string; ipa: string; pos: string; definition: string; uz: string; ru: string; example: string; context: string; collocations: string[]; level: string };
 type Prog = Record<string, { box: number; correct: number; wrong: number }>;
 type Sentence = { id: string; wordId: string; sentence: string; band: number; feedback: string[]; createdAt: string };
 type Mode = "flashcards" | "list" | "context" | "sentences";
 
 const post = (body: unknown) => fetch("/api/vocab", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
-
-export function speak(text: string) {
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const v = window.speechSynthesis.getVoices().find((x) => /en-GB/i.test(x.lang)) ?? window.speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
-  if (v) u.voice = v;
-  u.rate = 0.92;
-  window.speechSynthesis.speak(u);
-}
 
 function seeded<T>(arr: T[], seed: number) {
   const a = [...arr];
@@ -190,7 +182,10 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
                 </Badge>
                 {prog[card.id]?.box ? <span className="absolute right-5 top-5 text-[12px] font-semibold text-green">Level {prog[card.id].box}</span> : null}
                 <div className="font-display text-[44px] font-extrabold leading-tight sm:text-[52px]">{card.word}</div>
-                <div className="mt-2 text-[15px] italic text-muted">{card.pos}</div>
+                <div className="mt-2 flex items-center gap-2 text-[15px]">
+                  <Ipa word={card.word} ipa={card.ipa} className="text-[16px]" />
+                  <i className="text-muted">{card.pos}</i>
+                </div>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
@@ -255,7 +250,7 @@ function WordList({ words, prog }: { words: Word[]; prog: Prog }) {
           {words.map((w) => {
             const show = lang !== "hide" || revealed.has(w.id);
             return (
-              <div key={w.id} className="grid gap-3 px-5 py-4 md:grid-cols-[220px_1fr_200px]">
+              <div key={w.id} className="grid gap-3 px-5 py-4 md:grid-cols-[220px_minmax(0,1fr)_200px]">
                 <div>
                   <div className="flex items-center gap-2">
                     <button onClick={() => speak(w.word)} className="grid h-8 w-8 place-items-center rounded-full bg-paper-2 hover:bg-line" aria-label={`Pronounce ${w.word}`}>
@@ -263,6 +258,7 @@ function WordList({ words, prog }: { words: Word[]; prog: Prog }) {
                     </button>
                     <span className="font-display text-[18px] font-extrabold">{w.word}</span>
                   </div>
+                  <Ipa word={w.word} ipa={w.ipa} className="mt-0.5 block pl-10 text-[13px]" />
                   <div className="mt-1 flex items-center gap-2 pl-10 text-[12px] text-muted">
                     <i>{w.pos}</i> <Badge tone={w.level === "C2" ? "dark" : w.level === "C1" ? "red" : "neutral"}>{w.level}</Badge>
                     {(prog[w.id]?.box ?? 0) >= 3 ? <Badge tone="green">mastered</Badge> : null}
@@ -348,7 +344,7 @@ function QuickMatch({ words }: { words: Word[] }) {
           </Button>
         ) : null}
       </div>
-      <div className="grid gap-3 md:grid-cols-[200px_1fr]">
+      <div className="grid gap-3 md:grid-cols-[200px_minmax(0,1fr)]">
         <div className="flex flex-wrap gap-2 md:flex-col">
           {set.map((w) => (
             <button

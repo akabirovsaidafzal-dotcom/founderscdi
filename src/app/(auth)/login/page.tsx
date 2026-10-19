@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { getDb, schema } from "@/lib/db";
 import { currentSid, getUser, homeFor } from "@/lib/auth";
 import { ResumeIfUnlocked } from "@/components/tab-lock";
-import { portalOf } from "@/lib/portals";
+import { portalFromHost, portalOf } from "@/lib/portals";
 import { AuthPanel } from "./auth-panel";
 import { Stage } from "./stage";
 import { StaffLogin } from "./staff-login";
@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const sid = u ? await currentSid() : null;
   const resume = u ? <ResumeIfUnlocked sid={sid} to={u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)} /> : null;
   const h = await headers();
-  const portal = (h.get("x-portal") ?? "student") as "student" | "admin" | "teacher" | "studio";
+  const portal = portalFromHost(h.get("host"));
   const main = portalOf(h.get("host") ?? "")?.main;
   if (portal !== "student")
     return (
@@ -57,8 +57,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <Stage video={video} images={loginImages()} />
       <section className="relative flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(237 21 21 / 0.10),transparent_65%)]" />
-          <div className="absolute -bottom-40 left-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgb(31 32 35 / 0.06),transparent_65%)]" />
+          <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.10),transparent_65%)]" />
+          <div className="absolute -bottom-40 left-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgb(31_32_35/0.06),transparent_65%)]" />
         </div>
         <AuthPanel teachers={teachers} initialTab={tab === "register" ? "register" : "signin"} />
       </section>

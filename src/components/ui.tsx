@@ -38,7 +38,7 @@ export function Card({ className, ...p }: ComponentProps<"div">) {
 
 export function CardHeader({ title, subtitle, action, className }: { title: ReactNode; subtitle?: ReactNode; action?: ReactNode; className?: string }) {
   return (
-    <div className={cx("flex items-start justify-between gap-4 px-5 pt-5", className)}>
+    <div className={cx("flex items-start justify-between gap-4 px-5 pb-1 pt-5", className)}>
       <div className="min-w-0">
         <h3 className="text-[15px] font-bold text-ink">{title}</h3>
         {subtitle ? <p className="mt-0.5 text-[13px] text-muted">{subtitle}</p> : null}
@@ -50,11 +50,11 @@ export function CardHeader({ title, subtitle, action, className }: { title: Reac
 
 export function PageHeader({ title, subtitle, action, eyebrow }: { title: ReactNode; subtitle?: ReactNode; action?: ReactNode; eyebrow?: ReactNode }) {
   return (
-    <div className="rise mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="rise mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-8">
       <div className="min-w-0">
-        {eyebrow ? <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-red">{eyebrow}</div> : null}
+        {eyebrow ? <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-red">{eyebrow}</div> : null}
         <h1 className="text-[28px] font-extrabold leading-tight text-ink sm:text-[32px]">{title}</h1>
-        {subtitle ? <p className="mt-1.5 max-w-2xl text-[14.5px] text-muted">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-muted">{subtitle}</p> : null}
       </div>
       {action ? <div className="flex flex-wrap items-center gap-2">{action}</div> : null}
     </div>
@@ -161,7 +161,7 @@ export function Textarea(p: ComponentProps<"textarea">) {
 
 export function Tabs({ items, active }: { items: { href: string; label: ReactNode; key: string; count?: number }[]; active: string }) {
   return (
-    <div className="mb-5 flex gap-1 overflow-x-auto rounded-xl border border-line bg-card p-1 shadow-xs thin-scroll">
+    <div className="mb-6 flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-card p-1 shadow-xs thin-scroll">
       {items.map((t) => (
         <Link
           key={t.key}

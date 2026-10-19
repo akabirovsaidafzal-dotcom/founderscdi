@@ -16,7 +16,7 @@ export default async function ProfilePage() {
   return (
     <div>
       <PageHeader eyebrow="Account" title="Profile" />
-      <div className="grid gap-5 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div className="space-y-5">
           <Card className="p-6 text-center">
             <Avatar name={u.fullName} size={72} className="mx-auto" />

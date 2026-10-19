@@ -15,7 +15,7 @@ const OPTIONS: { portal: Portal; href: string; points: string[] }[] = [
 export function RoleChooser() {
   return (
     <main className="relative min-h-dvh overflow-hidden bg-[#1f2023] text-white">
-      <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(237 21 21 / 0.22),transparent)] blur-2xl" />
+      <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(237_21_21/0.22),transparent)] blur-2xl" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_60%_at_50%_30%,#1f2023,transparent)]" />
 
       <div className="relative mx-auto flex min-h-dvh max-w-[1080px] flex-col px-5 py-8 sm:px-8">

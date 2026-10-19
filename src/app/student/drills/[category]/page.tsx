@@ -68,7 +68,7 @@ export default async function DrillPage({ params, searchParams }: { params: Prom
         title={CATEGORY_LABEL[category]}
         subtitle="One question type, with explanations."
       />
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-5">
           <Card className="flex gap-4 p-5">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-50 text-amber">
