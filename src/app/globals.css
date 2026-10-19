@@ -242,3 +242,9 @@ html, body { overscroll-behavior-y: none; }
   .av-flag { animation: none; }
   .confetti { display: none; }
 }
+
+.world-guide { animation: guide-float 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes guide-float { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+.world-pulse { animation: cp-pulse 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes cp-pulse { 0% { transform: scale(.8); opacity: .45; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .world-guide, .world-pulse { animation: none !important; } }

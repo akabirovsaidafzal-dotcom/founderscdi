@@ -18,17 +18,17 @@ import { cx } from "@/components/ui";
 
 type P = [number, number];
 const PATHS: Record<IslandKey, P[]> = {
-  listening: [[135, 250], [178, 214], [165, 165], [215, 128], [272, 118], [332, 138], [362, 188], [318, 238]],
-  reading: [[128, 470], [174, 430], [230, 408], [290, 424], [342, 456], [378, 492], [318, 522], [238, 520]],
-  writing: [[545, 362], [596, 332], [636, 372], [694, 352], [722, 302], [684, 254], [728, 204], [752, 156]],
+  listening: [[80, 180], [101, 158], [126, 140], [162, 131], [198, 140], [228, 155], [250, 177], [220, 202]],
+  reading: [[423, 462], [389, 440], [367, 414], [389, 392], [419, 377], [452, 366], [482, 362], [508, 370]],
+  writing: [[696, 214], [729, 234], [767, 228], [800, 209], [767, 186], [800, 168], [834, 180], [872, 198]],
 };
-const SUMMIT: P = [778, 96];
-const BOAT: P = [596, 540];
+const SUMMIT: P = [846, 160];
+const BOAT: P = [640, 520];
 
 const META: Record<IslandKey | "speaking", { name: string; land: string; icon: typeof BookOpen; color: string }> = {
-  reading: { name: "Reading Island", land: "Warm savanna · reading camp", icon: BookOpen, color: "#C98A1B" },
-  listening: { name: "Listening Island", land: "Misty forest · lakeside stations", icon: Headphones, color: "#1F8A6E" },
-  writing: { name: "Writing Island", land: "Snowy mountains · writing cabins", icon: PenLine, color: "#2F6FB5" },
+  reading: { name: "Reading Island", land: "Sunny beach · lagoon camp", icon: BookOpen, color: "#C98A1B" },
+  listening: { name: "Listening Island", land: "Jungle · waterfall lagoon", icon: Headphones, color: "#1F8A6E" },
+  writing: { name: "Writing Island", land: "Ice crystal peaks · the IELTS Summit", icon: PenLine, color: "#2F6FB5" },
   speaking: { name: "Speaking Island", land: "Lighthouse coast · Telegram bot", icon: Anchor, color: "#3E9B57" },
 };
 
@@ -86,6 +86,16 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
 
   const walkerAt: P = summit ? SUMMIT : walkIdx >= 0 ? PATHS[current][walkIdx] : startOf(current);
   const latest = summit ?? journey.results[journey.results.length - 1] ?? null;
+  const nextCp = isl.checkpoints.find((c) => c.status === "next") ?? Object.values(journey.islands).flatMap((i) => i.checkpoints).find((c) => c.status === "next");
+  const guideText = summit
+    ? `Wow — ${summit.overall.toFixed(1)}! You did it!`
+    : toast
+      ? "Nice work! Keep going!"
+      : !journey.hasPlan
+        ? "Build your plan and I'll show you the way!"
+        : nextCp
+          ? `Next stop: ${nextCp.title}`
+          : "Ready for the summit? Record your IELTS result!";
 
   const map = (
     <svg viewBox="0 0 1000 600" className={cx("block h-auto w-full", compact && "pointer-events-none")} role={compact ? "img" : "application"} aria-label="Founders Learning World map">
@@ -147,8 +157,11 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="relative min-w-0">
-        <div className="thin-scroll overflow-x-auto rounded-[22px] border border-line bg-[#A9DCEB] shadow-soft">
-          <div className="min-w-[680px]">{map}</div>
+        <div className="thin-scroll relative overflow-x-auto rounded-[22px] border border-line bg-[#CDEBFA] shadow-soft">
+          <div className="relative min-w-[680px]">
+            {map}
+            <Guide text={guideText} />
+          </div>
         </div>
         <AnimatePresence>
           {toast ? (
@@ -222,106 +235,64 @@ function Landscape() {
   return (
     <g>
       <defs>
-        <linearGradient id="w-sea" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#BDE7F3" />
-          <stop offset="1" stopColor="#8CCFE4" />
+        <linearGradient id="w-sky" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#CDEBFA" />
+          <stop offset="0.78" stopColor="#EEF8FD" />
+          <stop offset="0.78" stopColor="#7CCBE3" />
+          <stop offset="1" stopColor="#4FB0D2" />
         </linearGradient>
-        <linearGradient id="w-snow" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#F4F9FD" />
-          <stop offset="1" stopColor="#CFE0EE" />
-        </linearGradient>
+        <radialGradient id="w-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <rect width={1000} height={600} fill="url(#w-sea)" />
-      <g className="world-water" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={2} fill="none" strokeLinecap="round">
-        {[[60, 40], [470, 60], [900, 90], [520, 560], [40, 330], [930, 330], [600, 470], [470, 300]].map(([x, y]) => (
+      <rect width={1000} height={600} fill="url(#w-sky)" />
+      {/* soft clouds */}
+      <g fill="#FFFFFF" opacity={0.85}>
+        {[[540, 70, 1], [330, 150, 0.8], [960, 300, 0.9], [40, 330, 0.75], [600, 330, 0.7]].map(([x, y, k]) => (
+          <g key={`${x}${y}`} transform={`translate(${x} ${y}) scale(${k})`}>
+            <ellipse cx={0} cy={0} rx={46} ry={14} />
+            <ellipse cx={-18} cy={-9} rx={20} ry={14} />
+            <ellipse cx={14} cy={-12} rx={24} ry={17} />
+          </g>
+        ))}
+      </g>
+      {/* sea */}
+      <g className="world-water" stroke="#FFFFFF" strokeOpacity={0.6} strokeWidth={2} fill="none" strokeLinecap="round">
+        {[[60, 500], [250, 540], [470, 505], [560, 580], [760, 560], [930, 590], [140, 585]].map(([x, y]) => (
           <path key={`${x}${y}`} d={`M${x} ${y} q8 -6 16 0 t16 0`} />
         ))}
       </g>
+      {/* sky trails between the islands */}
+      <g fill="none" stroke="#FFFFFF" strokeWidth={4} strokeDasharray="1 11" strokeLinecap="round" opacity={0.95}>
+        <path d="M250 205 Q330 300 395 410" />
+        <path d="M520 360 Q600 260 690 220" />
+      </g>
+      {/* floating islands (artwork) */}
+      <ellipse cx={172} cy={330} rx={70} ry={10} fill="#0B3B52" opacity={0.08} />
+      <image href="/world/listening.webp" x={60} y={26} width={225} height={330} preserveAspectRatio="xMidYMid meet" />
+      <image href="/world/reading.webp" x={330} y={250} width={261} height={335} preserveAspectRatio="xMidYMid meet" />
+      <image href="/world/writing.webp" x={650} y={4} width={271} height={380} preserveAspectRatio="xMidYMid meet" />
 
-      {/* bridges between islands */}
+      {/* Speaking — lighthouse island on the sea */}
       <g>
-        <path d="M244 292 L256 352" stroke="#8B5A2B" strokeWidth={14} strokeLinecap="round" />
-        {[300, 312, 324, 336].map((y) => <path key={y} d={`M240 ${y} L262 ${y + 2}`} stroke="#C79A63" strokeWidth={3} />)}
-        <path d="M420 430 Q470 400 510 372" stroke="#9AA6B2" strokeWidth={13} fill="none" strokeLinecap="round" />
-        <path d="M420 430 Q470 400 510 372" stroke="#C3CCD5" strokeWidth={6} fill="none" strokeDasharray="6 5" strokeLinecap="round" />
-      </g>
-
-      {/* Listening — misty forest with lake */}
-      <path d="M88 172 Q98 70 230 60 Q372 50 412 142 Q440 232 352 282 Q250 322 150 292 Q70 262 88 172Z" fill="#4E9F67" />
-      <path d="M108 176 Q118 88 232 80 Q352 72 388 148 Q410 222 338 262 Q250 298 160 274 Q96 250 108 176Z" fill="#69B57A" />
-      <ellipse cx={300} cy={196} rx={42} ry={22} fill="#7FC6E0" />
-      <ellipse cx={300} cy={196} rx={30} ry={13} fill="#A6DBEC" />
-      <g fill="#2E7D4C">
-        {[[120, 200], [150, 140], [200, 96], [340, 96], [384, 156], [250, 262], [120, 250], [380, 230]].map(([x, y]) => (
-          <g key={`${x}${y}`}>
-            <path d={`M${x} ${y - 26} L${x - 14} ${y} L${x + 14} ${y}Z`} />
-            <path d={`M${x} ${y - 36} L${x - 10} ${y - 16} L${x + 10} ${y - 16}Z`} fill="#3C9160" />
-          </g>
-        ))}
-      </g>
-      <g fill="#FFFFFF" opacity={0.32}>
-        <ellipse cx={180} cy={110} rx={70} ry={14} />
-        <ellipse cx={330} cy={250} rx={60} ry={12} />
-      </g>
-
-      {/* Reading — warm savanna */}
-      <path d="M78 442 Q90 360 222 350 Q362 340 422 402 Q472 472 382 532 Q262 582 150 546 Q58 512 78 442Z" fill="#D9A945" />
-      <path d="M98 444 Q112 374 224 368 Q348 360 400 410 Q440 468 366 514 Q262 556 160 528 Q84 500 98 444Z" fill="#EBC56A" />
-      <path d="M110 520 Q170 492 240 506 Q300 520 360 500" stroke="#D3A34A" strokeWidth={8} fill="none" opacity={0.6} />
-      <g>
-        {[[150, 392], [404, 444], [270, 540], [112, 492]].map(([x, y]) => (
-          <g key={`${x}${y}`}>
-            <path d={`M${x} ${y} L${x} ${y - 22}`} stroke="#7A4E25" strokeWidth={4} />
-            <ellipse cx={x} cy={y - 26} rx={22} ry={7} fill="#7D9B3A" />
-            <ellipse cx={x + 6} cy={y - 30} rx={14} ry={5} fill="#93B24A" />
-          </g>
-        ))}
-      </g>
-      {/* reading camp: a tent and an open book */}
-      <path d="M196 476 L216 444 L236 476Z" fill="#ED1515" />
-      <path d="M216 444 L216 476" stroke="#B30F0F" strokeWidth={2} />
-      <path d="M300 380 q12 -6 24 0 q12 -6 24 0 l0 12 q-12 -6 -24 0 q-12 -6 -24 0Z" fill="#FFF8E6" stroke="#B9852A" strokeWidth={1.5} />
-
-      {/* Writing — snowy mountains */}
-      <path d="M498 262 Q508 120 640 90 Q782 60 872 142 Q932 222 882 332 Q822 422 680 422 Q540 412 498 332Z" fill="#B9CFE0" />
-      <path d="M518 268 Q530 136 644 110 Q770 86 852 154 Q904 226 862 322 Q808 400 680 402 Q556 394 518 324Z" fill="url(#w-snow)" />
-      <g>
-        <path d="M700 260 L778 92 L860 260Z" fill="#8FA9C2" />
-        <path d="M778 92 L752 150 L770 142 L784 156 L800 140 L808 150Z" fill="#FFFFFF" />
-        <path d="M600 300 L656 190 L712 300Z" fill="#A3BCD3" />
-        <path d="M656 190 L640 222 L654 216 L668 228 L672 220Z" fill="#FFFFFF" />
-        <path d="M790 330 L836 236 L880 330Z" fill="#9DB6CD" />
-      </g>
-      <g fill="#5E86A8">
-        {[[560, 300], [620, 396], [830, 360], [572, 230]].map(([x, y]) => (
-          <path key={`${x}${y}`} d={`M${x} ${y - 20} L${x - 10} ${y} L${x + 10} ${y}Z`} />
-        ))}
-      </g>
-      {/* writing cabin */}
-      <rect x={612} y={322} width={30} height={20} fill="#8B5A2B" />
-      <path d="M606 324 L627 306 L648 324Z" fill="#F4F9FD" stroke="#9DB6CD" />
-
-      {/* Speaking — lighthouse coast */}
-      <path d="M798 500 Q808 438 880 438 Q962 444 966 504 Q962 566 880 566 Q804 562 798 500Z" fill="#4FA35E" />
-      <path d="M814 502 Q822 454 880 454 Q946 458 950 504 Q946 552 880 552 Q818 548 814 502Z" fill="#7BC47F" />
-      <g>
-        <path d="M914 470 L922 410 L934 410 L942 470Z" fill="#FFFFFF" />
-        <path d="M916 452 L940 452 L941 460 L915 460Z M919 428 L937 428 L938 436 L918 436Z" fill="#ED1515" />
-        <rect x={918} y={398} width={20} height={12} rx={2} fill="#F2B33D" />
-        <path d="M914 398 L928 388 L942 398Z" fill="#ED1515" />
-      </g>
-      <g>
-        <rect x={850} y={500} width={22} height={16} fill="#F4F1EA" />
-        <path d="M846 502 L861 488 L876 502Z" fill="#C2362B" />
-        <rect x={878} y={512} width={18} height={14} fill="#F4F1EA" />
-        <path d="M875 514 L887 503 L899 514Z" fill="#2457C5" />
+        <ellipse cx={890} cy={548} rx={88} ry={22} fill="#3D9DBF" opacity={0.5} />
+        <path d="M806 540 Q812 500 890 496 Q968 500 974 540 Q950 562 890 562 Q830 562 806 540Z" fill="#E8C98A" />
+        <path d="M818 532 Q828 506 890 504 Q952 506 962 532 Q940 546 890 546 Q840 546 818 532Z" fill="#6BBF6E" />
+        <path d="M918 522 L925 456 L939 456 L946 522Z" fill="#FFFFFF" />
+        <path d="M920 504 L944 504 L945 512 L919 512Z M923 478 L941 478 L942 486 L922 486Z" fill="#ED1515" />
+        <rect x={921} y={444} width={22} height={12} rx={2} fill="#F2B33D" />
+        <path d="M917 444 L932 433 L947 444Z" fill="#ED1515" />
+        <circle cx={932} cy={450} r={22} fill="url(#w-glow)" opacity={0.7} />
+        <rect x={846} y={512} width={22} height={16} fill="#F4F1EA" />
+        <path d="M842 514 L857 500 L872 514Z" fill="#C2362B" />
       </g>
 
       {/* island names */}
-      {([[250, 40, "listening"], [128, 352, "reading"], [690, 446, "writing"], [880, 590, "speaking"]] as const).map(([x, y, k]) => (
+      {([[172, 372, "listening"], [460, 594, "reading"], [785, 400, "writing"], [890, 590, "speaking"]] as const).map(([x, y, k]) => (
         <g key={k}>
-          <rect x={x - 70} y={y - 15} width={140} height={24} rx={12} fill="#FFFFFF" opacity={0.92} />
-          <text x={x} y={y + 2} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={META[k].color} fontFamily="var(--font-onest), Arial">
+          <rect x={x - 66} y={y - 15} width={132} height={22} rx={11} fill="#FFFFFF" opacity={0.95} />
+          <text x={x} y={y + 0.5} textAnchor="middle" fontSize={12} fontWeight={700} fill={META[k].color} fontFamily="var(--font-onest), Arial">
             {META[k].name}
           </text>
         </g>
@@ -333,15 +304,11 @@ function Landscape() {
 function Boat({ x, y }: { x: number; y: number }) {
   return (
     <g>
-      <ellipse cx={x} cy={y + 20} rx={44} ry={6} fill="#5BB3D0" opacity={0.6} />
-      <path d={`M${x - 38} ${y} L${x + 38} ${y} L${x + 28} ${y + 18} L${x - 28} ${y + 18}Z`} fill="#8B5A2B" />
-      <path d={`M${x - 38} ${y} L${x + 38} ${y}`} stroke="#6B4226" strokeWidth={3} />
-      <path d={`M${x} ${y} L${x} ${y - 44}`} stroke="#6B4226" strokeWidth={3} />
-      <path d={`M${x + 2} ${y - 42} L${x + 30} ${y - 8} L${x + 2} ${y - 8}Z`} fill="#FFFFFF" stroke="#D7D3CC" />
-      <path d={`M${x - 2} ${y - 36} L${x - 22} ${y - 8} L${x - 2} ${y - 8}Z`} fill="#ED1515" />
-      <rect x={x - 36} y={y - 64} width={72} height={18} rx={9} fill="#1F2023" />
-      <text x={x} y={y - 51} textAnchor="middle" fontSize={10} fontWeight={700} fill="#fff" fontFamily="var(--font-onest), Arial">
-        To Speaking ⛵
+      <ellipse cx={x} cy={y + 46} rx={48} ry={7} fill="#2E8FB3" opacity={0.45} />
+      <image href="/world/boat.webp" x={x - 44} y={y - 66} width={88} height={120} />
+      <rect x={x - 46} y={y - 88} width={92} height={20} rx={10} fill="#1F2023" />
+      <text x={x} y={y - 74} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#fff" fontFamily="var(--font-onest), Arial">
+        Sail to Speaking
       </text>
     </g>
   );
@@ -358,7 +325,7 @@ function IslandLayer({ k, island, interactive, onCp, selected }: { k: IslandKey;
     <g>
       {island.checkpoints.length ? (
         <>
-          <path d={d} stroke="#FFFFFF" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
+          <path d={d} stroke="#FFFFFF" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
           <path d={d} stroke="#9E8F7B" strokeWidth={3} strokeDasharray="2 9" fill="none" strokeLinecap="round" />
           {doneD ? <path d={doneD} stroke={META[k].color} strokeWidth={4.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
         </>
@@ -377,17 +344,17 @@ function IslandLayer({ k, island, interactive, onCp, selected }: { k: IslandKey;
             onClick={() => onCp(cp)}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onCp(cp)}
           >
-            {cp.status === "next" ? <circle cx={x} cy={y} r={20} fill="#ED1515" opacity={0.18} /> : null}
-            <circle cx={x} cy={y + 2.5} r={14} fill="#000" opacity={0.12} />
-            <circle cx={x} cy={y} r={14} fill={st.fill} stroke={sel ? "#1F2023" : st.ring} strokeWidth={sel ? 3.5 : 2.5} className="ring" />
+            {cp.status === "next" ? <circle cx={x} cy={y} r={17} fill="#ED1515" opacity={0.22} className="world-pulse" /> : null}
+            <circle cx={x} cy={y + 2.5} r={11} fill="#000" opacity={0.18} />
+            <circle cx={x} cy={y} r={11} fill={st.fill} stroke={sel ? "#1F2023" : st.ring} strokeWidth={sel ? 3.5 : 2.5} className="ring" />
             {cp.status === "mastered" ? (
-              <Star x={x - 7} y={y - 7} width={14} height={14} color="#fff" fill="#fff" />
+              <Star x={x - 6} y={y - 6} width={12} height={12} color="#fff" fill="#fff" />
             ) : cp.status === "completed" ? (
-              <Check x={x - 7} y={y - 7} width={14} height={14} color="#fff" strokeWidth={3} />
+              <Check x={x - 6} y={y - 6} width={12} height={12} color="#fff" strokeWidth={3} />
             ) : cp.status === "needs" ? (
-              <RotateCcw x={x - 6} y={y - 6} width={12} height={12} color="#E07A1F" strokeWidth={3} />
+              <RotateCcw x={x - 5} y={y - 5} width={10} height={10} color="#E07A1F" strokeWidth={3} />
             ) : (
-              <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={800} fill={cp.status === "next" ? "#fff" : "#6B6A70"} fontFamily="var(--font-onest), Arial">
+              <text x={x} y={y + 4} textAnchor="middle" fontSize={10} fontWeight={800} fill={cp.status === "next" ? "#fff" : "#6B6A70"} fontFamily="var(--font-onest), Arial">
                 {i + 1}
               </text>
             )}
@@ -666,6 +633,28 @@ function ComponentScores({ r }: { r: IeltsResult }) {
           {k[0].toUpperCase()} <b className="text-ink">{r[k]!.toFixed(1)}</b>
         </span>
       ))}
+    </div>
+  );
+}
+
+/** Pip, the Founders red panda guide — points the way with a short tip. */
+function Guide({ text }: { text: string }) {
+  return (
+    <div className="pointer-events-none absolute bottom-2 left-2 flex items-end gap-1.5 sm:bottom-3 sm:left-3">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[64px] drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)] sm:w-[86px]" />
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={text}
+          initial={{ opacity: 0, y: 6, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="mb-10 max-w-[210px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.35)] sm:mb-14"
+        >
+          {text}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

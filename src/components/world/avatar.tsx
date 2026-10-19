@@ -530,15 +530,38 @@ export function Avatar({ config, size = 120, pose = "idle", className, flag }: {
   const scarf = c.hat === 7; // the headscarf covers the hair
   return (
     <svg viewBox="0 0 120 165" width={size} height={(size * 165) / 120} className={`av av-${pose} ${className ?? ""}`} aria-hidden="true">
-      <ellipse cx={60} cy={160} rx={30} ry={4} fill="#000" opacity={0.12} />
+      <defs>
+        <radialGradient id="av-head-3d" cx="0.36" cy="0.3" r="0.78">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.42" />
+          <stop offset="0.42" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="0.78" stopColor="#000000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.24" />
+        </radialGradient>
+        <linearGradient id="av-side-3d" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.22" />
+          <stop offset="0.45" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="0.7" stopColor="#000000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.22" />
+        </linearGradient>
+        <radialGradient id="av-ground" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#000" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx={60} cy={160} rx={34} ry={6} fill="url(#av-ground)" />
       <g className="av-body">
         {c.backpack >= 0 ? <Backpack i={c.backpack} front={false} /> : null}
         <g className="av-legs">
           <Bottom i={c.bottom} skin={skin} />
           <Shoes i={c.shoes} skin={skin} />
+          <g fill="url(#av-side-3d)">
+            <rect x={43} y={122} width={15} height={30} rx={4} />
+            <rect x={62} y={122} width={15} height={30} rx={4} />
+          </g>
         </g>
         <g className="av-top">
           <Top i={c.top} c={outfit} skin={skin} />
+          <path d="M38 84 Q60 78 82 84 L86 124 L34 124Z" fill="url(#av-side-3d)" />
           {c.bottom === 6 ? <g><rect x={44} y={98} width={32} height={10} fill="#3E5F95" /><path d="M46 98 L44 84 M74 98 L76 84" stroke="#3E5F95" strokeWidth={4} /></g> : null}
           {c.backpack >= 0 ? <Backpack i={c.backpack} front /> : null}
         </g>
@@ -548,6 +571,7 @@ export function Avatar({ config, size = 120, pose = "idle", className, flag }: {
           <circle cx={60} cy={53} r={30} fill={skin} />
           <ellipse cx={31} cy={57} rx={4} ry={6} fill={skin} />
           <ellipse cx={89} cy={57} rx={4} ry={6} fill={skin} />
+          <circle cx={60} cy={53} r={30} fill="url(#av-head-3d)" />
           <Face i={c.face} skin={skin} />
           <Eyes i={c.eyes} />
           {!scarf && hair.front}
