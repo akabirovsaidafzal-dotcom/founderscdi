@@ -13,7 +13,9 @@ export async function POST(req: Request) {
   const file = form.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "No file" }, { status: 400 });
   if (!/^(audio|image|video)\/|application\/pdf/.test(file.type)) return NextResponse.json({ error: "Only audio, image, video or PDF files." }, { status: 400 });
-  const ext = path.extname(file.name).toLowerCase().replace(/[^.a-z0-9]/g, "") || ".bin";
+  const ext = path.extname(file.name).toLowerCase();
+  if (![".mp3", ".m4a", ".wav", ".ogg", ".aac", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".pdf"].includes(ext))
+    return NextResponse.json({ error: "This file type isn't allowed." }, { status: 400 });
   const name = `${newId("up")}${ext}`;
   const dir = path.join(process.cwd(), "public", "uploads");
   await fs.mkdir(dir, { recursive: true });

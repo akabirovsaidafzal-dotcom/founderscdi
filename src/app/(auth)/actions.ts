@@ -12,17 +12,30 @@ import { audit, notify } from "@/lib/audit";
 
 export type AuthState = { error?: string; field?: string; ambiguous?: boolean; ok?: { sid: string; to: string } } | undefined;
 
-// naive in-memory throttle (per server instance) against password guessing
-const attempts = new Map<string, { n: number; at: number }>();
-function throttled(key: string) {
-  const now = Date.now();
-  const e = attempts.get(key);
-  if (!e || now - e.at > 10 * 60_000) {
-    attempts.set(key, { n: 1, at: now });
-    return false;
-  }
-  e.n++;
-  return e.n > 12;
+/*
+ * Brute-force protection stored in the audit log, so it holds across serverless instances:
+ * 8 failed sign-ins for one account (or 40 from one network) in 15 minutes pause sign-in there;
+ * 10 registrations from one network per hour pause registration.
+ */
+async function clientIp() {
+  const h = await headers();
+  return (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "unknown").trim().slice(0, 64);
+}
+async function recentCount(action: string, entityId: string, minutes: number) {
+  const db = await getDb();
+  const [r] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(schema.auditLogs)
+    .where(and(eq(schema.auditLogs.action, action), eq(schema.auditLogs.entityId, entityId), sql`${schema.auditLogs.createdAt} > now() - make_interval(mins => ${minutes})`));
+  return Number(r?.n ?? 0);
+}
+async function throttled(key: string) {
+  const ip = await clientIp();
+  return (await recentCount("auth.sign_in_failed", key, 15)) >= 8 || (await recentCount("auth.sign_in_failed_ip", ip, 15)) >= 40;
+}
+async function recordFailure(key: string) {
+  await audit(null, "auth.sign_in_failed", "auth", key);
+  await audit(null, "auth.sign_in_failed_ip", "auth", await clientIp());
 }
 
 export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
@@ -35,7 +48,8 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
     const fullName = String(form.get("fullName") ?? "").trim();
     const teacherId = String(form.get("teacherId") ?? "");
     if (fullName.split(/\s+/).length < 2) return { error: "Please type your first and last name.", field: "fullName" };
-    if (throttled(`n:${nameKey(fullName)}`)) return { error: "Too many attempts. Please wait a few minutes." };
+    const key = `n:${nameKey(fullName)}`;
+    if (await throttled(key)) return { error: "Too many attempts. Please wait a few minutes." };
     const matches = await db
       .select()
       .from(schema.users)
@@ -48,7 +62,7 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   } else {
     const id = String(form.get("identifier") ?? "").trim();
     if (!id) return { error: "Enter your Student ID, username or phone.", field: "identifier" };
-    if (throttled(`i:${id.toLowerCase()}`)) return { error: "Too many attempts. Please wait a few minutes." };
+    if (await throttled(`i:${id.toLowerCase()}`)) return { error: "Too many attempts. Please wait a few minutes." };
     const phone = id.replace(/[^\d+]/g, "");
     const [u] = await db
       .select()
@@ -65,8 +79,11 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
     user = u;
   }
 
-  if (!user || !(await verifyPassword(password, user.passwordHash)))
+  const failKey = mode === "founders" ? `n:${nameKey(String(form.get("fullName") ?? ""))}` : `i:${String(form.get("identifier") ?? "").trim().toLowerCase()}`;
+  if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    await recordFailure(failKey);
     return { error: form.get("portal") ? "Login or password is not correct." : "Name/ID or password is not correct.", field: "password" };
+  }
   if (user.status !== "active") return { error: "This account is suspended. Please contact Founders reception." };
   // which sign-in page was used: the staff pages send it in the form, subdomains in a header
   const fromForm = String(form.get("portal") ?? "");
@@ -105,6 +122,8 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
     return { error: i.message, field: String(i.path[0]) };
   }
   const d = parsed.data;
+  const ip = await clientIp();
+  if ((await recentCount("auth.register_ip", ip, 60)) >= 10) return { error: "Too many new accounts from this network. Please try again later or ask Founders reception." };
   const founders = d.isFounders === "yes";
   if (founders && !d.teacherId) return { error: "Choose your teacher.", field: "teacherId" };
   const db = await getDb();
@@ -149,6 +168,7 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
   if (founders && d.teacherId)
     await notify(d.teacherId, { kind: "student", title: `New student: ${d.fullName}`, body: `${publicId} chose you as their teacher.`, link: `/teacher/students/${id}` });
   await audit(id, "auth.register", "user", id, { founders });
+  await audit(null, "auth.register_ip", "auth", ip);
   const sid = await startSession({ id, role: "student" });
   return { ok: { sid, to: `/onboarding?welcome=${publicId}` } };
 }

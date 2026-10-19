@@ -21,7 +21,8 @@ export const maxDuration = 60;
  */
 export async function GET(req: Request) {
   const auth = req.headers.get("authorization");
-  if (process.env.CRON_SECRET && auth !== `Bearer ${process.env.CRON_SECRET}`) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const secret = process.env.CRON_SECRET;
+  if ((secret || process.env.NODE_ENV === "production") && auth !== `Bearer ${secret}`) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const db = await getDb();
   const today = isoDay();
   const out: Record<string, number> = {};

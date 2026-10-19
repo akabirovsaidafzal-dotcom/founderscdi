@@ -23,7 +23,7 @@ const PATHS: Record<IslandKey, P[]> = {
   writing: [[696, 214], [729, 234], [767, 228], [800, 209], [767, 186], [800, 168], [834, 180], [872, 198]],
 };
 const SUMMIT: P = [846, 160];
-const BOAT: P = [640, 520];
+const BOAT: P = [712, 515];
 
 const META: Record<IslandKey | "speaking", { name: string; land: string; icon: typeof BookOpen; color: string }> = {
   reading: { name: "Reading Island", land: "Sunny beach · lagoon camp", icon: BookOpen, color: "#C98A1B" },
@@ -247,22 +247,7 @@ function Landscape() {
         </radialGradient>
       </defs>
       <rect width={1000} height={600} fill="url(#w-sky)" />
-      {/* soft clouds */}
-      <g fill="#FFFFFF" opacity={0.85}>
-        {[[540, 70, 1], [330, 150, 0.8], [960, 300, 0.9], [40, 330, 0.75], [600, 330, 0.7]].map(([x, y, k]) => (
-          <g key={`${x}${y}`} transform={`translate(${x} ${y}) scale(${k})`}>
-            <ellipse cx={0} cy={0} rx={46} ry={14} />
-            <ellipse cx={-18} cy={-9} rx={20} ry={14} />
-            <ellipse cx={14} cy={-12} rx={24} ry={17} />
-          </g>
-        ))}
-      </g>
-      {/* sea */}
-      <g className="world-water" stroke="#FFFFFF" strokeOpacity={0.6} strokeWidth={2} fill="none" strokeLinecap="round">
-        {[[60, 500], [250, 540], [470, 505], [560, 580], [760, 560], [930, 590], [140, 585]].map(([x, y]) => (
-          <path key={`${x}${y}`} d={`M${x} ${y} q8 -6 16 0 t16 0`} />
-        ))}
-      </g>
+      <image href="/world/sky.webp" x={0} y={0} width={1000} height={600} preserveAspectRatio="xMidYMid slice" />
       {/* sky trails between the islands */}
       <g fill="none" stroke="#FFFFFF" strokeWidth={4} strokeDasharray="1 11" strokeLinecap="round" opacity={0.95}>
         <path d="M250 205 Q330 300 395 410" />
@@ -274,22 +259,11 @@ function Landscape() {
       <image href="/world/reading.webp" x={330} y={250} width={261} height={335} preserveAspectRatio="xMidYMid meet" />
       <image href="/world/writing.webp" x={650} y={4} width={271} height={380} preserveAspectRatio="xMidYMid meet" />
 
-      {/* Speaking — lighthouse island on the sea */}
-      <g>
-        <ellipse cx={890} cy={548} rx={88} ry={22} fill="#3D9DBF" opacity={0.5} />
-        <path d="M806 540 Q812 500 890 496 Q968 500 974 540 Q950 562 890 562 Q830 562 806 540Z" fill="#E8C98A" />
-        <path d="M818 532 Q828 506 890 504 Q952 506 962 532 Q940 546 890 546 Q840 546 818 532Z" fill="#6BBF6E" />
-        <path d="M918 522 L925 456 L939 456 L946 522Z" fill="#FFFFFF" />
-        <path d="M920 504 L944 504 L945 512 L919 512Z M923 478 L941 478 L942 486 L922 486Z" fill="#ED1515" />
-        <rect x={921} y={444} width={22} height={12} rx={2} fill="#F2B33D" />
-        <path d="M917 444 L932 433 L947 444Z" fill="#ED1515" />
-        <circle cx={932} cy={450} r={22} fill="url(#w-glow)" opacity={0.7} />
-        <rect x={846} y={512} width={22} height={16} fill="#F4F1EA" />
-        <path d="M842 514 L857 500 L872 514Z" fill="#C2362B" />
-      </g>
+      {/* Speaking — lighthouse island (artwork) */}
+      <image href="/world/speaking.webp" x={826} y={300} width={162} height={265} preserveAspectRatio="xMidYMid meet" />
 
       {/* island names */}
-      {([[172, 372, "listening"], [460, 594, "reading"], [785, 400, "writing"], [890, 590, "speaking"]] as const).map(([x, y, k]) => (
+      {([[172, 372, "listening"], [460, 594, "reading"], [785, 400, "writing"], [906, 588, "speaking"]] as const).map(([x, y, k]) => (
         <g key={k}>
           <rect x={x - 66} y={y - 15} width={132} height={22} rx={11} fill="#FFFFFF" opacity={0.95} />
           <text x={x} y={y + 0.5} textAnchor="middle" fontSize={12} fontWeight={700} fill={META[k].color} fontFamily="var(--font-onest), Arial">

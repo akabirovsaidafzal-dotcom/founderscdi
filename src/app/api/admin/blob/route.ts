@@ -20,7 +20,7 @@ export async function POST(req: Request) {
         if (!u) throw new Error("Not allowed");
         await audit(u.id, "media.upload", "media", pathname);
         return {
-          allowedContentTypes: ["audio/*", "image/*", "video/mp4", "video/webm", "application/pdf"],
+          allowedContentTypes: ["audio/mpeg", "audio/mp4", "audio/x-m4a", "audio/wav", "audio/ogg", "audio/aac", "image/png", "image/jpeg", "image/webp", "image/gif", "video/mp4", "video/webm", "application/pdf"],
           maximumSizeInBytes: 300 * 1024 * 1024,
           addRandomSuffix: true,
         };
