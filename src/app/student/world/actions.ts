@@ -6,17 +6,18 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { audit, notify } from "@/lib/audit";
-import { normalizeAvatar, type AvatarConfig } from "@/components/world/avatar";
+import { normalizeCharacter } from "@/components/world/avatar";
 import type { IeltsResult } from "@/lib/journey";
 
-/** Saves the student's character. Only the avatar key of users.meta changes — progress is untouched. */
-export async function saveAvatar(config: AvatarConfig) {
+/** Saves the student's character (boy or girl). Only the avatar key of users.meta changes — progress is untouched. */
+export async function saveAvatar(choice: unknown): Promise<{ ok: true } | { ok: false; error: string }> {
   const u = await requireUser(["student"]);
-  const clean = normalizeAvatar(config);
+  const character = normalizeCharacter(choice);
+  if (!character) return { ok: false, error: "Choose the boy or the girl." };
   const db = await getDb();
   await db
     .update(schema.users)
-    .set({ meta: sql`coalesce(${schema.users.meta}, '{}'::jsonb) || jsonb_build_object('avatar', ${JSON.stringify(clean)}::jsonb)` })
+    .set({ meta: sql`coalesce(${schema.users.meta}, '{}'::jsonb) || jsonb_build_object('avatar', ${JSON.stringify({ character })}::jsonb)` })
     .where(eq(schema.users.id, u.id));
   revalidatePath("/student");
   revalidatePath("/student/world");

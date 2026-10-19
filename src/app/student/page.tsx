@@ -14,7 +14,7 @@ import { AssignedPanel } from "@/components/assigned-panel";
 import { CountUp } from "@/components/count-up";
 import { getJourney } from "@/lib/journey";
 import { WorldMap } from "@/components/world/world-map";
-import { Avatar, DEFAULT_AVATAR } from "@/components/world/avatar";
+import { CharacterBadge, DEFAULT_CHARACTER } from "@/components/world/avatar";
 
 export const metadata = { title: "Dashboard" };
 
@@ -277,11 +277,11 @@ async function WorldCard({ studentId }: { studentId: string }) {
   const j = await getJourney(studentId);
   const isl = j.islands[j.current];
   const next = isl.checkpoints.find((c) => c.status === "next") ?? Object.values(j.islands).flatMap((i) => i.checkpoints).find((c) => c.status === "next");
-  const names = { reading: "Reading Island", listening: "Listening Island", writing: "Writing Island" } as const;
+  const names = { reading: "the Reading jungle", listening: "the Listening coast", writing: "the Writing ice peaks" } as const;
   return (
     <Card className="rise rise-1 overflow-hidden">
       <div className="grid md:grid-cols-[minmax(0,1.35fr)_minmax(260px,1fr)]">
-        <Link href="/student/world" className="group relative block bg-[#A9DCEB]" aria-label="Open the learning world map">
+        <Link href="/student/world" className="group relative block bg-[#CDEBFA]" aria-label="Open the learning world map">
           <div className="transition duration-500 group-hover:scale-[1.015]">
             <WorldMap journey={j} studentId={studentId} compact />
           </div>
@@ -289,7 +289,7 @@ async function WorldCard({ studentId }: { studentId: string }) {
         <div className="flex flex-col justify-between gap-4 p-5">
           <div className="flex items-center gap-3">
             <span className="grid h-14 w-14 place-items-center overflow-hidden rounded-2xl bg-paper-2">
-              <Avatar config={j.avatar ?? DEFAULT_AVATAR} size={44} pose="still" />
+              <CharacterBadge id={j.avatar ?? DEFAULT_CHARACTER} size={56} />
             </span>
             <div>
               <div className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Learning world</div>
@@ -315,7 +315,7 @@ async function WorldCard({ studentId }: { studentId: string }) {
             </LinkButton>
             {!j.avatar ? (
               <LinkButton href="/student/world/avatar" variant="ghost" size="sm">
-                Create your character
+                Choose your character
               </LinkButton>
             ) : null}
           </div>

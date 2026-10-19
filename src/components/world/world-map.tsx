@@ -1,35 +1,51 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { Anchor, ArrowRight, BookOpen, Check, ExternalLink, Flag, Headphones, Mountain, PenLine, RotateCcw, Sparkles, Star } from "lucide-react";
 import type { Checkpoint, IeltsResult, IslandKey, Journey } from "@/lib/journey";
 import { recordIeltsResult } from "@/app/student/world/actions";
-import { Avatar, DEFAULT_AVATAR } from "./avatar";
+import { CHARACTERS, Character, DEFAULT_CHARACTER } from "./avatar";
 import { cx } from "@/components/ui";
 
 /*
- * Founders Learning World — one SVG map, four islands.
- * Landscape is drawn once; checkpoints, paths, the avatar, the boat and the summit are separate
- * interactive elements driven by the real journey data. Motion is CSS transforms only and
- * respects prefers-reduced-motion (see globals.css).
+ * Founders Learning World — one large island (a static illustration) with four regions:
+ * Reading jungle, Listening coast, Writing ice peaks and the Speaking lighthouse.
+ * Everything interactive (checkpoints, labels, the student's character, the boat, the summit)
+ * is HTML positioned over the picture in % of a 1000×707 frame, so it stays aligned and
+ * readable at any width. Motion is CSS only and respects prefers-reduced-motion.
  */
 
 type P = [number, number];
-const PATHS: Record<IslandKey, P[]> = {
-  listening: [[80, 180], [101, 158], [126, 140], [162, 131], [198, 140], [228, 155], [250, 177], [220, 202]],
-  reading: [[423, 462], [389, 440], [367, 414], [389, 392], [419, 377], [452, 366], [482, 362], [508, 370]],
-  writing: [[696, 214], [729, 234], [767, 228], [800, 209], [767, 186], [800, 168], [834, 180], [872, 198]],
-};
-const SUMMIT: P = [846, 160];
-const BOAT: P = [712, 515];
+const W = 1000;
+const H = 707;
+const pos = ([x, y]: P) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
 
-const META: Record<IslandKey | "speaking", { name: string; land: string; icon: typeof BookOpen; color: string }> = {
-  reading: { name: "Reading Island", land: "Sunny beach · lagoon camp", icon: BookOpen, color: "#C98A1B" },
-  listening: { name: "Listening Island", land: "Jungle · waterfall lagoon", icon: Headphones, color: "#1F8A6E" },
-  writing: { name: "Writing Island", land: "Ice crystal peaks · the IELTS Summit", icon: PenLine, color: "#2F6FB5" },
-  speaking: { name: "Speaking Island", land: "Lighthouse coast · Telegram bot", icon: Anchor, color: "#3E9B57" },
+/** Checkpoint routes, starting at the central plaza and winding into each region. */
+const PATHS: Record<IslandKey, P[]> = {
+  reading: [[445, 285], [395, 255], [345, 232], [290, 212], [235, 222], [180, 250], [150, 195], [200, 160]],
+  listening: [[440, 352], [392, 380], [338, 376], [288, 362], [240, 395], [298, 437], [352, 478], [405, 520]],
+  writing: [[550, 285], [600, 255], [650, 228], [700, 212], [755, 232], [805, 205], [770, 155], [715, 135]],
+};
+const PLAZA: P = [495, 310];
+const SUMMIT: P = [662, 78];
+const LIGHTHOUSE: P = [820, 312];
+const BOAT: P = [930, 560];
+const SPEAKING_ROUTE: P[] = [[548, 340], [598, 380], [640, 405], [700, 398], [760, 392]];
+const LABELS: [IslandKey | "speaking", P][] = [
+  ["reading", [250, 108]],
+  ["listening", [205, 470]],
+  ["writing", [875, 120]],
+  ["speaking", [735, 470]],
+];
+
+const META: Record<IslandKey | "speaking", { name: string; short: string; land: string; icon: typeof BookOpen; color: string }> = {
+  reading: { name: "Reading Jungle", short: "Reading", land: "Rainforest · river and waterfall", icon: BookOpen, color: "#1F8A4C" },
+  listening: { name: "Listening Coast", short: "Listening", land: "Tropical beach · coral lagoon", icon: Headphones, color: "#0E87A8" },
+  writing: { name: "Writing Peaks", short: "Writing", land: "Ice crystal peaks · the IELTS Summit", icon: PenLine, color: "#2F6FB5" },
+  speaking: { name: "Speaking Lighthouse", short: "Speaking", land: "Lighthouse coast · Telegram bot", icon: Anchor, color: "#C2362B" },
 };
 
 const STATUS: Record<Checkpoint["status"], { label: string; fill: string; ring: string }> = {
@@ -44,7 +60,7 @@ const STATUS: Record<Checkpoint["status"], { label: string; fill: string; ring: 
 type Panel = { type: "island"; key: IslandKey } | { type: "checkpoint"; key: IslandKey; cp: Checkpoint } | { type: "speaking" } | { type: "summit" } | null;
 
 export function WorldMap({ journey, studentId, compact = false }: { journey: Journey; studentId: string; compact?: boolean }) {
-  const avatar = journey.avatar ?? DEFAULT_AVATAR;
+  const character = journey.avatar ?? DEFAULT_CHARACTER;
   const current = journey.current;
   const isl = journey.islands[current];
   const [panel, setPanel] = useState<Panel>(compact ? null : { type: "island", key: current });
@@ -54,7 +70,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   const [sailing, setSailing] = useState(false);
   const [summit, setSummit] = useState<IeltsResult | null>(null);
 
-  // Move the avatar only when real progress changed since this browser last showed the map.
+  // Move the character only when real progress changed since this browser last showed the map.
   useEffect(() => {
     if (compact) return;
     const key = `fcdi_world_${studentId}`;
@@ -84,7 +100,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
     return () => [t1, t2, t3].forEach(clearTimeout);
   }, [compact, current, isl.checkpoints, isl.lastDoneId, isl.position, studentId]);
 
-  const walkerAt: P = summit ? SUMMIT : walkIdx >= 0 ? PATHS[current][walkIdx] : startOf(current);
+  const walkerAt: P = summit ? SUMMIT : walkIdx >= 0 ? PATHS[current][walkIdx] : PLAZA;
   const latest = summit ?? journey.results[journey.results.length - 1] ?? null;
   const nextCp = isl.checkpoints.find((c) => c.status === "next") ?? Object.values(journey.islands).flatMap((i) => i.checkpoints).find((c) => c.status === "next");
   const guideText = summit
@@ -96,60 +112,90 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         : nextCp
           ? `Next stop: ${nextCp.title}`
           : "Ready for the summit? Record your IELTS result!";
+  const sail = () => {
+    setSailing(true);
+    setPanel({ type: "speaking" });
+    setTimeout(() => setSailing(false), 1400);
+  };
 
   const map = (
-    <svg viewBox="0 0 1000 600" className={cx("block h-auto w-full", compact && "pointer-events-none")} role={compact ? "img" : "application"} aria-label="Founders Learning World map">
-      <Landscape />
-      {/* skill paths + checkpoints */}
-      {(Object.keys(PATHS) as IslandKey[]).map((k) => (
-        <IslandLayer key={k} k={k} island={journey.islands[k]} interactive={!compact} onCp={(cp) => setPanel({ type: "checkpoint", key: k, cp })} selected={panel?.type === "checkpoint" ? panel.cp.id : null} />
-      ))}
+    <div className={cx("relative w-full select-none", compact && "pointer-events-none")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
+      {/* the island illustration — background only, nothing interactive is baked into it */}
+      <img src="/world/grand-island.webp" alt="" width={1600} height={1131} draggable={false} className="absolute inset-0 h-full w-full object-contain" fetchPriority={compact ? "auto" : "high"} />
+
+      {/* routes */}
+      <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        <Route pts={SPEAKING_ROUTE} color={META.speaking.color} done={0} />
+        {(Object.keys(PATHS) as IslandKey[]).map((k) => {
+          const n = journey.islands[k].checkpoints.length;
+          return n ? <Route key={k} pts={[k === "writing" ? [548, 300] : PLAZA, ...PATHS[k].slice(0, n)]} color={META[k].color} done={journey.islands[k].position + 1} /> : null;
+        })}
+      </svg>
+
+      {/* region names */}
+      {!compact
+        ? LABELS.map(([k, p]) => {
+            const m = META[k];
+            return (
+              <button
+                key={k}
+                type="button"
+                onClick={() => (k === "speaking" ? sail() : setPanel({ type: "island", key: k }))}
+                className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-[12px] font-bold shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)] transition hover:scale-105 sm:flex"
+                style={{ ...pos(p), color: m.color }}
+              >
+                <span className="grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: m.color }}>
+                  <m.icon size={11} />
+                </span>
+                {m.name}
+              </button>
+            );
+          })
+        : null}
+
+      {/* checkpoints */}
+      {(Object.keys(PATHS) as IslandKey[]).map((k) =>
+        journey.islands[k].checkpoints.map((cp, i) => (
+          <CheckpointDot key={cp.id} cp={cp} i={i} at={PATHS[k][i]} interactive={!compact} selected={panel?.type === "checkpoint" && panel.cp.id === cp.id} onClick={() => setPanel({ type: "checkpoint", key: k, cp })} />
+        )),
+      )}
+
       {/* summit */}
-      <g
-        role={compact ? undefined : "button"}
-        tabIndex={compact ? undefined : 0}
+      <button
+        type="button"
+        tabIndex={compact ? -1 : 0}
         aria-label="IELTS summit — record your result"
-        className="world-cp"
         onClick={() => setPanel({ type: "summit" })}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setPanel({ type: "summit" })}
+        className="world-cp absolute z-10 -translate-x-1/2 -translate-y-1/2"
+        style={pos(SUMMIT)}
       >
-        <circle cx={SUMMIT[0]} cy={SUMMIT[1] + 6} r={20} fill={journey.summitReady ? "#FFF3D6" : "#FFFFFF"} stroke={journey.summitReady ? "#F2B33D" : "#C9D6E2"} strokeWidth={3} className="ring" />
-        <Mountain x={SUMMIT[0] - 10} y={SUMMIT[1] - 4} width={20} height={20} color="#2F6FB5" />
+        <span className={cx("grid h-6 w-6 place-items-center rounded-full border-2 shadow-md sm:h-9 sm:w-9 sm:border-[3px]", journey.summitReady ? "border-[#F2B33D] bg-[#FFF3D6]" : "border-[#C9D6E2] bg-white")}>
+          <Mountain className="h-3.5 w-3.5 sm:h-5 sm:w-5" color="#2F6FB5" />
+        </span>
         {latest ? (
-          <g>
-            <path d={`M${SUMMIT[0] + 18} ${SUMMIT[1] - 2} L${SUMMIT[0] + 18} ${SUMMIT[1] - 46}`} stroke="#6B4226" strokeWidth={3} />
-            <path d={`M${SUMMIT[0] + 18} ${SUMMIT[1] - 46} L${SUMMIT[0] + 58} ${SUMMIT[1] - 46} L${SUMMIT[0] + 50} ${SUMMIT[1] - 35} L${SUMMIT[0] + 58} ${SUMMIT[1] - 24} L${SUMMIT[0] + 18} ${SUMMIT[1] - 24}Z`} fill="#ED1515" />
-            <text x={SUMMIT[0] + 35} y={SUMMIT[1] - 30} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff" fontFamily="var(--font-onest), Arial">
-              {latest.overall.toFixed(1)}
-            </text>
-          </g>
+          <span className="absolute -top-3 left-[70%] rounded-md bg-red px-1.5 py-0.5 font-display text-[10px] font-extrabold text-white shadow sm:-top-5 sm:text-[13px]">{latest.overall.toFixed(1)}</span>
         ) : null}
-        <text x={SUMMIT[0]} y={SUMMIT[1] + 44} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1F2023" fontFamily="var(--font-onest), Arial">
-          IELTS Summit
-        </text>
-      </g>
-      {/* boat to Speaking Island */}
-      <g
-        role={compact ? undefined : "button"}
-        tabIndex={compact ? undefined : 0}
-        aria-label="Boat to Speaking Island (Telegram)"
-        className={cx("world-boat", sailing && "sailing")}
-        onClick={() => {
-          setSailing(true);
-          setPanel({ type: "speaking" });
-          setTimeout(() => setSailing(false), 1400);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") setPanel({ type: "speaking" });
-        }}
-      >
-        <Boat x={BOAT[0]} y={BOAT[1]} />
-      </g>
+      </button>
+
+      {/* Speaking: lighthouse pin + boat at the dock */}
+      <button type="button" tabIndex={compact ? -1 : 0} aria-label="Speaking lighthouse (Telegram)" onClick={sail} className="world-cp absolute z-10 -translate-x-1/2 -translate-y-1/2" style={pos(LIGHTHOUSE)}>
+        <span className="grid h-6 w-6 place-items-center rounded-full border-2 border-white text-white shadow-md sm:h-9 sm:w-9 sm:border-[3px]" style={{ background: META.speaking.color }}>
+          <Anchor className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" />
+        </span>
+      </button>
+      <button type="button" tabIndex={compact ? -1 : 0} aria-label="Boat to the Speaking lighthouse (Telegram)" onClick={sail} className={cx("world-boat absolute z-10 w-[7.5%] -translate-x-1/2 -translate-y-1/2", sailing && "sailing")} style={pos(BOAT)}>
+        <img src="/world/boat.webp" alt="" width={88} height={120} draggable={false} className="h-auto w-full drop-shadow-[0_6px_6px_rgba(0,0,0,0.25)]" />
+      </button>
+
       {/* the student's character */}
-      <g className="world-walker" style={{ transform: `translate(${walkerAt[0] - 21}px, ${walkerAt[1] - 58}px)` }}>
-        <Avatar config={avatar} size={42} pose={compact ? "still" : pose} />
-      </g>
-    </svg>
+      <div className="world-walker pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[92%]" style={pos(walkerAt)}>
+        <span className="block h-[34px] sm:h-[64px]" style={{ aspectRatio: CHARACTERS[character].ratio }}>
+          <img src={CHARACTERS[character].full} alt="Your character" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgba(0,0,0,0.35)]", !compact && `char-${pose}`)} />
+        </span>
+      </div>
+
+      {!compact ? <Guide text={guideText} className="absolute bottom-[3%] left-[1%] hidden sm:flex" /> : null}
+    </div>
   );
 
   if (compact) return map;
@@ -157,20 +203,16 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="relative min-w-0">
-        <div className="thin-scroll relative overflow-x-auto rounded-[22px] border border-line bg-[#CDEBFA] shadow-soft">
-          <div className="relative min-w-[680px]">
-            {map}
-            <Guide text={guideText} />
-          </div>
-        </div>
+        <div className="relative overflow-hidden rounded-[22px] border border-line bg-[#CDEBFA] bg-[url(/world/sky.webp)] bg-cover bg-center p-1 shadow-soft sm:p-3">{map}</div>
+        <Guide text={guideText} className="mt-2 flex sm:hidden" />
         <AnimatePresence>
           {toast ? (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute left-1/2 top-3 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-lg" role="status">
-              <Sparkles size={14} className="text-[#F2B33D]" /> {toast}
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute left-1/2 top-3 z-30 flex max-w-[92%] -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-lg" role="status">
+              <Sparkles size={14} className="shrink-0 text-[#F2B33D]" /> <span className="truncate">{toast}</span>
             </motion.div>
           ) : null}
         </AnimatePresence>
-        {/* island switcher (always usable on small screens) */}
+        {/* region switcher (always usable, including on small screens) */}
         <div className="mt-3 flex flex-wrap gap-2">
           {(["reading", "listening", "writing", "speaking"] as const).map((k) => {
             const m = META[k];
@@ -180,11 +222,11 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
               <button
                 key={k}
                 type="button"
-                onClick={() => setPanel(k === "speaking" ? { type: "speaking" } : { type: "island", key: k })}
+                onClick={() => (k === "speaking" ? sail() : setPanel({ type: "island", key: k }))}
                 className={cx("flex items-center gap-2 rounded-xl border px-3 py-2 text-[13px] font-semibold transition", active ? "border-ink bg-ink text-white" : "border-line bg-card hover:border-line-2")}
               >
                 <m.icon size={15} style={{ color: active ? undefined : m.color }} />
-                {m.name.replace(" Island", "")}
+                {m.short}
                 {i ? <span className={cx("tabular text-[11.5px]", active ? "text-white/70" : "text-muted")}>{i.done}/{i.total}</span> : null}
                 {k === current ? <span className="h-1.5 w-1.5 rounded-full bg-red" title="You are here" /> : null}
               </button>
@@ -224,118 +266,33 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
 }
 
 const panelKey = (p: Panel) => (!p ? "none" : p.type === "checkpoint" ? `cp-${p.cp.id}` : p.type === "island" ? `is-${p.key}` : p.type);
-const startOf = (k: IslandKey): P => {
-  const [x, y] = PATHS[k][0];
-  return [x - 34, y + 14];
-};
 
-/* ───────────────────────── landscape (static) ───────────────────────── */
+/* ───────────────────────── map pieces ───────────────────────── */
 
-function Landscape() {
+function Route({ pts, color, done }: { pts: P[]; color: string; done: number }) {
+  const d = (list: P[]) => list.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
   return (
-    <g>
-      <defs>
-        <linearGradient id="w-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#CDEBFA" />
-          <stop offset="0.78" stopColor="#EEF8FD" />
-          <stop offset="0.78" stopColor="#7CCBE3" />
-          <stop offset="1" stopColor="#4FB0D2" />
-        </linearGradient>
-        <radialGradient id="w-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width={1000} height={600} fill="url(#w-sky)" />
-      <image href="/world/sky.webp" x={0} y={0} width={1000} height={600} preserveAspectRatio="xMidYMid slice" />
-      {/* sky trails between the islands */}
-      <g fill="none" stroke="#FFFFFF" strokeWidth={4} strokeDasharray="1 11" strokeLinecap="round" opacity={0.95}>
-        <path d="M250 205 Q330 300 395 410" />
-        <path d="M520 360 Q600 260 690 220" />
-      </g>
-      {/* floating islands (artwork) */}
-      <ellipse cx={172} cy={330} rx={70} ry={10} fill="#0B3B52" opacity={0.08} />
-      <image href="/world/listening.webp" x={60} y={26} width={225} height={330} preserveAspectRatio="xMidYMid meet" />
-      <image href="/world/reading.webp" x={330} y={250} width={261} height={335} preserveAspectRatio="xMidYMid meet" />
-      <image href="/world/writing.webp" x={650} y={4} width={271} height={380} preserveAspectRatio="xMidYMid meet" />
-
-      {/* Speaking — lighthouse island (artwork) */}
-      <image href="/world/speaking.webp" x={826} y={300} width={162} height={265} preserveAspectRatio="xMidYMid meet" />
-
-      {/* island names */}
-      {([[172, 372, "listening"], [460, 594, "reading"], [785, 400, "writing"], [906, 588, "speaking"]] as const).map(([x, y, k]) => (
-        <g key={k}>
-          <rect x={x - 66} y={y - 15} width={132} height={22} rx={11} fill="#FFFFFF" opacity={0.95} />
-          <text x={x} y={y + 0.5} textAnchor="middle" fontSize={12} fontWeight={700} fill={META[k].color} fontFamily="var(--font-onest), Arial">
-            {META[k].name}
-          </text>
-        </g>
-      ))}
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d(pts)} stroke="#FFFFFF" strokeOpacity={0.8} strokeWidth={5} vectorEffect="non-scaling-stroke" />
+      <path d={d(pts)} stroke="#6B5B45" strokeOpacity={0.55} strokeWidth={2} strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+      {done > 0 ? <path d={d(pts.slice(0, done + 1))} stroke={color} strokeWidth={3.5} vectorEffect="non-scaling-stroke" /> : null}
     </g>
   );
 }
 
-function Boat({ x, y }: { x: number; y: number }) {
+function CheckpointDot({ cp, i, at, interactive, selected, onClick }: { cp: Checkpoint; i: number; at: P; interactive: boolean; selected: boolean; onClick: () => void }) {
+  const st = STATUS[cp.status];
+  const light = !["completed", "next", "mastered"].includes(cp.status);
   return (
-    <g>
-      <ellipse cx={x} cy={y + 46} rx={48} ry={7} fill="#2E8FB3" opacity={0.45} />
-      <image href="/world/boat.webp" x={x - 44} y={y - 66} width={88} height={120} />
-      <rect x={x - 46} y={y - 88} width={92} height={20} rx={10} fill="#1F2023" />
-      <text x={x} y={y - 74} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#fff" fontFamily="var(--font-onest), Arial">
-        Sail to Speaking
-      </text>
-    </g>
-  );
-}
-
-/* ───────────────────────── interactive layer per island ───────────────────────── */
-
-function IslandLayer({ k, island, interactive, onCp, selected }: { k: IslandKey; island: Journey["islands"][IslandKey]; interactive: boolean; onCp: (cp: Checkpoint) => void; selected: string | null }) {
-  const pts = PATHS[k].slice(0, Math.max(island.checkpoints.length, 2));
-  const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
-  const doneUpTo = island.position;
-  const doneD = doneUpTo > 0 ? pts.slice(0, doneUpTo + 1).map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ") : null;
-  return (
-    <g>
-      {island.checkpoints.length ? (
-        <>
-          <path d={d} stroke="#FFFFFF" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
-          <path d={d} stroke="#9E8F7B" strokeWidth={3} strokeDasharray="2 9" fill="none" strokeLinecap="round" />
-          {doneD ? <path d={doneD} stroke={META[k].color} strokeWidth={4.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
-        </>
-      ) : null}
-      {island.checkpoints.map((cp, i) => {
-        const [x, y] = PATHS[k][i];
-        const st = STATUS[cp.status];
-        const sel = selected === cp.id;
-        return (
-          <g
-            key={cp.id}
-            role={interactive ? "button" : undefined}
-            tabIndex={interactive ? 0 : undefined}
-            aria-label={`${cp.title} — ${st.label}`}
-            className="world-cp"
-            onClick={() => onCp(cp)}
-            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onCp(cp)}
-          >
-            {cp.status === "next" ? <circle cx={x} cy={y} r={17} fill="#ED1515" opacity={0.22} className="world-pulse" /> : null}
-            <circle cx={x} cy={y + 2.5} r={11} fill="#000" opacity={0.18} />
-            <circle cx={x} cy={y} r={11} fill={st.fill} stroke={sel ? "#1F2023" : st.ring} strokeWidth={sel ? 3.5 : 2.5} className="ring" />
-            {cp.status === "mastered" ? (
-              <Star x={x - 6} y={y - 6} width={12} height={12} color="#fff" fill="#fff" />
-            ) : cp.status === "completed" ? (
-              <Check x={x - 6} y={y - 6} width={12} height={12} color="#fff" strokeWidth={3} />
-            ) : cp.status === "needs" ? (
-              <RotateCcw x={x - 5} y={y - 5} width={10} height={10} color="#E07A1F" strokeWidth={3} />
-            ) : (
-              <text x={x} y={y + 4} textAnchor="middle" fontSize={10} fontWeight={800} fill={cp.status === "next" ? "#fff" : "#6B6A70"} fontFamily="var(--font-onest), Arial">
-                {i + 1}
-              </text>
-            )}
-          </g>
-        );
-      })}
-    </g>
+    <button type="button" tabIndex={interactive ? 0 : -1} aria-label={`${cp.title} — ${st.label}`} onClick={onClick} className="world-cp absolute z-10 -translate-x-1/2 -translate-y-1/2" style={pos(at)}>
+      {cp.status === "next" ? <span className="world-pulse absolute inset-0 rounded-full bg-red/40" /> : null}
+      <span
+        className={cx("relative grid h-[18px] w-[18px] place-items-center rounded-full border-2 text-[9px] font-extrabold shadow-[0_2px_4px_rgba(0,0,0,0.3)] sm:h-7 sm:w-7 sm:border-[3px] sm:text-[11px]", selected && "ring-2 ring-ink ring-offset-1")}
+        style={{ background: st.fill, borderColor: st.ring, color: light ? "#4B4A50" : "#fff" }}
+      >
+        {cp.status === "mastered" ? <Star className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" fill="#fff" /> : cp.status === "completed" ? <Check className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" strokeWidth={3} /> : cp.status === "needs" ? <RotateCcw className="h-2.5 w-2.5 sm:h-3 sm:w-3" color="#E07A1F" strokeWidth={3} /> : i + 1}
+      </span>
+    </button>
   );
 }
 
@@ -449,11 +406,11 @@ function SpeakingPanel({ journey }: { journey: Journey }) {
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#3E9B57] text-white">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#C2362B] text-white">
           <Anchor size={20} />
         </span>
         <div>
-          <div className="font-display text-[19px] font-extrabold">Speaking Island</div>
+          <div className="font-display text-[19px] font-extrabold">Speaking Lighthouse</div>
           <div className="text-[12.5px] text-muted">Lighthouse coast · reached by boat</div>
         </div>
       </div>
@@ -464,7 +421,7 @@ function SpeakingPanel({ journey }: { journey: Journey }) {
       <ul className="mt-1.5 space-y-1">
         {journey.speaking.focus.map((f) => (
           <li key={f.id} className="flex items-center gap-2 text-[13.5px]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3E9B57]" /> {f.label}
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C2362B]" /> {f.label}
           </li>
         ))}
       </ul>
@@ -498,7 +455,7 @@ function SummitPanel({ journey, latest, onRecorded, celebrating }: { journey: Jo
           ))}
         </div>
         <div className="mx-auto w-fit">
-          <Avatar config={journey.avatar ?? DEFAULT_AVATAR} size={120} pose="cheer" flag={latest.overall.toFixed(1)} />
+          <Character id={journey.avatar ?? DEFAULT_CHARACTER} height={150} pose="cheer" flag={latest.overall.toFixed(1)} />
         </div>
         <div className="mt-2 font-display text-[22px] font-extrabold">You reached the summit!</div>
         <p className="mt-1 text-[14px] text-muted">
@@ -612,11 +569,10 @@ function ComponentScores({ r }: { r: IeltsResult }) {
 }
 
 /** Pip, the Founders red panda guide — points the way with a short tip. */
-function Guide({ text }: { text: string }) {
+function Guide({ text, className }: { text: string; className?: string }) {
   return (
-    <div className="pointer-events-none absolute bottom-2 left-2 flex items-end gap-1.5 sm:bottom-3 sm:left-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[64px] drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)] sm:w-[86px]" />
+    <div className={cx("pointer-events-none z-20 items-end gap-1.5", className)}>
+      <img src="/world/guide.webp" alt="Pip the red panda guide" width={86} height={115} className="world-guide h-auto w-[52px] drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)] sm:w-[78px] xl:w-[86px]" />
       <AnimatePresence mode="wait">
         <motion.div
           key={text}
@@ -624,7 +580,7 @@ function Guide({ text }: { text: string }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="mb-10 max-w-[210px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.35)] sm:mb-14"
+          className="mb-6 max-w-[230px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.35)] sm:mb-12"
         >
           {text}
         </motion.div>

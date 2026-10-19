@@ -2,7 +2,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { activePlan, resolveTaskHref } from "./plan";
 import { getSettings } from "./settings";
-import { normalizeAvatar, type AvatarConfig } from "@/components/world/avatar";
+import { normalizeCharacter, type CharacterId } from "@/components/world/avatar";
 import { SPEAKING_FOCUS } from "./weakness";
 import { isoDay } from "./dates";
 
@@ -36,7 +36,7 @@ export type Journey = {
   hasPlan: boolean;
   target: number | null;
   planEnds: string | null;
-  avatar: AvatarConfig | null;
+  avatar: CharacterId | null;
   islands: Record<IslandKey, Island>;
   current: IslandKey;
   speaking: { url: string; focus: { id: string; label: string }[] };
@@ -142,7 +142,7 @@ export async function getJourney(studentId: string): Promise<Journey> {
     hasPlan: !!plan,
     target,
     planEnds: plan?.endDate ?? null,
-    avatar: meta.avatar ? normalizeAvatar(meta.avatar) : null,
+    avatar: normalizeCharacter(meta.avatar),
     islands,
     current,
     speaking: {
