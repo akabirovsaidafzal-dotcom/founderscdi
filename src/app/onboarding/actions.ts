@@ -16,6 +16,9 @@ const Q = z.object({
   dailyMinutes: z.number().min(15).max(240),
   days: z.array(z.number().min(0).max(6)).min(1),
   focus: z.enum(["balanced", "listening", "reading", "writing"]),
+  weakTypes: z.object({ reading: z.array(z.string()).max(20).optional(), listening: z.array(z.string()).max(20).optional() }).optional(),
+  writingFocus: z.array(z.string()).max(10).optional(),
+  speakingFocus: z.array(z.string()).max(10).optional(),
 });
 
 export async function buildPlan(input: Questionnaire) {

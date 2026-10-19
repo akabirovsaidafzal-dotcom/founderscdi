@@ -25,10 +25,15 @@ async function saveOps(form: FormData) {
   const exam = { gracePeriodSec: Number(form.get("grace")) || 90, requireFullscreen: form.get("requireFullscreen") === "on" };
   const teacherChange = { requireApproval: form.get("requireApproval") === "on" };
   const telegram = { chatId: String(form.get("chatId") || "@FOUNDERS_IELTS_REGISTRATION") };
+  const rawBot = String(form.get("speakingBot") ?? "").trim();
+  // accept @username, t.me/username or a full https://t.me/... link; anything else is ignored
+  const m = /^(?:https?:\/\/)?(?:t\.me\/|@)?([A-Za-z][A-Za-z0-9_]{4,31})(\?start=[\w-]{1,64})?$/.exec(rawBot);
+  const speaking = { botUrl: rawBot && m ? `https://t.me/${m[1]}${m[2] ?? ""}` : "" };
   await saveSetting("mock", mock);
   await saveSetting("exam", exam);
   await saveSetting("teacherChange", teacherChange);
   await saveSetting("telegram", telegram);
+  await saveSetting("speaking", speaking);
   await audit(u.id, "settings.operations", "settings", "ops", { mock, exam, teacherChange, telegram });
   revalidatePath("/admin/settings");
 }
@@ -89,6 +94,9 @@ export default async function SettingsPage() {
             </Field>
             <Field label="Telegram chat">
               <Input name="chatId" defaultValue={s.telegram.chatId} />
+            </Field>
+            <Field label="Speaking practice bot" hint="The Founders Speaking Telegram bot, e.g. @FoundersSpeakingBot — opened by the boat on the student map">
+              <Input name="speakingBot" defaultValue={s.speaking.botUrl} placeholder="@YourSpeakingBot" />
             </Field>
             <Field label="Auto-submit grace period (seconds)" hint="Answers sent this long after time ends still count">
               <Input type="number" name="grace" defaultValue={s.exam.gracePeriodSec} />

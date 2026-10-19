@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
 import { buildPlan } from "./actions";
 import type { Questionnaire } from "@/lib/plan";
 import { cx } from "@/components/ui";
+import { CATEGORY_LABEL } from "@/lib/tests/engine";
+import { LISTENING_TYPES, READING_TYPES, SPEAKING_FOCUS, WRITING_FOCUS } from "@/lib/weakness";
 
 const STRUGGLES: { id: string; label: string; group: string }[] = [
   { id: "TRUE_FALSE_NOT_GIVEN", label: "True / False / Not Given", group: "Reading" },
@@ -40,7 +42,12 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
     dailyMinutes: 60,
     days: [1, 2, 3, 4, 5, 6],
     focus: "balanced",
+    weakTypes: { reading: [], listening: [] },
+    writingFocus: [],
+    speakingFocus: [],
   });
+  const [hard, setHard] = useState<string[]>([]);
+  const toggle = (list: string[] | undefined, id: string) => ((list ?? []).includes(id) ? (list ?? []).filter((x) => x !== id) : [...(list ?? []), id]);
   const set = <K extends keyof Questionnaire>(k: K, v: Questionnaire[K]) => setQ((p) => ({ ...p, [k]: v }));
   const steps = ["Goal", "Level", "Challenges", "Schedule"];
   const last = step === steps.length - 1;
@@ -170,23 +177,71 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
               )}
               {step === 2 && (
                 <>
-                  <H title="What feels hardest?" sub="Pick as many as you like. We’ll add focused drills for each — and update them from your real answers." />
-                  {["Reading", "Listening", "Writing", "General"].map((g) => (
-                    <div key={g}>
-                      <Label>{g}</Label>
-                      <div className="flex flex-wrap gap-2">
-                        {STRUGGLES.filter((s) => s.group === g).map((s) => {
-                          const on = q.struggles.includes(s.id);
-                          return (
-                            <Choice key={s.id} active={on} onClick={() => set("struggles", on ? q.struggles.filter((x) => x !== s.id) : [...q.struggles, s.id])}>
-                              {on ? <Check size={14} /> : null}
-                              {s.label}
-                            </Choice>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ))}
+                  <H title="What feels hardest?" sub="Choose the skills first — then tell us exactly which question types. Your real answers will keep updating this." />
+                  <Label>Skills that feel hard</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {["Reading", "Listening", "Writing", "Speaking"].map((g) => {
+                      const on = hard.includes(g);
+                      return (
+                        <Choice key={g} active={on} onClick={() => setHard(toggle(hard, g))}>
+                          {on ? <Check size={14} /> : null}
+                          {g}
+                        </Choice>
+                      );
+                    })}
+                  </div>
+                  {hard.includes("Reading") ? (
+                    <FollowUp title="Reading — which question types?">
+                      {READING_TYPES.map((id) => (
+                        <Choice key={id} active={!!q.weakTypes?.reading?.includes(id)} onClick={() => set("weakTypes", { ...q.weakTypes, reading: toggle(q.weakTypes?.reading, id) })}>
+                          {q.weakTypes?.reading?.includes(id) ? <Check size={14} /> : null}
+                          {CATEGORY_LABEL[id]}
+                        </Choice>
+                      ))}
+                    </FollowUp>
+                  ) : null}
+                  {hard.includes("Listening") ? (
+                    <FollowUp title="Listening — which question types?">
+                      {LISTENING_TYPES.map((id) => (
+                        <Choice key={id} active={!!q.weakTypes?.listening?.includes(id)} onClick={() => set("weakTypes", { ...q.weakTypes, listening: toggle(q.weakTypes?.listening, id) })}>
+                          {q.weakTypes?.listening?.includes(id) ? <Check size={14} /> : null}
+                          {CATEGORY_LABEL[id]}
+                        </Choice>
+                      ))}
+                    </FollowUp>
+                  ) : null}
+                  {hard.includes("Writing") ? (
+                    <FollowUp title="Writing — what is hardest?">
+                      {Object.entries(WRITING_FOCUS).map(([id, label]) => (
+                        <Choice key={id} active={!!q.writingFocus?.includes(id)} onClick={() => set("writingFocus", toggle(q.writingFocus, id))}>
+                          {q.writingFocus?.includes(id) ? <Check size={14} /> : null}
+                          {label}
+                        </Choice>
+                      ))}
+                    </FollowUp>
+                  ) : null}
+                  {hard.includes("Speaking") ? (
+                    <FollowUp title="Speaking — what is hardest? (practised in the Founders Speaking bot)">
+                      {Object.entries(SPEAKING_FOCUS).map(([id, label]) => (
+                        <Choice key={id} active={!!q.speakingFocus?.includes(id)} onClick={() => set("speakingFocus", toggle(q.speakingFocus, id))}>
+                          {q.speakingFocus?.includes(id) ? <Check size={14} /> : null}
+                          {label}
+                        </Choice>
+                      ))}
+                    </FollowUp>
+                  ) : null}
+                  <Label>General</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {STRUGGLES.filter((s) => s.group === "General").map((s) => {
+                      const on = q.struggles.includes(s.id);
+                      return (
+                        <Choice key={s.id} active={on} onClick={() => set("struggles", on ? q.struggles.filter((x) => x !== s.id) : [...q.struggles, s.id])}>
+                          {on ? <Check size={14} /> : null}
+                          {s.label}
+                        </Choice>
+                      );
+                    })}
+                  </div>
                 </>
               )}
               {step === 3 && (
@@ -252,6 +307,14 @@ function H({ title, sub }: { title: string; sub: string }) {
       <h1 className="font-display text-[30px] font-extrabold leading-tight sm:text-[34px]">{title}</h1>
       <p className="mt-2 text-[14.5px] text-muted">{sub}</p>
     </div>
+  );
+}
+function FollowUp({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-5 rounded-2xl border border-line bg-card p-4">
+      <div className="mb-3 text-[13px] font-semibold">{title}</div>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </motion.div>
   );
 }
 function Label({ children }: { children: React.ReactNode }) {

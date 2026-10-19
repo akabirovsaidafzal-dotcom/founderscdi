@@ -6,6 +6,24 @@ import { addDays, daysBetween, isoDay, weekday } from "./dates";
 import { award } from "./points";
 import { getSettings } from "./settings";
 import { CATEGORY_LABEL } from "./tests/engine";
+import { LISTENING_TYPES, WRITING_FOCUS } from "./weakness";
+
+/** Default skill for a question type when the student didn't say (listening-only types → listening). */
+const CATEGORY_SKILL: Record<string, MainSkill> = Object.fromEntries(
+  LISTENING_TYPES.filter((t) => ["MATCHING", "MAP_LABELING", "FORM_COMPLETION"].includes(t)).map((t) => [t, "listening" as MainSkill]),
+);
+
+/** Question types that have real practice material: a published drill, or practice tests containing that type. */
+export async function drillSupply() {
+  const db = await getDb();
+  const drills = await db.select({ tags: schema.tests.tags }).from(schema.tests).where(and(eq(schema.tests.kind, "drill"), eq(schema.tests.status, "published")));
+  const bank = await db
+    .select({ types: schema.testVersions.questionTypes })
+    .from(schema.tests)
+    .innerJoin(schema.testVersions, eq(schema.testVersions.id, schema.tests.currentVersionId))
+    .where(and(eq(schema.tests.kind, "test"), eq(schema.tests.status, "published"), eq(schema.tests.visibility, "practice")));
+  return new Set([...drills.flatMap((d) => d.tags ?? []), ...bank.flatMap((b) => (b.types as string[] | null) ?? [])]);
+}
 
 /*
  * Personal plan engine — rules first, explainable always.
@@ -24,6 +42,10 @@ export type Questionnaire = {
   dailyMinutes: number;
   days: number[]; // 0 = Sunday
   focus: "balanced" | "listening" | "reading" | "writing";
+  /** Added later — optional so older plans stay valid. */
+  weakTypes?: { reading?: string[]; listening?: string[] };
+  writingFocus?: string[];
+  speakingFocus?: string[];
 };
 
 const SELF_LEVEL_BAND = { beginner: 4.5, intermediate: 5.5, upper: 6.0, advanced: 6.5 } as const;
@@ -106,11 +128,24 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
     `Time is weighted towards ${ordered[0]} (gap ${Math.max(0, q.targetBand - baseline[ordered[0]]).toFixed(1)}), then ${ordered[1]}, then ${ordered[2]}.`,
   );
 
-  const struggleCats = q.struggles.filter((x) => x in CATEGORY_LABEL);
+  // Question-type weaknesses: measured accuracy first (weakest first), then the questionnaire,
+  // each tied to the skill it was reported for. Only types with real practice material are planned.
+  const available = await drillSupply();
+  const typeSkill = new Map<string, MainSkill>();
+  for (const c of q.weakTypes?.reading ?? []) typeSkill.set(c, "reading");
+  for (const c of q.weakTypes?.listening ?? []) if (!typeSkill.has(c)) typeSkill.set(c, "listening");
+  const struggleCats = [...new Set([...(q.weakTypes?.reading ?? []), ...(q.weakTypes?.listening ?? []), ...q.struggles])].filter((x) => x in CATEGORY_LABEL);
   const measuredWeak = weak.filter((w) => w.accuracy < 0.65).map((w) => w.category);
-  const drillCats = [...new Set([...measuredWeak, ...struggleCats])].slice(0, 5);
+  const wanted = [...new Set([...measuredWeak, ...struggleCats])];
+  const drillCats = wanted.filter((c) => available.has(c)).slice(0, 5);
+  const missing = wanted.filter((c) => !available.has(c));
   if (drillCats.length)
     rationale.push(`Focus drills target: ${drillCats.map((c) => CATEGORY_LABEL[c]).join(", ")}${measuredWeak.length ? " (measured from your answers)" : " (from your questionnaire)"}.`);
+  if (missing.length)
+    rationale.push(`No practice material for ${missing.map((c) => CATEGORY_LABEL[c]).join(", ")} yet — these are covered inside full tests until your teacher adds drills.`);
+  if (q.writingFocus?.length) rationale.push(`Writing focus: ${q.writingFocus.map((w) => WRITING_FOCUS[w] ?? w).join(", ")}.`);
+  // how many times each weak type has already been planned — later drills get harder (timed, then a test part)
+  const drillCount: Record<string, number> = {};
   if (q.struggles.includes("VOCABULARY")) rationale.push("Daily vocabulary sessions because you flagged vocabulary as a weakness.");
   if (q.struggles.includes("TIME_MANAGEMENT")) rationale.push("Timed passage practice to build speed — you said you run out of time.");
 
@@ -150,15 +185,23 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
         const sk = pickWeighted(weights, rot++);
         const remaining = budget - used;
         if (drillCats.length && rot % 4 === 1 && remaining >= 10) {
-          const cat = drillCats[(dayIndex + list.length) % drillCats.length];
+          // the weakest type comes up most often
+          const cat = drillCats[Math.min(drillCats.length - 1, ((dayIndex + list.length) % (drillCats.length + 1)) % drillCats.length)];
+          const n = (drillCount[cat] = (drillCount[cat] ?? 0) + 1);
+          const stage = n <= 2 ? "guided" : n <= 4 ? "timed" : "check";
+          const acc = weak.find((w) => w.category === cat)?.accuracy;
+          const why = measuredWeak.includes(cat) ? `Your accuracy on ${CATEGORY_LABEL[cat]} is ${Math.round((acc ?? 0) * 100)}%.` : `You marked ${CATEGORY_LABEL[cat]} as difficult.`;
           push({
-            title: `Focus drill: ${CATEGORY_LABEL[cat]}`,
-            skill: cat.includes("COMPLETION") || cat === "MAP_LABELING" ? null : "reading",
+            title: `${stage === "guided" ? "Guided drill" : stage === "timed" ? "Timed drill" : "Progress check"}: ${CATEGORY_LABEL[cat]}`,
+            skill: typeSkill.get(cat) ?? CATEGORY_SKILL[cat] ?? null,
             ref: { kind: "drill", questionType: cat },
-            reason: measuredWeak.includes(cat)
-              ? `Your accuracy on ${CATEGORY_LABEL[cat]} is ${Math.round((weak.find((w) => w.category === cat)?.accuracy ?? 0) * 100)}% — a short targeted drill fixes the pattern.`
-              : `You marked ${CATEGORY_LABEL[cat]} as difficult.`,
-            minutes: 10,
+            reason:
+              stage === "guided"
+                ? `${why} Work through one set slowly and read every explanation.`
+                : stage === "timed"
+                  ? `${why} Now do one set against the clock — about a minute per question.`
+                  : `${why} Check that the improvement holds: aim for 80% or more.`,
+            minutes: stage === "check" ? 15 : 10,
             points: pts,
           });
           continue;
@@ -182,14 +225,18 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
             points: pts,
           });
         } else if (sk === "writing" && remaining >= 20) {
-          const t2 = remaining >= 40 && dayIndex % 2 === 0;
+          const wf = q.writingFocus ?? [];
+          const preferT1 = wf.includes("TASK1") && !wf.includes("TASK2");
+          const t2 = remaining >= 40 && (preferT1 ? dayIndex % 3 === 0 : dayIndex % 2 === 0 || wf.includes("TASK2"));
+          const crit = wf.find((w) => ["TA", "CC", "LR", "GRA"].includes(w));
           push({
             title: t2 ? "Writing Task 2 essay" : "Writing Task 1 report",
             skill: "writing",
             ref: { kind: "test", skill: "writing", scope: "task", part: t2 ? 2 : 1 },
-            reason: t2
-              ? "Task 2 is worth twice as much as Task 1 — weekly essays are the fastest route to a higher writing band."
-              : "Task 1 practice: describe trends and comparisons in 20 minutes.",
+            reason:
+              (t2
+                ? "Task 2 is worth twice as much as Task 1 — weekly essays are the fastest route to a higher writing band."
+                : "Task 1 practice: describe trends and comparisons in 20 minutes.") + (crit ? ` Focus while writing: ${WRITING_FOCUS[crit]}.` : ""),
             minutes: t2 ? 40 : 20,
             points: pts,
           });

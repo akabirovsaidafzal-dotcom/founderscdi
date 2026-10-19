@@ -12,6 +12,9 @@ import { ActivityHeatmap, Sparkline } from "@/components/charts";
 import { Countdown } from "@/components/countdown";
 import { AssignedPanel } from "@/components/assigned-panel";
 import { CountUp } from "@/components/count-up";
+import { getJourney } from "@/lib/journey";
+import { WorldMap } from "@/components/world/world-map";
+import { Avatar, DEFAULT_AVATAR } from "@/components/world/avatar";
 
 export const metadata = { title: "Dashboard" };
 
@@ -73,6 +76,8 @@ export default async function StudentHome() {
       </div>
 
       <AssignedPanel items={assignments} compact />
+
+      <WorldCard studentId={u.id} />
 
       <div className="grid gap-5 xl:grid-cols-[1.55fr_1fr]">
         <Card className="rise rise-1 overflow-hidden">
@@ -264,5 +269,58 @@ export default async function StudentHome() {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Compact learning-world preview: where you are and what's next. The full map opens on its own page. */
+async function WorldCard({ studentId }: { studentId: string }) {
+  const j = await getJourney(studentId);
+  const isl = j.islands[j.current];
+  const next = isl.checkpoints.find((c) => c.status === "next") ?? Object.values(j.islands).flatMap((i) => i.checkpoints).find((c) => c.status === "next");
+  const names = { reading: "Reading Island", listening: "Listening Island", writing: "Writing Island" } as const;
+  return (
+    <Card className="rise rise-1 overflow-hidden">
+      <div className="grid md:grid-cols-[minmax(0,1.35fr)_minmax(260px,1fr)]">
+        <Link href="/student/world" className="group relative block bg-[#A9DCEB]" aria-label="Open the learning world map">
+          <div className="transition duration-500 group-hover:scale-[1.015]">
+            <WorldMap journey={j} studentId={studentId} compact />
+          </div>
+        </Link>
+        <div className="flex flex-col justify-between gap-4 p-5">
+          <div className="flex items-center gap-3">
+            <span className="grid h-14 w-14 place-items-center overflow-hidden rounded-2xl bg-paper-2">
+              <Avatar config={j.avatar ?? DEFAULT_AVATAR} size={44} pose="still" />
+            </span>
+            <div>
+              <div className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Learning world</div>
+              <div className="font-display text-[18px] font-extrabold">You are on {names[j.current]}</div>
+              <div className="text-[12.5px] text-muted">
+                {isl.done}/{isl.total} tasks · {isl.mastered} mastered
+              </div>
+            </div>
+          </div>
+          {next ? (
+            <div className="rounded-xl bg-paper p-3">
+              <div className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Next checkpoint</div>
+              <div className="mt-0.5 text-[14px] font-semibold">{next.title}</div>
+              <div className="text-[12px] text-muted">{next.minutes} min</div>
+            </div>
+          ) : (
+            <p className="text-[13px] text-muted">{j.hasPlan ? "Every checkpoint in view is done — open the map to record your IELTS result at the summit." : "Build your plan to place checkpoints on the map."}</p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {next ? <LinkButton href={next.href} size="sm">Start next task</LinkButton> : null}
+            <LinkButton href="/student/world" variant="outline" size="sm">
+              Open the map <ArrowRight size={14} />
+            </LinkButton>
+            {!j.avatar ? (
+              <LinkButton href="/student/world/avatar" variant="ghost" size="sm">
+                Create your character
+              </LinkButton>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </Card>
   );
 }

@@ -16,6 +16,8 @@ export type AppSettings = {
   points: PointRules;
   mock: { capacity: number; startTime: string; location: string; weeksAhead: number };
   telegram: { chatId: string };
+  /** Founders Speaking Telegram bot (Speaking practice happens there, not on the website). Empty = not configured. */
+  speaking: { botUrl: string };
   exam: { gracePeriodSec: number; requireFullscreen: boolean };
   teacherChange: { requireApproval: boolean };
 };
@@ -34,6 +36,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   },
   mock: { capacity: 10, startTime: "09:00", location: "Founders English School — main branch", weeksAhead: 6 },
   telegram: { chatId: "@FOUNDERS_IELTS_REGISTRATION" },
+  speaking: { botUrl: "" },
   exam: { gracePeriodSec: 90, requireFullscreen: true },
   teacherChange: { requireApproval: false },
 };

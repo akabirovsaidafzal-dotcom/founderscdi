@@ -8,6 +8,7 @@ import { useState } from "react";
 import { lockThisTab } from "./tab-lock";
 import {
   Armchair,
+  Map as MapIcon,
   BarChart3,
   Bell,
   BookA,
@@ -35,6 +36,7 @@ import {
 
 const Icons = {
   Armchair,
+  Map: MapIcon,
   BarChart3,
   BookA,
   CalendarCheck,

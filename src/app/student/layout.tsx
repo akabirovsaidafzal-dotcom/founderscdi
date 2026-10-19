@@ -10,6 +10,7 @@ import { signOut } from "../(auth)/actions";
 const NAV: NavItem[] = [
   { href: "/student", label: "Dashboard", icon: "LayoutDashboard" },
   { href: "/student/plan", label: "My plan", icon: "CalendarCheck" },
+  { href: "/student/world", label: "Learning world", icon: "Map" },
   { href: "/student/tests", label: "Tests", icon: "ClipboardList", section: "Practice" },
   { href: "/student/mocks", label: "Exam mocks", icon: "CalendarClock", section: "Practice" },
   { href: "/student/history", label: "History of tests", icon: "History", section: "Practice" },
