@@ -23,6 +23,8 @@ const NAV: NavItem[] = [
   { href: "/student/profile", label: "Profile", icon: "UserRound", section: "Founders" },
 ];
 
+const navFor = (vip: boolean): NavItem[] => [...NAV.slice(0, -1), { href: "/student/vip", label: vip ? "VIP" : "Get VIP", icon: "Crown", section: "Founders" }, NAV[NAV.length - 1]];
+
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const u = await requireUser(["student"]);
   if (!u.onboarded) redirect("/onboarding");
@@ -31,7 +33,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const sid = await currentSid();
   return (
     <TabGate sid={sid} loginHref={loginFor(u.role)}>
-    <Shell nav={NAV} user={{ name: u.fullName, publicId: u.publicId }} roleLabel="Student" points={points} notifications={notifications} signOut={signOut}>
+    <Shell nav={navFor(u.tier === "vip")} user={{ name: u.fullName, publicId: u.publicId }} roleLabel={u.tier === "vip" ? "Student · VIP" : "Student"} points={points} notifications={notifications} signOut={signOut}>
       {children}
     </Shell>
     </TabGate>

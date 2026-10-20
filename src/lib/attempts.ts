@@ -9,6 +9,8 @@ import { award } from "./points";
 import { notify } from "./audit";
 import { completeMatchingPlanTasks } from "./plan";
 import { requestWritingAssessment } from "./writing";
+import { after } from "next/server";
+import { VipRequired, assertCanStart } from "./tier";
 import { isoDay } from "./dates";
 
 export class AttemptError extends Error {
@@ -48,6 +50,13 @@ export async function startAttempt(studentId: string, input: StartInput) {
   const db = await getDb();
   await finalizeExpired(studentId);
   const { test, assignment } = await checkAccess(studentId, input.testId, input.assignmentId);
+  const [me] = await db.select({ id: schema.users.id, role: schema.users.role, tier: schema.users.tier }).from(schema.users).where(eq(schema.users.id, studentId));
+  try {
+    await assertCanStart(me, test, { assignment, scopeKind: (input.scope ?? { kind: "full" }).kind });
+  } catch (e) {
+    if (e instanceof VipRequired) throw new AttemptError(e.message, 403);
+    throw e;
+  }
   if (!test.currentVersionId) throw new AttemptError("This test has no published version.", 409);
   const [version] = await db.select().from(schema.testVersions).where(eq(schema.testVersions.id, test.currentVersionId));
   const content = version.content as TestContent;
@@ -203,7 +212,7 @@ export async function submitAttempt(
 
   await rewardAttempt(updated, test.kind, s.points);
   await completeMatchingPlanTasks(studentId, updated);
-  if (updated.skill === "writing") await requestWritingAssessment(updated.id);
+  if (updated.skill === "writing") after(() => requestWritingAssessment(updated.id).catch((e) => console.error("writing assessment", e)));
   return updated;
 }
 

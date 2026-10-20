@@ -3,6 +3,8 @@ import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ExternalLink } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { freeLibraryIds, isVip } from "@/lib/tier";
+import { VipLockCard } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { isAudio, isVideoFile, tedSlug, youtubeId } from "@/lib/media";
 import { StudyPack } from "./study-pack";
@@ -21,6 +23,7 @@ export default async function LibraryItemPage({ params }: { params: Promise<{ id
   const db = await getDb();
   const [it] = await db.select().from(schema.libraryItems).where(eq(schema.libraryItems.id, id));
   if (!it || (it.status === "draft" && u.role === "student")) notFound();
+  if (!isVip(u) && !(await freeLibraryIds()).has(it.id)) return <VipLockCard title="This is part of VIP" />;
   const yt = it.url ? youtubeId(it.url) : null;
   const ted = it.url ? tedSlug(it.url) : null;
   const audioUrl = it.url && isAudio(it.url) ? it.url : null;

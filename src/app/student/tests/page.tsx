@@ -7,6 +7,8 @@ import { attemptCounts, studentAssignments } from "@/lib/student";
 import { AssignedPanel } from "@/components/assigned-panel";
 import { CATEGORY_LABEL } from "@/lib/tests/engine";
 import { Badge, BandPill, Card, PageHeader, Tabs, cx, buttonClass, LinkButton } from "@/components/ui";
+import { freeTestIds, isVip } from "@/lib/tier";
+import { Locked } from "@/components/vip";
 
 export const metadata = { title: "Tests" };
 
@@ -38,6 +40,8 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
     .where(and(eq(schema.tests.status, "published"), eq(schema.tests.visibility, "practice")))
     .orderBy(asc(schema.tests.number));
 
+  const vip = isVip(u);
+  const free = vip ? null : await freeTestIds();
   const counts = await attemptCounts(u.id);
   const assigned = await studentAssignments(u.id);
   const countOf = (testId: string, scope?: string) =>
@@ -136,7 +140,8 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
             const best = bestOf(t.id);
             const parts = Array.from({ length: Number(t.partCount) }, (_, k) => k + 1);
             return (
-              <Card key={t.id} className={cx("rise lift group flex flex-col p-5", `rise-${(i % 5) + 1}`)}>
+              <Locked key={t.id} locked={!!free && !free.has(t.id)} className={cx("rise", `rise-${(i % 5) + 1}`)}>
+              <Card className="lift group flex h-full flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[12px] font-semibold uppercase tracking-wider text-muted">
@@ -192,6 +197,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
                   ) : null}
                 </div>
               </Card>
+              </Locked>
             );
           })}
         </div>

@@ -6,6 +6,8 @@ import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { PageHeader, buttonClass } from "@/components/ui";
 import { VocabStudio } from "@/components/vocab/studio";
+import { freeVocabUnitIds, isVip } from "@/lib/tier";
+import { VipLockCard } from "@/components/vip";
 
 export default async function UnitPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ mode?: string; task?: string }> }) {
   const u = await requireUser(["student"]);
@@ -14,6 +16,7 @@ export default async function UnitPage({ params, searchParams }: { params: Promi
   const db = await getDb();
   const [unit] = await db.select().from(schema.vocabUnits).where(eq(schema.vocabUnits.slug, slug));
   if (!unit) notFound();
+  if (!isVip(u) && !(await freeVocabUnitIds()).has(unit.id)) return <VipLockCard title="This topic is part of VIP" />;
   const words = await db.select().from(schema.vocabWords).where(eq(schema.vocabWords.unitId, unit.id)).orderBy(asc(schema.vocabWords.sort));
   const ids = words.map((w) => w.id);
   const prog = ids.length ? await db.select().from(schema.vocabProgress).where(and(eq(schema.vocabProgress.studentId, u.id), inArray(schema.vocabProgress.wordId, ids))) : [];

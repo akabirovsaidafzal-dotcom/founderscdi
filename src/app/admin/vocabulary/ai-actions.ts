@@ -32,19 +32,18 @@ export async function generateWords(input: { topic: string; count: number; level
   const u = await staff();
   const topic = input.topic.trim().slice(0, 120);
   if (!topic) return { ok: false, error: "Type a topic." };
-  if (!aiEnabled()) return { ok: false, error: "AI isn't connected yet. Add ANTHROPIC_API_KEY in the server settings." };
+  if (!aiEnabled()) return { ok: false, error: "AI isn't connected yet. Add OPENAI_API_KEY in the server settings." };
   const count = Math.min(30, Math.max(3, Math.round(input.count) || 10));
   const level = ["B1", "B2", "C1", "C2"].includes(input.level) ? input.level : "C1";
   const db = await getDb();
   const existing = input.unitId ? (await db.select({ w: schema.vocabWords.word }).from(schema.vocabWords).where(eq(schema.vocabWords.unitId, input.unitId))).map((r) => r.w) : [];
   try {
     const out = await aiJson({
+      task: "vocab",
       system:
-        "You are an IELTS vocabulary editor for Uzbek learners. Produce useful, high-frequency academic words for the topic. Spelling must be standard British English and double-checked letter by letter. Translations must be accurate and natural. Never repeat a word the user lists as existing.",
+        "IELTS vocabulary editor for Uzbek learners. Give useful academic words for the topic. Standard British spelling, checked letter by letter. Accurate, natural uz/ru translations. Skip words listed as existing.",
       content: `Topic: ${topic}\nLevel: around ${level}\nNumber of words: ${count}\nAlready in the unit (skip these): ${existing.join(", ") || "none"}`,
       schema: z.object({ words: z.array(GenWord) }),
-      effort: "medium",
-      maxTokens: 16000,
     });
     const seen = new Set(existing.map((w) => w.toLowerCase()));
     const words = out.words.filter((w) => w.word.trim() && !seen.has(w.word.toLowerCase().trim())).slice(0, count);
@@ -102,11 +101,10 @@ export async function checkSpelling(unitId: string): Promise<{ ok: true; notes: 
   if (aiEnabled() && rows.length) {
     try {
       const out = await aiJson({
+        task: "spell",
         system: "You proofread IELTS vocabulary entries in British English. Report only real spelling or typing mistakes, not style. For each problem give the corrected text.",
-        content: JSON.stringify(rows.map((r) => ({ id: r.id, word: r.word, definition: r.definition, example: r.example }))),
+        content: rows.map((r) => `${r.id}\t${r.word}\t${r.definition}\t${r.example}`).join("\n"),
         schema: z.object({ problems: z.array(z.object({ id: z.string(), field: z.enum(["word", "definition", "example"]), wrong: z.string(), correct: z.string() })) }),
-        effort: "low",
-        maxTokens: 8000,
       });
       for (const p of out.problems) {
         const w = rows.find((r) => r.id === p.id);

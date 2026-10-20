@@ -114,7 +114,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-dvh bg-paper">
+    <main className="min-h-svh bg-paper">
       <header className="relative overflow-hidden bg-[#1f2023] px-5 pb-14 pt-8 text-white sm:px-8">
         <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.4),transparent_65%)]" />
         <div className="relative mx-auto max-w-3xl">

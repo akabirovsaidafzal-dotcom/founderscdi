@@ -57,7 +57,7 @@ export default async function SettingsPage() {
     { label: "Database", ok: Boolean(process.env.DATABASE_URL), note: process.env.DATABASE_URL ? "Postgres connected via DATABASE_URL" : "Local embedded database (development only)" },
     { label: "Session secret", ok: Boolean(process.env.AUTH_SECRET), note: "AUTH_SECRET" },
     { label: "Telegram bot", ok: Boolean(process.env.TELEGRAM_BOT_TOKEN), note: "TELEGRAM_BOT_TOKEN — registrations are queued until set" },
-    { label: "Writing AI", ok: aiConfigured(), note: "WRITING_AI_ENDPOINT — until set, writing goes to teachers" },
+    { label: "Writing AI", ok: aiConfigured(), note: "OPENAI_API_KEY (optional OPENAI_WRITING_MODEL) — until set, writing goes to teachers" },
     { label: "Scheduled jobs", ok: Boolean(process.env.CRON_SECRET), note: "CRON_SECRET — reminders, auto-submit sweep, Telegram retries" },
   ];
   return (

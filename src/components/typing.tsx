@@ -5,15 +5,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Keyboard, RotateCcw, Target, Timer, Trophy, Zap } from "lucide-react";
 import { Badge, Button, Card, cx } from "./ui";
 import { Sparkline } from "./charts";
+import { Locked } from "./vip";
 
 type T = { id: string; band: number; title: string; prompt: string; body: string; taskType: string; verbs: { lemma: string; definition: string }[] };
 type H = { id: string; textId: string; wpm: number; accuracy: number; at: string; completed: boolean };
 
 const norm = (s: string) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-");
 
-export function TypingPractice({ texts, initialBand, initialText, history }: { texts: T[]; initialBand: number; initialText: string | null; history: H[] }) {
+export function TypingPractice({ texts, initialBand, initialText, history, locked = [] }: { texts: T[]; initialBand: number; initialText: string | null; history: H[]; locked?: string[] }) {
   const [band, setBand] = useState(initialBand);
-  const [active, setActive] = useState<T | null>(texts.find((t) => t.id === initialText) ?? null);
+  const [active, setActive] = useState<T | null>(texts.find((t) => t.id === initialText && !locked.includes(t.id)) ?? null);
   const [hist, setHist] = useState(history);
   const list = texts.filter((t) => t.band === band);
   const best = hist.length ? Math.max(...hist.map((h) => h.wpm)) : null;
@@ -34,8 +35,8 @@ export function TypingPractice({ texts, initialBand, initialText, history }: { t
           {list.map((t, i) => {
             const mine = hist.filter((h) => h.textId === t.id);
             return (
+              <Locked key={t.id} locked={locked.includes(t.id)}>
               <motion.button
-                key={t.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
@@ -56,6 +57,7 @@ export function TypingPractice({ texts, initialBand, initialText, history }: { t
                   </span>
                 </div>
               </motion.button>
+              </Locked>
             );
           })}
         </div>

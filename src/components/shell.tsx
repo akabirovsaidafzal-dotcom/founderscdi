@@ -27,6 +27,7 @@ import {
   PenLine,
   ScrollText,
   FileCog,
+  Crown,
   Settings,
   Ticket,
   TrendingUp,
@@ -53,6 +54,7 @@ const Icons = {
   PenLine,
   ScrollText,
   FileCog,
+  Crown,
   Settings,
   Ticket,
   TrendingUp,
@@ -66,9 +68,9 @@ export type ShellTheme = "student" | "teacher" | "admin" | "studio";
 /* Each portal has its own identity; the student site keeps the warm Founders paper look. */
 const THEMES: Record<ShellTheme, Record<string, string>> = {
   student: { "--sb": "var(--paper)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--paper-2)", "--sb-active": "#ffffff", "--sb-line": "var(--line)", "--accent": "var(--red)", "--accent-soft": "var(--red-50)" },
-  teacher: { "--sb": "#eeecea", "--sb-fg": "#1f2023", "--sb-muted": "#3a3b40", "--sb-hover": "#e2dfdb", "--sb-active": "#ffffff", "--sb-line": "#e2dfdb", "--accent": "#3a3b40", "--accent-soft": "#eeecea" },
-  admin: { "--sb": "#1f2023", "--sb-fg": "#eeecea", "--sb-muted": "#6b6a70", "--sb-hover": "#1f2023", "--sb-active": "#1f2023", "--sb-line": "#1f2023", "--accent": "#ed1515", "--accent-soft": "#1f2023" },
-  studio: { "--sb": "#1f2023", "--sb-fg": "#eeecea", "--sb-muted": "#6b6a70", "--sb-hover": "#1f2023", "--sb-active": "#1f2023", "--sb-line": "#1f2023", "--accent": "#3a3b40", "--accent-soft": "#1f2023" },
+  teacher: { "--sb": "#eeecea", "--sb-fg": "#1f2023", "--sb-muted": "#6b6a70", "--sb-hover": "#e2dfdb", "--sb-active": "#ffffff", "--sb-line": "#e2dfdb", "--accent": "#c70f0f", "--accent-soft": "#f6dcd6", "--on-accent": "#ffffff", "--pill-bg": "#f6dcd6", "--pill-fg": "#c70f0f" },
+  admin: { "--sb": "#1f2023", "--sb-fg": "#f7f6f4", "--sb-muted": "rgb(255 255 255 / 0.55)", "--sb-hover": "rgb(255 255 255 / 0.06)", "--sb-active": "rgb(255 255 255 / 0.10)", "--sb-line": "rgb(255 255 255 / 0.08)", "--accent": "#ed1515", "--accent-soft": "rgb(237 21 21 / 0.16)", "--on-accent": "#ffffff", "--pill-bg": "#1f2023", "--pill-fg": "#ed1515" },
+  studio: { "--sb": "#3a3b40", "--sb-fg": "#ffffff", "--sb-muted": "rgb(255 255 255 / 0.6)", "--sb-hover": "rgb(255 255 255 / 0.07)", "--sb-active": "rgb(255 255 255 / 0.12)", "--sb-line": "rgb(255 255 255 / 0.10)", "--accent": "#f6dcd6", "--accent-soft": "rgb(246 220 214 / 0.16)", "--on-accent": "#1f2023", "--pill-bg": "#3a3b40", "--pill-fg": "#f6dcd6" },
 };
 
 export type NavItem = { href: string; label: string; icon: keyof typeof Icons; badge?: string | number; section?: string };
@@ -143,7 +145,7 @@ export function Shell({
       </nav>
       <div className="border-t border-[var(--sb-line)] p-3">
         <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] font-display text-[13px] font-bold text-white">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] font-display text-[13px] font-bold text-[var(--on-accent,#fff)]">
             {user.name
               .split(" ")
               .slice(0, 2)
@@ -165,12 +167,12 @@ export function Shell({
   );
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[256px_minmax(0,1fr)]" style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
-      <aside className="sticky top-0 hidden h-dvh border-r border-[var(--sb-line)] bg-[var(--sb)] lg:block">{sidebar}</aside>
+    <div className="min-h-svh lg:grid lg:grid-cols-[256px_minmax(0,1fr)]" style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
+      <aside className="sticky top-0 hidden h-svh border-r border-[var(--sb-line)] bg-[var(--sb)] lg:block">{sidebar}</aside>
       <AnimatePresence>
         {open ? (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-[2px] lg:hidden" onClick={() => setOpen(false)} />
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-ink/40 lg:hidden" onClick={() => setOpen(false)} />
             <motion.aside
               initial={{ x: -280 }}
               animate={{ x: 0 }}
@@ -188,7 +190,7 @@ export function Shell({
       </AnimatePresence>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line/70 bg-paper/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line/70 bg-paper px-4 sm:px-6 lg:bg-paper/85 lg:px-8 lg:backdrop-blur-md">
           <button className="grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu size={20} />
           </button>
@@ -197,8 +199,8 @@ export function Shell({
             <span className="font-display text-[14px] font-extrabold">FOUNDERS</span>
           </Link>
           {theme !== "student" ? (
-            <span className="hidden items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] sm:inline-flex" style={theme === "admin" || theme === "studio" ? { background: "#1f2023", color: "var(--accent)" } : undefined}>
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" /> {roleLabel}
+            <span className="hidden items-center gap-2 rounded-full bg-[var(--pill-bg)] px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--pill-fg)] sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--pill-fg)]" /> {roleLabel}
             </span>
           ) : null}
           <div className="flex-1" />

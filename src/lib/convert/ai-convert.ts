@@ -1,6 +1,5 @@
 import { z } from "zod";
-import type Anthropic from "@anthropic-ai/sdk";
-import { aiJson } from "@/lib/ai";
+import { AiError, aiJson } from "@/lib/ai";
 import type { Issue } from "@/lib/tests/engine";
 import type { Part, QuestionGroup, Skill, TestContent } from "@/lib/tests/types";
 import type { LibraryDraft } from "./library";
@@ -60,21 +59,19 @@ const RULES = `You convert IELTS test papers into Founders CDI JSON.
 
 /* ───────── tests ───────── */
 
-export async function aiConvertTest(input: { text: string; pdf?: Uint8Array }, skill: Skill, title: string): Promise<TestContent> {
-  const content: Anthropic.Beta.BetaContentBlockParam[] = [];
-  if (input.pdf) content.push({ type: "document", source: { type: "base64", media_type: "application/pdf", data: Buffer.from(input.pdf).toString("base64") } });
-  content.push({ type: "text", text: `Skill: ${skill}. Working title: ${title}.\n${input.pdf ? "The paper is the attached PDF." : `Paper text:\n\n${input.text}`}` });
-  const out = await aiJson({ system: RULES, content, schema: AiTest, effort: "medium" });
+export async function aiConvertTest(input: { text: string }, skill: Skill, title: string): Promise<TestContent> {
+  if (!input.text.trim()) throw new AiError("No text found in the file. Scanned PDFs need to be typed or exported as text first.");
+  const out = await aiJson({ task: "convert", system: RULES, content: `Skill: ${skill}. Title: ${title}.\n\n${input.text}`, schema: AiTest });
   return fromAi(out, skill, title);
 }
 
 export async function aiFixTest(test: TestContent, issues: Issue[]): Promise<TestContent> {
   const list = issues.map((i) => `- [${i.level}] ${i.where}: ${i.message} (${i.fix})`).join("\n");
   const out = await aiJson({
+    task: "fix",
     system: RULES + "\nYou receive a converted test with validation problems. Return the whole test with the problems fixed; change nothing else.",
-    content: `Problems:\n${list}\n\nTest JSON:\n${JSON.stringify(test)}`,
+    content: `Problems:\n${list}\n\nTest JSON:\n${JSON.stringify(compact(test))}`,
     schema: AiTest,
-    effort: "medium",
   });
   return fromAi(out, test.skill, test.title);
 }
@@ -139,16 +136,13 @@ const AiLibrary = z.object({
   writingTask: z.string(),
 });
 
-export async function aiConvertLibrary(input: { text: string; pdf?: Uint8Array }, kind: LibraryDraft["kind"], title: string): Promise<LibraryDraft> {
-  const content: Anthropic.Beta.BetaContentBlockParam[] = [];
-  if (input.pdf) content.push({ type: "document", source: { type: "base64", media_type: "application/pdf", data: Buffer.from(input.pdf).toString("base64") } });
-  content.push({ type: "text", text: `Kind: ${kind}. Working title: ${title}.\n${input.pdf ? "The source is the attached PDF." : `Source text:\n\n${input.text}`}` });
+export async function aiConvertLibrary(input: { text: string }, kind: LibraryDraft["kind"], title: string): Promise<LibraryDraft> {
+  if (!input.text.trim()) throw new AiError("No text found in the file.");
   const o = await aiJson({
-    system:
-      "You turn IELTS study material (articles, podcast or video transcripts, model essays) into a Founders library item. Keep the author's text; only remove page furniture. Every quiz answer and vocabulary word must come from the text. Write in clear British English.",
-    content,
+    task: "library",
+    system: "Turn IELTS study material into a Founders library item. Keep the author's text (remove only page furniture). Quiz answers and vocabulary must come from the text. British English.",
+    content: `Kind: ${kind}. Title: ${title}.\n\n${input.text}`,
     schema: AiLibrary,
-    effort: "medium",
   });
   return {
     kind,
@@ -163,4 +157,9 @@ export async function aiConvertLibrary(input: { text: string; pdf?: Uint8Array }
     status: "draft",
     extras: { keyPoints: o.keyPoints, timeline: o.timeline, vocab: o.vocab, quiz: o.quiz, ...(o.writingTask ? { writingTask: o.writingTask } : {}) },
   };
+}
+
+/** Drops ids and empty fields before sending a test back to the AI (fewer tokens). */
+function compact(t: TestContent) {
+  return JSON.parse(JSON.stringify(t, (k, v) => (k === "id" || v === "" || (Array.isArray(v) && !v.length) ? undefined : v)));
 }

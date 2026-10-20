@@ -53,7 +53,7 @@ export function TabGate({ sid, loginHref, children }: { sid: string | null; logi
 
   if (ok) return <>{children}</>;
   return (
-    <div className="grid min-h-dvh place-items-center bg-paper px-4">
+    <div className="grid min-h-svh place-items-center bg-paper px-4">
       <div className="flex flex-col items-center text-center">
         <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-white">{pending ? <Loader2 size={20} className="animate-spin" /> : <LockKeyhole size={20} />}</span>
         <p className="mt-3 text-[14px] font-semibold">{pending ? "Loading…" : "Please sign in on this tab"}</p>

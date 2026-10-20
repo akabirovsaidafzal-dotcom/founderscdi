@@ -3,12 +3,13 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Anchor, ArrowRight, BookOpen, Check, ExternalLink, Flag, Headphones, Mountain, PenLine, RotateCcw, Sparkles, Star } from "lucide-react";
 import type { Checkpoint, IeltsResult, IslandKey, Journey } from "@/lib/journey";
 import { recordIeltsResult } from "@/app/student/world/actions";
 import { CHARACTERS, Character, DEFAULT_CHARACTER } from "./avatar";
 import { cx } from "@/components/ui";
+import { ISLAND_LQIP, SKY_LQIP } from "./placeholders";
 
 /*
  * Founders Learning World — one large island (a static illustration) with four regions:
@@ -121,7 +122,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   const map = (
     <div className={cx("relative w-full select-none", compact && "pointer-events-none")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
       {/* the island illustration — background only, nothing interactive is baked into it */}
-      <img src="/world/grand-island.webp" alt="" width={1600} height={1131} draggable={false} className="absolute inset-0 h-full w-full object-contain" fetchPriority={compact ? "auto" : "high"} />
+      <IslandArt priority={!compact} />
 
       {/* routes */}
       <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
@@ -203,7 +204,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="relative min-w-0">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-[#e2dfdb] bg-[url(/world/sky.webp)] bg-cover bg-center p-1 shadow-soft sm:p-3">{map}</div>
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-cover bg-center p-1 shadow-soft sm:p-3" style={{ backgroundImage: `url(/world/sky-900.webp), url(${SKY_LQIP})` }}>{map}</div>
         <Guide text={guideText} className="mt-2 flex sm:hidden" />
         <AnimatePresence>
           {toast ? (
@@ -583,5 +584,33 @@ function Guide({ text, className }: { text: string; className?: string }) {
         </motion.div>
       </AnimatePresence>
     </div>
+  );
+}
+
+/** The island picture: a blurred 1 KB preview first, then the right size for the screen, faded in once decoded. */
+function IslandArt({ priority }: { priority: boolean }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setReady(true);
+  }, []);
+  return (
+    <>
+      <div className={cx("absolute inset-0 bg-contain bg-center bg-no-repeat blur-md transition-opacity duration-500", ready && "opacity-0")} style={{ backgroundImage: `url(${ISLAND_LQIP})` }} aria-hidden />
+      <img
+        ref={ref}
+        src="/world/grand-island-1400.webp"
+        srcSet="/world/grand-island-800.webp 800w, /world/grand-island-1400.webp 1400w"
+        sizes="(max-width: 1024px) 100vw, 900px"
+        alt=""
+        width={1400}
+        height={990}
+        decoding="async"
+        draggable={false}
+        onLoad={() => setReady(true)}
+        className={cx("absolute inset-0 h-full w-full object-contain transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}
+        fetchPriority={priority ? "high" : "auto"}
+      />
+    </>
   );
 }

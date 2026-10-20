@@ -5,6 +5,8 @@ import { apiUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { rateSentence } from "@/lib/sentence-rater";
+import { aiEnabled, aiJson } from "@/lib/ai";
+import { freeVocabUnitIds, isVip } from "@/lib/tier";
 import { award } from "@/lib/points";
 import { getSettings } from "@/lib/settings";
 import { completePlanActivity } from "@/lib/plan";
@@ -34,12 +36,36 @@ export async function POST(req: Request) {
 
   const [word] = await db.select().from(schema.vocabWords).where(eq(schema.vocabWords.id, b.wordId));
   if (!word) return NextResponse.json({ error: "Word not found" }, { status: 404 });
+  if (!isVip(u) && !(await freeVocabUnitIds()).has(word.unitId)) return NextResponse.json({ error: "This topic is part of VIP." }, { status: 403 });
 
   if (b.action === "sentence") {
-    const r = rateSentence(b.sentence, word.word, word.collocations);
+    let r: { band: number; feedback: string[] } = rateSentence(b.sentence, word.word, word.collocations);
+    let source: "heuristic" | "ai" = "heuristic";
+    // AI only for sentences that actually use the word, and at most 20 per student per day (cost cap)
+    if (aiEnabled() && r.band > 4.5) {
+      const [{ n }] = await db
+        .select({ n: sql<number>`count(*)::int` })
+        .from(schema.vocabSentences)
+        .where(and(eq(schema.vocabSentences.studentId, u.id), eq(schema.vocabSentences.source, "ai"), gte(schema.vocabSentences.createdAt, new Date(Date.now() - 864e5))));
+      if (Number(n) < 20) {
+        try {
+          const ai = await aiJson({
+            task: "sentence",
+            system: "IELTS examiner. Rate how well one sentence uses the target word (meaning, collocation, grammar, register). Half band 4–9. Max 2 short tips.",
+            content: `Word: ${word.word} (${word.pos})
+Sentence: ${b.sentence.trim()}`,
+            schema: z.object({ band: z.number(), tips: z.array(z.string()) }),
+          });
+          r = { band: Math.min(9, Math.max(4, Math.round(ai.band * 2) / 2)), feedback: ai.tips.slice(0, 2) };
+          source = "ai";
+        } catch {
+          // keep the rule-based rating
+        }
+      }
+    }
     const [row] = await db
       .insert(schema.vocabSentences)
-      .values({ id: newId("vs"), studentId: u.id, wordId: word.id, sentence: b.sentence.trim(), band: r.band, feedback: r.feedback })
+      .values({ id: newId("vs"), studentId: u.id, wordId: word.id, sentence: b.sentence.trim(), band: r.band, feedback: r.feedback, source })
       .returning();
     return NextResponse.json({ band: row.band, feedback: r.feedback, id: row.id });
   }

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { and, asc, avg, count, eq, gte, sql } from "drizzle-orm";
 import { Download } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { freeVocabUnitIds, isVip } from "@/lib/tier";
+import { Locked } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { Card, PageHeader, Ring, Stat, buttonClass } from "@/components/ui";
 import { VocabIcon } from "@/components/vocab/icon";
@@ -12,6 +14,7 @@ export default async function VocabularyPage() {
   const u = await requireUser(["student"]);
   const db = await getDb();
   const units = await db.select().from(schema.vocabUnits).where(eq(schema.vocabUnits.status, "published")).orderBy(asc(schema.vocabUnits.sort));
+  const free = isVip(u) ? null : await freeVocabUnitIds();
   const words = await db.select({ id: schema.vocabWords.id, unitId: schema.vocabWords.unitId }).from(schema.vocabWords);
   const prog = await db.select().from(schema.vocabProgress).where(eq(schema.vocabProgress.studentId, u.id));
   const [sent] = await db
@@ -58,7 +61,8 @@ export default async function VocabularyPage() {
           const m = ws.filter((w) => (byWord.get(w.id)?.box ?? 0) >= 3).length;
           const seen = ws.filter((w) => byWord.has(w.id)).length;
           return (
-            <Link key={unit.id} href={`/student/vocabulary/${unit.slug}`} className="group">
+            <Locked key={unit.id} locked={!!free && !free.has(unit.id)}>
+            <Link href={`/student/vocabulary/${unit.slug}`} className="group">
               <Card className="rise flex h-full items-start gap-4 p-5 transition group-hover:-translate-y-0.5 group-hover:shadow-card" style={{ animationDelay: `${(i % 8) * 30}ms` }}>
                 <Ring value={ws.length ? m / ws.length : 0} size={56} stroke={6} color={m === ws.length && ws.length ? "var(--green)" : "var(--red)"}>
                   <VocabIcon name={unit.icon} className="h-5 w-5 text-ink" />
@@ -72,6 +76,7 @@ export default async function VocabularyPage() {
                 </div>
               </Card>
             </Link>
+            </Locked>
           );
         })}
       </div>

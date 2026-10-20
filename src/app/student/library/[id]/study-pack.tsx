@@ -5,7 +5,8 @@ import { Pronounce } from "@/components/vocab/ipa";
 import { useRef, useState } from "react";
 import { Check, Clock, Download, FileText, ListChecks, PenLine, RotateCcw, Sparkles, X } from "lucide-react";
 import type { LibraryExtras } from "@/lib/db/schema";
-import { Badge, Button, Card, cx } from "@/components/ui";
+import Link from "next/link";
+import { Badge, Button, Card, buttonClass, cx } from "@/components/ui";
 
 /*
  * Study pack under a library item: key points, a minute-by-minute breakdown (seeks the audio
@@ -113,6 +114,9 @@ export function StudyPack({ id, extras, audioUrl, kind }: { id: string; extras: 
         <Card className="p-6">
           <SectionTitle icon={<PenLine size={16} />} title="Writing Task 2 practice" subtitle="Use ideas and words from this text. Aim for 250+ words in 40 minutes." />
           <p className="mt-3 rounded-xl border-l-4 border-red bg-paper px-4 py-3 text-[15px] font-semibold leading-relaxed">{extras.writingTask}</p>
+          <Link href={`/student/library/${id}/write`} className={buttonClass("primary", "md", "mt-4")}>
+            <PenLine size={15} /> Write it and get an AI band
+          </Link>
         </Card>
       ) : null}
     </div>

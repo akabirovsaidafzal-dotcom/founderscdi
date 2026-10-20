@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description: "Computer-delivered IELTS practice, exam mocks and personal study plans by Founders English School.",
 };
 
-export const viewport: Viewport = { themeColor: "#ED1515" };
+export const viewport: Viewport = { themeColor: "#ED1515", width: "device-width", initialScale: 1, viewportFit: "cover", interactiveWidget: "resizes-visual" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${onest.variable} ${manrope.variable}`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-svh">{children}</body>
     </html>
   );
 }

@@ -210,7 +210,7 @@ mark.ev-skip.active-ev { box-shadow: inset 0 -3px 0 var(--skip), 0 0 0 2px var(-
 
 .blank-input {
   display: inline-block; min-width: 140px; max-width: 220px; height: 30px; padding: 0 8px; margin: 0 4px;
-  border: 1.5px solid #6b6a70; border-radius: 4px; font: inherit; font-size: 15px; background: #fff; vertical-align: baseline;
+  border: 1.5px solid #6b6a70; border-radius: 4px; font: inherit; font-size: 16px; background: #fff; vertical-align: baseline;
 }
 .blank-input::placeholder { color: #1f2023; font-weight: 700; text-align: center; opacity: .85; }
 .blank-input:focus { outline: 2px solid #3a3b40; outline-offset: 0; border-color: #3a3b40; }
@@ -225,9 +225,9 @@ mark.ev-skip.active-ev { box-shadow: inset 0 -3px 0 var(--skip), 0 0 0 2px var(-
 
 /* ───────── motion ───────── */
 /* entrance: a little overshoot reads as "alive" without feeling slow */
-@keyframes rise { 0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); } 60% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.002); } 100% { opacity: 1; transform: none; } }
-.rise { animation: rise .62s cubic-bezier(.22,1,.36,1) both; }
-.rise-1 { animation-delay: .05s; } .rise-2 { animation-delay: .1s; } .rise-3 { animation-delay: .15s; } .rise-4 { animation-delay: .2s; } .rise-5 { animation-delay: .25s; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .36s cubic-bezier(.2,.8,.2,1) both; }
+.rise-1 { animation-delay: .03s; } .rise-2 { animation-delay: .06s; } .rise-3 { animation-delay: .09s; } .rise-4 { animation-delay: .12s; } .rise-5 { animation-delay: .15s; }
 
 /* children of .stagger enter one after another */
 .stagger > * { animation: rise .6s cubic-bezier(.22,1,.36,1) both; }
@@ -254,7 +254,7 @@ mark.ev-skip.active-ev { box-shadow: inset 0 -3px 0 var(--skip), 0 0 0 2px var(-
 @keyframes float-y { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
-.skeleton { background: linear-gradient(90deg, var(--paper-2) 0px, #eeecea 80px, var(--paper-2) 160px); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; border-radius: 10px; }
+.skeleton { background: linear-gradient(90deg, var(--paper-2) 0px, var(--paper) 80px, var(--paper-2) 160px); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; border-radius: 10px; }
 
 /* Flashcard flip */
 .flip { perspective: 1400px; }
@@ -314,3 +314,23 @@ html, body { overscroll-behavior-y: none; }
   .world-walker, .world-cp { transition: none !important; }
   .confetti { display: none; }
 }
+
+/* ───────── light motion (transform/opacity only) ───────── */
+.fade-in { animation: fade-in .45s ease-out both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.stage-in { animation: stage-in .7s cubic-bezier(.2,.8,.2,1) both .1s; }
+@keyframes stage-in { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+.float-y { animation: float-y 7s ease-in-out infinite; transform: rotate(var(--rot, 0deg)); will-change: transform; }
+@keyframes float-y { 0%,100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 4deg)); } }
+/* phones: no text-size inflation, no rubber-band jumps while typing */
+html { -webkit-text-size-adjust: 100%; }
+@media (max-width: 640px) { input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; } }
+@media (prefers-reduced-motion: reduce) { .fade-in, .stage-in, .float-y { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none !important; } }
+
+/* route loading: thin bar + soft skeleton (cheap: one transform animation) */
+.load-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; overflow: hidden; background: rgb(237 21 21 / 0.12); }
+.load-bar::after { content: ""; position: absolute; inset: 0; width: 40%; background: var(--red); border-radius: 3px; animation: load-bar 1.1s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes load-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.load-in { animation: fade-in .2s ease-out both .25s; }
+@media (prefers-reduced-motion: reduce) { .load-bar::after { animation-duration: 2.4s; } }

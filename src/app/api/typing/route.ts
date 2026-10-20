@@ -2,6 +2,7 @@ import { and, eq, gte } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { apiUser } from "@/lib/auth";
+import { freeTypingIds, isVip } from "@/lib/tier";
 import { getDb, schema } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { award } from "@/lib/points";
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   if (!u) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid" }, { status: 400 });
+  if (!isVip(u) && !(await freeTypingIds()).has(parsed.data.textId)) return NextResponse.json({ error: "This essay is part of VIP." }, { status: 403 });
   const db = await getDb();
   const [row] = await db.insert(schema.typingResults).values({ id: newId("ty"), studentId: u.id, ...parsed.data }).returning();
   let points = 0;

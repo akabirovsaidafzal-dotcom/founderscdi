@@ -7,7 +7,7 @@ import { hashPassword, requireUser } from "@/lib/auth";
 import { getDb, nextStudentPublicId, schema } from "@/lib/db";
 import type { Role } from "@/lib/db/schema";
 import { nameKey, newId } from "@/lib/ids";
-import { audit } from "@/lib/audit";
+import { audit, notify } from "@/lib/audit";
 import { parseCsv } from "@/lib/csv";
 import { setFlash } from "@/lib/flash";
 
@@ -83,6 +83,23 @@ export async function setUserStatus(form: FormData) {
   await audit(u.id, `user.${status === "suspended" ? "suspend" : "reactivate"}`, "user", id);
   revalidatePath("/admin/students");
   revalidatePath("/admin/teachers");
+  revalidatePath(`/teacher/students/${id}`);
+}
+
+/** Super admin only: grant or remove the VIP tariff. */
+export async function setTier(form: FormData) {
+  const u = await requireUser(["admin"]);
+  const id = String(form.get("id"));
+  const tier = form.get("tier") === "vip" ? "vip" : "standard";
+  const db = await getDb();
+  const [s] = await db.select({ role: schema.users.role }).from(schema.users).where(eq(schema.users.id, id));
+  if (!s || s.role !== "student") throw new Error("Only students have a tariff.");
+  await db.update(schema.users).set({ tier }).where(eq(schema.users.id, id));
+  await audit(u.id, tier === "vip" ? "tier.grant_vip" : "tier.remove_vip", "user", id);
+  await notify(id, tier === "vip"
+    ? { kind: "vip", title: "VIP is on", body: "Every test, mock, topic, essay and library item is now open.", link: "/student/vip" }
+    : { kind: "vip", title: "Your plan is now Standard", body: "The first tests and topics stay open.", link: "/student/vip" });
+  revalidatePath("/admin/students");
   revalidatePath(`/teacher/students/${id}`);
 }
 

@@ -147,7 +147,7 @@ export function Field({ label, hint, error, children, className }: { label: Reac
 }
 
 export const inputClass =
-  "h-10 w-full rounded-lg border border-input bg-card px-3 text-[14.5px] text-ink shadow-xs placeholder:text-mute/70 transition-[border-color,box-shadow] focus:border-red/60 focus:outline-none focus:ring-[3px] focus:ring-ring";
+  "h-10 w-full rounded-lg border border-input bg-card px-3 text-base text-ink sm:text-[14.5px] shadow-xs placeholder:text-mute/70 transition-[border-color,box-shadow] focus:border-red/60 focus:outline-none focus:ring-[3px] focus:ring-ring";
 
 export function Input(p: ComponentProps<"input">) {
   return <input {...p} className={cx(inputClass, p.className)} />;

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { and, desc, eq, inArray, lte, or, ilike } from "drizzle-orm";
 import { FileText, Headphones, Library as LibraryIcon, PenLine, PlayCircle, Search } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { freeLibraryIds, isVip } from "@/lib/tier";
+import { Locked } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { Badge, Card, EmptyState, PageHeader, Tabs } from "@/components/ui";
 import { youtubeId } from "@/lib/media";
@@ -39,6 +41,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const done = await db.select().from(schema.libraryProgress).where(eq(schema.libraryProgress.studentId, u.id));
   const doneSet = new Set(done.map((d) => d.itemId));
 
+  const free = isVip(u) ? null : await freeLibraryIds();
   return (
     <div>
       <PageHeader eyebrow="Skills" title="Library" subtitle="Articles, videos, podcasts and model essays." />
@@ -65,7 +68,8 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             const thumb = it.thumbnailUrl ?? (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : null);
             const Icon = it.kind === "podcast" ? Headphones : it.kind === "video" ? PlayCircle : it.kind === "essay" ? PenLine : FileText;
             return (
-              <Link key={it.id} href={`/student/library/${it.id}`} className="group">
+              <Locked key={it.id} locked={!!free && !free.has(it.id)}>
+              <Link href={`/student/library/${it.id}`} className="group">
                 <Card className="h-full overflow-hidden transition group-hover:-translate-y-0.5 group-hover:shadow-card">
                   <div className="relative aspect-[16/8] overflow-hidden" style={thumb ? undefined : { background: COVER[it.kind] ?? COVER.article }}>
                     {thumb ? (
@@ -75,7 +79,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                       <div className="relative flex h-full flex-col justify-between p-5 text-white">
                         <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-white/10 transition duration-500 group-hover:scale-110" />
                         <div className="pointer-events-none absolute -bottom-12 right-16 h-28 w-28 rounded-full bg-white/[0.07]" />
-                        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-white/15 backdrop-blur transition duration-300 group-hover:scale-110">
+                        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-white/20 transition duration-300 group-hover:scale-110">
                           <Icon size={22} />
                         </span>
                         <div className="relative">
@@ -99,6 +103,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                   </div>
                 </Card>
               </Link>
+              </Locked>
             );
           })}
         </div>

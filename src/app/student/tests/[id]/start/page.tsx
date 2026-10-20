@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { AttemptError, checkAccess } from "@/lib/attempts";
+import { VipRequired, assertCanStart } from "@/lib/tier";
+import { VipLockCard } from "@/components/vip";
 import { applyScope, countQuestions, parseScope, scopeDuration, scopeKey, scopeLabel, CATEGORY_LABEL, type Scope } from "@/lib/tests/engine";
 import type { TestContent } from "@/lib/tests/types";
 import { ReadyScreen } from "@/components/exam/ready-screen";
@@ -16,8 +18,10 @@ export default async function StartPage({ params, searchParams }: { params: Prom
   const sp = await searchParams;
   const db = await getDb();
   try {
-    await checkAccess(u.id, id, sp.assignment ?? null);
+    const { test: t, assignment } = await checkAccess(u.id, id, sp.assignment ?? null);
+    await assertCanStart(u, t, { assignment, scopeKind: sp.group ? "questions" : "full" });
   } catch (e) {
+    if (e instanceof VipRequired) return <VipLockCard title="This is a VIP test" />;
     if (e instanceof AttemptError)
       return (
         <Card className="mx-auto mt-10 max-w-lg p-8 text-center">

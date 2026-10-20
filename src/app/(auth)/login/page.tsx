@@ -52,7 +52,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const video = local ? "/videos/login.mp4" : process.env.NEXT_PUBLIC_LOGIN_VIDEO_URL || "https://founderscdi.uz/videos/login.mp4";
 
   return (
-    <main className="relative grid min-h-dvh bg-paper lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
+    <main className="relative grid min-h-svh bg-paper lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
       {resume}
       <Stage video={video} images={loginImages()} />
       <section className="relative flex items-center justify-center px-4 py-10 sm:px-8">

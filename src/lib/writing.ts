@@ -4,6 +4,8 @@ import { newId } from "./ids";
 import { applyScope } from "./tests/engine";
 import type { TestContent } from "./tests/types";
 import { notify } from "./audit";
+import { z } from "zod";
+import { aiEnabled, aiJson } from "./ai";
 
 /*
  * Writing assessment pipeline.
@@ -13,11 +15,10 @@ import { notify } from "./audit";
  *   teacher  – teacher-approved grade (may override the AI)
  *   official – a real IELTS result entered by staff
  *
- * AI hook: set WRITING_AI_ENDPOINT (+ optional WRITING_AI_KEY) to any HTTPS service that accepts
- *   POST { taskNumber, prompt, essay, minWords }
- * and returns
- *   { ta, cc, lr, gra, feedback, comments?: [{quote, comment}], targets?: string[] }
- * Until it is configured, submissions wait in the teacher review queue.
+ * AI: uses the platform AI (OPENAI_API_KEY; OPENAI_WRITING_MODEL for a dedicated essay model).
+ * A custom service still works: WRITING_AI_ENDPOINT (+ WRITING_AI_KEY) receiving
+ *   POST { taskNumber, prompt, essay, minWords } → { ta, cc, lr, gra, feedback, comments?, targets? }
+ * With neither, submissions wait in the teacher review queue.
  * Keys live only in server env vars — never in client code.
  */
 
@@ -44,7 +45,44 @@ export function writingBand(t1: number | null, t2: number | null) {
   return Math.round(((t1 + 2 * t2) / 3) * 2) / 2;
 }
 
-export const aiConfigured = () => Boolean(process.env.WRITING_AI_ENDPOINT);
+export const aiConfigured = () => Boolean(process.env.WRITING_AI_ENDPOINT) || aiEnabled();
+
+export type EssayScore = Criteria & { feedback: string; comments: { quote: string; comment: string }[]; targets: string[] };
+
+const half = z.number().min(0).max(9).describe("Half band, e.g. 6.5");
+const hb = (n: number) => Math.min(9, Math.max(0, Math.round(n * 2) / 2));
+const EssaySchema = z.object({
+  ta: half,
+  cc: half,
+  lr: half,
+  gra: half,
+  feedback: z.string().describe("Max 90 words, plain English, addressed to the student."),
+  comments: z.array(z.object({ quote: z.string().describe("Exact words copied from the essay"), comment: z.string().describe("The fix, max 20 words") })).describe("Up to 4."),
+  targets: z.array(z.string()).describe("Up to 3 short next-step goals."),
+});
+
+/** Scores one essay with the official IELTS descriptors. Compact prompt; one short JSON answer. */
+export async function assessEssay(t: { taskNumber: number; prompt: string; essay: string; minWords: number }): Promise<EssayScore> {
+  if (process.env.WRITING_AI_ENDPOINT) {
+    const res = await fetch(process.env.WRITING_AI_ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...(process.env.WRITING_AI_KEY ? { authorization: `Bearer ${process.env.WRITING_AI_KEY}` } : {}) },
+      body: JSON.stringify(t),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!res.ok) throw new Error(`AI endpoint returned ${res.status}`);
+    const r = (await res.json()) as Partial<EssayScore>;
+    return { ta: +r.ta!, cc: +r.cc!, lr: +r.lr!, gra: +r.gra!, feedback: r.feedback ?? "", comments: r.comments ?? [], targets: r.targets ?? [] };
+  }
+  const words = t.essay.trim().split(/\s+/).length;
+  const r = await aiJson({
+    task: "writing",
+    system: `You are a strict, certified IELTS Writing examiner. Score with the public IELTS band descriptors (${t.taskNumber === 1 ? "Task 1: Task Achievement" : "Task 2: Task Response"}, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy), half bands 0–9. Penalise essays under ${t.minWords} words. Be calibrated to real exam marking, not generous.`,
+    content: `Task ${t.taskNumber} prompt:\n${t.prompt}\n\nEssay (${words} words):\n${t.essay}`,
+    schema: EssaySchema,
+  });
+  return { ta: hb(r.ta), cc: hb(r.cc), lr: hb(r.lr), gra: hb(r.gra), feedback: r.feedback, comments: r.comments.slice(0, 4), targets: r.targets.slice(0, 3) };
+}
 
 export async function requestWritingAssessment(attemptId: string) {
   if (!aiConfigured()) return { queued: false as const };
@@ -58,17 +96,7 @@ export async function requestWritingAssessment(attemptId: string) {
     const essay = String((a.answers as Record<string, unknown>)[`task${p.task.number}`] ?? "");
     if (essay.trim().split(/\s+/).length < 20) continue;
     try {
-      const res = await fetch(process.env.WRITING_AI_ENDPOINT!, {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          ...(process.env.WRITING_AI_KEY ? { authorization: `Bearer ${process.env.WRITING_AI_KEY}` } : {}),
-        },
-        body: JSON.stringify({ taskNumber: p.task.number, prompt: p.task.prompt, essay, minWords: p.task.minWords }),
-        signal: AbortSignal.timeout(60_000),
-      });
-      if (!res.ok) throw new Error(`AI endpoint returned ${res.status}`);
-      const r = (await res.json()) as Criteria & { feedback?: string; comments?: { quote: string; comment: string }[]; targets?: string[] };
+      const r = await assessEssay({ taskNumber: p.task.number, prompt: p.task.prompt, essay, minWords: p.task.minWords });
       const criteria = { ta: +r.ta, cc: +r.cc, lr: +r.lr, gra: +r.gra };
       await db.insert(schema.writingAssessments).values({
         id: newId("wa"),

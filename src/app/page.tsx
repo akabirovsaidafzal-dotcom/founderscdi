@@ -1,7 +1,297 @@
+/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ArrowRight, BarChart3, BookA, CalendarCheck, Check, Crown, Headphones, Map, Minus, MonitorCheck, PenLine, Phone, Sparkles, Timer } from "lucide-react";
 import { getUser, homeFor } from "@/lib/auth";
+import { FREE } from "@/lib/tier";
+import { buttonClass, cx } from "@/components/ui";
+
+export const metadata = { title: { absolute: "Founders CDI — the real IELTS computer test, before exam day" } };
 
 export default async function Home() {
   const u = await getUser();
-  redirect(u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : "/login");
+  if (u) redirect(u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role));
+
+  return (
+    <main className="min-h-svh overflow-x-clip bg-paper text-ink">
+      <Nav />
+      <Hero />
+      <Strip />
+      <Features />
+      <World />
+      <Tariffs />
+      <Final />
+      <Footer />
+    </main>
+  );
+}
+
+function Nav() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/95">
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image src="/brand/mark-red.png" alt="" width={26} height={28} priority />
+          <span className="font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
+        </Link>
+        <nav className="hidden items-center gap-6 text-[14px] font-medium text-ink-2 md:flex">
+          <a href="#features" className="hover:text-ink">Features</a>
+          <a href="#world" className="hover:text-ink">Learning world</a>
+          <a href="#tariffs" className="hover:text-ink">Tariffs</a>
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <Link href="/login" className={buttonClass("ghost", "sm")}>Sign in</Link>
+          <Link href="/login?tab=register" className={buttonClass("primary", "sm")}>Start free</Link>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(60%_60%_at_70%_20%,rgb(237_21_21/0.10),transparent_70%)]" />
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-20">
+        <div className="fade-in">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[12.5px] font-semibold text-ink-2 shadow-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-red" /> Free CDI mock every Sunday
+          </span>
+          <h1 className="mt-5 font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[56px]">
+            The real IELTS computer test.
+            <span className="block text-red">Before exam day.</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink-2">Practise on the exact computer-delivered interface, see why every answer was right or wrong, and follow a plan built around your weak question types.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/login?tab=register" className={buttonClass("primary", "lg")}>
+              Create free account <ArrowRight size={17} />
+            </Link>
+            <Link href="/login" className={buttonClass("outline", "lg")}>I have an account</Link>
+          </div>
+          <div className="mt-6 flex items-center gap-3 text-[13px] text-muted">
+            <span className="flex -space-x-2">
+              <img src="/world/avatar-boy-head.webp" alt="" width={30} height={30} className="h-8 w-8 rounded-full border-2 border-paper bg-paper-2 object-cover object-top" />
+              <img src="/world/avatar-girl-head.webp" alt="" width={30} height={30} className="h-8 w-8 rounded-full border-2 border-paper bg-paper-2 object-cover object-top" />
+            </span>
+            Made by Founders English School, Tashkent
+          </div>
+        </div>
+        <ExamCard />
+      </div>
+    </section>
+  );
+}
+
+/** A static picture of the exam screen, built in HTML so it's crisp and weighs nothing. */
+function ExamCard() {
+  return (
+    <div className="stage-in relative mx-auto w-full max-w-[520px]">
+      <img src="/login/01-headphones.webp" alt="" className="float-y pointer-events-none absolute -left-10 -top-10 z-10 hidden w-24 sm:block" style={{ ["--rot" as string]: "-10deg" }} />
+      <img src="/login/03-pen.webp" alt="" className="float-y pointer-events-none absolute -bottom-10 -right-6 z-10 hidden w-24 sm:block" style={{ ["--rot" as string]: "8deg", animationDelay: ".6s" }} />
+      <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-pop">
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <Image src="/brand/mark-red.png" alt="" width={18} height={20} />
+          <span className="text-[12.5px] font-bold tracking-wide">READING · PASSAGE 1</span>
+          <span className="tabular ml-auto rounded-md bg-paper-2 px-2 py-1 text-[13px] font-bold">52:07</span>
+        </div>
+        <div className="grid gap-0 sm:grid-cols-2">
+          <div className="border-b border-line p-4 text-[13px] leading-relaxed text-ink-2 sm:border-b-0 sm:border-r">
+            <div className="font-display text-[15px] font-bold text-ink">The Story of Tea</div>
+            <p className="mt-2">
+              According to Chinese tradition, <mark className="ev rounded px-0.5">tea was discovered in 2737 BC</mark> when leaves blew into the emperor’s water.
+            </p>
+            <p className="mt-2">For centuries it was valued for its <mark className="ev-wrong rounded px-0.5">healing powers</mark>.</p>
+          </div>
+          <div className="space-y-2.5 p-4 text-[13px]">
+            <Q n={1} text="Tea was first drunk in China." state="ok" answer="TRUE" />
+            <Q n={2} text="Monks disliked tea." state="bad" answer="NOT GIVEN" given="FALSE" />
+            <Q n={3} text="Tea was used as medicine." state="skip" answer="TRUE" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Q({ n, text, state, answer, given }: { n: number; text: string; state: "ok" | "bad" | "skip"; answer: string; given?: string }) {
+  const tone = { ok: "border-ok-line bg-ok-bg", bad: "border-bad-line bg-bad-bg", skip: "border-skip-line bg-skip-bg" }[state];
+  const label = { ok: "Correct", bad: "Wrong", skip: "Not answered" }[state];
+  return (
+    <div className={cx("rounded-xl border px-3 py-2", tone)}>
+      <div className="flex items-start gap-2">
+        <span className="tabular grid h-5 w-5 shrink-0 place-items-center rounded border border-ink/20 bg-card text-[11px] font-bold">{n}</span>
+        <span className="font-medium">{text}</span>
+      </div>
+      <div className="mt-1 pl-7 text-[11.5px] font-semibold">
+        <span className={state === "ok" ? "text-ok" : state === "bad" ? "text-bad" : "text-skip"}>{label}</span>
+        {given ? <span className="text-ink-2"> · you: <s>{given}</s></span> : null}
+        <span className="text-ink-2"> · key: {answer}</span>
+      </div>
+    </div>
+  );
+}
+
+function Strip() {
+  return (
+    <section className="border-y border-line bg-card">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-4">
+        {[
+          ["60+", "real IELTS tests"],
+          ["L · R · W", "full sections or one part"],
+          ["Every Sunday", "offline CDI mock"],
+          ["1,000 pts", "= a free official IELTS seat"],
+        ].map(([n, l]) => (
+          <div key={l} className="px-2">
+            <div className="font-display text-[26px] font-extrabold tracking-[-0.02em]">{n}</div>
+            <div className="text-[13.5px] text-muted">{l}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const FEATURES = [
+  { icon: MonitorCheck, title: "Exact CDI interface", body: "Timer, highlighting, notes, flags and full screen — the same screen as the real computer test." },
+  { icon: BarChart3, title: "Analysis you can read", body: "Green, yellow and red answers, with the exact sentence in the passage that proves the key." },
+  { icon: CalendarCheck, title: "A plan for your weak spots", body: "Tell us your target and the question types you struggle with. Every task says why it’s there." },
+  { icon: PenLine, title: "Writing checked in minutes", body: "Band scores for all four criteria, the sentences to fix, and what to work on next." },
+  { icon: BookA, title: "Vocabulary that sticks", body: "20 IELTS topics with pronunciation, Uzbek and Russian translations and words in context." },
+  { icon: Headphones, title: "Listening with real audio", body: "Every section and question type, with transcripts that show where each answer is spoken." },
+];
+
+function Features() {
+  return (
+    <section id="features" className="mx-auto max-w-[1180px] scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
+      <div className="max-w-2xl">
+        <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red">Why students choose it</div>
+        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Everything between you and your target band.</h2>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map((f) => (
+          <div key={f.title} className="lift rounded-2xl border border-line bg-card p-6 shadow-xs">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-ink text-white">
+              <f.icon size={20} />
+            </span>
+            <div className="mt-4 font-display text-[18px] font-extrabold">{f.title}</div>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{f.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function World() {
+  return (
+    <section id="world" className="scroll-mt-16 bg-ink text-white">
+      <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:py-24">
+        <div>
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red">Learning world</div>
+          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Your progress is a journey across one island.</h2>
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/65">Reading jungle, Listening coast, Writing peaks and the Speaking lighthouse. Your character moves only when you finish real tasks — and the summit is your IELTS result.</p>
+          <ul className="mt-6 space-y-2 text-[14.5px] text-white/80">
+            {["Checkpoints from your own study plan", "Mastered, completed and needs-practice at a glance", "Speaking practice in the Founders Telegram bot"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Map size={15} className="text-red" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgb(237_21_21/0.25),transparent)]" />
+          <Image src="/world/grand-island-800.webp" alt="The Founders learning world island" width={800} height={566} sizes="(max-width: 1024px) 100vw, 640px" className="relative h-auto w-full" />
+          <img src="/world/avatar-girl.webp" alt="" className="float-y absolute bottom-[18%] left-[38%] w-[7%] min-w-8" style={{ ["--rot" as string]: "0deg" }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Tariffs() {
+  const rows: [string, string, string][] = [
+    ["Full tests per section", `${FREE.tests}`, "All"],
+    ["Exam mocks", `${FREE.mocks}`, "All"],
+    ["Vocabulary topics", `${FREE.vocab}`, "All 20"],
+    ["Typing essays", `${FREE.typing}`, "All"],
+    ["Library items of each kind", `${FREE.library}`, "All"],
+    ["Analysis, plan, drills, Learning world", "Yes", "Yes"],
+  ];
+  return (
+    <section id="tariffs" className="mx-auto max-w-[1180px] scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
+      <div className="max-w-2xl">
+        <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red">Tariffs</div>
+        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Start free. Open everything with VIP.</h2>
+      </div>
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        {[
+          { name: "Standard", note: "Free for everyone", vip: false, col: 1 },
+          { name: "VIP", note: "No limits", vip: true, col: 2 },
+        ].map((p) => (
+          <div key={p.name} className={cx("rounded-3xl border p-7", p.vip ? "border-ink bg-ink text-white shadow-pop" : "border-line bg-card shadow-xs")}>
+            <div className="flex items-center gap-2 font-display text-[22px] font-extrabold">
+              {p.vip ? <Crown size={20} className="text-red" /> : null} {p.name}
+            </div>
+            <div className={cx("text-[13.5px]", p.vip ? "text-white/60" : "text-muted")}>{p.note}</div>
+            <ul className="mt-6 space-y-3 text-[14px]">
+              {rows.map((r) => (
+                <li key={r[0]} className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    {r[p.col] === "Yes" || r[p.col].startsWith("All") ? <Check size={15} className={p.vip ? "text-red" : "text-ok"} /> : <Minus size={15} className="text-muted" />}
+                    {r[0]}
+                  </span>
+                  <b>{r[p.col]}</b>
+                </li>
+              ))}
+            </ul>
+            <Link href="/login?tab=register" className={buttonClass(p.vip ? "primary" : "outline", "md", "mt-7 w-full")}>
+              {p.vip ? "Start free, upgrade any time" : "Create free account"}
+            </Link>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Final() {
+  return (
+    <section className="px-4 pb-16 sm:px-6">
+      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-3xl bg-red px-6 py-12 text-white sm:px-12">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.18),transparent_65%)]" />
+        <div className="relative flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[34px]">Your first full test takes 60 minutes.</h2>
+            <p className="mt-1 flex items-center gap-2 text-[15px] text-white/80">
+              <Timer size={16} /> Free account, no card needed.
+            </p>
+          </div>
+          <Link href="/login?tab=register" className="inline-flex h-12 items-center gap-2 rounded-lg bg-white px-6 text-[15px] font-bold text-ink transition hover:bg-paper active:scale-[0.98]">
+            <Sparkles size={17} className="text-red" /> Start free
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-[13px] text-muted sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <Image src="/brand/mark-red.png" alt="" width={20} height={22} />
+          Founders English School · Tashkent
+        </div>
+        <div className="flex flex-wrap items-center gap-5">
+          <a href="tel:+998712050333" className="flex items-center gap-1.5 whitespace-nowrap hover:text-ink">
+            <Phone size={14} /> +998 71 205 03 33
+          </a>
+          <Link href="/privacy" className="hover:text-ink">Privacy Policy</Link>
+          <Link href="/login" className="font-semibold text-ink">Sign in</Link>
+        </div>
+      </div>
+    </footer>
+  );
 }

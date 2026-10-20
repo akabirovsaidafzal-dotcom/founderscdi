@@ -41,6 +41,7 @@ export const users = pgTable(
     phone: text("phone"),
     passwordHash: text("password_hash"),
     isFounders: boolean("is_founders").notNull().default(false),
+    tier: text("tier").$type<"standard" | "vip">().notNull().default("standard"), // tariff; only the super admin changes it
     teacherId: text("teacher_id"),
     groupName: text("group_name"),
     level: text("level"),
@@ -500,6 +501,23 @@ export const libraryItems = pgTable("library_items", {
   createdBy: text("created_by"),
   createdAt: created(),
 });
+
+/** Task 2 essays written from a library item, with their AI check. */
+export const libraryEssays = pgTable(
+  "library_essays",
+  {
+    id: text("id").primaryKey(),
+    studentId: text("student_id").notNull(),
+    itemId: text("item_id").notNull(),
+    prompt: text("prompt").notNull(),
+    essay: text("essay").notNull(),
+    words: integer("words").notNull(),
+    band: real("band"),
+    result: jsonb("result").$type<{ ta: number; cc: number; lr: number; gra: number; feedback: string; comments: { quote: string; comment: string }[]; targets: string[] } | null>(),
+    createdAt: created(),
+  },
+  (t) => [index("library_essays_student_idx").on(t.studentId, t.itemId)],
+);
 
 export const libraryProgress = pgTable(
   "library_progress",

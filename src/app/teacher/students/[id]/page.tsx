@@ -3,6 +3,7 @@ import { and, asc, avg, count, desc, eq, gte, inArray, max } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowUp, ChevronLeft, Download, RotateCcw, Trash2 } from "lucide-react";
 import { canSeeStudent, requireUser } from "@/lib/auth";
+import { VipBadge } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { activePlan } from "@/lib/plan";
 import { balance, earnedTotal, REASON_LABEL } from "@/lib/points";
@@ -12,7 +13,7 @@ import { pendingWritingAttempts } from "@/lib/staff";
 import { Avatar, Badge, BandPill, Button, Card, CardHeader, Field, Input, LinkButton, Select, Table, Tabs, Td, Textarea, cx, inputClass } from "@/components/ui";
 import { StudentProgressView } from "@/components/progress-view";
 import { addTask, approvePlan, grantPoints, reassignTeacher, sendReminder, updateStudentInfo, updateTask } from "./actions";
-import { resetPassword, setUserStatus } from "@/app/admin/people-actions";
+import { resetPassword, setUserStatus, setTier } from "@/app/admin/people-actions";
 import { FlashNotice } from "@/components/flash-notice";
 
 export const metadata = { title: "Student profile" };
@@ -471,6 +472,17 @@ async function AdminTab({ s, teachers, isAdmin }: { s: typeof schema.users.$infe
           ))}
         </div>
       </Card>
+      {isAdmin ? (
+        <Card>
+          <CardHeader title="Tariff" subtitle={s.tier === "vip" ? "VIP — everything is open." : "Standard — first 3 of each, 1 mock."} />
+          <form action={setTier} className="flex flex-wrap items-center gap-3 p-5">
+            <input type="hidden" name="id" value={s.id} />
+            <input type="hidden" name="tier" value={s.tier === "vip" ? "standard" : "vip"} />
+            {s.tier === "vip" ? <VipBadge /> : <Badge tone="neutral">Standard</Badge>}
+            <Button variant={s.tier === "vip" ? "outline" : "primary"}>{s.tier === "vip" ? "Remove VIP" : "Grant VIP"}</Button>
+          </form>
+        </Card>
+      ) : null}
       {isAdmin ? (
         <Card>
           <CardHeader title="Account" subtitle="Admin only. Suspended students can’t sign in." />

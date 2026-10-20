@@ -53,9 +53,9 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
   const last = step === steps.length - 1;
 
   return (
-    <main className="relative min-h-dvh overflow-hidden">
+    <main className="relative min-h-svh overflow-hidden">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.14),transparent_65%)]" />
-      <div className="relative mx-auto flex min-h-dvh max-w-[760px] flex-col px-4 py-8 sm:px-6">
+      <div className="relative mx-auto flex min-h-svh max-w-[760px] flex-col px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between">
           <Image src="/brand/logo-red.png" alt="Founders" width={96} height={64} className="h-auto w-[86px]" />
           <div className="flex items-center gap-1.5">
@@ -280,7 +280,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
           </AnimatePresence>
         </div>
 
-        <footer className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-line bg-paper/90 py-4 backdrop-blur">
+        <footer className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-line bg-paper py-4">
           <button
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             className={cx("flex h-11 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold text-muted hover:bg-paper-2", step === 0 && "invisible")}

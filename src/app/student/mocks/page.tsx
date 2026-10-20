@@ -2,6 +2,8 @@ import Link from "next/link";
 import { and, eq, gte, lte } from "drizzle-orm";
 import { CalendarClock, CheckCircle2, Lock, Play, Sparkles } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { FREE, isVip, usedMockIds } from "@/lib/tier";
+import { Locked } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { studentAssignments } from "@/lib/student";
 import { explainResult } from "@/lib/progress";
@@ -21,6 +23,9 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
   const db = await getDb();
   const all = await studentAssignments(u.id);
   const mocks = all.filter((a) => a.kind === "exam_mock");
+  // Standard: the mock already started, or the first one; the rest are shown but locked
+  const used = isVip(u) ? null : await usedMockIds(u.id);
+  const mockOpen = (id: string, i: number) => !used || used.has(id) || (used.size < FREE.mocks && i === 0);
   const sessions = await db
     .select()
     .from(schema.mockSessions)
@@ -70,10 +75,11 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           {upcoming.length ? (
-            upcoming.map((m) => {
+            upcoming.map((m, mi) => {
               const nextSection = m.sections.find((s) => !s.attempt || s.attempt.status === "in_progress");
               return (
-                <Card key={m.id} id={`mock-${m.id}`} className="overflow-hidden">
+                <Locked key={m.id} locked={!mockOpen(m.id, mi)}>
+                <Card id={`mock-${m.id}`} className="overflow-hidden">
                   <div className="relative bg-ink px-6 py-5 text-white">
                     <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.5),transparent_65%)]" />
                     <div className="relative flex flex-wrap items-center justify-between gap-3">
@@ -118,6 +124,7 @@ export default async function MocksPage({ searchParams }: { searchParams: Promis
                     })}
                   </div>
                 </Card>
+                </Locked>
               );
             })
           ) : (
