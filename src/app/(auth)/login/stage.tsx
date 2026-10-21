@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
@@ -61,13 +62,13 @@ export function Stage({ video, images }: { video: string; images: string[] }) {
 
       <div className="flex h-full flex-col">
         <div className="fade-in relative z-30 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3 rounded-lg transition hover:opacity-80" aria-label="Founders CDI home">
             <Image src="/brand/mark-white.png" alt="" width={30} height={32} priority />
             <div className="leading-tight">
               <div className="font-display text-[15px] font-extrabold tracking-[0.08em]">FOUNDERS CDI</div>
               <div className="text-[11.5px] text-white/55">Computer-delivered IELTS platform</div>
             </div>
-          </div>
+          </Link>
           <div className="hidden items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 text-[12px] text-white/70 sm:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-red" /> Free CDI mock every Sunday
           </div>

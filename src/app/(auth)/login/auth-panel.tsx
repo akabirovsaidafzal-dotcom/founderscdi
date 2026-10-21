@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useActionState, useState } from "react";
-import { Eye, EyeOff, Loader2, Phone, UserRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Eye, EyeOff, Loader2, Phone, UserRound } from "lucide-react";
 import { register, signIn, type AuthState } from "../actions";
 import { cx, inputClass } from "@/components/ui";
 import { useFinishSignIn } from "@/components/tab-lock";
@@ -14,8 +15,13 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
   const [tab, setTab] = useState<"signin" | "register">(initialTab);
   return (
     <div className="w-full max-w-[440px]">
+      <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted transition hover:text-ink">
+        <ArrowLeft size={15} /> Back to home
+      </Link>
       <div className="mb-8 flex flex-col items-center text-center lg:items-start lg:text-left">
-        <Image src="/brand/logo-red.png" alt="Founders English School" width={150} height={100} priority className="h-auto w-[132px]" />
+        <Link href="/" aria-label="Founders CDI home">
+          <Image src="/brand/logo-red.png" alt="Founders English School" width={150} height={100} priority className="h-auto w-[132px]" />
+        </Link>
         <h1 className="mt-6 font-display text-[28px] font-extrabold leading-tight">{tab === "signin" ? "Welcome back" : "Create your account"}</h1>
       </div>
 
