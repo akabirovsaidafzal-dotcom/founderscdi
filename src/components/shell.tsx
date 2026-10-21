@@ -106,7 +106,7 @@ export function Shell({
 
   const sidebar = (
     <div className="flex h-full flex-col text-[var(--sb-fg)]">
-      <Link href="/" className="group flex items-center gap-2.5 px-5 pb-5 pt-6">
+      <Link href={nav[0]?.href ?? "/"} className="group flex items-center gap-2.5 px-5 pb-5 pt-6">
         <Image src="/brand/mark-red.png" alt="" width={26} height={28} className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
         <div className="leading-none">
           <div className="font-display text-[15px] font-extrabold tracking-wide">FOUNDERS</div>
@@ -194,7 +194,7 @@ export function Shell({
           <button className="grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu size={20} />
           </button>
-          <Link href="/" className="flex items-center gap-2 lg:hidden">
+          <Link href={nav[0]?.href ?? "/"} className="flex items-center gap-2 lg:hidden">
             <Image src="/brand/mark-red.png" alt="" width={22} height={24} />
             <span className="font-display text-[14px] font-extrabold">FOUNDERS</span>
           </Link>

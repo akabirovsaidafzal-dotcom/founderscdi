@@ -187,5 +187,5 @@ export async function signOut() {
   const u = await getUser();
   await endSession();
   const onPortalSite = portalFromHost((await headers()).get("host")) !== "student";
-  redirect(u && u.role !== "student" && !onPortalSite ? "/staff" : "/login");
+  redirect(u && u.role !== "student" ? (onPortalSite ? "/login" : "/staff") : "/");
 }

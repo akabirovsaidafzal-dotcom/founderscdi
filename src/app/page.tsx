@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowRight, BarChart3, BookA, CalendarCheck, Check, Crown, Headphones, Map, Minus, MonitorCheck, PenLine, Phone, Sparkles, Timer } from "lucide-react";
 import { getUser, homeFor } from "@/lib/auth";
 import { FREE } from "@/lib/tier";
@@ -11,11 +10,12 @@ export const metadata = { title: { absolute: "Founders CDI — the real IELTS co
 
 export default async function Home() {
   const u = await getUser();
-  if (u) redirect(u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role));
+  // the landing page always shows; signed-in visitors get a shortcut to their dashboard
+  const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
 
   return (
     <main className="min-h-svh overflow-x-clip bg-paper text-ink">
-      <Nav />
+      <Nav home={home} />
       <Hero />
       <Strip />
       <Features />
@@ -27,7 +27,7 @@ export default async function Home() {
   );
 }
 
-function Nav() {
+function Nav({ home }: { home: string | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/95">
       <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6">
@@ -41,8 +41,14 @@ function Nav() {
           <a href="#tariffs" className="hover:text-ink">Tariffs</a>
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/login" className={buttonClass("ghost", "sm")}>Sign in</Link>
-          <Link href="/login?tab=register" className={buttonClass("primary", "sm")}>Start free</Link>
+          {home ? (
+            <Link href={home} className={buttonClass("primary", "sm")}>Open my dashboard</Link>
+          ) : (
+            <>
+              <Link href="/login" className={buttonClass("ghost", "sm")}>Sign in</Link>
+              <Link href="/login?tab=register" className={buttonClass("primary", "sm")}>Start free</Link>
+            </>
+          )}
         </div>
       </div>
     </header>
