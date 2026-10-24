@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, BookA, CalendarCheck, Check, Crown, Headphones, Map, Minus, MonitorCheck, PenLine, Phone, Sparkles, Timer } from "lucide-react";
+import { ArrowRight, BarChart3, BookA, CalendarCheck, Check, Crown, Gift, Headphones, Ticket, Map, Minus, MonitorCheck, PenLine, Phone, Sparkles, Timer } from "lucide-react";
 import { getUser, homeFor } from "@/lib/auth";
 import { FREE } from "@/lib/tier";
 import { buttonClass, cx } from "@/components/ui";
 
-export const metadata = { title: { absolute: "Founders CDI — the real IELTS computer test, before exam day" } };
+export const metadata = { title: { absolute: "Founders CDI — prepare for IELTS, win a free seat" } };
 
 export default async function Home() {
   const u = await getUser();
@@ -18,6 +18,7 @@ export default async function Home() {
       <Nav home={home} />
       <Hero />
       <Strip />
+      <Seat />
       <Features />
       <World />
       <Tariffs />
@@ -36,6 +37,7 @@ function Nav({ home }: { home: string | null }) {
           <span className="font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
         </Link>
         <nav className="hidden items-center gap-6 text-[14px] font-medium text-ink-2 md:flex">
+          <a href="#seat" className="hover:text-ink">Free seat</a>
           <a href="#features" className="hover:text-ink">Features</a>
           <a href="#world" className="hover:text-ink">Learning world</a>
           <a href="#tariffs" className="hover:text-ink">Tariffs</a>
@@ -62,13 +64,15 @@ function Hero() {
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-20">
         <div className="fade-in">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[12.5px] font-semibold text-ink-2 shadow-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-red" /> Free CDI mock every Sunday
+            <Gift size={14} className="text-red" /> 1,000 IELTSPoints = a free official IELTS seat
           </span>
-          <h1 className="mt-5 font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[56px]">
-            The real IELTS computer test.
-            <span className="block text-red">Before exam day.</span>
+          <h1 className="mt-5 font-display text-[clamp(28px,calc(10.4vw-4px),60px)] font-extrabold uppercase leading-[0.98] tracking-[-0.025em] lg:text-[clamp(40px,calc(5.3vw-6px),58px)]">
+            <span className="block whitespace-nowrap">Prepare for IELTS.</span>
+            <span className="block whitespace-nowrap text-red">Win a free seat.</span>
           </h1>
-          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink-2">Practise on the exact computer-delivered interface, see why every answer was right or wrong, and follow a plan built around your weak question types.</p>
+          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink-2">
+            Every test, drill and essay you finish earns IELTSPoints. Collect 1,000 and Founders pays for your official IELTS exam.
+          </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/login?tab=register" className={buttonClass("primary", "lg")}>
               Create free account <ArrowRight size={17} />
@@ -83,9 +87,34 @@ function Hero() {
             Made by Founders English School, Tashkent
           </div>
         </div>
-        <ExamCard />
+        <div className="relative">
+          <ExamCard />
+          <SeatTicket />
+        </div>
       </div>
     </section>
+  );
+}
+
+/** The free-seat goal as a boarding-pass style card, overlapping the exam screen on wider screens. */
+function SeatTicket() {
+  return (
+    <div className="stage-in relative z-20 mx-auto mt-4 flex w-full max-w-[340px] items-center gap-4 rounded-2xl border border-line bg-card p-4 shadow-pop sm:absolute sm:-bottom-12 sm:-left-6 sm:mt-0 sm:w-[300px] lg:-left-10" style={{ animationDelay: ".25s" }}>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red text-white">
+        <Ticket size={20} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-[12.5px] font-semibold text-muted">Free IELTS seat</span>
+          <span className="tabular text-[12.5px] font-bold">
+            820 <span className="font-medium text-muted">/ 1,000</span>
+          </span>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-2">
+          <div className="grow-x h-full w-[82%] origin-left rounded-full bg-red" />
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -93,7 +122,7 @@ function Hero() {
 function ExamCard() {
   return (
     <div className="stage-in relative mx-auto w-full max-w-[520px]">
-      <img src="/login/01-headphones.webp" alt="" className="float-y pointer-events-none absolute -left-10 -top-10 z-10 hidden w-24 sm:block" style={{ ["--rot" as string]: "-10deg" }} />
+      <img src="/login/01-headphones.webp" alt="" className="float-y pointer-events-none absolute -left-8 -top-24 z-10 hidden w-24 sm:block" style={{ ["--rot" as string]: "-10deg" }} />
       <img src="/login/03-pen.webp" alt="" className="float-y pointer-events-none absolute -bottom-10 -right-6 z-10 hidden w-24 sm:block" style={{ ["--rot" as string]: "8deg", animationDelay: ".6s" }} />
       <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-pop">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
@@ -154,6 +183,33 @@ function Strip() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+const SEAT_STEPS = [
+  { n: "01", title: "Practise", body: "Full tests, single parts, drills, essays and vocabulary — on the real CDI screen." },
+  { n: "02", title: "Earn IELTSPoints", body: "Points for every finished test, plan task, improved score and Sunday mock." },
+  { n: "03", title: "Sit IELTS for free", body: "Reach 1,000 points and Founders books and pays for your official exam." },
+];
+
+function Seat() {
+  return (
+    <section id="seat" className="mx-auto max-w-[1180px] scroll-mt-20 px-4 pt-16 sm:px-6 lg:pt-24">
+      <div className="max-w-2xl">
+        <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red">The free seat</div>
+        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">The more you practise, the less you pay.</h2>
+        <p className="mt-3 text-[16px] leading-relaxed text-muted">Points are added automatically, and your dashboard always shows how close you are.</p>
+      </div>
+      <ol className="mt-10 grid gap-4 md:grid-cols-3">
+        {SEAT_STEPS.map((s, i) => (
+          <li key={s.n} className={cx("relative rounded-2xl border p-6", i === 2 ? "border-red bg-red text-white" : "border-line bg-card shadow-xs")}>
+            <div className={cx("tabular font-display text-[13px] font-extrabold tracking-[0.1em]", i === 2 ? "text-white/70" : "text-red")}>{s.n}</div>
+            <div className="mt-3 font-display text-[20px] font-extrabold">{s.title}</div>
+            <p className={cx("mt-1.5 text-[14px] leading-relaxed", i === 2 ? "text-white/80" : "text-muted")}>{s.body}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -268,7 +324,7 @@ function Final() {
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.18),transparent_65%)]" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[34px]">Your first full test takes 60 minutes.</h2>
+            <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[34px]">Your free IELTS seat starts with one test.</h2>
             <p className="mt-1 flex items-center gap-2 text-[15px] text-white/80">
               <Timer size={16} /> Free account, no card needed.
             </p>

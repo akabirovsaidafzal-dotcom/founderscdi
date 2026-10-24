@@ -46,6 +46,11 @@ export type Questionnaire = {
   weakTypes?: { reading?: string[]; listening?: string[] };
   writingFocus?: string[];
   speakingFocus?: string[];
+  age?: number;
+  goals?: string[];
+  /** Several skills can be the focus; "focus" keeps the first for older readers. */
+  focusSkills?: MainSkill[];
+  studyTimes?: ("morning" | "afternoon" | "evening" | "night")[];
 };
 
 const SELF_LEVEL_BAND = { beginner: 4.5, intermediate: 5.5, upper: 6.0, advanced: 6.5 } as const;
@@ -121,7 +126,7 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
   const weights: Record<MainSkill, number> = { listening: 1, reading: 1, writing: 1 };
   for (const sk of SKILLS) {
     const gap = Math.max(0, q.targetBand - baseline[sk]);
-    weights[sk] = 1 + gap * 2 + (q.focus === sk ? 1 : 0);
+    weights[sk] = 1 + gap * 2 + (q.focus === sk || q.focusSkills?.includes(sk) ? 1 : 0);
   }
   const ordered = [...SKILLS].sort((a, b) => weights[b] - weights[a]);
   rationale.push(
@@ -146,6 +151,7 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
   if (q.writingFocus?.length) rationale.push(`Writing focus: ${q.writingFocus.map((w) => WRITING_FOCUS[w] ?? w).join(", ")}.`);
   // how many times each weak type has already been planned — later drills get harder (timed, then a test part)
   const drillCount: Record<string, number> = {};
+  if (q.studyTimes?.length) rationale.push(`Study time: ${q.studyTimes.join(", ")}.`);
   if (q.struggles.includes("VOCABULARY")) rationale.push("Daily vocabulary sessions because you flagged vocabulary as a weakness.");
   if (q.struggles.includes("TIME_MANAGEMENT")) rationale.push("Timed passage practice to build speed — you said you run out of time.");
 

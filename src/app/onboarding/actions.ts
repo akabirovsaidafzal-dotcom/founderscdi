@@ -1,6 +1,5 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import { generatePlan, type Questionnaire } from "@/lib/plan";
@@ -19,6 +18,10 @@ const Q = z.object({
   weakTypes: z.object({ reading: z.array(z.string()).max(20).optional(), listening: z.array(z.string()).max(20).optional() }).optional(),
   writingFocus: z.array(z.string()).max(10).optional(),
   speakingFocus: z.array(z.string()).max(10).optional(),
+  age: z.number().int().min(8).max(90).optional(),
+  goals: z.array(z.enum(["university", "work", "immigration", "personal", "scholarship", "school"])).max(6).optional(),
+  focusSkills: z.array(z.enum(["listening", "reading", "writing"])).max(3).optional(),
+  studyTimes: z.array(z.enum(["morning", "afternoon", "evening", "night"])).max(4).optional(),
 });
 
 export async function buildPlan(input: Questionnaire) {
@@ -34,5 +37,5 @@ export async function buildPlan(input: Questionnaire) {
   if (u.teacherId)
     await notify(u.teacherId, { kind: "plan", title: `${u.fullName} created a study plan`, body: `Target band ${q.targetBand.toFixed(1)}`, link: `/teacher/students/${u.id}` });
   await audit(u.id, "plan.generate", "user", u.id, { target: q.targetBand });
-  redirect("/student/plan?new=1");
+  return { ok: true as const };
 }

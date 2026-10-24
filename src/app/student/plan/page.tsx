@@ -52,23 +52,23 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
         </Notice>
       ) : null}
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-5">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <Card className="p-4 sm:p-5">
           <div className="text-[12.5px] text-muted">Plan completion</div>
           <div className="font-display tabular mt-1 text-[28px] font-extrabold">{allTasks.length ? Math.round((doneAll / allTasks.length) * 100) : 0}%</div>
           <ProgressBar value={allTasks.length ? (doneAll / allTasks.length) * 100 : 0} className="mt-3" />
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <div className="text-[12.5px] text-muted">On track</div>
           <div className={cx("font-display tabular mt-1 text-[28px] font-extrabold", onTrack >= 0.8 ? "text-green" : onTrack >= 0.5 ? "text-amber" : "text-red-600")}>{Math.round(onTrack * 100)}%</div>
           <div className="mt-1 text-[12px] text-muted">of tasks due so far are done</div>
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <div className="text-[12.5px] text-muted">Exam in</div>
           <div className="font-display tabular mt-1 text-[28px] font-extrabold">{daysLeft !== null ? `${daysLeft} days` : "—"}</div>
           <div className="mt-1 text-[12px] text-muted">{u.examDate ? fmtDay(u.examDate, { day: "numeric", month: "long", year: "numeric" }) : "Not booked yet"}</div>
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <div className="text-[12.5px] text-muted">Tasks done</div>
           <div className="font-display tabular mt-1 text-[28px] font-extrabold">
             {doneAll}

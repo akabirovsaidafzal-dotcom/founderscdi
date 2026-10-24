@@ -41,17 +41,17 @@ export default async function VocabularyPage() {
           </a>
         }
       />
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-5">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <Card className="p-4 sm:p-5">
           <Stat label="Words practised" value={prog.length} hint={`of ${words.length} in the course`} />
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <Stat label="Words mastered" value={mastered} hint="reached review level 3+" />
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <Stat label="Sentences written" value={Number(sent?.n ?? 0)} hint={sent?.avg ? `average estimate ${Number(sent.avg).toFixed(1)}` : "rate your own usage"} />
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <Stat label="Due for review" value={Number(due?.n ?? 0)} hint={`${contextAcc} context questions answered right`} />
         </Card>
       </div>
