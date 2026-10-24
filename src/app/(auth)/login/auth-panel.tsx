@@ -40,7 +40,7 @@ export function AuthPanel({ teachers, initialTab }: { teachers: Teacher[]; initi
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
+        <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
           {tab === "signin" ? <SignInForm teachers={teachers} /> : <RegisterForm teachers={teachers} />}
         </motion.div>
       </AnimatePresence>

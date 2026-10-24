@@ -14,7 +14,7 @@ export default async function Home() {
   const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
 
   return (
-    <main className="min-h-svh overflow-x-clip bg-paper text-ink">
+    <main className="landing min-h-svh overflow-x-clip bg-paper text-ink">
       <Nav home={home} />
       <Hero />
       <Strip />

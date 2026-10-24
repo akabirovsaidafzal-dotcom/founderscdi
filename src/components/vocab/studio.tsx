@@ -173,7 +173,7 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
         <motion.div className="h-full bg-red" animate={{ width: `${(i / deck.length) * 100}%` }} />
       </div>
       <AnimatePresence mode="wait">
-        <motion.div key={card.id} initial={{ opacity: 0, x: 40, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -60, rotate: -3 }} transition={{ duration: 0.25 }}>
+        <motion.div key={card.id} initial={{ opacity: 0, x: 40, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -48, rotate: -2, transition: { duration: 0.18, ease: "easeIn" } }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
           <div className="flip h-[340px] cursor-pointer select-none sm:h-[360px]" data-flipped={flipped} onClick={() => setFlipped((f) => !f)}>
             <div className="flip-inner">
               <div className="flip-face flex flex-col items-center justify-center rounded-3xl border border-line bg-card p-8 text-center shadow-card">

@@ -1,19 +1,26 @@
 "use client";
 
-import { motion } from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 
 /*
- * Shown while the plan is generated: the guide stacks one brick per half band, from 4.0 up to the
- * student's target, then a crane lowers the target plaque on top. Timing matches the wizard's
- * minimum wait (~4.6 s).
+ * Shown while the plan is generated (~4.6 s):
+ *  1. a band gauge sweeps from 4.0 up to the target while the number rolls up with it;
+ *  2. the plan's weeks fill in, one study day at a time, weekly test days in red;
+ *  3. a checklist names each step as it finishes.
  */
 export function BuildingBand({ target, days, minutes }: { target: number; days: number; minutes: number }) {
-  const bricks = Math.max(1, Math.round((target - 4) * 2));
-  const step = Math.min(0.42, 2.4 / bricks);
-  const stacked = 0.5 + bricks * step;
-  const H = 18;
+  const band = useMotionValue(4);
+  const label = useTransform(band, (v) => (Math.floor(v * 2) / 2).toFixed(1));
+  const R = 84;
+  const C = 2 * Math.PI * R * 0.75; // a 270° arc
+  const dash = useTransform(band, (v) => C * (1 - v / 9));
+  useEffect(() => {
+    const c = animate(band, target, { duration: 2.4, delay: 0.35, ease: [0.22, 1, 0.36, 1] });
+    return () => c.stop();
+  }, [band, target]);
+
   const lines = [
     "Reading your answers",
     `Measuring the gap to ${target.toFixed(1)}`,
@@ -27,6 +34,9 @@ export function BuildingBand({ target, days, minutes }: { target: number; days: 
     return () => clearInterval(t);
   }, [lines.length]);
 
+  const weeks = 8;
+  const rows = Math.max(1, Math.min(7, days));
+
   return (
     <motion.div
       role="status"
@@ -34,73 +44,74 @@ export function BuildingBand({ target, days, minutes }: { target: number; days: 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 grid place-items-center bg-paper px-4 text-ink"
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-paper px-4 py-8 text-ink"
     >
-      <div className="w-full max-w-[420px]">
-        <div className="relative mx-auto h-[300px] w-[300px]">
-          {/* crane */}
-          <svg viewBox="0 0 300 300" className="absolute inset-0 h-full w-full text-ink" aria-hidden>
-            <path d="M246 288 V36 H118" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-            <path d="M246 36 L270 60 M246 64 L222 36" fill="none" stroke="currentColor" strokeWidth="2" opacity=".35" />
-            <path d="M230 288 h32" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-            <path d="M20 289 H280" stroke="var(--line-2)" strokeWidth="2" />
+      <motion.div
+        initial={{ opacity: 0, y: 12, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-[400px]"
+      >
+        {/* gauge */}
+        <div className="relative mx-auto h-[210px] w-[210px]">
+          <svg viewBox="0 0 210 210" className="h-full w-full rotate-[135deg]" aria-hidden>
+            <circle cx="105" cy="105" r={R} fill="none" stroke="var(--paper-2)" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${C} 999`} />
+            <motion.circle cx="105" cy="105" r={R} fill="none" stroke="var(--red)" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${C} 999`} style={{ strokeDashoffset: dash }} />
           </svg>
-          {/* hook + plaque, clipped under the jib so the rope always reaches it */}
-          <div className="absolute inset-x-0 bottom-0 top-[36px] overflow-hidden">
-            <motion.div
-              className="absolute left-[150px] top-0 flex w-[96px] -translate-x-1/2 flex-col items-center"
-              initial={{ y: -110 }}
-              animate={{ y: 150 - bricks * H }}
-              transition={{ duration: 1.1, delay: stacked, ease: [0.3, 0.7, 0.4, 1] }}
-            >
-              <span className="-mt-[240px] block h-[300px] w-[2px] bg-ink/50" />
-              <div className="tabular rounded-xl bg-red px-3 py-2 text-center font-display text-[24px] font-extrabold leading-none text-[var(--card)] shadow-pop">
-                {target.toFixed(1)}
-              </div>
-            </motion.div>
+          <div className="absolute inset-0 grid place-items-center">
+            <div className="text-center">
+              <motion.div className="tabular font-display text-[54px] font-extrabold leading-none tracking-[-0.03em]">{label}</motion.div>
+              <div className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-muted">Target band</div>
+            </div>
           </div>
-          {/* the tower */}
-          <div className="absolute bottom-[12px] left-[150px] flex w-[96px] -translate-x-1/2 flex-col-reverse">
-            {Array.from({ length: bricks }, (_, i) => {
-              const band = 4 + (i + 1) * 0.5;
+          <span className="tabular absolute bottom-[14px] left-[38px] text-[11px] font-semibold text-muted">0</span>
+          <span className="tabular absolute bottom-[14px] right-[38px] text-[11px] font-semibold text-muted">9</span>
+        </div>
+
+        {/* the plan's calendar filling in */}
+        <div className="mx-auto mt-5 w-fit rounded-2xl border border-line bg-card p-3 shadow-xs">
+          <div className="grid gap-[5px]" style={{ gridTemplateColumns: `repeat(${weeks}, 18px)` }}>
+            {Array.from({ length: rows * weeks }, (_, k) => {
+              const w = k % weeks;
+              const d = Math.floor(k / weeks);
+              const test = d === rows - 1;
               return (
-                <motion.div
-                  key={i}
-                  initial={{ y: -220, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.5 + i * step }}
-                  className="relative mb-[2px] flex items-center justify-end rounded-[5px] pr-2 text-[10px] font-bold text-[var(--card)]"
-                  style={{ height: H - 2, background: i % 2 ? "var(--ink-soft)" : "var(--ink)" }}
-                >
-                  {Number.isInteger(band) ? <span className="tabular">{band.toFixed(1)}</span> : null}
-                </motion.div>
+                <motion.span
+                  key={k}
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: test ? 1 : 0.2 + ((w * 3 + d * 5) % 7) / 11, scale: 1 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 1.1 + (w + d) * 0.09 }}
+                  className="h-[18px] w-[18px] rounded-[5px]"
+                  style={{ background: test ? "var(--red)" : "var(--ink)" }}
+                />
               );
             })}
           </div>
-          {/* the builder */}
-          <motion.img
-            src="/world/guide.webp"
-            alt=""
-            width={538}
-            height={720}
-            className="absolute bottom-[12px] left-[22px] h-[112px] w-auto origin-bottom"
-            animate={{ rotate: [-3, 3, -3], y: [0, -3, 0] }}
-            transition={{ duration: 0.5, repeat: Infinity }}
-          />
+          <div className="mt-2 flex justify-between text-[10.5px] font-semibold text-muted">
+            <span>Week 1</span>
+            <span>Week {weeks}</span>
+          </div>
         </div>
 
-        <h2 className="mt-6 text-center font-display text-[24px] font-extrabold tracking-[-0.02em]">Building your band {target.toFixed(1)}</h2>
-        <ul className="mx-auto mt-5 max-w-[320px] space-y-2.5 text-[14px]">
+        <h2 className="mt-6 text-center font-display text-[22px] font-extrabold tracking-[-0.02em]">Building your plan</h2>
+        <ul className="mx-auto mt-4 max-w-[320px] space-y-2.5 text-[14px]">
           {lines.map((l, i) => (
-            <li key={l} className={i <= done ? "flex items-center gap-2.5 text-ink transition-colors" : "flex items-center gap-2.5 text-muted/60 transition-colors"}>
-              <span className={i < done ? "grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ok text-[var(--card)]" : "grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line-2"}>
-                {i < done ? <Check size={12} strokeWidth={3} /> : i === done ? <span className="h-2 w-2 animate-pulse rounded-full bg-red" /> : null}
+            <li key={l} className={`flex items-center gap-2.5 transition-colors duration-300 ${i <= done ? "text-ink" : "text-muted/60"}`}>
+              <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full transition-colors duration-300 ${i < done ? "bg-ok text-[#fff]" : "border border-line-2"}`}>
+                {i < done ? (
+                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 28 }}>
+                    <Check size={12} strokeWidth={3} />
+                  </motion.span>
+                ) : i === done ? (
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-red" />
+                ) : null}
               </span>
               {l}
             </li>
           ))}
         </ul>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

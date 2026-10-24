@@ -11,6 +11,7 @@ import { cx } from "@/components/ui";
 import { CATEGORY_LABEL } from "@/lib/tests/engine";
 import { LISTENING_TYPES, READING_TYPES, SPEAKING_FOCUS, WRITING_FOCUS } from "@/lib/weakness";
 import { BuildingBand } from "./building";
+import { SkyPanel, nowScene, type Time } from "./sky";
 
 const GENERAL = [
   ["VOCABULARY", "Vocabulary"],
@@ -34,7 +35,6 @@ const LEVELS = [
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 
-type Time = "morning" | "afternoon" | "evening" | "night";
 const TIMES: { id: Time; label: string; hours: string }[] = [
   { id: "morning", label: "Morning", hours: "6–11" },
   { id: "afternoon", label: "Afternoon", hours: "12–17" },
@@ -46,28 +46,27 @@ const TIMES: { id: Time; label: string; hours: string }[] = [
  * Each time of day re-tints the page with the brand palette only.
  * Night swaps the colour tokens on <main>, so every child follows without extra classes.
  */
-const SCENE: Record<Time | "day", CSSProperties> = {
-  day: {},
-  morning: { background: "linear-gradient(180deg, var(--skip-bg) 0%, var(--paper) 55%)" },
-  afternoon: { background: "linear-gradient(180deg, var(--card) 0%, var(--paper) 70%)" },
-  evening: { background: "linear-gradient(180deg, var(--blush) 0%, var(--paper) 60%)" },
-  night: {
-    background: "linear-gradient(180deg, #16171a 0%, #1f2023 60%)",
-    color: "#f7f6f4",
-    // the theme is inlined (bg-card → var(--card)), so the raw tokens are swapped here
-    ["--paper" as string]: "#1f2023",
-    ["--paper-2" as string]: "#3a3b40",
-    ["--paper-deep" as string]: "#3a3b40",
-    ["--card" as string]: "#2c2d31",
-    ["--ink" as string]: "#f7f6f4",
-    ["--ink-2" as string]: "rgb(247 246 244 / 0.82)",
-    ["--ink-soft" as string]: "rgb(247 246 244 / 0.82)",
-    ["--muted" as string]: "rgb(247 246 244 / 0.6)",
-    ["--mute" as string]: "rgb(247 246 244 / 0.6)",
-    ["--line" as string]: "rgb(247 246 244 / 0.12)",
-    ["--line-2" as string]: "rgb(247 246 244 / 0.22)",
-    ["--red-50" as string]: "rgb(237 21 21 / 0.18)",
-  },
+const PAGE_TINT: Record<Time, string> = {
+  morning: "linear-gradient(180deg, #fef9c3 0%, #f7f6f4 45%)",
+  afternoon: "linear-gradient(180deg, #ffffff 0%, #f7f6f4 60%)",
+  evening: "linear-gradient(180deg, #f6dcd6 0%, #f7f6f4 50%)",
+  night: "linear-gradient(180deg, #16171a 0%, #1f2023 60%)",
+};
+// at night the raw colour tokens are swapped on <main> (the theme is inlined: bg-card → var(--card))
+const NIGHT: CSSProperties = {
+  color: "#f7f6f4",
+  ["--paper" as string]: "#1f2023",
+  ["--paper-2" as string]: "#3a3b40",
+  ["--paper-deep" as string]: "#3a3b40",
+  ["--card" as string]: "#2c2d31",
+  ["--ink" as string]: "#f7f6f4",
+  ["--ink-2" as string]: "rgb(247 246 244 / 0.82)",
+  ["--ink-soft" as string]: "rgb(247 246 244 / 0.82)",
+  ["--muted" as string]: "rgb(247 246 244 / 0.6)",
+  ["--mute" as string]: "rgb(247 246 244 / 0.6)",
+  ["--line" as string]: "rgb(247 246 244 / 0.12)",
+  ["--line-2" as string]: "rgb(247 246 244 / 0.22)",
+  ["--red-50" as string]: "rgb(237 21 21 / 0.18)",
 };
 
 export function Wizard({ name, studentId, isRedo }: { name: string; studentId: string | null; isRedo: boolean }) {
@@ -100,7 +99,9 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
   const set = <K extends keyof Questionnaire>(k: K, v: Questionnaire[K]) => setQ((p) => ({ ...p, [k]: v }));
   const steps = ["You", "Target", "Level", "Challenges", "Schedule"];
   const last = step === steps.length - 1;
-  const scene: Time | "day" = step === 4 && lastTime && q.studyTimes?.includes(lastTime) ? lastTime : step === 4 && q.studyTimes?.length ? q.studyTimes[q.studyTimes.length - 1] : "day";
+  const [clock] = useState<Time>(() => nowScene());
+  const picked: Time = lastTime && q.studyTimes?.includes(lastTime) ? lastTime : (q.studyTimes?.[q.studyTimes.length - 1] ?? clock);
+  const scene: Time | null = step === 4 ? picked : null;
   const canNext = step === 0 ? (q.goals?.length ?? 0) > 0 : step === 4 ? q.days.length > 0 : true;
 
   const submit = () => {
@@ -119,15 +120,19 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
   };
 
   return (
-    <main className="relative min-h-svh overflow-hidden bg-paper text-ink transition-[background,color] duration-700" style={SCENE[scene]}>
-      <Stars on={scene === "night"} />
+    <main
+      className="tok-fade relative min-h-svh overflow-hidden bg-paper text-ink"
+      style={scene === "night" ? NIGHT : undefined}
+    >
+      {(Object.keys(PAGE_TINT) as Time[]).map((k) => (
+        <div key={k} aria-hidden className="pointer-events-none absolute inset-0 transition-opacity duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]" style={{ background: PAGE_TINT[k], opacity: scene === k ? 1 : 0 }} />
+      ))}
       <div className="relative mx-auto flex min-h-svh max-w-[760px] flex-col px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between gap-4">
           <Image src={scene === "night" ? "/brand/logo-white.png" : "/brand/logo-red.png"} alt="Founders" width={96} height={64} className="h-auto w-[86px] shrink-0" />
-          <Sky scene={scene} />
           <div className="flex shrink-0 items-center gap-1.5" aria-label={`Step ${step + 1} of ${steps.length}`}>
             {steps.map((s, i) => (
-              <div key={s} className={cx("h-1.5 rounded-full transition-all duration-500", i <= step ? "w-8 bg-red" : "w-4 bg-line-2")} />
+              <div key={s} className={cx("h-1.5 rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", i <= step ? "w-8 bg-red" : "w-4 bg-line-2")} />
             ))}
           </div>
         </header>
@@ -147,7 +152,12 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
 
         <div className="flex-1 py-8">
           <AnimatePresence mode="wait">
-            <motion.section key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
+            <motion.section
+              key={step}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -6, transition: { duration: 0.14, ease: "easeIn" } }}
+            >
               {step === 0 && (
                 <>
                   <H title={isRedo ? "Let’s rebuild your plan" : `Hi ${name}! Tell us about you`} sub="Your plan, reports and reminders are built around this." />
@@ -310,6 +320,9 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
               {step === 4 && (
                 <>
                   <H title="When can you study?" sub="A plan you can keep beats an ambitious one you abandon." />
+                  <div className="mt-5">
+                    <SkyPanel scene={picked} />
+                  </div>
                   <Label hint="Choose all that apply">What time of day are you free?</Label>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {TIMES.map((t) => (
@@ -396,61 +409,6 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
     </main>
   );
 }
-
-/** Sun or moon travelling an arc between the logo and the progress bar. Decorative only. */
-function Sky({ scene }: { scene: Time | "day" }) {
-  const pos: Record<Time | "day", { x: string; y: number; o: number }> = {
-    day: { x: "50%", y: 40, o: 0 },
-    morning: { x: "12%", y: 26, o: 1 },
-    afternoon: { x: "50%", y: 2, o: 1 },
-    evening: { x: "88%", y: 26, o: 1 },
-    night: { x: "50%", y: 8, o: 1 },
-  };
-  const p = pos[scene];
-  const night = scene === "night";
-  return (
-    <div aria-hidden className="pointer-events-none relative h-12 min-w-0 flex-1">
-      <motion.div
-        className="absolute h-8 w-8 -translate-x-1/2 rounded-full"
-        initial={false}
-        animate={{ left: p.x, top: p.y, opacity: p.o }}
-        transition={{ type: "spring", stiffness: 50, damping: 16 }}
-        style={{
-          background: night
-            ? "radial-gradient(circle at 62% 38%, transparent 0 34%, #f7f6f4 35% 60%, transparent 61%)"
-            : scene === "evening"
-              ? "radial-gradient(circle, var(--red) 0 42%, rgb(237 21 21 / 0.2) 43%, transparent 70%)"
-              : "radial-gradient(circle, var(--skip-line) 0 40%, rgb(250 204 21 / 0.28) 41%, transparent 70%)",
-        }}
-      />
-    </div>
-  );
-}
-
-function Stars({ on }: { on: boolean }) {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden">
-      <AnimatePresence>
-        {on
-          ? STARS.map(([x, y, s], i) => (
-              <motion.span
-                key={i}
-                className="absolute rounded-full bg-[#f7f6f4]"
-                style={{ left: `${x}%`, top: y, width: s, height: s }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0.15, 0.7, 0.25] }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 2.4 + (i % 4) * 0.6, repeat: Infinity, repeatType: "mirror", delay: i * 0.08 }}
-              />
-            ))
-          : null}
-      </AnimatePresence>
-    </div>
-  );
-}
-const STARS: [number, number, number][] = [
-  [8, 40, 2], [17, 110, 2], [26, 64, 2], [35, 22, 2], [44, 130, 2], [53, 50, 2], [61, 96, 2], [69, 30, 2], [91, 52, 2], [95, 140, 2], [5, 170, 2], [40, 190, 2], [64, 180, 2], [84, 210, 2],
-];
 
 function AgeStepper({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   const clamp = (v: number) => Math.min(90, Math.max(8, v));
@@ -590,7 +548,7 @@ function Choice({ active, children, onClick, className, multi }: { active: boole
       aria-checked={active}
       onClick={onClick}
       className={cx(
-        "flex h-11 items-center gap-2 rounded-xl border px-4 text-[14px] font-medium transition-all duration-150 active:scale-[0.97]",
+        "flex h-11 items-center gap-2 rounded-xl border px-4 text-[14px] font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-[cubic-bezier(.22,1,.36,1)] active:scale-[0.97]",
         active ? "border-ink bg-ink text-white shadow-[0_8px_20px_-12px_rgb(31_32_35/0.6)]" : "border-line bg-card text-ink hover:border-line-2",
         className,
       )}

@@ -241,7 +241,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
 
       <aside className="min-w-0 rounded-3xl border border-line bg-card p-5 shadow-soft xl:sticky xl:top-20 xl:max-h-[calc(100dvh-110px)] xl:overflow-y-auto">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={panelKey(panel)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
+          <motion.div key={panelKey(panel)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
             {panel?.type === "island" ? <IslandPanel k={panel.key} journey={journey} onCp={(cp) => setPanel({ type: "checkpoint", key: panel.key, cp })} /> : null}
             {panel?.type === "checkpoint" ? <CheckpointPanel k={panel.key} cp={panel.cp} onBack={() => setPanel({ type: "island", key: panel.key })} /> : null}
             {panel?.type === "speaking" ? <SpeakingPanel journey={journey} /> : null}
@@ -577,7 +577,7 @@ function Guide({ text, className }: { text: string; className?: string }) {
           initial={{ opacity: 0, y: 6, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="mb-6 max-w-[230px] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] font-semibold leading-snug text-ink shadow-[0_8px_20px_-10px_rgb(31_32_35/0.35)] sm:mb-12"
         >
           {text}
