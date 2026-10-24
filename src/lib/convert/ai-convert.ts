@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AiError, aiJson } from "@/lib/ai";
+import { TEST_FORMAT_GUIDE } from "@/lib/ai-knowledge";
 import type { Issue } from "@/lib/tests/engine";
 import type { Part, QuestionGroup, Skill, TestContent } from "@/lib/tests/types";
 import type { LibraryDraft } from "./library";
@@ -47,7 +48,8 @@ const AiPart = z.object({
 });
 const AiTest = z.object({ title: z.string(), durationMin: z.number().int(), parts: z.array(AiPart) });
 
-const RULES = `You convert IELTS test papers into Founders CDI JSON.
+const RULES = `${TEST_FORMAT_GUIDE}
+You convert IELTS test papers into Founders CDI JSON.
 - Keep the original wording exactly. Never invent questions, passages or answers. If the answer key is missing, leave "answer" empty.
 - Reading: one part per passage. Listening: one part per section. Writing: one part per task (writingPrompt + writingInstruction).
 - Question numbers must be continuous and unique across the whole test.

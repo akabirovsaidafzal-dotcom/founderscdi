@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { relTime } from "@/lib/dates";
 import { Badge, Button, Card, PageHeader, Table, Tabs, Td, buttonClass, cx } from "@/components/ui";
-import { checkMedia, newTest, setTestMeta } from "./actions";
+import { checkMedia, setTestMeta } from "./actions";
 
 export const metadata = { title: "Test bank" };
 
@@ -48,8 +48,8 @@ export default async function TestBank({ searchParams }: { searchParams: Promise
             <Link href="/admin/tests/import" className={buttonClass("outline", "md")}>
               <Upload size={16} /> Bulk import
             </Link>
-            <form action={newTest} className="flex gap-1">
-              <select name="skill" className="h-10 rounded-xl border border-line-2 bg-card px-2 text-[13.5px]">
+            <form action="/admin/tests/new" className="flex gap-1">
+              <select name="skill" className="h-9 rounded-lg border border-line bg-card px-2 text-[13.5px]" aria-label="Section">
                 <option value="reading">Reading</option>
                 <option value="listening">Listening</option>
                 <option value="writing">Writing</option>
@@ -108,7 +108,7 @@ export default async function TestBank({ searchParams }: { searchParams: Promise
           {rows.map(({ t, version, qn, attempts }) => (
             <tr key={t.id} className={cx(t.status === "archived" && "opacity-55")}>
               <Td>
-                <Link href={`/admin/tests/${t.id}`} className="font-semibold hover:text-red">
+                <Link href={`/admin/tests/${t.id}/classic`} className="font-semibold hover:text-red">
                   {t.title}
                 </Link>
                 <div className="text-[12px] capitalize text-muted">
@@ -140,7 +140,7 @@ export default async function TestBank({ searchParams }: { searchParams: Promise
               <Td className="whitespace-nowrap text-muted">{relTime(t.updatedAt)}</Td>
               <Td>
                 <div className="flex items-center gap-1">
-                  <Link href={`/admin/tests/${t.id}`} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-paper-2 hover:text-ink" title="Edit">
+                  <Link href={`/admin/tests/${t.id}/classic`} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-paper-2 hover:text-ink" title="Edit">
                     <Pencil size={15} />
                   </Link>
                   <Link href={`/admin/tests/${t.id}/preview`} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-paper-2 hover:text-ink" title="Preview">

@@ -6,6 +6,7 @@ import type { TestContent } from "./tests/types";
 import { notify } from "./audit";
 import { z } from "zod";
 import { aiEnabled, aiJson } from "./ai";
+import { WRITING_GUIDE } from "./ai-knowledge";
 
 /*
  * Writing assessment pipeline.
@@ -77,8 +78,9 @@ export async function assessEssay(t: { taskNumber: number; prompt: string; essay
   const words = t.essay.trim().split(/\s+/).length;
   const r = await aiJson({
     task: "writing",
-    system: `You are a strict, certified IELTS Writing examiner. Score with the public IELTS band descriptors (${t.taskNumber === 1 ? "Task 1: Task Achievement" : "Task 2: Task Response"}, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy), half bands 0–9. Penalise essays under ${t.minWords} words. Be calibrated to real exam marking, not generous.`,
-    content: `Task ${t.taskNumber} prompt:\n${t.prompt}\n\nEssay (${words} words):\n${t.essay}`,
+    system: `${WRITING_GUIDE[t.taskNumber === 1 ? 1 : 2]}
+Return: ta (Task ${t.taskNumber === 1 ? "Achievement" : "Response"}), cc, lr, gra as half bands; feedback ≤90 words to the student; up to 4 comments quoting the exact essay words with the fix; up to 3 next-step targets.`,
+    content: `Minimum: ${t.minWords} words.\nTask ${t.taskNumber} prompt:\n${t.prompt}\n\nEssay (${words} words):\n${t.essay}`,
     schema: EssaySchema,
   });
   return { ta: hb(r.ta), cc: hb(r.cc), lr: hb(r.lr), gra: hb(r.gra), feedback: r.feedback, comments: r.comments.slice(0, 4), targets: r.targets.slice(0, 3) };

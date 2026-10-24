@@ -16,7 +16,7 @@ import type {
  * from the old platform can be dropped straight into the new one.
  */
 
-type LegacyQ = {
+export type LegacyQ = {
   id: string;
   number?: number;
   type: string;
