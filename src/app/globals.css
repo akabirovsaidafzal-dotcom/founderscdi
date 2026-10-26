@@ -360,9 +360,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 /* one easing for every utility transition: quick start, soft landing */
 :root { --default-transition-timing-function: cubic-bezier(.22,1,.36,1); --default-transition-duration: 180ms; }
-/* smooth anchor scrolling on the landing page only (app routes keep instant scroll restoration) */
-html:has(main.landing) { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html:has(main.landing) { scroll-behavior: auto; } }
+/* smooth anchor scrolling on the landing and news pages: switched on by <SmoothScroll /> (no costly :has() on <html>) */
 
 
 /* AI writing check: an indeterminate bar for the criterion being marked */
@@ -427,7 +425,10 @@ mark.rich-b:not([class*=" "]) { background: transparent; color: inherit; font-we
 mark.rich-b { font-weight: 700; }
 [data-annot] { -webkit-touch-callout: none; }
 
-/* learning-world trails: the walked stretch "flows" gently */
-.world-route-walked { animation: route-flow 1.6s linear infinite; }
-@keyframes route-flow { to { stroke-dashoffset: -26; } }
-@media (prefers-reduced-motion: reduce) { .world-route-walked { animation: none; } }
+/* learning-world trails: the walked stretch draws itself in once (no endless repaint) */
+.world-route-draw { stroke-dashoffset: 1; animation: route-draw 1.4s cubic-bezier(.65,0,.35,1) .2s forwards; }
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .world-route-draw { animation: none; stroke-dashoffset: 0; } }
+/* the map's idle loops pause while it is off screen; its layout and paint stay inside it */
+.world-canvas { contain: layout paint; }
+.world-canvas[data-paused] *, .world-canvas[data-paused] { animation-play-state: paused !important; }

@@ -1,3 +1,4 @@
+import { SmoothScroll } from "@/components/smooth-scroll";
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +19,7 @@ export default async function Home() {
 
   return (
     <main className="landing min-h-svh overflow-x-clip bg-paper text-ink">
+      <SmoothScroll />
       <Nav home={home} />
       <Hero goal={goal} />
       <Strip goal={goal} />

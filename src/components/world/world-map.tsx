@@ -70,6 +70,16 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   const [toast, setToast] = useState<string | null>(null);
   const [sailing, setSailing] = useState(false);
   const [summit, setSummit] = useState<IeltsResult | null>(null);
+  // the map's idle animations (water, boat, guide, pulses) only run while it is visible
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setOffscreen(!e.isIntersecting), { rootMargin: "120px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Move the character only when real progress changed since this browser last showed the map.
   useEffect(() => {
@@ -120,7 +130,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   };
 
   const map = (
-    <div className={cx("relative w-full select-none", compact && "pointer-events-none")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
+    <div ref={mapRef} data-paused={offscreen || undefined} className={cx("world-canvas relative w-full select-none", compact && "pointer-events-none")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
       {/* the island illustration — background only, nothing interactive is baked into it */}
       <IslandArt priority={!compact} />
 
@@ -307,8 +317,8 @@ function Route({ pts, color, done }: { pts: P[]; color: string; done: number }) 
       <path d={all} stroke="#6b6a70" strokeOpacity={0.55} strokeWidth={1.8} strokeDasharray="0.5 9" {...v} />
       {walked ? (
         <>
-          <path d={walked} stroke={color} strokeWidth={7.5} {...v} />
-          <path d={walked} stroke="#ffffff" strokeOpacity={0.85} strokeWidth={1.6} strokeDasharray="5 8" className="world-route-walked" {...v} />
+          <path d={walked} stroke={color} strokeWidth={7.5} pathLength={1} strokeDasharray="1 1" className="world-route-draw" {...v} />
+          <path d={walked} stroke="#ffffff" strokeOpacity={0.85} strokeWidth={1.6} strokeDasharray="5 8" {...v} />
         </>
       ) : null}
     </g>
@@ -625,12 +635,18 @@ function Guide({ text, className }: { text: string; className?: string }) {
 function IslandArt({ priority }: { priority: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const [ready, setReady] = useState(false);
+  const [gone, setGone] = useState(false);
   useEffect(() => {
     if (ref.current?.complete && ref.current.naturalWidth) setReady(true);
   }, []);
+  useEffect(() => {
+    if (!ready) return;
+    const t = setTimeout(() => setGone(true), 600);
+    return () => clearTimeout(t);
+  }, [ready]);
   return (
     <>
-      <div className={cx("absolute inset-0 bg-contain bg-center bg-no-repeat blur-md transition-opacity duration-500", ready && "opacity-0")} style={{ backgroundImage: `url(${ISLAND_LQIP})` }} aria-hidden />
+      {gone ? null : <div className={cx("absolute inset-0 bg-contain bg-center bg-no-repeat blur-md transition-opacity duration-500", ready && "opacity-0")} style={{ backgroundImage: `url(${ISLAND_LQIP})` }} aria-hidden />}
       <img
         ref={ref}
         src="/world/grand-island-1400.webp"

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cx } from "./ui";
 
 /**
@@ -11,9 +11,16 @@ import { cx } from "./ui";
  */
 export function CoverImage({ src, blur, alt = "", sizes, className, priority }: { src: string; blur?: string; alt?: string; sizes: string; className?: string; priority?: boolean }) {
   const [loaded, setLoaded] = useState(false);
+  // once the picture has faded in, the placeholder is removed: a hidden shimmer or blur still repaints every frame
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (!loaded) return;
+    const t = setTimeout(() => setGone(true), 600);
+    return () => clearTimeout(t);
+  }, [loaded]);
   return (
     <div className={cx("relative overflow-hidden bg-paper-2", className)}>
-      {blur ? (
+      {gone ? null : blur ? (
         // the 16 px preview, scaled up and blurred, fills the space instantly
         // eslint-disable-next-line @next/next/no-img-element
         <img src={blur} alt="" aria-hidden className={cx("absolute inset-0 h-full w-full scale-110 object-cover blur-xl transition-opacity duration-500", loaded && "opacity-0")} />

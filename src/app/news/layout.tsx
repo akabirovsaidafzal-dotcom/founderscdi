@@ -1,3 +1,4 @@
+import { SmoothScroll } from "@/components/smooth-scroll";
 import Image from "next/image";
 import Link from "next/link";
 import { getUser, homeFor } from "@/lib/auth";
@@ -9,6 +10,7 @@ export default async function NewsLayout({ children }: { children: React.ReactNo
   const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
   return (
     <main className="landing min-h-svh bg-paper text-ink">
+      <SmoothScroll />
       <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/95">
         <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
