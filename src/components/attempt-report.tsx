@@ -191,6 +191,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
             review={review}
             layers={layers}
             annotations={(attempt.annotations as never[]) ?? []}
+            audioUrl={content.audioUrl ?? full.audioUrl ?? null}
           />
         </div>
       )}

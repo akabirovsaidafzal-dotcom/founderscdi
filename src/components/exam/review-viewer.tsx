@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Annotation, Answers, TestContent } from "@/lib/tests/types";
 import { AnnotationProvider, AnnotText, Rich, type Layer } from "./annotate";
 import { GroupView, type ReviewItem } from "./questions";
+import { ListenBar, useListen } from "./listen-bar";
 import { cx } from "@/components/ui";
 
 /*
@@ -19,6 +20,7 @@ export function ReviewViewer({
   review,
   layers,
   annotations: initialAnnotations,
+  audioUrl,
 }: {
   attemptId: string;
   content: TestContent;
@@ -26,6 +28,8 @@ export function ReviewViewer({
   review: Record<string, ReviewItem>;
   layers: Record<string, Layer[]>;
   annotations: Annotation[];
+  /** Listening: the shared test audio (parts may also carry their own). */
+  audioUrl?: string | null;
 }) {
   const [partIndex, setPartIndex] = useState(0);
   const [onlyMistakes, setOnlyMistakes] = useState(false);
@@ -49,6 +53,8 @@ export function ReviewViewer({
     void el.offsetWidth;
     el.classList.add("active-ev");
   };
+
+  const audio = useListen(content, part, partIndex, audioUrl ?? content.audioUrl ?? null, setActive);
 
   const groups = part.groups
     .map((g) => ({ ...g, questions: onlyMistakes ? g.questions.filter((q) => review[q.id] && !review[q.id].isCorrect) : g.questions }))
@@ -108,6 +114,7 @@ export function ReviewViewer({
           </label>
         </div>
         <div className="border-b border-line bg-paper/50 px-4 py-2">{legend}</div>
+        {audio.src ? <ListenBar a={audio} review={review} part={part} /> : null}
 
         <div className={cx("exam-root grid", paras.length ? "lg:grid-cols-2" : "")} style={{ background: "#fff" }}>
           {paras.length ? (
@@ -128,7 +135,7 @@ export function ReviewViewer({
             ) : null}
             {groups.length ? (
               groups.map((g) => (
-                <GroupView key={g.id} group={g} answers={answers} setAnswer={() => {}} review={review} activeQ={active} onFocusQ={setActive} onEvidence={paras.length ? showEvidence : undefined} />
+                <GroupView key={g.id} group={g} answers={answers} setAnswer={() => {}} review={review} activeQ={active} onFocusQ={setActive} onEvidence={paras.length ? showEvidence : undefined} listen={audio.src ? audio.listen : undefined} />
               ))
             ) : (
               <div className="py-16 text-center text-[14px] text-muted" style={{ fontFamily: "var(--font-onest)" }}>

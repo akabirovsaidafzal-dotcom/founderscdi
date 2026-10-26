@@ -55,6 +55,8 @@ export type Question = {
   /** Optional per-question extras (admin builder). */
   explanation?: string;
   evidence?: string; // exact quote from the passage / transcript
+  /** Listening: second in the audio where the answer is heard (used by "Listen" in the analysis). */
+  audioSec?: number;
   options?: Option[]; // MCQ_SINGLE / MCQ_MULTIPLE options live on the question
   /** Render this item on the same line as the previous one (legacy forms). */
   sameLine?: boolean;
