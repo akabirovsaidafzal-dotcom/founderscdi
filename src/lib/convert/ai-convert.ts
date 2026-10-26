@@ -2,122 +2,162 @@ import { z } from "zod";
 import { AiError, aiJson } from "@/lib/ai";
 import { TEST_FORMAT_GUIDE } from "@/lib/ai-knowledge";
 import type { Issue } from "@/lib/tests/engine";
-import type { Part, QuestionGroup, Skill, TestContent } from "@/lib/tests/types";
+import type { Skill, TestContent } from "@/lib/tests/types";
+import { convertLegacy, type LegacyQ, type LegacyTest } from "@/lib/tests/legacy";
+import { toLegacy } from "@/lib/tests/to-legacy";
 import type { LibraryDraft } from "./library";
 
-/* ───────── shapes the AI must return ───────── */
-
-const RENDERS = ["TFNG", "YNNG", "MCQ_SINGLE", "MCQ_MULTIPLE", "MATCHING", "MAP_LABELING", "COMPLETION", "TABLE_COMPLETION", "FLOW_CHART"] as const;
-const CATEGORIES = [
-  "TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN", "MULTIPLE_CHOICE", "MULTIPLE_CHOICE_MULTI", "MATCHING_HEADINGS", "MATCHING_INFORMATION",
-  "MATCHING_FEATURES", "MATCHING_SENTENCE_ENDINGS", "SUMMARY_COMPLETION", "SENTENCE_COMPLETION", "NOTE_COMPLETION", "FORM_COMPLETION",
-  "TABLE_COMPLETION", "FLOW_CHART_COMPLETION", "MAP_LABELING", "SHORT_ANSWER", "MATCHING",
-] as const;
+/* ───────── tests: the AI writes the classic tests.zip format, then convertLegacy reads it ───────── */
 
 const Opt = z.object({ id: z.string(), text: z.string() });
-const AiQuestion = z.object({
-  number: z.number().int(),
-  numbers: z.array(z.number().int()).describe("Only for MCQ_MULTIPLE: every number this item covers, e.g. [19, 20]. Otherwise empty."),
-  text: z.string().describe("Question stem. COMPLETION stems contain exactly one [BLANK]."),
-  answer: z.string().describe("Correct answer. TFNG: TRUE/FALSE/NOT GIVEN. Letters for MCQ/matching. MCQ_MULTIPLE: letters joined by commas, e.g. A,C. Empty if the file has no key."),
-  alternatives: z.array(z.string()),
-  wordLimit: z.number().int().describe("Max words for COMPLETION, 0 if none."),
-  options: z.array(Opt).describe("MCQ options for this question; empty otherwise."),
-  explanation: z.string(),
+
+const CLASSIC_TYPES = [
+  "MCQ_SINGLE", "MCQ_MULTIPLE", "TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN", "MATCHING", "PLAN_MAP_LABELING", "SUMMARY_COMPLETION",
+  "SENTENCE_COMPLETION", "NOTE_COMPLETION", "FORM_COMPLETION", "TABLE_COMPLETION", "FLOW_CHART_COMPLETION", "SHORT_ANSWER",
+] as const;
+const CLASSIC_COMPLETION = new Set(["SUMMARY_COMPLETION", "SENTENCE_COMPLETION", "NOTE_COMPLETION", "FORM_COMPLETION", "TABLE_COMPLETION", "FLOW_CHART_COMPLETION", "SHORT_ANSWER"]);
+const LETTER_TYPES = new Set(["MCQ_SINGLE", "MCQ_MULTIPLE", "MATCHING", "PLAN_MAP_LABELING"]);
+
+const ClassicQ = z.object({
+  number: z.number().int().describe("Question number, continuous 1…40 across the test. Writing: 1 and 2."),
+  type: z.enum(CLASSIC_TYPES),
+  questionText: z.string().describe("Stem. Completion types contain exactly one [BLANK]. Writing: the task prompt."),
+  correctAnswer: z.array(z.string()).describe("Usually one item; several = accepted alternatives (colour, color) or, for MCQ_MULTIPLE, every correct letter. Empty if the paper has no key, and for writing."),
+  passageNumber: z.number().int().describe("Reading: 1, 2 or 3. Otherwise 0."),
+  wordLimit: z.number().int().describe("Completion word limit, 0 if none."),
+  options: z.array(Opt).describe("MCQ: options A–D on every MCQ question. MATCHING / PLAN_MAP_LABELING: the shared list, on the group's first question only. Else empty."),
+  instruction: z.string().describe("Only on the FIRST question of a group: its instruction lines. Empty on the others. Writing: the instruction incl. 'Write at least 150 words.'"),
+  questionRange: z.string().describe("Only on a group's first question, e.g. '1-5'. Else empty."),
+  title: z.string().describe("Only on a group's first question: the group heading (e.g. the notes title). Else empty."),
+  optionsLabel: z.string().describe("Only on a matching group's first question, e.g. 'List of Headings'. Else empty."),
+  tableHeaders: z.array(z.string()).describe("TABLE_COMPLETION, first question only."),
+  tableRows: z.array(z.array(z.string())).describe("TABLE_COMPLETION, first question only; [BLANK] in the answer cells."),
+  flowSteps: z.array(z.string()).describe("FLOW_CHART_COMPLETION, first question only; [BLANK] in the answer steps."),
 });
-const AiGroup = z.object({
-  render: z.enum(RENDERS),
-  category: z.enum(CATEGORIES),
-  instruction: z.string(),
+const ClassicAi = z.object({
   title: z.string(),
-  options: z.array(Opt).describe("Shared option list for MATCHING / MAP_LABELING (A–H or i–x); empty otherwise."),
-  optionsLabel: z.string(),
-  choose: z.number().int().describe("MCQ_MULTIPLE: how many letters to choose; 0 otherwise."),
-  tableHeaders: z.array(z.string()),
-  tableRows: z.array(z.array(z.string())).describe("TABLE_COMPLETION rows; put [BLANK] where each answer goes."),
-  questions: z.array(AiQuestion),
+  duration: z.number().int(),
+  passages: z.array(z.object({ title: z.string(), content: z.string().describe("Full text; paragraphs separated by blank lines; keep paragraph letters (A, B…).") })),
+  transcript: z.string().describe("Listening transcript if the paper has one, else empty."),
+  questions: z.array(ClassicQ),
 });
-const AiPart = z.object({
-  title: z.string(),
-  passageTitle: z.string(),
-  passage: z.string().describe("Reading: full passage text, paragraphs separated by blank lines, paragraph letters kept (A, B…). Empty for other skills."),
-  transcript: z.string(),
-  writingPrompt: z.string(),
-  writingInstruction: z.string(),
-  groups: z.array(AiGroup),
-});
-const AiTest = z.object({ title: z.string(), durationMin: z.number().int(), parts: z.array(AiPart) });
+
+const EXAMPLE = `Example (reading, shortened) of the exact output shape:
+{"title":"Reading Test 1","duration":60,"passages":[{"title":"The Story of Tea","content":"A According to legend…\\n\\nB By the eighth century…"}],"transcript":"",
+"questions":[
+{"number":1,"type":"TRUE_FALSE_NOT_GIVEN","questionText":"Tea was first drunk in China.","correctAnswer":["TRUE"],"passageNumber":1,"wordLimit":0,"options":[],"instruction":"Do the following statements agree with the information given in Reading Passage 1?\\nWrite TRUE, FALSE or NOT GIVEN.","questionRange":"1-2","title":"","optionsLabel":"","tableHeaders":[],"tableRows":[],"flowSteps":[]},
+{"number":2,"type":"TRUE_FALSE_NOT_GIVEN","questionText":"Monks disliked tea.","correctAnswer":["NOT GIVEN"],"passageNumber":1,"wordLimit":0,"options":[],"instruction":"","questionRange":"","title":"","optionsLabel":"","tableHeaders":[],"tableRows":[],"flowSteps":[]},
+{"number":3,"type":"SENTENCE_COMPLETION","questionText":"Leaves fell into the emperor’s [BLANK] water.","correctAnswer":["boiling","hot"],"passageNumber":1,"wordLimit":1,"options":[],"instruction":"Complete the sentence below.\\nChoose ONE WORD ONLY from the passage.","questionRange":"3","title":"","optionsLabel":"","tableHeaders":[],"tableRows":[],"flowSteps":[]},
+{"number":4,"type":"MCQ_SINGLE","questionText":"What is the writer’s main point?","correctAnswer":["C"],"passageNumber":1,"wordLimit":0,"options":[{"id":"A","text":"…"},{"id":"B","text":"…"},{"id":"C","text":"…"},{"id":"D","text":"…"}],"instruction":"Choose the correct letter, A, B, C or D.","questionRange":"4","title":"","optionsLabel":"","tableHeaders":[],"tableRows":[],"flowSteps":[]}]}
+Writing papers: two SHORT_ANSWER questions (number 1 = Task 1, number 2 = Task 2); questionText = the prompt, instruction = the rest incl. "Write at least 150/250 words.", correctAnswer empty.`;
 
 const RULES = `${TEST_FORMAT_GUIDE}
-You convert IELTS test papers into Founders CDI JSON.
-- Keep the original wording exactly. Never invent questions, passages or answers. If the answer key is missing, leave "answer" empty.
-- Reading: one part per passage. Listening: one part per section. Writing: one part per task (writingPrompt + writingInstruction).
-- Question numbers must be continuous and unique across the whole test.
-- COMPLETION / SHORT_ANSWER stems contain exactly one [BLANK] where the student writes.
-- MATCHING_HEADINGS: options are the roman-numeral headings (ids i, ii, iii…); questions are the paragraphs.
-- MCQ_SINGLE: options live on the question. MCQ_MULTIPLE: one item, "numbers" lists every number it covers.
-- TFNG answers are TRUE/FALSE/NOT GIVEN; YNNG answers are YES/NO/NOT GIVEN.
-- Fix obvious OCR damage (broken words, page headers, page numbers) but nothing else.`;
+You convert IELTS test papers into the Founders classic JSON (the tests.zip format).
+- Keep the original wording exactly. Never invent questions, passages or answers. No answer key → correctAnswer [].
+- One question object per numbered question (MCQ_MULTIPLE "Choose TWO" = one object with both letters, numbered with the first number).
+- A new group starts wherever the instruction changes: its FIRST question carries instruction, questionRange and any shared options / table / flow chart; the rest of the group leave those empty.
+- Completion stems contain exactly one [BLANK] where the student writes. True/False answers are TRUE / FALSE / NOT GIVEN; Yes/No answers YES / NO / NOT GIVEN.
+- Fix obvious OCR damage (broken words, page headers, page numbers) but nothing else.
+${EXAMPLE}`;
 
-/* ───────── tests ───────── */
+const TYPE_OF: Record<Skill, string> = { reading: "READING", listening: "LISTENING", writing: "WRITING", speaking: "SPEAKING" };
+const DEFAULT_MIN: Record<Skill, number> = { reading: 60, listening: 30, writing: 60, speaking: 15 };
+
+function defaultInstruction(type: string) {
+  if (type === "TRUE_FALSE_NOT_GIVEN") return "Write TRUE, FALSE or NOT GIVEN.";
+  if (type === "YES_NO_NOT_GIVEN") return "Write YES, NO or NOT GIVEN.";
+  if (type === "MCQ_SINGLE") return "Choose the correct letter, A, B, C or D.";
+  if (type === "MCQ_MULTIPLE") return "Choose TWO letters.";
+  if (type === "MATCHING" || type === "PLAN_MAP_LABELING") return "Choose the correct letter.";
+  return "Complete the text below. Write NO MORE THAN TWO WORDS for each answer.";
+}
+
+function normalizeTfng(x: string) {
+  const u = x.toUpperCase().replace(/\s+/g, " ").trim();
+  return u === "T" ? "TRUE" : u === "F" ? "FALSE" : u === "Y" ? "YES" : u === "N" ? "NO" : u === "NG" || u === "NOTGIVEN" ? "NOT GIVEN" : u;
+}
+
+/** Deterministic clean-up of the AI's answer, so small slips never reach validation. */
+export function normalizeClassic(o: z.infer<typeof ClassicAi>, skill: Skill, title: string): LegacyTest {
+  const passages = skill === "reading" ? o.passages.filter((p) => p.content.trim()).map((p, i) => ({ id: `passage-${i + 1}`, title: p.title || `Passage ${i + 1}`, content: p.content.trim() })) : [];
+  const qs = o.questions.filter((q) => q.questionText.trim() || q.correctAnswer.length).sort((a, b) => a.number - b.number);
+  const out: LegacyQ[] = [];
+  let prevType = "";
+  let prevInstr = "";
+  for (const [i, q] of qs.entries()) {
+    const writing = skill === "writing";
+    const type = writing ? "SHORT_ANSWER" : q.type;
+    let text = q.questionText.trim();
+    if (!writing && CLASSIC_COMPLETION.has(type) && !text.includes("[BLANK]")) text = /_{2,}|\.{3,}|…/.test(text) ? text.replace(/_{2,}|\.{3,}|…/, "[BLANK]") : `${text} [BLANK]`;
+    let ans = q.correctAnswer.map((x) => x.trim()).filter(Boolean);
+    if (type === "TRUE_FALSE_NOT_GIVEN" || type === "YES_NO_NOT_GIVEN") ans = ans.map(normalizeTfng);
+    if (LETTER_TYPES.has(type)) ans = ans.map((x) => (/^[a-h]$/i.test(x) ? x.toUpperCase() : x));
+    // a group starts where the type or the instruction changes, and always carries an instruction
+    const instr = q.instruction.trim();
+    const starts = i === 0 || type !== prevType || Boolean(instr && instr !== prevInstr);
+    if (starts) prevInstr = instr || defaultInstruction(type);
+    prevType = type;
+    const passageNo = q.passageNumber > 0 ? q.passageNumber : q.number <= 13 ? 1 : q.number <= 26 ? 2 : 3;
+    const n = writing ? out.length + 1 : q.number;
+    const lq: LegacyQ = {
+      id: writing ? `w${n}` : `q${n}`,
+      number: n,
+      type,
+      questionText: text,
+      points: writing ? (n === 1 ? 3 : 6) : type === "MCQ_MULTIPLE" ? Math.max(1, ans.length) : 1,
+      ...(writing ? {} : { correctAnswer: type === "MCQ_MULTIPLE" || ans.length > 1 ? ans : (ans[0] ?? "") }),
+      ...(passages.length ? { passageId: passages[Math.min(passages.length, passageNo) - 1].id } : {}),
+      ...(q.wordLimit > 0 ? { wordLimit: q.wordLimit } : {}),
+      ...(q.options.length ? { options: q.options.map((x) => ({ id: x.id.trim(), text: x.text.trim() })) } : {}),
+    };
+    if (starts) {
+      lq.instruction = prevInstr;
+      if (q.questionRange.trim()) lq.questionRange = q.questionRange.trim().replace(/[–—]/g, "-");
+      if (q.title.trim()) lq.title = q.title.trim();
+      if (q.optionsLabel.trim()) lq.optionsLabel = q.optionsLabel.trim();
+      if (q.tableHeaders.length || q.tableRows.length) lq.tableData = { headers: q.tableHeaders, rows: q.tableRows };
+      if (q.flowSteps.length) lq.flowchartData = { steps: q.flowSteps.map((t) => ({ text: t })) };
+    }
+    out.push(lq);
+  }
+  // each group's range from its own numbers when the AI left it out
+  for (let i = 0; i < out.length; i++) {
+    if (!out[i].instruction || out[i].questionRange || skill === "writing") continue;
+    let j = i;
+    while (j + 1 < out.length && !out[j + 1].instruction) j++;
+    out[i].questionRange = i === j ? `${out[i].number}` : `${out[i].number}-${out[j].number}`;
+  }
+  return {
+    title: o.title || title,
+    type: TYPE_OF[skill],
+    duration: o.duration || DEFAULT_MIN[skill],
+    description: o.title || title,
+    ...(passages.length ? { passages } : {}),
+    questions: out,
+  };
+}
+
+async function classicFromAi(content: string, system: string, skill: Skill, title: string): Promise<TestContent> {
+  const o = await aiJson({ task: "convert", system, content, schema: ClassicAi });
+  const test = convertLegacy(normalizeClassic(o, skill, title));
+  // a listening transcript can't be split into sections reliably, so it stays whole on Part 1
+  if (skill === "listening" && o.transcript.trim() && test.parts[0]) test.parts[0].transcript = o.transcript.trim();
+  return test;
+}
 
 export async function aiConvertTest(input: { text: string }, skill: Skill, title: string): Promise<TestContent> {
   if (!input.text.trim()) throw new AiError("No text found in the file. Scanned PDFs need to be typed or exported as text first.");
-  const out = await aiJson({ task: "convert", system: RULES, content: `Skill: ${skill}. Title: ${title}.\n\n${input.text}`, schema: AiTest });
-  return fromAi(out, skill, title);
+  return classicFromAi(`Skill: ${skill}. Title: ${title}.\n\n${input.text}`, RULES, skill, title);
 }
 
 export async function aiFixTest(test: TestContent, issues: Issue[]): Promise<TestContent> {
   const list = issues.map((i) => `- [${i.level}] ${i.where}: ${i.message} (${i.fix})`).join("\n");
-  const out = await aiJson({
-    task: "fix",
-    system: RULES + "\nYou receive a converted test with validation problems. Return the whole test with the problems fixed; change nothing else.",
-    content: `Problems:\n${list}\n\nTest JSON:\n${JSON.stringify(compact(test))}`,
-    schema: AiTest,
-  });
-  return fromAi(out, test.skill, test.title);
-}
-
-function fromAi(t: z.infer<typeof AiTest>, skill: Skill, title: string): TestContent {
-  let n = 0;
-  const uid = (p: string) => `${p}${(++n).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  const parts: Part[] = t.parts.map((p, i) => {
-    const part: Part = {
-      id: uid("p"),
-      number: i + 1,
-      title: p.title || `Part ${i + 1}`,
-      groups: p.groups.map((g): QuestionGroup => ({
-        id: uid("g"),
-        render: g.render,
-        category: g.category,
-        instruction: g.instruction,
-        ...(g.title ? { title: g.title } : {}),
-        ...(g.options.length ? { options: g.options } : {}),
-        ...(g.optionsLabel ? { optionsLabel: g.optionsLabel } : {}),
-        ...(g.choose ? { choose: g.choose } : {}),
-        ...(g.tableRows.length ? { table: { headers: g.tableHeaders, rows: g.tableRows } } : {}),
-        questions: g.questions.map((q) => ({
-          id: uid("q"),
-          number: q.number,
-          ...(q.numbers.length > 1 ? { numbers: q.numbers } : {}),
-          text: q.text,
-          answer: g.render === "MCQ_MULTIPLE" ? q.answer.split(/[,\s]+/).filter(Boolean) : q.answer,
-          ...(q.alternatives.length ? { alternatives: q.alternatives } : {}),
-          ...(q.wordLimit ? { wordLimit: q.wordLimit } : {}),
-          ...(q.options.length ? { options: q.options } : {}),
-          ...(q.explanation ? { explanation: q.explanation } : {}),
-        })),
-      })),
-    };
-    if (skill === "reading") part.passage = { title: p.passageTitle || part.title, content: p.passage };
-    if (p.transcript) part.transcript = p.transcript;
-    if (skill === "writing") {
-      const num = (i === 0 && t.parts.length > 1 ? 1 : /1/.test(p.title) ? 1 : 2) as 1 | 2;
-      part.task = { number: num, prompt: p.writingPrompt, instruction: p.writingInstruction, minWords: num === 1 ? 150 : 250, suggestedMinutes: num === 1 ? 20 : 40 };
-    }
-    return part;
-  });
-  return { schema: 1, skill, title: t.title || title, durationMin: t.durationMin || ({ reading: 60, listening: 30, writing: 60, speaking: 15 } as const)[skill], parts };
+  return classicFromAi(
+    `Problems:\n${list}\n\nTest (classic JSON):\n${JSON.stringify(toLegacy(test))}`,
+    `${RULES}\nYou receive a converted test with validation problems. Return the whole test with the problems fixed; change nothing else.`,
+    test.skill,
+    test.title,
+  );
 }
 
 /* ───────── library (articles, podcasts, videos, essays) ───────── */
@@ -159,9 +199,4 @@ export async function aiConvertLibrary(input: { text: string }, kind: LibraryDra
     status: "draft",
     extras: { keyPoints: o.keyPoints, timeline: o.timeline, vocab: o.vocab, quiz: o.quiz, ...(o.writingTask ? { writingTask: o.writingTask } : {}) },
   };
-}
-
-/** Drops ids and empty fields before sending a test back to the AI (fewer tokens). */
-function compact(t: TestContent) {
-  return JSON.parse(JSON.stringify(t, (k, v) => (k === "id" || v === "" || (Array.isArray(v) && !v.length) ? undefined : v)));
 }

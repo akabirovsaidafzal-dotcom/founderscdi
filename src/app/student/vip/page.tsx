@@ -45,14 +45,14 @@ export default async function VipPage() {
 
 function Plan({ name, note, items, current, vip }: { name: string; note: string; items: [string, string][]; current: boolean; vip?: boolean }) {
   return (
-    <Card className={cx("relative overflow-hidden p-6", vip && "border-ink bg-ink text-white")}>
+    <Card className={cx("relative overflow-hidden p-6", vip && "border-[#1f2023] bg-[#1f2023] text-[#fff]")}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 font-display text-[20px] font-extrabold">
           {vip ? <Crown size={18} className="text-red" /> : null} {name}
         </div>
         {current ? <span className={cx("rounded-full px-2.5 py-0.5 text-[11.5px] font-bold", vip ? "bg-red text-white" : "bg-paper-2 text-ink-2")}>Your plan</span> : null}
       </div>
-      <div className={cx("mt-0.5 text-[13px]", vip ? "text-white/60" : "text-muted")}>{note}</div>
+      <div className={cx("mt-0.5 text-[13px]", vip ? "text-[#fff]/60" : "text-muted")}>{note}</div>
       <ul className="mt-5 space-y-3 text-[13.5px]">
         {items.map(([label, value]) => (
           <li key={label} className="flex items-start justify-between gap-3">

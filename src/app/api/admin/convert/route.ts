@@ -1,3 +1,4 @@
+import { toLegacy } from "@/lib/tests/to-legacy";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { apiUser } from "@/lib/auth";
@@ -25,8 +26,13 @@ const isTest = (t: Target): t is (typeof TEST_TARGETS)[number] => (TEST_TARGETS 
 const titleFrom = (name: string) => name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) || "Untitled";
 
 function result(target: Target, data: TestContent | LibraryDraft, method: "rules" | "ai", note?: string) {
-  const issues = isTest(target) ? validateContent(data as TestContent) : libraryIssues(data as LibraryDraft);
-  return NextResponse.json({ target, data, issues, method, ai: aiEnabled(), note });
+  // a paper never contains the recording, so a missing audio link is a note here (it is added after import)
+  const issues = isTest(target)
+    ? validateContent(data as TestContent).map((i) => (i.where === "Audio" ? { ...i, level: "warning" as const, fix: "Add the audio link in the test editor after importing." } : i))
+    : libraryIssues(data as LibraryDraft);
+  // tests are downloaded in the classic tests.zip format (what the importer and the old admin use)
+  const classic = isTest(target) ? toLegacy(data as TestContent) : undefined;
+  return NextResponse.json({ target, data, classic, issues, method, ai: aiEnabled(), note });
 }
 
 export async function POST(req: Request) {

@@ -6,7 +6,7 @@ import { AlertTriangle, CheckCircle2, Download, FileUp, Loader2, Sparkles } from
 import { Badge, Button, Card, CardHeader, cx } from "@/components/ui";
 
 type Issue = { level: "error" | "warning"; where: string; message: string; fix: string };
-type Result = { target: string; data: Record<string, unknown>; issues: Issue[]; method: "rules" | "ai"; ai: boolean; note?: string };
+type Result = { target: string; data: Record<string, unknown>; classic?: Record<string, unknown>; issues: Issue[]; method: "rules" | "ai"; ai: boolean; note?: string };
 
 const TARGETS = [
   { id: "reading", label: "Reading test", group: "Test" },
@@ -55,7 +55,7 @@ export function Converter({ ai }: { ai: boolean }) {
   const download = () => {
     if (!res) return;
     const name = String(res.data.title ?? "converted").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "converted";
-    const payload = isTest(res.target) ? res.data : [res.data];
+    const payload = isTest(res.target) ? (res.classic ?? res.data) : [res.data];
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: `${name}.${isTest(res.target) ? "test" : "library"}.json` });
     a.click();

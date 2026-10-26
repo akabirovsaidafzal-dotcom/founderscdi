@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { lockThisTab } from "./tab-lock";
+import { ThemeToggle } from "./theme-toggle";
 import {
   Armchair,
   Map as MapIcon,
@@ -67,7 +68,7 @@ export type ShellTheme = "student" | "teacher" | "admin" | "studio";
 
 /* Each portal has its own identity; the student site keeps the warm Founders paper look. */
 const THEMES: Record<ShellTheme, Record<string, string>> = {
-  student: { "--sb": "var(--paper)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--paper-2)", "--sb-active": "#ffffff", "--sb-line": "var(--line)", "--accent": "var(--red)", "--accent-soft": "var(--red-50)" },
+  student: { "--sb": "var(--paper)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--paper-2)", "--sb-active": "var(--card)", "--sb-line": "var(--line)", "--accent": "var(--red)", "--accent-soft": "var(--red-50)" },
   teacher: { "--sb": "#eeecea", "--sb-fg": "#1f2023", "--sb-muted": "#6b6a70", "--sb-hover": "#e2dfdb", "--sb-active": "#ffffff", "--sb-line": "#e2dfdb", "--accent": "#c70f0f", "--accent-soft": "#f6dcd6", "--on-accent": "#ffffff", "--pill-bg": "#f6dcd6", "--pill-fg": "#c70f0f" },
   admin: { "--sb": "#1f2023", "--sb-fg": "#f7f6f4", "--sb-muted": "rgb(255 255 255 / 0.55)", "--sb-hover": "rgb(255 255 255 / 0.06)", "--sb-active": "rgb(255 255 255 / 0.10)", "--sb-line": "rgb(255 255 255 / 0.08)", "--accent": "#ed1515", "--accent-soft": "rgb(237 21 21 / 0.16)", "--on-accent": "#ffffff", "--pill-bg": "#1f2023", "--pill-fg": "#ed1515" },
   studio: { "--sb": "#3a3b40", "--sb-fg": "#ffffff", "--sb-muted": "rgb(255 255 255 / 0.6)", "--sb-hover": "rgb(255 255 255 / 0.07)", "--sb-active": "rgb(255 255 255 / 0.12)", "--sb-line": "rgb(255 255 255 / 0.10)", "--accent": "#f6dcd6", "--accent-soft": "rgb(246 220 214 / 0.16)", "--on-accent": "#1f2023", "--pill-bg": "#3a3b40", "--pill-fg": "#f6dcd6" },
@@ -167,7 +168,7 @@ export function Shell({
   );
 
   return (
-    <div className="min-h-svh lg:grid lg:grid-cols-[256px_minmax(0,1fr)]" style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
+    <div className={`min-h-svh bg-paper text-ink lg:grid lg:grid-cols-[256px_minmax(0,1fr)] ${theme === "student" ? "tok-fade" : ""}`} style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
       <aside className="sticky top-0 hidden h-svh border-r border-[var(--sb-line)] bg-[var(--sb)] lg:block">{sidebar}</aside>
       <AnimatePresence>
         {open ? (
@@ -214,6 +215,7 @@ export function Shell({
               <span className="hidden text-muted sm:inline">IELTSPoints</span>
             </Link>
           ) : null}
+          {theme === "student" ? <ThemeToggle /> : null}
           <Notifications items={notifications} />
         </header>
         <main className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>

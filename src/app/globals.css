@@ -364,3 +364,38 @@ html { -webkit-text-size-adjust: 100%; }
 html:has(main.landing) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(main.landing) { scroll-behavior: auto; } }
 
+
+/* AI writing check: an indeterminate bar for the criterion being marked */
+.ai-check-bar { animation: ai-check 1.3s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes ai-check { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .ai-check-bar { animation-duration: 3s; } }
+
+/* ───────── student night mode (html[data-theme=dark], set by the header toggle) ─────────
+   Raw tokens are swapped on the student shell; the theme is inlined, so every bg-card / text-ink follows.
+   The exam screen and the answer review keep the light CDI look, like the real computer test. */
+html[data-theme="dark"] [data-portal="student"] {
+  color-scheme: dark;
+  --paper: #17181b; --paper-2: #26272b; --paper-deep: #26272b; --card: #1f2023;
+  --ink: #f7f6f4; --ink-2: rgb(247 246 244 / 0.8); --ink-soft: rgb(247 246 244 / 0.8);
+  --muted: rgb(247 246 244 / 0.58); --mute: rgb(247 246 244 / 0.58);
+  --line: rgb(247 246 244 / 0.1); --line-2: rgb(247 246 244 / 0.18);
+  --red-50: rgb(237 21 21 / 0.16); --blush: rgb(237 21 21 / 0.16);
+  --ok: #86efac; --ok-bg: rgb(21 128 61 / 0.2); --ok-line: rgb(134 239 172 / 0.4);
+  --skip: #facc15; --skip-bg: rgb(250 204 21 / 0.14); --skip-line: rgb(250 204 21 / 0.45);
+  --bad: #f5a3a3; --bad-bg: rgb(237 21 21 / 0.15); --bad-line: rgb(245 163 163 / 0.4);
+  --background: #17181b; --foreground: #f7f6f4; --border: rgb(247 246 244 / 0.1); --input: rgb(247 246 244 / 0.1);
+  --secondary: #26272b; --secondary-foreground: #f7f6f4; --accent: rgb(237 21 21 / 0.16);
+}
+html[data-theme="dark"] body { background: #17181b; }
+/* "white" text is the card colour, which is dark at night: keep it white on coloured fills */
+html[data-theme="dark"] [data-portal="student"] :is(.bg-red, .bg-red-600, .bg-red-deep, .bg-ok, .bg-bad, .bg-green) { color: #fff; }
+html[data-theme="dark"] [data-portal="student"] .shadow-soft, html[data-theme="dark"] [data-portal="student"] .shadow-xs { box-shadow: 0 1px 0 rgb(255 255 255 / 0.03); }
+html[data-theme="dark"] [data-portal="student"] .exam-root {
+  color-scheme: light;
+  --paper: #f7f6f4; --paper-2: #eeecea; --paper-deep: #eeecea; --card: #ffffff;
+  --ink: #1f2023; --ink-2: #3a3b40; --ink-soft: #3a3b40; --muted: #6b6a70; --mute: #6b6a70;
+  --line: #e2dfdb; --line-2: rgb(31 32 35 / 0.16); --red-50: #f6dcd6; --blush: #f6dcd6;
+  --ok: #15803d; --ok-bg: #dcfce7; --ok-line: #86efac; --skip: #a16207; --skip-bg: #fef9c3; --skip-line: #facc15;
+  --bad: #c70f0f; --bad-bg: #fde4e4; --bad-line: #f5a3a3;
+  color: #1f2023;
+}

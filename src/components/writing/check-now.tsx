@@ -4,9 +4,10 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui";
-import { checkWritingNow, testAi } from "./actions";
+import { checkWritingNow, reassessWriting, testAi } from "./actions";
+import { AiChecking } from "./ai-checking";
 
-export function CheckWritingNow({ attemptId }: { attemptId: string }) {
+export function CheckWritingNow({ attemptId, essay, task, mode = "check" }: { attemptId: string; essay?: string; task?: 1 | 2; mode?: "check" | "reassess" }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -18,15 +19,16 @@ export function CheckWritingNow({ attemptId }: { attemptId: string }) {
         onClick={() =>
           start(async () => {
             setError(null);
-            const r = await checkWritingNow(attemptId);
+            const r = mode === "reassess" ? await reassessWriting(attemptId) : await checkWritingNow(attemptId);
             if (r.ok) router.refresh();
             else setError(r.error ?? "The check didn’t work. Try again.");
           })
         }
       >
-        <Sparkles size={15} /> {pending ? "Checking… (about 20 s)" : "Check with AI now"}
+        <Sparkles size={15} /> {pending ? "Checking…" : mode === "reassess" ? "Reassess with AI" : "Check with AI now"}
       </Button>
       {error ? <span className="text-[13px] font-semibold text-bad">{error}</span> : null}
+      <AiChecking open={pending} essay={essay} task={task} />
     </div>
   );
 }

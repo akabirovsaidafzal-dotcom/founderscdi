@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Loader2, Sparkles, Target, Timer } from "lucide-react";
 import { Button, Card, CardHeader, cx } from "@/components/ui";
 import { submitLibraryEssay } from "./actions";
+import { AiChecking } from "@/components/writing/ai-checking";
 
 type Result = { ta: number; cc: number; lr: number; gra: number; feedback: string; comments: { quote: string; comment: string }[]; targets: string[] };
 type Last = { id: string; essay: string; words: number; band: number | null; result: Result | null; at: string } | null;
@@ -105,6 +106,7 @@ export function EssayWriter({ itemId, prompt, ai, last, history }: { itemId: str
           </Card>
         ) : null}
       </div>
+      <AiChecking open={pending} essay={text} task={2} />
     </div>
   );
 }

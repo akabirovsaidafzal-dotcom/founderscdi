@@ -9,6 +9,7 @@ import { CATEGORY_LABEL, scopeDuration, scopeLabel } from "@/lib/tests/engine";
 import type { AttemptResult } from "@/lib/tests/types";
 import { assessmentsFor, CRITERIA_LABEL, aiConfigured } from "@/lib/writing";
 import { CheckWritingNow } from "./writing/check-now";
+import { getUser } from "@/lib/auth";
 import { fmtDateTime, fmtDuration } from "@/lib/dates";
 import { AccuracyBars } from "./charts";
 import { Badge, BandPill, Card, CardHeader, LinkButton, Notice, buttonClass, cx, skillTone, SkillIcon } from "./ui";
@@ -178,7 +179,7 @@ export async function AttemptReport({ loaded, viewer, student, extra }: { loaded
       ) : null}
 
       {isWriting ? (
-        <WritingReport content={content} answers={attempt.answers as Record<string, string>} assess={assess!} base={base} viewer={viewer} attemptId={attempt.id} />
+        <WritingReport content={content} answers={attempt.answers as Record<string, string>} assess={assess!} base={base} viewer={viewer} attemptId={attempt.id} isAdmin={viewer === "staff" && (await getUser())?.role === "admin"} />
       ) : (
         <div>
           <div className="mb-3 flex items-end justify-between">
@@ -233,6 +234,7 @@ function WritingReport({
   assess,
   viewer,
   attemptId,
+  isAdmin,
 }: {
   content: Loaded["content"];
   answers: Record<string, string>;
@@ -240,6 +242,7 @@ function WritingReport({
   base: string;
   viewer: "student" | "staff";
   attemptId: string;
+  isAdmin?: boolean;
 }) {
   return (
     <div className="space-y-5">
@@ -249,7 +252,13 @@ function WritingReport({
             ? "The AI estimate usually appears within a minute. If it hasn’t, check it now."
             : "Your teacher will assess this writing. AI scoring will appear here once it’s connected."}{" "}
           All AI scores are estimates, not official IELTS results.
-          {aiConfigured() ? <CheckWritingNow attemptId={attemptId} /> : null}
+          {aiConfigured() ? <CheckWritingNow attemptId={attemptId} essay={answers.task2 || answers.task1} task={answers.task2 ? 2 : 1} /> : null}
+        </Notice>
+      ) : null}
+      {isAdmin && aiConfigured() && assess.rows.length ? (
+        <Notice tone="neutral" title="Admin · Reassess">
+          Marks both tasks again with the AI and shows the new estimate. Teacher and official grades are not changed.
+          <CheckWritingNow attemptId={attemptId} essay={answers.task2 || answers.task1} task={answers.task2 ? 2 : 1} mode="reassess" />
         </Notice>
       ) : null}
       {content.parts
