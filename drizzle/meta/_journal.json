@@ -57,6 +57,13 @@
       "when": 1792997964717,
       "tag": "0007_prizes_x1000",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793017830746,
+      "tag": "0008_married_annihilus",
+      "breakpoints": true
     }
   ]
 }

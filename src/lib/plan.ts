@@ -119,7 +119,17 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
   }
 
   const today = isoDay();
-  const end = q.examDate && daysBetween(today, q.examDate) > 6 ? (daysBetween(today, q.examDate) > 84 ? addDays(today, 84) : q.examDate) : addDays(today, 55);
+  // at least 13 weeks (≈3 months) of study, up to 26 weeks when the exam is further away;
+  // an exam sooner than that ends the plan on exam day
+  const MIN_DAYS = 91;
+  const MAX_DAYS = 182;
+  const toExam = q.examDate ? daysBetween(today, q.examDate) : null;
+  const end = toExam !== null && toExam > 6 ? (toExam < MIN_DAYS ? q.examDate! : addDays(today, Math.min(MAX_DAYS, toExam))) : addDays(today, MIN_DAYS);
+  rationale.push(
+    toExam !== null && toExam > 6 && toExam < MIN_DAYS
+      ? `Your exam is in ${Math.round(toExam / 7)} weeks, so the plan runs until exam day.`
+      : `A ${Math.round(daysBetween(today, end) / 7)}-week plan: enough time for real progress, with a full test every week to measure it.`,
+  );
   const days = q.days.length ? q.days : [1, 2, 3, 4, 5, 6];
 
   // Weight each skill by its gap to the target (+ the student's chosen focus).

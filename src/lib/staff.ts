@@ -23,6 +23,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/tests", label: "Test bank", icon: "Layers", section: "Content" },
   { href: "/admin/content", label: "Library", icon: "Library", section: "Content" },
   { href: "/admin/convert", label: "File converter", icon: "FileCog", section: "Content" },
+  { href: "/admin/news", label: "News", icon: "Newspaper", section: "Content" },
   { href: "/admin/vocabulary", label: "Vocabulary & typing", icon: "BookA", section: "Content" },
   { href: "/admin/sessions", label: "Sunday mocks", icon: "Armchair", section: "Operations" },
   { href: "/admin/rewards", label: "IELTSPoints & rewards", icon: "Gift", section: "Operations" },
@@ -35,6 +36,7 @@ export const CONTENT_NAV: NavItem[] = [
   { href: "/admin/tests", label: "Test bank", icon: "Layers" },
   { href: "/admin/content", label: "Library", icon: "Library" },
   { href: "/admin/convert", label: "File converter", icon: "FileCog" },
+  { href: "/admin/news", label: "News", icon: "Newspaper" },
   { href: "/admin/vocabulary", label: "Vocabulary & typing", icon: "BookA" },
   { href: "/admin/account", label: "Account", icon: "UserRound" },
 ];

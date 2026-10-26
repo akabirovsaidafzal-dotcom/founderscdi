@@ -568,3 +568,20 @@ export const mediaFiles = pgTable("media_files", {
   data: text("data").notNull(), // base64
   createdAt: created(),
 });
+
+/** Learning-centre news (own posts, and posts imported from foundersenglishschool.uz). */
+export const news = pgTable("news", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  summary: text("summary").notNull().default(""),
+  body: text("body").notNull().default(""),
+  coverUrl: text("cover_url"),
+  coverBlur: text("cover_blur"),
+  status: text("status").$type<"draft" | "published">().notNull().default("published"),
+  publishedAt: ts("published_at").notNull().defaultNow(),
+  /** id on foundersenglishschool.uz when imported, so it is imported once */
+  sourceId: text("source_id").unique(),
+  createdBy: text("created_by"),
+  createdAt: created(),
+});

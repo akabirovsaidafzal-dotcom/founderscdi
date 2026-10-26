@@ -275,13 +275,42 @@ const panelKey = (p: Panel) => (!p ? "none" : p.type === "checkpoint" ? `cp-${p.
 
 /* ───────────────────────── map pieces ───────────────────────── */
 
+/** Smooth curve through the checkpoints (Catmull–Rom turned into cubic Béziers). */
+function smooth(list: P[]) {
+  if (list.length < 2) return "";
+  let s = `M${list[0][0]} ${list[0][1]}`;
+  for (let i = 0; i < list.length - 1; i++) {
+    const p0 = list[i - 1] ?? list[i];
+    const p1 = list[i];
+    const p2 = list[i + 1];
+    const p3 = list[i + 2] ?? p2;
+    const c1: P = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2: P = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    s += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+  }
+  return s;
+}
+
+/**
+ * A trail drawn in layers like a real path on the picture: soft shadow, darker edge, light road,
+ * footstep dots along the middle; the finished stretch is a red trail with light dashes.
+ */
 function Route({ pts, color, done }: { pts: P[]; color: string; done: number }) {
-  const d = (list: P[]) => list.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
+  const all = smooth(pts);
+  const walked = done > 0 ? smooth(pts.slice(0, done + 1)) : "";
+  const v = { vectorEffect: "non-scaling-stroke" as const };
   return (
-    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d(pts)} stroke="#FFFFFF" strokeOpacity={0.8} strokeWidth={5} vectorEffect="non-scaling-stroke" />
-      <path d={d(pts)} stroke="#3a3b40" strokeOpacity={0.55} strokeWidth={2} strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
-      {done > 0 ? <path d={d(pts.slice(0, done + 1))} stroke={color} strokeWidth={3.5} vectorEffect="non-scaling-stroke" /> : null}
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round" className="world-route">
+      <path d={all} stroke="#1f2023" strokeOpacity={0.22} strokeWidth={12} transform="translate(0 2.5)" {...v} />
+      <path d={all} stroke="#6b6a70" strokeOpacity={0.55} strokeWidth={10} {...v} />
+      <path d={all} stroke="#f7f6f4" strokeWidth={7.5} {...v} />
+      <path d={all} stroke="#6b6a70" strokeOpacity={0.55} strokeWidth={1.8} strokeDasharray="0.5 9" {...v} />
+      {walked ? (
+        <>
+          <path d={walked} stroke={color} strokeWidth={7.5} {...v} />
+          <path d={walked} stroke="#ffffff" strokeOpacity={0.85} strokeWidth={1.6} strokeDasharray="5 8" className="world-route-walked" {...v} />
+        </>
+      ) : null}
     </g>
   );
 }

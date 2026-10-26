@@ -426,3 +426,8 @@ html[data-theme="dark"] [data-portal="student"] .exam-root .qnum { background: #
 mark.rich-b:not([class*=" "]) { background: transparent; color: inherit; font-weight: 700; }
 mark.rich-b { font-weight: 700; }
 [data-annot] { -webkit-touch-callout: none; }
+
+/* learning-world trails: the walked stretch "flows" gently */
+.world-route-walked { animation: route-flow 1.6s linear infinite; }
+@keyframes route-flow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .world-route-walked { animation: none; } }

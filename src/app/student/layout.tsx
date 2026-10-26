@@ -18,6 +18,7 @@ const NAV: NavItem[] = [
   { href: "/student/vocabulary", label: "Vocabulary", icon: "BookA", section: "Skills" },
   { href: "/student/typing", label: "Typing practice", icon: "Keyboard", section: "Skills" },
   { href: "/student/library", label: "Library", icon: "Library", section: "Skills" },
+  { href: "/student/news", label: "News", icon: "Newspaper", section: "Founders" },
   { href: "/student/register", label: "Sunday mock", icon: "Armchair", section: "Founders" },
   { href: "/student/rewards", label: "Rewards", icon: "Gift", section: "Founders" },
   { href: "/student/profile", label: "Profile", icon: "UserRound", section: "Founders" },

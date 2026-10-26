@@ -4,13 +4,15 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, BookA, CalendarCheck, Check, Crown, Gift, Headphones, Ticket, Map, Minus, MonitorCheck, PenLine, Phone, Sparkles, Timer } from "lucide-react";
 import { getUser, homeFor } from "@/lib/auth";
 import { fmtPoints, seatGoal } from "@/lib/points";
+import { listNews, type NewsItem } from "@/lib/news";
+import { NewsGrid } from "@/components/news";
 import { FREE } from "@/lib/tier";
 import { buttonClass, cx } from "@/components/ui";
 
 export const metadata = { title: { absolute: "Founders CDI — prepare for IELTS, win a free seat" } };
 
 export default async function Home() {
-  const [u, goal] = await Promise.all([getUser(), seatGoal()]);
+  const [u, goal, news] = await Promise.all([getUser(), seatGoal(), listNews(3).catch(() => [])]);
   // the landing page always shows; signed-in visitors get a shortcut to their dashboard
   const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
 
@@ -23,6 +25,7 @@ export default async function Home() {
       <Features />
       <World />
       <Tariffs />
+      {news.length ? <LatestNews items={news} /> : null}
       <Final />
       <Footer />
     </main>
@@ -42,6 +45,7 @@ function Nav({ home }: { home: string | null }) {
           <a href="#features" className="hover:text-ink">Features</a>
           <a href="#world" className="hover:text-ink">Learning world</a>
           <a href="#tariffs" className="hover:text-ink">Tariffs</a>
+          <Link href="/news" className="hover:text-ink">News</Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {home ? (
@@ -314,6 +318,25 @@ function Tariffs() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+function LatestNews({ items }: { items: NewsItem[] }) {
+  return (
+    <section id="news" className="mx-auto max-w-[1180px] scroll-mt-20 px-4 pb-16 sm:px-6 lg:pb-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red">News</div>
+          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
+            Hot <span className="inline-block rounded-md bg-red px-2 pb-0.5 text-[#fff]">news</span> from the school
+          </h2>
+        </div>
+        <Link href="/news" className={buttonClass("outline", "md")}>
+          All news <ArrowRight size={16} />
+        </Link>
+      </div>
+      <NewsGrid items={items} base="/news" />
     </section>
   );
 }

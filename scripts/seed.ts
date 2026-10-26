@@ -63,6 +63,7 @@ async function main() {
   await libraryV2();
   await levelsV2();
   await coversV1();
+  await newsV1();
   await ensureSundays();
   if (process.env.SEED_DEMO === "1") {
     const { seedDemo } = await import("./seed-demo");
@@ -168,6 +169,21 @@ async function staffLoginsV2() {
       .where(eq(schema.users.username, translit(name)));
   await db.insert(schema.settings).values({ key: "staff_v2", value: { at: new Date().toISOString() } });
   console.log("Staff logins updated (superadmin, creator01, <teacher>01).");
+}
+
+/** First import of the school website's news (later ones: Admin → News → Import). */
+async function newsV1() {
+  const db = await getDb();
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "news_v1"));
+  if (done) return;
+  try {
+    const { importSchoolNews } = await import("../src/lib/news");
+    const r = await importSchoolNews();
+    await db.insert(schema.settings).values({ key: "news_v1", value: { at: new Date().toISOString(), ...r } });
+    console.log(`School news imported: ${r.added}.`);
+  } catch (e) {
+    console.warn("School news import skipped:", e instanceof Error ? e.message : e);
+  }
 }
 
 /** Existing library covers: big generated PNGs become WebP, and every cover gets a tiny blurred preview. */
