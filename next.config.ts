@@ -6,7 +6,12 @@ const nextConfig: NextConfig = {
     "/**": ["./drizzle/**/*", "./public/brand/**/*", "./assets/fonts/**/*"],
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "api.founderscdi.uz" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "api.founderscdi.uz" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+      { protocol: "https", hostname: "i.ytimg.com" },
+    ],
+    formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
   async headers() {

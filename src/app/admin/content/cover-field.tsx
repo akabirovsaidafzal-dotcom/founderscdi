@@ -8,8 +8,23 @@ import { inputClass } from "@/components/ui";
 import { generateCover } from "./cover-actions";
 
 /** Cover image: paste a link, upload a picture, or (optional) let the AI draw one from the article's topic. */
-export function CoverField({ name, defaultValue, blob, ai }: { name: string; defaultValue?: string; blob: boolean; ai: boolean }) {
+export function CoverField({ name, defaultValue, defaultBlur, blob, ai }: { name: string; defaultValue?: string; defaultBlur?: string; blob: boolean; ai: boolean }) {
   const [v, setV] = useState(defaultValue ?? "");
+  const [blurUrl, setBlurUrl] = useState(defaultBlur ?? "");
+  // 16 px wide copy of the cover, stored with the item and shown blurred while the real picture loads
+  const makeBlur = (img: HTMLImageElement) => {
+    try {
+      const w = 16;
+      const h = Math.max(1, Math.round((img.naturalHeight / img.naturalWidth) * w));
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      c.getContext("2d")!.drawImage(img, 0, 0, w, h);
+      setBlurUrl(c.toDataURL("image/webp", 0.6));
+    } catch {
+      setBlurUrl(""); // picture from a site that doesn't allow it: the shimmer is used instead
+    }
+  };
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const ref = useRef<HTMLDivElement>(null);
@@ -25,6 +40,7 @@ export function CoverField({ name, defaultValue, blob, ai }: { name: string; def
   return (
     <div ref={ref} className="space-y-2">
       <div className="flex flex-wrap items-start gap-2">
+        <input type="hidden" name="coverBlur" value={v ? blurUrl : ""} />
         <input name={name} value={v} onChange={(e) => setV(e.target.value)} placeholder="https:// — or upload / generate" className={`${inputClass} min-w-0 flex-1`} />
         <UploadButton accept="image/*" blob={blob} onUploaded={setV} />
         {ai ? (
@@ -42,7 +58,7 @@ export function CoverField({ name, defaultValue, blob, ai }: { name: string; def
       {err ? <p className="text-[12.5px] font-semibold text-bad">{err}</p> : null}
       {v ? (
         <div className="relative w-full max-w-[320px] overflow-hidden rounded-xl border border-line bg-paper-2">
-          <img src={v} alt="Cover preview" className="aspect-[16/8] w-full object-cover" />
+          <img key={v} src={v} alt="Cover preview" crossOrigin="anonymous" onLoad={(e) => makeBlur(e.currentTarget)} className="aspect-[16/8] w-full object-cover" />
           <button type="button" onClick={() => setV("")} aria-label="Remove cover" className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-[#1f2023]/70 text-[#fff] hover:bg-[#1f2023]">
             <X size={14} />
           </button>

@@ -37,10 +37,13 @@ export async function saveLibraryItem(form: FormData) {
   if (!values.title) throw new Error("Title is required");
   // study pack from the editor (quiz + key vocabulary); other extras (source, timeline, writing task…) are kept
   const pack = studyPack(form);
+  const blur = String(form.get("coverBlur") ?? "");
+  const coverBlur = blur.startsWith("data:image/") && blur.length < 4000 ? blur : undefined;
   if (id) {
     const [old] = await db.select({ extras: schema.libraryItems.extras }).from(schema.libraryItems).where(eq(schema.libraryItems.id, id));
-    await db.update(schema.libraryItems).set({ ...values, ...(pack ? { extras: { ...(old?.extras ?? {}), ...pack } } : {}) }).where(eq(schema.libraryItems.id, id));
-  } else await db.insert(schema.libraryItems).values({ id: newId("lib"), createdBy: u.id, ...values, ...(pack ? { extras: pack } : {}) });
+    const extras = { ...(old?.extras ?? {}), ...(pack ?? {}), coverBlur };
+    await db.update(schema.libraryItems).set({ ...values, extras }).where(eq(schema.libraryItems.id, id));
+  } else await db.insert(schema.libraryItems).values({ id: newId("lib"), createdBy: u.id, ...values, extras: { ...(pack ?? {}), ...(coverBlur ? { coverBlur } : {}) } });
   await audit(u.id, id ? "library.update" : "library.create", "library_item", id, { title: values.title, status });
   redirect("/admin/content");
 }

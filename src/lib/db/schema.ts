@@ -481,6 +481,8 @@ export type LibraryExtras = {
   writingTask?: string;
   downloadUrl?: string;
   downloadLabel?: string;
+  /** Tiny blurred preview of the cover (data URL), shown while the real picture loads. */
+  coverBlur?: string;
 };
 
 export const libraryItems = pgTable("library_items", {

@@ -1,3 +1,4 @@
+import { CoverImage } from "@/components/cover-image";
 import Link from "next/link";
 import { and, desc, eq, inArray, lte, or, ilike } from "drizzle-orm";
 import { FileText, Headphones, Library as LibraryIcon, PenLine, PlayCircle, Search } from "lucide-react";
@@ -63,7 +64,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       </div>
       {items.length ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map((it) => {
+          {items.map((it, idx) => {
             const yt = it.url ? youtubeId(it.url) : null;
             const thumb = it.thumbnailUrl ?? (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : null);
             const Icon = it.kind === "podcast" ? Headphones : it.kind === "video" ? PlayCircle : it.kind === "essay" ? PenLine : FileText;
@@ -73,8 +74,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                 <Card className="h-full overflow-hidden transition group-hover:-translate-y-0.5 group-hover:shadow-card">
                   <div className="relative aspect-[16/8] overflow-hidden" style={thumb ? undefined : { background: COVER[it.kind] ?? COVER.article }}>
                     {thumb ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumb} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                      <CoverImage src={thumb} blur={it.extras?.coverBlur} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 420px" className="h-full w-full" priority={idx < 3} />
                     ) : (
                       <div className="on-color relative flex h-full flex-col justify-between p-5 text-white">
                         <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-white/10 transition duration-500 group-hover:scale-110" />

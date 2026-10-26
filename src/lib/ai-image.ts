@@ -63,15 +63,25 @@ No text, letters, numbers, logos or watermarks.`;
   throw new AiError(`No image model worked on this OpenAI account. OpenAI said: ${last}`);
 }
 
+/** Covers are shown at most ~640 px wide: a 1280 px WebP (≈80 KB) instead of a 1–2 MB PNG. */
+async function compact(b64: string): Promise<{ data: Buffer; type: string }> {
+  const raw = Buffer.from(b64, "base64");
+  try {
+    const sharp = (await import("sharp")).default;
+    return { data: await sharp(raw).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 72 }).toBuffer(), type: "image/webp" };
+  } catch {
+    return { data: raw, type: b64.startsWith("iVBOR") ? "image/png" : b64.startsWith("UklGR") ? "image/webp" : "image/jpeg" };
+  }
+}
+
 async function save(b64: string) {
-  const png = b64.startsWith("iVBOR");
-  const type = png ? "image/png" : b64.startsWith("UklGR") ? "image/webp" : "image/jpeg";
+  const { data, type } = await compact(b64);
   if (process.env.BLOB_READ_WRITE_TOKEN) {
-    const blob = await put(`founders/covers/${newId("cv")}.${type.split("/")[1]}`, Buffer.from(b64, "base64"), { access: "public", contentType: type });
+    const blob = await put(`founders/covers/${newId("cv")}.${type.split("/")[1]}`, data, { access: "public", contentType: type });
     return blob.url;
   }
   const id = newId("md");
   const db = await getDb();
-  await db.insert(schema.mediaFiles).values({ id, contentType: type, data: b64 });
+  await db.insert(schema.mediaFiles).values({ id, contentType: type, data: data.toString("base64") });
   return `/api/media/${id}`;
 }

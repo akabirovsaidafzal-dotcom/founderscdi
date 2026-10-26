@@ -58,7 +58,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
               <UploadInput name="url" defaultValue={editing?.url ?? ""} placeholder="https://" accept="audio/*,video/mp4,application/pdf" blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} />
             </Field>
             <Field label="Cover image (optional)" className="lg:col-span-2">
-              <CoverField key={editing?.id ?? "new"} name="thumbnailUrl" defaultValue={editing?.thumbnailUrl ?? ""} blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} ai={aiEnabled()} />
+              <CoverField key={editing?.id ?? "new"} name="thumbnailUrl" defaultValue={editing?.thumbnailUrl ?? ""} defaultBlur={editing?.extras?.coverBlur} blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} ai={aiEnabled()} />
             </Field>
             <Field label="Text (article body, essay or transcript)" className="lg:col-span-2">
               <Textarea name="body" rows={10} defaultValue={editing?.body ?? ""} />

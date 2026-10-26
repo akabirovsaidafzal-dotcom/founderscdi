@@ -62,6 +62,7 @@ async function main() {
   await staffLoginsV2();
   await libraryV2();
   await levelsV2();
+  await coversV1();
   await ensureSundays();
   if (process.env.SEED_DEMO === "1") {
     const { seedDemo } = await import("./seed-demo");
@@ -167,6 +168,44 @@ async function staffLoginsV2() {
       .where(eq(schema.users.username, translit(name)));
   await db.insert(schema.settings).values({ key: "staff_v2", value: { at: new Date().toISOString() } });
   console.log("Staff logins updated (superadmin, creator01, <teacher>01).");
+}
+
+/** Existing library covers: big generated PNGs become WebP, and every cover gets a tiny blurred preview. */
+async function coversV1() {
+  const db = await getDb();
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "covers_v1"));
+  if (done) return;
+  const sharp = (await import("sharp")).default;
+  const items = await db.select({ id: schema.libraryItems.id, url: schema.libraryItems.thumbnailUrl, extras: schema.libraryItems.extras }).from(schema.libraryItems);
+  let n = 0;
+  for (const it of items) {
+    if (!it.url || it.extras?.coverBlur) continue;
+    try {
+      let raw: Buffer;
+      const media = /^\/api\/media\/(md_[a-z0-9]+)$/i.exec(it.url);
+      if (media) {
+        const [f] = await db.select().from(schema.mediaFiles).where(eq(schema.mediaFiles.id, media[1]));
+        if (!f) continue;
+        raw = Buffer.from(f.data, "base64");
+        if (f.contentType !== "image/webp" || raw.length > 300_000) {
+          const small = await sharp(raw).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 72 }).toBuffer();
+          await db.update(schema.mediaFiles).set({ data: small.toString("base64"), contentType: "image/webp" }).where(eq(schema.mediaFiles.id, f.id));
+          raw = small;
+        }
+      } else if (/^https:\/\//.test(it.url)) {
+        const r = await fetch(it.url, { signal: AbortSignal.timeout(15000) });
+        if (!r.ok) continue;
+        raw = Buffer.from(await r.arrayBuffer());
+      } else continue;
+      const tiny = await sharp(raw).resize({ width: 16 }).webp({ quality: 60 }).toBuffer();
+      await db.update(schema.libraryItems).set({ extras: { ...(it.extras ?? {}), coverBlur: `data:image/webp;base64,${tiny.toString("base64")}` } }).where(eq(schema.libraryItems.id, it.id));
+      n++;
+    } catch {
+      // a missing or broken picture keeps the shimmer placeholder
+    }
+  }
+  await db.insert(schema.settings).values({ key: "covers_v1", value: { at: new Date().toISOString(), n } });
+  console.log(`Library covers prepared: ${n}.`);
 }
 
 /** Word and library levels re-checked once against the official IELTS↔CEFR rules and word frequency. */
