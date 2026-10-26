@@ -5,6 +5,20 @@ import { Loader2, Upload } from "lucide-react";
 import { upload } from "@vercel/blob/client";
 import { cx } from "./ui";
 
+/** Uploads one file and returns its public URL (Vercel Blob in production, /public/uploads locally). */
+export async function uploadFile(file: File, blob: boolean, onPct?: (pct: number) => void): Promise<string> {
+  if (blob) {
+    const r = await upload(`founders/${file.name}`, file, { access: "public", handleUploadUrl: "/api/admin/blob", onUploadProgress: (e) => onPct?.(Math.round(e.percentage)) });
+    return r.url;
+  }
+  const fd = new FormData();
+  fd.append("file", file);
+  const r = await fetch("/api/admin/upload-local", { method: "POST", body: fd });
+  const d = await r.json();
+  if (!r.ok) throw new Error(r.status === 501 ? "File storage isn’t connected yet. In Vercel: Storage → Blob → Create and connect it to this project, then redeploy. Until then, paste a link." : (d.error ?? "Upload failed"));
+  return d.url;
+}
+
 /**
  * Upload a file and get back its public URL.
  * Production: straight to Vercel Blob (no size limit issues for MP3s).
@@ -22,19 +36,8 @@ export function UploadButton({ accept, onUploaded, label = "Upload", blob, class
     setPct(0);
     setDone(null);
     try {
-      if (blob) {
-        const r = await upload(`founders/${file.name}`, file, { access: "public", handleUploadUrl: "/api/admin/blob", onUploadProgress: (e) => setPct(Math.round(e.percentage)) });
-        onUploaded(r.url);
-        setDone(file.name);
-      } else {
-        const fd = new FormData();
-        fd.append("file", file);
-        const r = await fetch("/api/admin/upload-local", { method: "POST", body: fd });
-        const d = await r.json();
-        if (!r.ok) throw new Error(r.status === 501 ? "File storage isn’t connected yet. In Vercel: Storage → Blob → Create and connect it to this project, then redeploy. Until then, paste a link." : (d.error ?? "Upload failed"));
-        onUploaded(d.url);
-        setDone(file.name);
-      }
+      onUploaded(await uploadFile(file, blob, setPct));
+      setDone(file.name);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Upload failed");
     } finally {

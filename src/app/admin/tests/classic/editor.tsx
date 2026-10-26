@@ -8,7 +8,8 @@ import { convertLegacy, type LegacyQ, type LegacyTest } from "@/lib/tests/legacy
 import { countQuestions, validateContent } from "@/lib/tests/engine";
 import { Button, Card, CardHeader, Field, Input, Select, Textarea, buttonClass, cx } from "@/components/ui";
 import { saveClassic } from "../classic-actions";
-import { UploadButton } from "@/components/upload-button";
+import { UploadButton, uploadFile } from "@/components/upload-button";
+import { joinMp3 } from "@/lib/mp3-join";
 
 /*
  * Classic editor — the same flow as the old founderscdi.uz admin:
@@ -174,6 +175,7 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
                   placeholder="https://…/listening-21.mp3"
                   onDuration={(sec) => set({ duration: listeningMinutes(sec) })}
                 />
+                <JoinParts blob={blob} onJoined={(url) => set({ audioUrl: url })} />
               </Field>
             ) : null}
           </div>
@@ -562,6 +564,92 @@ function AudioField({ value, onChange, blob, placeholder, onDuration }: { value:
           Recording {mmss(len)} → test time set to <b>{listeningMinutes(len)} min</b> (+5 min to check answers). You can still change it above.
         </p>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * Have the parts as separate MP3s? Join them into one full recording in the browser (no re-encoding),
+ * upload it and use it as the whole-test audio. Part order = the list order.
+ */
+function JoinParts({ blob, onJoined }: { blob: boolean; onJoined: (url: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const move = (i: number, d: number) =>
+    setFiles((l) => {
+      const j = i + d;
+      if (j < 0 || j >= l.length) return l;
+      const n = [...l];
+      [n[i], n[j]] = [n[j], n[i]];
+      return n;
+    });
+  const go = async () => {
+    setErr(null);
+    try {
+      setBusy("Joining…");
+      const full = await joinMp3(files);
+      setBusy("Uploading… 0%");
+      const url = await uploadFile(full, blob, (p) => setBusy(`Uploading… ${p}%`));
+      onJoined(url);
+      setFiles([]);
+      setOpen(false);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Joining failed.");
+    } finally {
+      setBusy(null);
+    }
+  };
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="mt-2 text-[12.5px] font-semibold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">
+        Have Part 1–4 as separate MP3s? Join them into one recording
+      </button>
+    );
+  return (
+    <div className="mt-3 space-y-3 rounded-xl border border-line bg-paper/60 p-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <div className="text-[13px] font-semibold">Join part recordings (MP3)</div>
+        <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-muted hover:text-ink">
+          <X size={15} />
+        </button>
+      </div>
+      <label className="flex cursor-pointer items-center justify-center rounded-lg border-[1.5px] border-dashed border-line-2 bg-card px-3 py-3 text-[13px] font-semibold text-ink-2 transition hover:border-ink/40">
+        Choose the part files (you can select several at once)
+        <input
+          type="file"
+          multiple
+          accept=".mp3,audio/mpeg"
+          className="sr-only"
+          onChange={(e) => {
+            const add = [...(e.target.files ?? [])];
+            setFiles((l) => [...l, ...add].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })));
+            e.target.value = "";
+          }}
+        />
+      </label>
+      {files.length ? (
+        <ol className="space-y-1.5">
+          {files.map((f, i) => (
+            <li key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-lg border border-line bg-card px-2.5 py-1.5 text-[13px]">
+              <span className="tabular w-12 shrink-0 font-semibold text-muted">Part {i + 1}</span>
+              <span className="min-w-0 flex-1 truncate">{f.name}</span>
+              <span className="tabular shrink-0 text-[12px] text-muted">{(f.size / 1024 / 1024).toFixed(1)} MB</span>
+              <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className="text-muted hover:text-ink"><ArrowUp size={14} /></button>
+              <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className="text-muted hover:text-ink"><ArrowDown size={14} /></button>
+              <button type="button" aria-label="Remove" onClick={() => setFiles((l) => l.filter((_, k) => k !== i))} className="text-muted hover:text-bad"><Trash2 size={14} /></button>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {err ? <p className="text-[12.5px] font-semibold text-bad">{err}</p> : null}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="button" size="sm" variant="dark" disabled={files.length < 2 || !!busy} onClick={go}>
+          {busy ? <Loader2 size={14} className="animate-spin" /> : null} {busy ?? "Join and upload"}
+        </Button>
+        <span className="text-[12px] text-muted">{files.length < 2 ? "Add at least two parts." : "The full recording replaces the whole-test audio and sets the test time."}</span>
+      </div>
     </div>
   );
 }

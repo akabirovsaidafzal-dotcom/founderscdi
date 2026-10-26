@@ -4,8 +4,12 @@ import { useState, useTransition } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2, RefreshCw, Sparkles } from "lucide-react";
 import { createTopicWithAi, recheckLevels } from "./ai-actions";
+import { LevelPicker } from "@/components/level-picker";
 
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+function TopicLevels() {
+  const [v, setV] = useState("mixed");
+  return <LevelPicker value={v} onChange={setV} name="level" compact />;
+}
 
 function Go() {
   const { pending } = useFormStatus();
@@ -29,14 +33,10 @@ export function TopicWithAi({ ai }: { ai: boolean }) {
           Words
           <input name="count" type="number" min={5} max={30} defaultValue={15} className="mt-0.5 h-9 w-full rounded-lg border border-line bg-card px-2 text-[13px] text-ink" />
         </label>
-        <label className="flex-1 text-[11.5px] text-muted">
-          Mostly
-          <select name="level" defaultValue="B2" className="mt-0.5 h-9 w-full rounded-lg border border-line bg-card px-2 text-[13px] text-ink">
-            {LEVELS.map((l) => (
-              <option key={l}>{l}</option>
-            ))}
-          </select>
-        </label>
+      </div>
+      <div className="space-y-1">
+        <div className="px-1 text-[11.5px] text-muted">Levels (one, several or Mixed)</div>
+        <TopicLevels />
       </div>
       <Go />
       <p className="px-1 text-[11.5px] leading-snug text-muted">Saved as a draft topic. Each word’s level is checked against the official CEFR rules and word frequency.</p>

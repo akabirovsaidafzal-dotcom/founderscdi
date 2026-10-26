@@ -2,13 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { Loader2, SpellCheck, Sparkles, Volume2 } from "lucide-react";
-import { Button, Card, CardHeader, Input, Select, cx } from "@/components/ui";
+import { Button, Card, CardHeader, Input, cx } from "@/components/ui";
+import { LevelPicker } from "@/components/level-picker";
 import { addWords, checkSpelling, fillPronunciation, generateWords, type GeneratedWord, type SpellNote } from "./ai-actions";
 
 export function VocabTools({ unitId, unitTitle, ai }: { unitId: string; unitTitle: string; ai: boolean }) {
   const [topic, setTopic] = useState(unitTitle);
   const [count, setCount] = useState(10);
-  const [level, setLevel] = useState("C1");
+  const [level, setLevel] = useState("mixed");
   const [words, setWords] = useState<(GeneratedWord & { keep: boolean })[]>([]);
   const [notes, setNotes] = useState<SpellNote[] | null>(null);
   const [msg, setMsg] = useState<{ tone: "ok" | "bad" | "skip"; text: string } | null>(null);
@@ -36,14 +37,9 @@ export function VocabTools({ unitId, unitTitle, ai }: { unitId: string; unitTitl
           <div className="mb-3 flex items-center gap-2 text-[14px] font-bold">
             <Sparkles size={15} className="text-red" /> Generate words
           </div>
-          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_90px_90px_auto]">
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_90px_auto]">
             <Input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Topic, e.g. Renewable energy" aria-label="Topic" />
             <Input type="number" min={3} max={30} value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label="How many words" />
-            <Select value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level">
-              {["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => (
-                <option key={l}>{l}</option>
-              ))}
-            </Select>
             <Button
               disabled={!ai || !!busy || !topic.trim()}
               onClick={() =>
@@ -56,6 +52,11 @@ export function VocabTools({ unitId, unitTitle, ai }: { unitId: string; unitTitl
             >
               {busy === "gen" ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />} Generate
             </Button>
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            <span className="text-[12px] font-semibold text-muted">Levels</span>
+            <LevelPicker value={level} onChange={setLevel} compact />
+            <span className="text-[12px] text-muted">Pick one, several, or Mixed.</span>
           </div>
           {words.length ? (
             <div className="mt-4">

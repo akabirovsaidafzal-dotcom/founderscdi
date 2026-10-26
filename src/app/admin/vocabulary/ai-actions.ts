@@ -11,6 +11,7 @@ import { aiEnabled, aiError, aiJson } from "@/lib/ai";
 import { lookupPron, mapLimit, spellCheck } from "@/lib/pronounce";
 import { LEVEL_GUIDE } from "@/lib/ai-knowledge";
 import { CEFR, bandToCefr, checkedWordLevel } from "@/lib/cefr";
+import { describeLevels } from "@/lib/levels";
 import { redirect } from "next/navigation";
 
 const staff = () => requireUser(["admin", "content_manager"]);
@@ -37,16 +38,16 @@ export async function generateWords(input: { topic: string; count: number; level
   if (!topic) return { ok: false, error: "Type a topic." };
   if (!aiEnabled()) return { ok: false, error: "AI isn't connected yet. Add OPENAI_API_KEY in the server settings." };
   const count = Math.min(30, Math.max(3, Math.round(input.count) || 10));
-  const level = (CEFR as readonly string[]).includes(input.level) ? input.level : "B2";
+  const levels = describeLevels(input.level);
   const db = await getDb();
   const existing = input.unitId ? (await db.select({ w: schema.vocabWords.word }).from(schema.vocabWords).where(eq(schema.vocabWords.unitId, input.unitId))).map((r) => r.w) : [];
   try {
     const out = await aiJson({
       task: "vocab",
-      system: `IELTS vocabulary editor for Uzbek learners. Give useful words for the topic, mostly around the requested level, and label every word with its OWN true level.
+      system: `IELTS vocabulary editor for Uzbek learners. Give useful words for the topic at the requested levels, and label every word with its OWN true level.
 ${LEVEL_GUIDE}
 Standard British spelling, checked letter by letter. British IPA. Accurate, natural uz (Latin script) / ru translations. Skip words listed as existing.`,
-      content: `Topic: ${topic}\nWanted level: mostly ${level}\nNumber of words: ${count}\nAlready in the unit (skip these): ${existing.join(", ") || "none"}`,
+      content: `Topic: ${topic}\nWanted levels: ${levels}\nNumber of words: ${count}\nAlready in the unit (skip these): ${existing.join(", ") || "none"}`,
       schema: z.object({ words: z.array(GenWord) }),
     });
     const seen = new Set(existing.map((w) => w.toLowerCase()));
@@ -68,7 +69,7 @@ export async function createTopicWithAi(form: FormData) {
   const u = await staff();
   const title = String(form.get("title") ?? "").trim().slice(0, 80);
   const count = Number(form.get("count") ?? 15);
-  const level = String(form.get("level") ?? "B2");
+  const level = String(form.get("level") ?? "mixed");
   if (!title) throw new Error("Type a topic.");
   const db = await getDb();
   const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.vocabUnits);
