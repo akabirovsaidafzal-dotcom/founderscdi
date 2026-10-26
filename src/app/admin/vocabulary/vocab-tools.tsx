@@ -120,7 +120,11 @@ export function VocabTools({ unitId, unitTitle, ai }: { unitId: string; unitTitl
               run("ipa", async () => {
                 const r = await fillPronunciation(unitId);
                 if (!r.ok) return setMsg({ tone: "bad", text: r.error });
-                setMsg({ tone: r.missing ? "skip" : "ok", text: `${r.filled} pronunciations added.${r.missing ? ` ${r.missing} not found — type them in the word’s Pronunciation field.` : ""}` });
+                setMsg(
+                  r.filled + r.missing === 0
+                    ? { tone: "ok", text: `All ${r.total} words already have their pronunciation — nothing to add.` }
+                    : { tone: r.missing ? "skip" : "ok", text: `${r.filled} pronunciation${r.filled === 1 ? "" : "s"} added.${r.missing ? ` ${r.missing} not found in the dictionary — type them in the word’s Pronunciation field.` : ""}` },
+                );
               })
             }
           >

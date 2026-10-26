@@ -6,6 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { VOCAB_ICONS, type VocabIconName } from "./icon";
+
 /*
  * Vector covers for vocabulary topics, matched from the topic's title. Each theme is three icons on a
  * layered background in the brand palette (charcoal, warm greys, red), so every new topic gets a
@@ -64,10 +66,11 @@ const TONES = {
   paper: { bg: "linear-gradient(135deg,#eeecea 0%,#f6dcd6 100%)", blob: "rgb(237 21 21 / 0.08)", main: "#ffffff", mainBg: "#1f2023", side: "#c70f0f", sideBg: "#ffffff" },
 };
 
-export function TopicCover({ title, className }: { title: string; className?: string }) {
+export function TopicCover({ title, icon, className }: { title: string; icon?: string; className?: string }) {
   const t = themeFor(title);
   const c = TONES[t.tone];
-  const [Main, A, B] = t.icons;
+  const chosen = icon && icon !== "BookOpen" ? VOCAB_ICONS[icon as VocabIconName] : undefined;
+  const [Main, A, B] = chosen ? [chosen, t.icons[1] === chosen ? t.icons[0] : t.icons[1], t.icons[2]] : t.icons;
   return (
     <div aria-hidden className={`relative overflow-hidden ${className ?? ""}`} style={{ background: c.bg }}>
       <span className="absolute -right-6 -top-10 h-32 w-32 rounded-full" style={{ background: c.blob }} />

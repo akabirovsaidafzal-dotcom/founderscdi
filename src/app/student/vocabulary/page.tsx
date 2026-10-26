@@ -64,7 +64,7 @@ export default async function VocabularyPage() {
             <Locked key={unit.id} locked={!!free && !free.has(unit.id)}>
             <Link href={`/student/vocabulary/${unit.slug}`} className="group">
               <Card className="rise flex h-full flex-col overflow-hidden transition group-hover:-translate-y-0.5 group-hover:shadow-card" style={{ animationDelay: `${(i % 8) * 30}ms` }}>
-                <TopicCover title={`${unit.title} ${unit.topic}`} className="aspect-[16/7] shrink-0" />
+                <TopicCover title={`${unit.title} ${unit.topic}`} icon={unit.icon} className="aspect-[16/7] shrink-0" />
                 <div className="flex flex-1 items-center gap-3.5 p-4">
                   <Ring value={ws.length ? m / ws.length : 0} size={44} stroke={5} color={m === ws.length && ws.length ? "var(--green)" : "var(--red)"}>
                     <span className="tabular text-[11px] font-bold text-ink">{ws.length ? Math.round((m / ws.length) * 100) : 0}%</span>

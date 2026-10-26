@@ -8,6 +8,7 @@ import { Badge, Button, Card, CardHeader, Field, Input, Notice, PageHeader, Sele
 import { deleteWord, importWords, saveTypingText, saveUnit, saveWord } from "./actions";
 import { VocabTools } from "./vocab-tools";
 import { RecheckLevels, TopicWithAi } from "./topic-ai";
+import { UnitDetails } from "./unit-details";
 import { aiEnabled } from "@/lib/ai";
 
 export const metadata = { title: "Vocabulary & typing" };
@@ -75,12 +76,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                   <Field label="Title">
                     <Input name="title" defaultValue={unit.title} />
                   </Field>
-                  <Field label="Description">
-                    <Input name="description" defaultValue={unit.description} />
-                  </Field>
-                  <Field label="Icon">
-                    <Input name="icon" defaultValue={unit.icon} />
-                  </Field>
+                  <UnitDetails key={unit.id} description={unit.description} icon={unit.icon} ai={aiEnabled()} />
                   <Field label="Status">
                     <Select name="status" defaultValue={unit.status}>
                       <option value="published">Published</option>

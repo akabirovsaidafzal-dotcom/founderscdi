@@ -12,6 +12,7 @@ import { lookupPron, mapLimit, spellCheck } from "@/lib/pronounce";
 import { LEVEL_GUIDE } from "@/lib/ai-knowledge";
 import { CEFR, bandToCefr, checkedWordLevel } from "@/lib/cefr";
 import { describeLevels } from "@/lib/levels";
+import { VOCAB_ICON_NAMES } from "@/components/vocab/icon";
 import { redirect } from "next/navigation";
 
 const staff = () => requireUser(["admin", "content_manager"]);
@@ -28,6 +29,7 @@ const GenWord = z.object({
   example: z.string().describe("IELTS-style example sentence using the word."),
   context: z.string().describe("A 2–3 sentence mini text that uses the word naturally, for a guess-the-meaning question."),
   collocations: z.array(z.string()),
+  topicFit: z.number().int().describe("1–5: how typical this word is for the topic. 5 = a teacher would list it for this topic; 3 = loosely related; 1 = unrelated."),
 });
 export type GeneratedWord = z.infer<typeof GenWord>;
 
@@ -44,14 +46,18 @@ export async function generateWords(input: { topic: string; count: number; level
   try {
     const out = await aiJson({
       task: "vocab",
-      system: `IELTS vocabulary editor for Uzbek learners. Give useful words for the topic at the requested levels, and label every word with its OWN true level.
+      system: `IELTS vocabulary editor for Uzbek learners. Give words that clearly belong to the topic — words an IELTS teacher would put on a vocabulary list for it and that students need to speak and write about it (e.g. "Leisure time" → hobby, pastime, unwind, socialise, recreational, sedentary). Never add words just to reach a level: if the topic has few C2 words, give fewer C2 words. Label every word with its OWN true level.
 ${LEVEL_GUIDE}
 Standard British spelling, checked letter by letter. British IPA. Accurate, natural uz (Latin script) / ru translations. Skip words listed as existing.`,
-      content: `Topic: ${topic}\nWanted levels: ${levels}\nNumber of words: ${count}\nAlready in the unit (skip these): ${existing.join(", ") || "none"}`,
+      content: `Topic: ${topic}\nWanted levels: ${levels}\nNumber of words: ${count + 4} (the least fitting will be dropped)\nAlready in the unit (skip these): ${existing.join(", ") || "none"}`,
       schema: z.object({ words: z.array(GenWord) }),
     });
     const seen = new Set(existing.map((w) => w.toLowerCase()));
-    const raw = out.words.filter((w) => w.word.trim() && !seen.has(w.word.toLowerCase().trim())).slice(0, count);
+    // only words that clearly belong to the topic, best fitting first
+    const raw = out.words
+      .filter((w) => w.word.trim() && !seen.has(w.word.toLowerCase().trim()) && w.topicFit >= 4)
+      .sort((a, b) => b.topicFit - a.topicFit)
+      .slice(0, count);
     // every level is re-checked against word frequency, and the IPA comes from the dictionary when it has the word
     const words = await mapLimit(raw, 5, async (w) => {
       const [lvl, pron] = await Promise.all([checkedWordLevel(w.word.trim(), w.level), lookupPron(w.word.trim())]);
@@ -59,6 +65,25 @@ Standard British spelling, checked letter by letter. British IPA. Accurate, natu
     });
     await audit(u.id, "vocab.ai_generate", "vocab_unit", input.unitId ?? null, { topic, count: words.length });
     return { ok: true, words };
+  } catch (e) {
+    return { ok: false, error: aiError(e) };
+  }
+}
+
+/** A one-line description and a fitting icon for a topic, from its title. */
+export async function suggestUnitDetails(title: string): Promise<{ ok: true; description: string; icon: string } | Fail> {
+  await staff();
+  const t = title.trim().slice(0, 120);
+  if (!t) return { ok: false, error: "Type the title first." };
+  if (!aiEnabled()) return { ok: false, error: "AI isn't connected yet." };
+  try {
+    const o = await aiJson({
+      task: "vocab",
+      system: "You describe IELTS vocabulary topics for students. One short, friendly line (max 14 words) saying what the words help them talk and write about. British English. Pick the single best icon from the list.",
+      content: `Topic: ${t}`,
+      schema: z.object({ description: z.string(), icon: z.enum(VOCAB_ICON_NAMES as [string, ...string[]]) }),
+    });
+    return { ok: true, description: o.description.trim(), icon: o.icon };
   } catch (e) {
     return { ok: false, error: aiError(e) };
   }
@@ -75,7 +100,8 @@ export async function createTopicWithAi(form: FormData) {
   const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.vocabUnits);
   const id = newId("vu");
   const slug = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "topic"}-${id.slice(-4)}`;
-  await db.insert(schema.vocabUnits).values({ id, slug, title, topic: title, description: `${title}: IELTS vocabulary`, icon: "BookOpen", sort: Number(n), status: "draft" });
+  const d = await suggestUnitDetails(title);
+  await db.insert(schema.vocabUnits).values({ id, slug, title, topic: title, description: d.ok ? d.description : `${title}: IELTS vocabulary`, icon: d.ok ? d.icon : "BookOpen", sort: Number(n), status: "draft" });
   await audit(u.id, "vocab.unit_create_ai", "vocab_unit", id, { title, count });
   const g = await generateWords({ topic: title, count, level, unitId: id });
   if (g.ok) await addWords(id, g.words);
@@ -177,7 +203,7 @@ export async function checkSpelling(unitId: string): Promise<{ ok: true; notes: 
 }
 
 /** Fills missing pronunciations (IPA) from the dictionary. `unitId` omitted = every unit. */
-export async function fillPronunciation(unitId?: string): Promise<{ ok: true; filled: number; missing: number } | Fail> {
+export async function fillPronunciation(unitId?: string): Promise<{ ok: true; filled: number; missing: number; total: number } | Fail> {
   const u = await staff();
   const db = await getDb();
   const rows = await db
@@ -193,5 +219,6 @@ export async function fillPronunciation(unitId?: string): Promise<{ ok: true; fi
   }
   await audit(u.id, "vocab.fill_ipa", "vocab_unit", unitId ?? null, { filled });
   revalidatePath("/admin/vocabulary");
-  return { ok: true, filled, missing: rows.length - filled };
+  const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.vocabWords).where(unitId ? eq(schema.vocabWords.unitId, unitId) : sql`true`);
+  return { ok: true, filled, missing: rows.length - filled, total: Number(n) };
 }
