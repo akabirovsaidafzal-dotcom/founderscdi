@@ -1,3 +1,5 @@
+import { CoverField } from "./cover-field";
+import { aiEnabled } from "@/lib/ai";
 import { FilePicker, SubmitButton } from "@/components/choice";
 import Link from "next/link";
 import { desc } from "drizzle-orm";
@@ -52,8 +54,8 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
             <Field label="Link (YouTube, MP3, MP4 or web page)">
               <UploadInput name="url" defaultValue={editing?.url ?? ""} placeholder="https://" accept="audio/*,video/mp4,application/pdf" blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} />
             </Field>
-            <Field label="Cover image URL (optional)">
-              <UploadInput name="thumbnailUrl" defaultValue={editing?.thumbnailUrl ?? ""} accept="image/*" blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} />
+            <Field label="Cover image (optional)" className="lg:col-span-2">
+              <CoverField key={editing?.id ?? "new"} name="thumbnailUrl" defaultValue={editing?.thumbnailUrl ?? ""} blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} ai={aiEnabled()} />
             </Field>
             <Field label="Text (article body, essay or transcript)" className="lg:col-span-2">
               <Textarea name="body" rows={10} defaultValue={editing?.body ?? ""} />

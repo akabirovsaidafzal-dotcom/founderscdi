@@ -52,8 +52,10 @@ const EXAMPLE = `Example (reading, shortened) of the exact output shape:
 Writing papers: two SHORT_ANSWER questions (number 1 = Task 1, number 2 = Task 2); questionText = the prompt, instruction = the rest incl. "Write at least 150/250 words.", correctAnswer empty.`;
 
 const RULES = `${TEST_FORMAT_GUIDE}
-You convert IELTS test papers into the Founders classic JSON (the tests.zip format).
-- Keep the original wording exactly. Never invent questions, passages or answers. No answer key → correctAnswer [].
+You convert IELTS test papers into the Founders classic JSON (the tests.zip format). You are a converter, not an editor.
+- Copy every passage, paragraph, question, option, instruction and answer exactly as written, word for word: do not paraphrase, summarise, shorten, reorder, correct grammar or spelling, translate, or add anything of your own.
+- Nothing may be left out: every paragraph and every question in the file must appear in the output. Never invent questions, passages, options or answers. No answer key → correctAnswer [].
+- The only allowed changes: the JSON structure itself, [BLANK] in place of the answer gap, and removing page furniture (headers, footers, page numbers) and joining words broken by line ends.
 - One question object per numbered question (MCQ_MULTIPLE "Choose TWO" = one object with both letters, numbered with the first number).
 - A new group starts wherever the instruction changes: its FIRST question carries instruction, questionRange and any shared options / table / flow chart; the rest of the group leave those empty.
 - Completion stems contain exactly one [BLANK] where the student writes. True/False answers are TRUE / FALSE / NOT GIVEN; Yes/No answers YES / NO / NOT GIVEN.
@@ -178,11 +180,19 @@ const AiLibrary = z.object({
   writingTask: z.string(),
 });
 
-export async function aiConvertLibrary(input: { text: string }, kind: LibraryDraft["kind"], title: string): Promise<LibraryDraft> {
+const LIBRARY_RULES = `Turn study material into a Founders library item. You are a converter, not an editor.
+- "body" is the author's full text copied exactly, word for word and paragraph by paragraph: do not paraphrase, summarise, shorten, correct, translate or add anything. Remove only page furniture (headers, footers, page numbers, navigation) and join words broken by line ends.
+- "title" is the material's own title. "summary" is one neutral sentence describing it (metadata only, never inserted into the text).`;
+const STUDY_PACK = {
+  off: `- keyPoints, timeline, vocab, quiz and writingTask: include ONLY items that already exist in the file (e.g. an exercise or glossary printed with it), copied exactly. If the file has none, return empty arrays and an empty string. Never create new ones.`,
+  on: `- Also build a study pack from the text: keyPoints, vocab (words that appear in the text), quiz (answerable from the text only) and one IELTS Task 2 writingTask on the topic. These go in their own fields; the body stays exactly as written.`,
+};
+
+export async function aiConvertLibrary(input: { text: string }, kind: LibraryDraft["kind"], title: string, studyPack = false): Promise<LibraryDraft> {
   if (!input.text.trim()) throw new AiError("No text found in the file.");
   const o = await aiJson({
     task: "library",
-    system: "Turn IELTS study material into a Founders library item. Keep the author's text (remove only page furniture). Quiz answers and vocabulary must come from the text. British English.",
+    system: `${LIBRARY_RULES}\n${studyPack ? STUDY_PACK.on : STUDY_PACK.off}\nBritish English for anything you write yourself.`,
     content: `Kind: ${kind}. Title: ${title}.\n\n${input.text}`,
     schema: AiLibrary,
   });
@@ -197,6 +207,39 @@ export async function aiConvertLibrary(input: { text: string }, kind: LibraryDra
     minutes: o.minutes,
     skills: o.skills,
     status: "draft",
-    extras: { keyPoints: o.keyPoints, timeline: o.timeline, vocab: o.vocab, quiz: o.quiz, ...(o.writingTask ? { writingTask: o.writingTask } : {}) },
+    extras: {
+      ...(o.keyPoints.length ? { keyPoints: o.keyPoints } : {}),
+      ...(o.timeline.length ? { timeline: o.timeline } : {}),
+      ...(o.vocab.length ? { vocab: o.vocab } : {}),
+      ...(o.quiz.length ? { quiz: o.quiz } : {}),
+      ...(o.writingTask ? { writingTask: o.writingTask } : {}),
+    },
   };
+}
+
+/* ───────── did the AI keep the text? ───────── */
+
+const words = (s: string) => s.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu) ?? [];
+const counts = (list: string[]) => list.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map<string, number>());
+
+/**
+ * Compares the words of the original file with the converted result. Page furniture makes a few
+ * percent of difference normal; more than that means text was dropped (missing) or written in (added).
+ */
+export function fidelity(source: string, output: string) {
+  const a = counts(words(source));
+  const b = counts(words(output));
+  const total = [...a.values()].reduce((x, y) => x + y, 0) || 1;
+  let missing = 0;
+  let added = 0;
+  const missingWords: string[] = [];
+  for (const [w, n] of a) {
+    const d = n - (b.get(w) ?? 0);
+    if (d > 0) {
+      missing += d;
+      if (missingWords.length < 8 && w.length > 3 && !b.has(w)) missingWords.push(w);
+    }
+  }
+  for (const [w, n] of b) added += Math.max(0, n - (a.get(w) ?? 0));
+  return { missing: missing / total, added: added / total, missingWords };
 }

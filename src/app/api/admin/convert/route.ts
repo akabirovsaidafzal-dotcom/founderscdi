@@ -9,7 +9,7 @@ import type { Skill, TestContent } from "@/lib/tests/types";
 import { CONVERT_TYPES, MAX_CONVERT_BYTES, extOf, extractText } from "@/lib/convert/extract";
 import { parseTestText } from "@/lib/convert/test-parser";
 import { libraryIssues, parseLibraryText, type LibraryDraft } from "@/lib/convert/library";
-import { aiConvertLibrary, aiConvertTest, aiFixTest } from "@/lib/convert/ai-convert";
+import { aiConvertLibrary, aiConvertTest, aiFixTest, fidelity } from "@/lib/convert/ai-convert";
 
 /*
  * File → JSON converter for creators and admins. Nothing is saved here: the result is returned
@@ -25,11 +25,34 @@ const isTest = (t: Target): t is (typeof TEST_TARGETS)[number] => (TEST_TARGETS 
 
 const titleFrom = (name: string) => name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) || "Untitled";
 
-function result(target: Target, data: TestContent | LibraryDraft, method: "rules" | "ai", note?: string) {
+/** Text the student will see, to compare with the original file. */
+function outputText(target: Target, data: TestContent | LibraryDraft) {
+  if (!isTest(target)) return `${(data as LibraryDraft).title}\n${(data as LibraryDraft).body}`;
+  const t = toLegacy(data as TestContent);
+  return [
+    t.title,
+    ...(t.passages ?? []).map((p) => `${p.title}\n${p.content}`),
+    ...t.questions.map((q) => JSON.stringify([q.instruction, q.title, q.questionText, q.options, q.correctAnswer, q.tableData, q.flowchartData])),
+  ].join("\n");
+}
+
+function result(target: Target, data: TestContent | LibraryDraft, method: "rules" | "ai", note?: string, source?: string) {
   // a paper never contains the recording, so a missing audio link is a note here (it is added after import)
   const issues = isTest(target)
     ? validateContent(data as TestContent).map((i) => (i.where === "Audio" ? { ...i, level: "warning" as const, fix: "Add the audio link in the test editor after importing." } : i))
     : libraryIssues(data as LibraryDraft);
+  if (method === "ai" && source) {
+    const f = fidelity(source, outputText(target, data));
+    if (f.missing > 0.06)
+      issues.push({
+        level: "warning",
+        where: "Text check",
+        message: `About ${Math.round(f.missing * 100)}% of the file’s words are not in the result${f.missingWords.length ? ` (e.g. ${f.missingWords.slice(0, 5).join(", ")})` : ""}.`,
+        fix: "Compare with the original and add anything that was left out before importing.",
+      } as (typeof issues)[number]);
+    if (f.added > 0.12 && isTest(target))
+      issues.push({ level: "warning", where: "Text check", message: `The result has about ${Math.round(f.added * 100)}% words that are not in the file.`, fix: "Check that nothing was added or reworded." } as (typeof issues)[number]);
+  }
   // tests are downloaded in the classic tests.zip format (what the importer and the old admin use)
   const classic = isTest(target) ? toLegacy(data as TestContent) : undefined;
   return NextResponse.json({ target, data, classic, issues, method, ai: aiEnabled(), note });
@@ -65,6 +88,7 @@ export async function POST(req: Request) {
   const file = form.get("file");
   const target = String(form.get("target") ?? "") as Target;
   const wantAi = form.get("ai") === "on";
+  const studyPack = form.get("studyPack") === "on";
   if (!(file instanceof File) || !file.size) return NextResponse.json({ error: "Choose a file." }, { status: 400 });
   if (![...TEST_TARGETS, ...LIB_TARGETS].includes(target)) return NextResponse.json({ error: "Choose what the file is." }, { status: 400 });
   if (!(CONVERT_TYPES as readonly string[]).includes(extOf(file.name))) return NextResponse.json({ error: "Use a PDF, Word (.docx), HTML or text file." }, { status: 400 });
@@ -81,8 +105,8 @@ export async function POST(req: Request) {
 
   if (wantAi && aiEnabled()) {
     try {
-      const data = isTest(target) ? await aiConvertTest(ex, target as Skill, title) : await aiConvertLibrary(ex, target, title);
-      return result(target, data, "ai");
+      const data = isTest(target) ? await aiConvertTest(ex, target as Skill, title) : await aiConvertLibrary(ex, target, title, studyPack);
+      return result(target, data, "ai", undefined, ex.text);
     } catch (e) {
       const note = `AI conversion failed (${aiError(e)}) — showing the automatic result instead.`;
       const data = isTest(target) ? parseTestText(ex.text, target as Skill, title) : parseLibraryText(ex.text, target, title);

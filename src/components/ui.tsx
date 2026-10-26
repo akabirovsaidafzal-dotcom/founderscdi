@@ -213,7 +213,7 @@ export function Avatar({ name, size = 36, className }: { name: string; size?: nu
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360;
   return (
     <div
-      className={cx("grid shrink-0 place-items-center rounded-full font-display font-bold text-white", className)}
+      className={cx("on-color grid shrink-0 place-items-center rounded-full font-display font-bold text-white", className)}
       style={{ width: size, height: size, fontSize: size * 0.38, background: `linear-gradient(135deg, hsl(${h} 55% 42%), hsl(${(h + 40) % 360} 60% 30%))` }}
     >
       {initials}

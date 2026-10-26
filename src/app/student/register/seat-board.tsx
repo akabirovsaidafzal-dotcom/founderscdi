@@ -285,7 +285,7 @@ function TelegramConnect({ link, onLinked, onLink }: { link: string | null; onLi
   return (
     <div className="mb-4 rounded-2xl border border-[#e2dfdb] bg-[#eeecea] p-4">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#3a3b40] text-white">
+        <span className="on-color grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#3a3b40] text-white">
           <Send size={17} />
         </span>
         <div className="min-w-0 flex-1">
@@ -299,7 +299,7 @@ function TelegramConnect({ link, onLinked, onLink }: { link: string | null; onLi
               target="_blank"
               rel="noreferrer"
               aria-disabled={!link}
-              className={cx("inline-flex h-9 items-center gap-2 rounded-xl bg-[#3a3b40] px-4 text-[13px] font-semibold text-white transition hover:brightness-110", !link && "pointer-events-none opacity-50")}
+              className={cx("on-color inline-flex h-9 items-center gap-2 rounded-xl bg-[#3a3b40] px-4 text-[13px] font-semibold text-white transition hover:brightness-110", !link && "pointer-events-none opacity-50")}
             >
               <Send size={14} /> 1. Open bot &amp; press Start
             </a>

@@ -387,8 +387,24 @@ html[data-theme="dark"] [data-portal="student"] {
   --secondary: #26272b; --secondary-foreground: #f7f6f4; --accent: rgb(237 21 21 / 0.16);
 }
 html[data-theme="dark"] body { background: #17181b; }
-/* "white" text is the card colour, which is dark at night: keep it white on coloured fills */
-html[data-theme="dark"] [data-portal="student"] :is(.bg-red, .bg-red-600, .bg-red-deep, .bg-ok, .bg-bad, .bg-green) { color: #fff; }
+/* "white" (text-white, bg-white/10…) is the card colour, which is dark at night. On coloured fills, dark panels,
+   photos and the map it must stay real white, so those areas set --card back to white for their children.
+   Dark panels (bg-ink) stay dark instead of turning light. */
+html[data-theme="dark"] [data-portal="student"] :is(.bg-red, .bg-red-600, .bg-red-deep, .bg-ok, .bg-bad, .bg-green) { --card: #ffffff; }
+html[data-theme="dark"] [data-portal="student"] .on-color { --card: #ffffff; --ink: #1f2023; --ink-2: #3a3b40; --ink-soft: #3a3b40; --muted: #6b6a70; --mute: #6b6a70; --line: #e2dfdb; }
+html[data-theme="dark"] [data-portal="student"] .bg-ink { background-color: #3a3b40; --card: #ffffff; --ink: #f7f6f4; }
+html[data-theme="dark"] [data-portal="student"] .border-ink { border-color: rgb(247 246 244 / 0.55); }
+/* the colour aliases are fixed at :root, so they are restated for night */
+html[data-theme="dark"] [data-portal="student"] {
+  --green: #86efac; --green-50: rgb(21 128 61 / 0.2); --amber: #facc15; --amber-50: rgb(250 204 21 / 0.14);
+  --blue: rgb(247 246 244 / 0.8); --blue-50: #26272b; --reading: #f7f6f4; --listening: rgb(247 246 244 / 0.8); --writing: #f5a3a3;
+  --shadow-xs: 0 1px 0 rgb(255 255 255 / 0.03); --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.03); --shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6); --shadow-lg: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+}
+/* red text on dark: the deep red is too dark, use the light palette red */
+html[data-theme="dark"] [data-portal="student"] :is(.text-red-600, .text-red-deep, .text-writing) { color: #f5a3a3; }
+html[data-theme="dark"] [data-portal="student"] :is(.bg-red-50, .bg-blush) :is(.text-red), html[data-theme="dark"] [data-portal="student"] :is(.bg-red-50, .bg-blush).text-red { color: #f5a3a3; }
+html[data-theme="dark"] [data-portal="student"] .bg-\[\#f6dcd6\] { background-color: rgb(237 21 21 / 0.16); }
+html[data-theme="dark"] [data-portal="student"] .bg-\[\#e2dfdb\] { background-color: #26272b; }
 html[data-theme="dark"] [data-portal="student"] .shadow-soft, html[data-theme="dark"] [data-portal="student"] .shadow-xs { box-shadow: 0 1px 0 rgb(255 255 255 / 0.03); }
 html[data-theme="dark"] [data-portal="student"] .exam-root {
   color-scheme: light;
@@ -399,3 +415,4 @@ html[data-theme="dark"] [data-portal="student"] .exam-root {
   --bad: #c70f0f; --bad-bg: #fde4e4; --bad-line: #f5a3a3;
   color: #1f2023;
 }
+html[data-theme="dark"] [data-portal="student"] mark.bg-blush { background-color: rgb(237 21 21 / 0.24); color: #f5a3a3; }

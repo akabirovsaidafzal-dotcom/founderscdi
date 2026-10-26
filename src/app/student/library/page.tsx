@@ -76,7 +76,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={thumb} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     ) : (
-                      <div className="relative flex h-full flex-col justify-between p-5 text-white">
+                      <div className="on-color relative flex h-full flex-col justify-between p-5 text-white">
                         <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-white/10 transition duration-500 group-hover:scale-110" />
                         <div className="pointer-events-none absolute -bottom-12 right-16 h-28 w-28 rounded-full bg-white/[0.07]" />
                         <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-white/20 transition duration-300 group-hover:scale-110">

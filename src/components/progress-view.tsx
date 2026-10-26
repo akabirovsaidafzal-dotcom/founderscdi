@@ -128,7 +128,7 @@ export async function StudentProgressView({ studentId, targetBand, linkBase }: {
                         const acc = v.correct / Math.max(1, v.total);
                         const bg = acc >= 0.8 ? "#3a3b40" : acc >= 0.6 ? "#ed1515" : acc >= 0.4 ? "#ed1515" : "#ED1515";
                         return (
-                          <td key={c.id} className="h-8 w-10 rounded-md text-center font-bold text-white" style={{ background: bg }} title={`${CATEGORY_LABEL[k]}: ${v.correct}/${v.total} in ${c.title}`}>
+                          <td key={c.id} className="on-color h-8 w-10 rounded-md text-center font-bold text-white" style={{ background: bg }} title={`${CATEGORY_LABEL[k]}: ${v.correct}/${v.total} in ${c.title}`}>
                             {v.correct}/{v.total}
                           </td>
                         );

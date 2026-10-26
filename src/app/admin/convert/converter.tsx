@@ -23,6 +23,7 @@ export function Converter({ ai }: { ai: boolean }) {
   const [target, setTarget] = useState<string>("reading");
   const [file, setFile] = useState<File | null>(null);
   const [useAi, setUseAi] = useState(ai);
+  const [studyPack, setStudyPack] = useState(false);
   const [busy, setBusy] = useState<"convert" | "fix" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<Result | null>(null);
@@ -48,6 +49,7 @@ export function Converter({ ai }: { ai: boolean }) {
     fd.set("file", file);
     fd.set("target", target);
     if (useAi) fd.set("ai", "on");
+    if (useAi && studyPack && !isTest(target)) fd.set("studyPack", "on");
     call({ body: fd }, "convert");
   };
   const improve = () => res && call({ headers: { "content-type": "application/json" }, body: JSON.stringify({ target: res.target, data: res.data }) }, "fix");
@@ -106,9 +108,18 @@ export function Converter({ ai }: { ai: boolean }) {
             <input type="checkbox" checked={useAi && ai} disabled={!ai} onChange={(e) => setUseAi(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#ed1515]" />
             <span>
               <span className="font-semibold">Use AI</span>
-              <span className="block text-[12.5px] text-muted">{ai ? "Reads layout, fixes broken formatting, fills the study pack." : "Available once the AI key is connected."}</span>
+              <span className="block text-[12.5px] text-muted">{ai ? "Reads the layout and copies your text exactly — nothing is added, reworded or left out." : "Available once the AI key is connected."}</span>
             </span>
           </label>
+          {useAi && ai && !isTest(target) ? (
+            <label className="flex items-start gap-2.5 text-[13.5px]">
+              <input type="checkbox" checked={studyPack} onChange={(e) => setStudyPack(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#ed1515]" />
+              <span>
+                <span className="font-semibold">Also create a study pack</span>
+                <span className="block text-[12.5px] text-muted">Optional quiz, vocabulary, key points and a writing task, kept separate from your text.</span>
+              </span>
+            </label>
+          ) : null}
 
           {error ? <p className="rounded-lg bg-bad-bg px-3 py-2 text-[13px] text-bad">{error}</p> : null}
           <Button size="lg" className="w-full" disabled={!file || !!busy} onClick={convert}>

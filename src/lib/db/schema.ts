@@ -558,3 +558,11 @@ export const activityDays = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] })],
 );
+
+/** Small generated images (AI library covers) when no Blob storage is connected. Served by /api/media/[id]. */
+export const mediaFiles = pgTable("media_files", {
+  id: text("id").primaryKey(),
+  contentType: text("content_type").notNull(),
+  data: text("data").notNull(), // base64
+  createdAt: created(),
+});

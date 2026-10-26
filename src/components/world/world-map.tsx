@@ -204,7 +204,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="relative min-w-0">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-cover bg-center p-1 shadow-soft sm:p-3" style={{ backgroundImage: `url(/world/sky-900.webp), url(${SKY_LQIP})` }}>{map}</div>
+        <div className="on-color relative overflow-hidden rounded-3xl border border-line bg-cover bg-center p-1 shadow-soft sm:p-3" style={{ backgroundImage: `url(/world/sky-900.webp), url(${SKY_LQIP})` }}>{map}</div>
         <Guide text={guideText} className="mt-2 flex sm:hidden" />
         <AnimatePresence>
           {toast ? (
@@ -306,7 +306,7 @@ function IslandPanel({ k, journey, onCp }: { k: IslandKey; journey: Journey; onC
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl text-white" style={{ background: m.color }}>
+        <span className="on-color grid h-11 w-11 place-items-center rounded-2xl text-white" style={{ background: m.color }}>
           <m.icon size={20} />
         </span>
         <div>
@@ -407,7 +407,7 @@ function SpeakingPanel({ journey }: { journey: Journey }) {
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#ed1515] text-white">
+        <span className="on-color grid h-11 w-11 place-items-center rounded-2xl bg-[#ed1515] text-white">
           <Anchor size={20} />
         </span>
         <div>
@@ -425,7 +425,7 @@ function SpeakingPanel({ journey }: { journey: Journey }) {
         ))}
       </ul>
       {journey.speaking.url ? (
-        <a href={journey.speaking.url} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-[#3a3b40] text-[14px] font-bold text-white transition hover:brightness-110">
+        <a href={journey.speaking.url} target="_blank" rel="noopener noreferrer" className="on-color mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-[#3a3b40] text-[14px] font-bold text-white transition hover:brightness-110">
           Continue in Telegram <ExternalLink size={15} />
         </a>
       ) : (
@@ -476,7 +476,7 @@ function SummitPanel({ journey, latest, onRecorded, celebrating }: { journey: Jo
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#3a3b40] text-white">
+        <span className="on-color grid h-11 w-11 place-items-center rounded-2xl bg-[#3a3b40] text-white">
           <Mountain size={20} />
         </span>
         <div>
