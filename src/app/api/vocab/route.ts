@@ -11,8 +11,7 @@ import { award } from "@/lib/points";
 import { getSettings } from "@/lib/settings";
 import { completePlanActivity } from "@/lib/plan";
 import { notify } from "@/lib/audit";
-
-const INTERVAL_DAYS = [0, 1, 2, 4, 7, 14];
+import { nextReview } from "@/lib/srs";
 
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("review"), wordId: z.string(), result: z.enum(["know", "again"]) }),
@@ -75,8 +74,7 @@ Sentence: ${b.sentence.trim()}`,
     .from(schema.vocabProgress)
     .where(and(eq(schema.vocabProgress.studentId, u.id), eq(schema.vocabProgress.wordId, word.id)));
   const good = b.action === "review" ? b.result === "know" : b.correct;
-  const box = good ? Math.min(5, (cur?.box ?? 0) + 1) : 0;
-  const next = new Date(Date.now() + INTERVAL_DAYS[box] * 86400000);
+  const { box, dueAt: next } = nextReview(cur?.box, good);
   await db
     .insert(schema.vocabProgress)
     .values({

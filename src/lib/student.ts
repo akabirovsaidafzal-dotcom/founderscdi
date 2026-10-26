@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, sql, ne } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { addDays, isoDay } from "./dates";
 
@@ -52,7 +52,7 @@ export async function activityStreak(userId: string) {
   const att = await db
     .select({ day: sql<string>`to_char(${schema.attempts.submittedAt} at time zone 'Asia/Tashkent', 'YYYY-MM-DD')` })
     .from(schema.attempts)
-    .where(and(eq(schema.attempts.studentId, userId), gte(schema.attempts.submittedAt, new Date(`${since}T00:00:00Z`))));
+    .where(and(eq(schema.attempts.studentId, userId), ne(schema.attempts.skill, "speaking" as "reading"), gte(schema.attempts.submittedAt, new Date(`${since}T00:00:00Z`))));
   const counts = new Map<string, number>();
   for (const d of days) counts.set(d.day, (counts.get(d.day) ?? 0) + 1);
   for (const d of att) if (d.day) counts.set(d.day, (counts.get(d.day) ?? 0) + 1);

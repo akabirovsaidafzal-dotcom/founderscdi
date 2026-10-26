@@ -38,7 +38,7 @@ export default async function LibraryItemPage({ params }: { params: Promise<{ id
         <Badge className="capitalize">{it.kind}</Badge>
         {it.band ? <Badge tone="red">Band {it.band}</Badge> : null}
         {it.level ? <Badge>{it.level}</Badge> : null}
-        {it.skills.map((s) => (
+        {it.skills.filter((s) => s !== "speaking").map((s) => (
           <Badge key={s} tone="blue" className="capitalize">
             {s}
           </Badge>

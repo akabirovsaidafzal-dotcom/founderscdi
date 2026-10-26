@@ -173,7 +173,7 @@ const AiLibrary = z.object({
   level: z.enum(CEFR),
   band: z.number().describe("The IELTS band a reader needs to understand this text comfortably (half bands)."),
   minutes: z.number().int(),
-  skills: z.array(z.enum(["reading", "listening", "writing", "speaking"])),
+  skills: z.array(z.enum(["reading", "listening", "writing", "vocabulary"])),
   keyPoints: z.array(z.string()),
   timeline: z.array(z.object({ t: z.string(), label: z.string() })).describe("Video/podcast: mm:ss timestamps with a short label; empty for articles."),
   vocab: z.array(z.object({ word: z.string(), meaning: z.string(), example: z.string() })).describe("8–12 C1-level words that appear in the text."),

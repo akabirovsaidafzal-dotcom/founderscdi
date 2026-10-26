@@ -6,7 +6,7 @@ import { cx } from "@/components/ui";
 
 const cache = new Map<string, string>();
 
-export function speak(text: string) {
+export function sayAloud(text: string) {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -48,7 +48,7 @@ export function Pronounce({ word, ipa, size = "md" }: { word: string; ipa?: stri
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          speak(word);
+          sayAloud(word);
         }}
         className={cx("grid shrink-0 place-items-center rounded-full bg-paper-2 text-ink transition hover:bg-line", size === "sm" ? "h-7 w-7" : "h-8 w-8")}
         aria-label={`Pronounce ${word}`}

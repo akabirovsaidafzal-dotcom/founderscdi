@@ -31,7 +31,6 @@ const Result = z.object({
   listening: band.optional(),
   reading: band.optional(),
   writing: band.optional(),
-  speaking: band.optional(),
   testDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 

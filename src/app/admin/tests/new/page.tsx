@@ -4,8 +4,8 @@ import { ClassicEditor } from "../classic/editor";
 
 export const metadata = { title: "New test" };
 
-const TYPES = { reading: "READING", listening: "LISTENING", writing: "WRITING", speaking: "SPEAKING" } as const;
-const DURATION = { READING: 60, LISTENING: 30, WRITING: 60, SPEAKING: 15 } as const;
+const TYPES = { reading: "READING", listening: "LISTENING", writing: "WRITING" } as const;
+const DURATION = { READING: 60, LISTENING: 30, WRITING: 60 } as const;
 
 export default async function NewTestPage({ searchParams }: { searchParams: Promise<{ skill?: string }> }) {
   await requireUser(["admin", "content_manager"]);

@@ -1,7 +1,7 @@
 "use client";
 
 import { OptionButton } from "@/components/choice";
-import { Ipa, speak } from "./ipa";
+import { Ipa, sayAloud } from "./ipa";
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -190,7 +190,7 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    speak(card.word);
+                    sayAloud(card.word);
                   }}
                   className="mt-5 grid h-11 w-11 place-items-center rounded-full bg-paper-2 text-ink transition hover:bg-line"
                   aria-label="Pronounce"
@@ -254,7 +254,7 @@ function WordList({ words, prog }: { words: Word[]; prog: Prog }) {
               <div key={w.id} className="grid gap-3 px-5 py-4 md:grid-cols-[220px_minmax(0,1fr)_200px]">
                 <div>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => speak(w.word)} className="grid h-8 w-8 place-items-center rounded-full bg-paper-2 hover:bg-line" aria-label={`Pronounce ${w.word}`}>
+                    <button onClick={() => sayAloud(w.word)} className="grid h-8 w-8 place-items-center rounded-full bg-paper-2 hover:bg-line" aria-label={`Pronounce ${w.word}`}>
                       <Volume2 size={14} />
                     </button>
                     <span className="font-display text-[18px] font-extrabold">{w.word}</span>

@@ -1,16 +1,22 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Info, RefreshCcw, TrendingDown, TrendingUp, Minus } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Flame, Info, RefreshCcw, TrendingDown, TrendingUp, Minus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { activePlan, resolveTaskHref, tasksBetween } from "@/lib/plan";
 import { periodReport, skillTrends, type Period } from "@/lib/progress";
 import { addDays, daysBetween, fmtDay, isoDay, weekday } from "@/lib/dates";
-import { Badge, Card, CardHeader, EmptyState, LinkButton, Notice, PageHeader, ProgressBar, Tabs, cx } from "@/components/ui";
+import { Badge, Card, CardHeader, EmptyState, LinkButton, Notice, PageHeader, ProgressBar, Ring, Tabs, cx } from "@/components/ui";
+import { GlassSurface } from "@/components/ui/glass";
+import { getJourney } from "@/lib/journey";
+import type { Questionnaire } from "@/lib/plan";
+import { AdjustPlan } from "./adjust";
 
 export const metadata = { title: "My plan" };
 
 export default async function PlanPage({ searchParams }: { searchParams: Promise<{ w?: string; r?: string; new?: string }> }) {
   const u = await requireUser(["student"]);
   const sp = await searchParams;
+  // the journey read model also re-plans when days were missed (adaptive, no backlog)
+  const journey = await getJourney(u.id);
   const plan = await activePlan(u.id);
   if (!plan)
     return (
@@ -51,6 +57,13 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
           Complete tasks to earn IELTSPoints.
         </Notice>
       ) : null}
+
+      {journey.replanned ? (
+        <Notice tone="neutral" title={journey.replanned} className="rise mb-5">
+          Missed tasks are kept in your history; nothing was lost.
+        </Notice>
+      ) : null}
+      <TodayCard journey={journey} q={plan.questionnaire as unknown as Questionnaire} minutes={plan.dailyMinutes} />
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Card className="p-4 sm:p-5">
@@ -235,5 +248,56 @@ function MiniCell({ label, value }: { label: string; value: string | number }) {
       <div className="font-display tabular text-[20px] font-extrabold">{value}</div>
       <div className="text-[11.5px] text-muted">{label}</div>
     </div>
+  );
+}
+
+/** Today: progress ring, streak, the next task and why, the milestone, and "Adjust my plan". */
+function TodayCard({ journey, q, minutes }: { journey: Awaited<ReturnType<typeof getJourney>>; q: Questionnaire; minutes: number }) {
+  const done = journey.today.filter((t) => t.done).length;
+  const total = journey.today.length;
+  const next = journey.next;
+  return (
+    <GlassSurface interactive className="mb-5 rounded-3xl p-4 sm:p-6">
+      <div className="flex flex-wrap items-center gap-4">
+        <Ring value={total ? (done / total) * 100 : 0} size={64} stroke={7}>
+          <span className="tabular text-[13px] font-extrabold">
+            {done}/{total}
+          </span>
+        </Ring>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-3 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+            <span>Today</span>
+            {journey.streak > 0 ? (
+              <span className="flex items-center gap-1 normal-case tracking-normal text-ink-2">
+                <Flame size={13} className="text-red" /> {journey.streak}-day streak
+              </span>
+            ) : null}
+          </div>
+          <div className="mt-0.5 font-display text-[19px] font-extrabold leading-snug">{next ? next.title : "All done for today"}</div>
+          {next ? (
+            <p className="text-[13.5px] text-ink-2">
+              <span className="font-semibold">Why:</span> {next.why}
+            </p>
+          ) : null}
+        </div>
+        {next ? (
+          <Link href={next.href} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-red px-5 text-[15px] font-bold text-[#fff] transition hover:bg-red-600 sm:w-auto">
+            Continue · {next.minutes} min <ArrowRight size={17} />
+          </Link>
+        ) : null}
+      </div>
+      {journey.milestone ? (
+        <div className="mt-4 flex items-center gap-3 text-[13px]">
+          <span className="shrink-0 text-muted">Next milestone · {journey.milestone.label}</span>
+          <span className="h-2 flex-1 overflow-hidden rounded-full bg-paper-2">
+            <span className="block h-full rounded-full bg-ink" style={{ width: `${journey.milestone.pct}%` }} />
+          </span>
+          <span className="tabular shrink-0 font-bold">{journey.milestone.pct}%</span>
+        </div>
+      ) : null}
+      <div className="mt-4">
+        <AdjustPlan minutes={minutes} days={q.days ?? []} weakest={q.weakest ?? null} />
+      </div>
+    </GlassSurface>
   );
 }

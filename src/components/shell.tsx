@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { lockThisTab } from "./tab-lock";
 import { ThemeToggle } from "./theme-toggle";
+import { GlassDefs } from "./ui/glass";
 import {
   Armchair,
   Map as MapIcon,
@@ -99,6 +100,25 @@ export function Shell({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  // student top bar: liquid glass that slims down once the page scrolls; the rim highlight follows the scroll
+  const bar = useRef<HTMLElement>(null);
+  const [slim, setSlim] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        setSlim(window.scrollY > 24);
+        bar.current?.style.setProperty("--gx", `${30 + Math.min(40, window.scrollY / 20)}%`);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
   const path = usePathname();
   const [openedAt, setOpenedAt] = useState(path);
   if (openedAt !== path) {
@@ -193,7 +213,13 @@ export function Shell({
       </AnimatePresence>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line/70 bg-paper px-4 sm:px-6 lg:bg-paper/85 lg:px-8 lg:backdrop-blur-md">
+        <header
+          ref={bar}
+          className={cx(
+            "sticky top-0 z-30 flex items-center gap-3 px-4 transition-[height,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] sm:px-6 lg:px-8",
+            theme === "student" ? cx("glass rounded-none border-x-0 border-t-0", slim ? "h-12" : "h-16") : "h-16 border-b border-line/70 bg-paper lg:bg-paper/85 lg:backdrop-blur-md",
+          )}
+        >
           <button className="grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu size={20} />
           </button>
@@ -220,6 +246,7 @@ export function Shell({
           {theme === "student" ? <ThemeToggle /> : null}
           <Notifications items={notifications} />
         </header>
+        {theme === "student" ? <GlassDefs /> : null}
         <main className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>

@@ -14,7 +14,7 @@ import { validateContent, type Issue } from "@/lib/tests/engine";
 
 const Classic = z.object({
   title: z.string().trim().min(1, "Add a title.").max(200),
-  type: z.enum(["READING", "LISTENING", "WRITING", "SPEAKING"]),
+  type: z.enum(["READING", "LISTENING", "WRITING"]),
   duration: z.number().int().min(1).max(240),
   description: z.string().max(2000).optional(),
   audioUrl: z.string().max(2000).optional(),

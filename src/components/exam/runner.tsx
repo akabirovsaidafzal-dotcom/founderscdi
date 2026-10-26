@@ -32,7 +32,7 @@ type Props = {
 type Phase = "running" | "submitting" | "done";
 type NavQ = { qid: string; number: number; partIndex: number };
 
-const SKILL_LABEL: Record<string, string> = { listening: "IELTS Listening", reading: "IELTS Reading", writing: "IELTS Writing", speaking: "IELTS Speaking" };
+const SKILL_LABEL: Record<string, string> = { listening: "IELTS Listening", reading: "IELTS Reading", writing: "IELTS Writing" };
 
 export function ExamRunner(p: Props) {
   const router = useRouter();

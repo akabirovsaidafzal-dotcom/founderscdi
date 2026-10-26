@@ -38,14 +38,3 @@ export const WRITING_FOCUS: Record<string, string> = {
   LR: "Vocabulary (Lexical Resource)",
   GRA: "Grammar (Range & Accuracy)",
 };
-
-export const SPEAKING_FOCUS: Record<string, string> = {
-  PART1: "Part 1 — everyday questions",
-  PART2: "Part 2 — the 2-minute talk",
-  PART3: "Part 3 — discussion",
-  FLUENCY: "Fluency (speaking without long pauses)",
-  VOCABULARY: "Vocabulary",
-  GRAMMAR: "Grammar",
-  PRONUNCIATION: "Pronunciation",
-  COHERENCE: "Organising answers",
-};

@@ -1,12 +1,13 @@
-import { and, asc, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lt, lte, ne, sql } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import type { PlanTaskRef } from "./db/schema";
 import { newId } from "./ids";
-import { addDays, daysBetween, isoDay, weekday } from "./dates";
+import { addDays, isoDay } from "./dates";
 import { award } from "./points";
 import { getSettings } from "./settings";
 import { CATEGORY_LABEL } from "./tests/engine";
 import { LISTENING_TYPES, WRITING_FOCUS } from "./weakness";
+import { AREA_LABEL, AREAS, buildPlan, cefrForBand, shouldReplan, type Area, type PlannerInput, type Track } from "./planner";
 
 /** Default skill for a question type when the student didn't say (listening-only types → listening). */
 const CATEGORY_SKILL: Record<string, MainSkill> = Object.fromEntries(
@@ -45,19 +46,24 @@ export type Questionnaire = {
   /** Added later — optional so older plans stay valid. */
   weakTypes?: { reading?: string[]; listening?: string[] };
   writingFocus?: string[];
-  speakingFocus?: string[];
   age?: number;
   goals?: string[];
   /** Several skills can be the focus; "focus" keeps the first for older readers. */
   focusSkills?: MainSkill[];
   studyTimes?: ("morning" | "afternoon" | "evening" | "night")[];
+  /** Added with the plan engine (optional so older plans stay valid). */
+  track?: Track;
+  /** Weeks available when there is no exam date. */
+  weeks?: number | null;
+  /** Band estimates from the placement check. */
+  placement?: Partial<Record<"reading" | "listening" | "writing" | "vocabulary", number>>;
+  weakest?: Area | null;
 };
 
 const SELF_LEVEL_BAND = { beginner: 4.5, intermediate: 5.5, upper: 6.0, advanced: 6.5 } as const;
 type MainSkill = "listening" | "reading" | "writing";
 const SKILLS: MainSkill[] = ["listening", "reading", "writing"];
 
-type TaskDraft = { title: string; skill: string | null; ref: PlanTaskRef; reason: string; minutes: number; points: number };
 
 /** Most recent evidence per skill: mean of the last two full-test bands, else projected part bands. */
 export async function measuredBands(studentId: string) {
@@ -101,198 +107,68 @@ export async function weakCategories(studentId: string, min = 4) {
     .sort((a, b) => a.accuracy - b.accuracy);
 }
 
+/** Everything the engine needs, from real data: measured bands, placement, questionnaire, due vocabulary, available drills. */
+async function plannerInput(studentId: string, q: Questionnaire, today: string): Promise<{ input: PlannerInput; rationale: string[]; levels: Record<string, number> }> {
+  const measured = await measuredBands(studentId);
+  const weak = await weakCategories(studentId);
+  const self = SELF_LEVEL_BAND[q.selfLevel] ?? 5.5;
+  const levels: Record<string, number> = {};
+  const rationale: string[] = [];
+  for (const sk of [...SKILLS, "vocabulary"] as const) {
+    const m = sk === "vocabulary" ? null : measured[sk];
+    const placed = q.placement?.[sk];
+    const prev = sk === "vocabulary" ? undefined : q.previousIelts?.[sk];
+    levels[sk] = m ?? placed ?? prev ?? self - (sk === "writing" ? 0.5 : 0);
+    rationale.push(
+      `${cap(sk)} baseline ${levels[sk].toFixed(1)}: ${m !== null && m !== undefined ? "from your recent tests" : placed !== undefined ? "from your placement check" : prev ? "from your previous IELTS result" : "estimated from your self-assessment (your first tests will sharpen this)"}.`,
+    );
+  }
+  const db = await getDb();
+  const [{ due }] = await db
+    .select({ due: sql<number>`count(*)::int` })
+    .from(schema.vocabProgress)
+    .where(and(eq(schema.vocabProgress.studentId, studentId), sql`${schema.vocabProgress.nextDueAt} <= now()`));
+
+  // question-type drills: measured weaknesses first, then the questionnaire; only types with real material
+  const available = await drillSupply();
+  const measuredWeak = weak.filter((w) => w.accuracy < 0.65).map((w) => w.category);
+  const readWanted = [...new Set([...measuredWeak, ...(q.weakTypes?.reading ?? []), ...q.struggles])].filter((c) => available.has(c) && c in CATEGORY_LABEL && CATEGORY_SKILL[c] !== "listening");
+  const listenWanted = [...new Set([...measuredWeak, ...(q.weakTypes?.listening ?? [])])].filter((c) => available.has(c) && c in CATEGORY_LABEL);
+  if (readWanted.length || listenWanted.length) rationale.push(`Drills target: ${[...new Set([...readWanted, ...listenWanted])].map((c) => CATEGORY_LABEL[c]).join(", ")}.`);
+  if (q.writingFocus?.length) rationale.push(`Writing focus: ${q.writingFocus.map((w) => WRITING_FOCUS[w] ?? w).join(", ")}.`);
+
+  const weakest: Area | null = q.weakest ?? q.focusSkills?.[0] ?? (q.focus !== "balanced" ? q.focus : null) ?? (q.struggles.includes("VOCABULARY") ? "vocabulary" : null);
+  const input: PlannerInput = {
+    today,
+    examDate: q.examDate && q.examDate >= today ? q.examDate : null,
+    weeks: q.weeks ?? 12,
+    dailyMinutes: q.dailyMinutes,
+    studyDays: q.days.length ? q.days : [1, 2, 3, 4, 5, 6],
+    target: q.targetBand,
+    levels: levels as PlannerInput["levels"],
+    weakest,
+    vocabDue: Number(due),
+    drills: { reading: readWanted.slice(0, 4), listening: listenWanted.slice(0, 3) },
+    labels: CATEGORY_LABEL,
+    typingBand: Math.min(9, Math.ceil(q.targetBand)),
+  };
+  return { input, rationale, levels };
+}
+
+const taskRows = (planId: string, studentId: string, days: ReturnType<typeof buildPlan>["days"], pts: number) =>
+  days.flatMap(({ day, tasks }) =>
+    tasks.map((t, i) => ({ id: newId("tsk"), planId, studentId, dueDate: day, sort: i, title: t.title, skill: t.skill, ref: t.ref, reason: t.why, minutes: t.minutes, points: Math.max(5, Math.round((pts * t.minutes) / 20)) })),
+  );
+
 export async function generatePlan(studentId: string, q: Questionnaire, createdBy: string) {
   const db = await getDb();
   const s = await getSettings(db);
-  const measured = await measuredBands(studentId);
-  const weak = await weakCategories(studentId);
-
-  const baseline: Record<MainSkill, number> = { listening: 5.5, reading: 5.5, writing: 5.5 };
-  const rationale: string[] = [];
-  for (const sk of SKILLS) {
-    const m = measured[sk];
-    const prev = q.previousIelts?.[sk];
-    baseline[sk] = m ?? prev ?? SELF_LEVEL_BAND[q.selfLevel] - (sk === "writing" ? 0.5 : 0);
-    rationale.push(
-      `${cap(sk)} baseline ${baseline[sk].toFixed(1)} — ${m !== null ? "from your recent tests" : prev ? "from your previous IELTS result" : "estimated from your self-assessment (a diagnostic test will sharpen this)"}.`,
-    );
-  }
-
   const today = isoDay();
-  // at least 13 weeks (≈3 months) of study, up to 26 weeks when the exam is further away;
-  // an exam sooner than that ends the plan on exam day
-  const MIN_DAYS = 91;
-  const MAX_DAYS = 182;
-  const toExam = q.examDate ? daysBetween(today, q.examDate) : null;
-  const end = toExam !== null && toExam > 6 ? (toExam < MIN_DAYS ? q.examDate! : addDays(today, Math.min(MAX_DAYS, toExam))) : addDays(today, MIN_DAYS);
-  rationale.push(
-    toExam !== null && toExam > 6 && toExam < MIN_DAYS
-      ? `Your exam is in ${Math.round(toExam / 7)} weeks, so the plan runs until exam day.`
-      : `A ${Math.round(daysBetween(today, end) / 7)}-week plan: enough time for real progress, with a full test every week to measure it.`,
-  );
-  const days = q.days.length ? q.days : [1, 2, 3, 4, 5, 6];
-
-  // Weight each skill by its gap to the target (+ the student's chosen focus).
-  const weights: Record<MainSkill, number> = { listening: 1, reading: 1, writing: 1 };
-  for (const sk of SKILLS) {
-    const gap = Math.max(0, q.targetBand - baseline[sk]);
-    weights[sk] = 1 + gap * 2 + (q.focus === sk || q.focusSkills?.includes(sk) ? 1 : 0);
-  }
-  const ordered = [...SKILLS].sort((a, b) => weights[b] - weights[a]);
-  rationale.push(
-    `Time is weighted towards ${ordered[0]} (gap ${Math.max(0, q.targetBand - baseline[ordered[0]]).toFixed(1)}), then ${ordered[1]}, then ${ordered[2]}.`,
-  );
-
-  // Question-type weaknesses: measured accuracy first (weakest first), then the questionnaire,
-  // each tied to the skill it was reported for. Only types with real practice material are planned.
-  const available = await drillSupply();
-  const typeSkill = new Map<string, MainSkill>();
-  for (const c of q.weakTypes?.reading ?? []) typeSkill.set(c, "reading");
-  for (const c of q.weakTypes?.listening ?? []) if (!typeSkill.has(c)) typeSkill.set(c, "listening");
-  const struggleCats = [...new Set([...(q.weakTypes?.reading ?? []), ...(q.weakTypes?.listening ?? []), ...q.struggles])].filter((x) => x in CATEGORY_LABEL);
-  const measuredWeak = weak.filter((w) => w.accuracy < 0.65).map((w) => w.category);
-  const wanted = [...new Set([...measuredWeak, ...struggleCats])];
-  const drillCats = wanted.filter((c) => available.has(c)).slice(0, 5);
-  const missing = wanted.filter((c) => !available.has(c));
-  if (drillCats.length)
-    rationale.push(`Focus drills target: ${drillCats.map((c) => CATEGORY_LABEL[c]).join(", ")}${measuredWeak.length ? " (measured from your answers)" : " (from your questionnaire)"}.`);
-  if (missing.length)
-    rationale.push(`No practice material for ${missing.map((c) => CATEGORY_LABEL[c]).join(", ")} yet — these are covered inside full tests until your teacher adds drills.`);
-  if (q.writingFocus?.length) rationale.push(`Writing focus: ${q.writingFocus.map((w) => WRITING_FOCUS[w] ?? w).join(", ")}.`);
-  // how many times each weak type has already been planned — later drills get harder (timed, then a test part)
-  const drillCount: Record<string, number> = {};
-  if (q.studyTimes?.length) rationale.push(`Study time: ${q.studyTimes.join(", ")}.`);
-  if (q.struggles.includes("VOCABULARY")) rationale.push("Daily vocabulary sessions because you flagged vocabulary as a weakness.");
-  if (q.struggles.includes("TIME_MANAGEMENT")) rationale.push("Timed passage practice to build speed — you said you run out of time.");
-
-  const tasksByDay: { day: string; tasks: TaskDraft[] }[] = [];
-  let cursor = today;
-  let dayIndex = 0;
-  let rot = 0;
-  const pts = s.points.planTask;
-
-  while (cursor <= end) {
-    const wd = weekday(cursor);
-    if (days.includes(wd)) {
-      const budget = q.dailyMinutes;
-      const list: TaskDraft[] = [];
-      const weekNo = Math.floor(daysBetween(today, cursor) / 7);
-      let used = 0;
-      const push = (t: TaskDraft) => {
-        list.push(t);
-        used += t.minutes;
-      };
-
-      // Weekly full test (rotates skills, weakest first) on the last study day of the week, from week 1.
-      const lastStudyDay = Math.max(...days.filter((d) => d !== 0), 6);
-      if (wd === lastStudyDay && weekNo >= 0) {
-        const sk = ordered[weekNo % 3];
-        push({
-          title: `Full ${cap(sk)} test (exam conditions)`,
-          skill: sk,
-          ref: { kind: "test", skill: sk, scope: "full" },
-          reason: `Weekly checkpoint: a full ${sk} test measures real progress towards ${q.targetBand.toFixed(1)}.`,
-          minutes: sk === "listening" ? 35 : 60,
-          points: pts * 2,
-        });
-      }
-
-      while (used < budget - 5 && list.length < 4) {
-        const sk = pickWeighted(weights, rot++);
-        const remaining = budget - used;
-        if (drillCats.length && rot % 4 === 1 && remaining >= 10) {
-          // the weakest type comes up most often
-          const cat = drillCats[Math.min(drillCats.length - 1, ((dayIndex + list.length) % (drillCats.length + 1)) % drillCats.length)];
-          const n = (drillCount[cat] = (drillCount[cat] ?? 0) + 1);
-          const stage = n <= 2 ? "guided" : n <= 4 ? "timed" : "check";
-          const acc = weak.find((w) => w.category === cat)?.accuracy;
-          const why = measuredWeak.includes(cat) ? `Your accuracy on ${CATEGORY_LABEL[cat]} is ${Math.round((acc ?? 0) * 100)}%.` : `You marked ${CATEGORY_LABEL[cat]} as difficult.`;
-          push({
-            title: `${stage === "guided" ? "Guided drill" : stage === "timed" ? "Timed drill" : "Progress check"}: ${CATEGORY_LABEL[cat]}`,
-            skill: typeSkill.get(cat) ?? CATEGORY_SKILL[cat] ?? null,
-            ref: { kind: "drill", questionType: cat },
-            reason:
-              stage === "guided"
-                ? `${why} Work through one set slowly and read every explanation.`
-                : stage === "timed"
-                  ? `${why} Now do one set against the clock — about a minute per question.`
-                  : `${why} Check that the improvement holds: aim for 80% or more.`,
-            minutes: stage === "check" ? 15 : 10,
-            points: pts,
-          });
-          continue;
-        }
-        if (sk === "reading" && remaining >= 20) {
-          push({
-            title: "Reading passage practice",
-            skill: "reading",
-            ref: { kind: "test", skill: "reading", scope: "part", part: (dayIndex % 3) + 1 },
-            reason: `Reading ${baseline.reading.toFixed(1)} → ${q.targetBand.toFixed(1)}: one timed passage (20 min) builds accuracy and speed.`,
-            minutes: 20,
-            points: pts,
-          });
-        } else if (sk === "listening" && remaining >= 10) {
-          push({
-            title: "Listening part practice",
-            skill: "listening",
-            ref: { kind: "test", skill: "listening", scope: "part", part: (dayIndex % 4) + 1 },
-            reason: `Listening ${baseline.listening.toFixed(1)} → ${q.targetBand.toFixed(1)}: one section at a time trains focus on a single context.`,
-            minutes: 10,
-            points: pts,
-          });
-        } else if (sk === "writing" && remaining >= 20) {
-          const wf = q.writingFocus ?? [];
-          const preferT1 = wf.includes("TASK1") && !wf.includes("TASK2");
-          const t2 = remaining >= 40 && (preferT1 ? dayIndex % 3 === 0 : dayIndex % 2 === 0 || wf.includes("TASK2"));
-          const crit = wf.find((w) => ["TA", "CC", "LR", "GRA"].includes(w));
-          push({
-            title: t2 ? "Writing Task 2 essay" : "Writing Task 1 report",
-            skill: "writing",
-            ref: { kind: "test", skill: "writing", scope: "task", part: t2 ? 2 : 1 },
-            reason:
-              (t2
-                ? "Task 2 is worth twice as much as Task 1 — weekly essays are the fastest route to a higher writing band."
-                : "Task 1 practice: describe trends and comparisons in 20 minutes.") + (crit ? ` Focus while writing: ${WRITING_FOCUS[crit]}.` : ""),
-            minutes: t2 ? 40 : 20,
-            points: pts,
-          });
-        } else if (remaining >= 10) {
-          const vocab = q.struggles.includes("VOCABULARY") || dayIndex % 2 === 0;
-          push(
-            vocab
-              ? {
-                  title: "Vocabulary: flashcards + word in context",
-                  skill: null,
-                  ref: { kind: "vocab", mode: dayIndex % 3 === 0 ? "context" : "flashcards" },
-                  reason: "Topic vocabulary lifts Lexical Resource in Writing and speeds up Reading.",
-                  minutes: 10,
-                  points: Math.round(pts / 2),
-                }
-              : {
-                  title: "Typing practice (model essay)",
-                  skill: null,
-                  ref: { kind: "typing", band: Math.min(9, Math.ceil(q.targetBand)) },
-                  reason: "Typing a model essay builds speed for the computer-delivered test and absorbs Band-level phrasing.",
-                  minutes: 10,
-                  points: Math.round(pts / 2),
-                },
-          );
-        } else break;
-      }
-      if (dayIndex % 6 === 5)
-        list.push({
-          title: "Review your mistakes",
-          skill: null,
-          ref: { kind: "review" },
-          reason: "Re-reading your own mistakes is the cheapest way to stop repeating them.",
-          minutes: 10,
-          points: Math.round(pts / 2),
-        });
-      tasksByDay.push({ day: cursor, tasks: list });
-      dayIndex++;
-    }
-    cursor = addDays(cursor, 1);
-  }
+  const { input, rationale, levels } = await plannerInput(studentId, q, today);
+  const built = buildPlan(input);
+  const w1 = built.weeks[0];
+  if (w1) rationale.push(`This week: ${AREAS.filter((a) => w1[a] > 0).map((a) => `${AREA_LABEL[a]} ${w1[a]} min`).join(" · ")}. More time goes where the gap to ${q.targetBand.toFixed(1)} is biggest.`);
+  rationale.push(...built.notes);
 
   const [{ v }] = await db
     .select({ v: sql<number>`coalesce(max(${schema.plans.version}), 0)::int` })
@@ -307,17 +183,15 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
       studentId,
       version: Number(v) + 1,
       questionnaire: q as unknown as Record<string, unknown>,
-      baseline,
+      baseline: levels,
       targetBand: q.targetBand,
       startDate: today,
-      endDate: end,
+      endDate: built.end,
       dailyMinutes: q.dailyMinutes,
       rationale,
       createdBy,
     });
-    const rows = tasksByDay.flatMap(({ day, tasks }) =>
-      tasks.map((t, i) => ({ id: newId("tsk"), planId, studentId, dueDate: day, sort: i, ...t })),
-    );
+    const rows = taskRows(planId, studentId, built.days, s.points.planTask);
     for (let i = 0; i < rows.length; i += 200) await tx.insert(schema.planTasks).values(rows.slice(i, i + 200));
     await tx
       .update(schema.users)
@@ -327,16 +201,72 @@ export async function generatePlan(studentId: string, q: Questionnaire, createdB
   return planId;
 }
 
-function pickWeighted(w: Record<MainSkill, number>, seed: number): MainSkill {
-  const total = SKILLS.reduce((a, s) => a + w[s], 0);
-  // deterministic low-discrepancy sequence so the plan is stable and evenly spread
-  const x = ((seed * 0.6180339887) % 1) * total;
-  let acc = 0;
-  for (const s of SKILLS) {
-    acc += w[s];
-    if (x < acc) return s;
-  }
-  return "reading";
+/** Marker on tasks that a re-plan replaced (kept in the database, hidden from the map and the plan). */
+export const REPLANNED = "replanned";
+
+/**
+ * Adaptive re-plan, in place: when two or more study days were missed, or a measured band moved by
+ * half a band, the rest of the plan is rebuilt from today with the same end date. Nothing is deleted:
+ * missed tasks become "skipped", replaced future tasks are marked and hidden. Completed tasks,
+ * points and streaks are untouched.
+ */
+export async function maybeReplan(studentId: string, adjust?: Partial<Questionnaire>) {
+  const plan = await activePlan(studentId);
+  if (!plan) return null;
+  const db = await getDb();
+  const today = isoDay();
+  const tasks = await db
+    .select({ dueDate: schema.planTasks.dueDate, status: schema.planTasks.status })
+    .from(schema.planTasks)
+    .where(and(eq(schema.planTasks.planId, plan.id), sql`coalesce(${schema.planTasks.completedRef}, '') <> ${REPLANNED}`));
+  const measured = await measuredBands(studentId);
+  const r = adjust ? { replan: true as const, reason: "adjusted" as const } : shouldReplan({ tasks, today, baseline: plan.baseline as Partial<Record<Area, number>>, measured });
+  if (!r.replan) return null;
+
+  const q = { ...(plan.questionnaire as unknown as Questionnaire), ...adjust };
+  const s = await getSettings(db);
+  // a day the student has already started keeps its own tasks; the new plan begins tomorrow
+  const startedToday = (await db.select({ id: schema.planTasks.id }).from(schema.planTasks).where(and(eq(schema.planTasks.planId, plan.id), eq(schema.planTasks.dueDate, today), eq(schema.planTasks.status, "done"))).limit(1)).length > 0;
+  const from = startedToday ? addDays(today, 1) : today;
+  const { input, levels } = await plannerInput(studentId, q, from);
+  const built = buildPlan({ ...input, examDate: null, weeks: null, end: plan.endDate > from ? plan.endDate : addDays(from, 6) });
+  const note =
+    r.reason === "missed"
+      ? `Welcome back: on ${today} the plan was reshuffled from today, same finish line.`
+      : r.reason === "adjusted"
+        ? `On ${today} you adjusted the plan (${q.dailyMinutes} min a day); the rest was rebuilt to match.`
+        : `Your results moved, so on ${today} the plan was rebalanced to match.`;
+  await db.transaction(async (tx) => {
+    await tx
+      .update(schema.planTasks)
+      .set({ status: "skipped", completedRef: "missed" })
+      .where(and(eq(schema.planTasks.planId, plan.id), eq(schema.planTasks.status, "todo"), lt(schema.planTasks.dueDate, today)));
+    await tx
+      .update(schema.planTasks)
+      .set({ status: "skipped", completedRef: REPLANNED })
+      .where(and(eq(schema.planTasks.planId, plan.id), eq(schema.planTasks.status, "todo"), gte(schema.planTasks.dueDate, from), ne(schema.planTasks.source, "teacher")));
+    const rows = taskRows(plan.id, studentId, built.days, s.points.planTask);
+    for (let i = 0; i < rows.length; i += 200) await tx.insert(schema.planTasks).values(rows.slice(i, i + 200));
+    await tx
+      .update(schema.plans)
+      .set({ baseline: levels, endDate: built.end, rationale: [...(plan.rationale ?? []), note], ...(adjust ? { questionnaire: q as unknown as Record<string, unknown>, dailyMinutes: q.dailyMinutes, targetBand: q.targetBand } : {}) })
+      .where(eq(schema.plans.id, plan.id));
+  });
+  return { reason: r.reason, note };
+}
+
+/** Upcoming milestone: share of the vocabulary at the target's CEFR level that is learned (box 3+). */
+export async function vocabMilestone(studentId: string, target: number) {
+  const db = await getDb();
+  const level = cefrForBand(target);
+  const [{ total }] = await db.select({ total: sql<number>`count(*)::int` }).from(schema.vocabWords).where(eq(schema.vocabWords.level, level));
+  if (!Number(total)) return null;
+  const [{ known }] = await db
+    .select({ known: sql<number>`count(*)::int` })
+    .from(schema.vocabProgress)
+    .innerJoin(schema.vocabWords, eq(schema.vocabWords.id, schema.vocabProgress.wordId))
+    .where(and(eq(schema.vocabProgress.studentId, studentId), eq(schema.vocabWords.level, level), gte(schema.vocabProgress.box, 3)));
+  return { label: `Band ${target.toFixed(1)} vocabulary (${level})`, pct: Math.round((Number(known) / Number(total)) * 100) };
 }
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -358,7 +288,7 @@ export async function tasksBetween(studentId: string, from: string, to: string) 
   return db
     .select()
     .from(schema.planTasks)
-    .where(and(eq(schema.planTasks.planId, plan.id), gte(schema.planTasks.dueDate, from), lte(schema.planTasks.dueDate, to)))
+    .where(and(eq(schema.planTasks.planId, plan.id), gte(schema.planTasks.dueDate, from), lte(schema.planTasks.dueDate, to), sql`coalesce(${schema.planTasks.completedRef}, '') <> ${REPLANNED}`))
     .orderBy(asc(schema.planTasks.dueDate), asc(schema.planTasks.sort));
 }
 

@@ -34,7 +34,7 @@ const TYPES: { value: string; label: string; group: string }[] = [
 ];
 const COMPLETION = new Set(["SUMMARY_COMPLETION", "SENTENCE_COMPLETION", "NOTE_COMPLETION", "FORM_COMPLETION", "TABLE_COMPLETION", "FLOW_CHART_COMPLETION", "SHORT_ANSWER"]);
 const WITH_OPTIONS = new Set(["MCQ_SINGLE", "MCQ_MULTIPLE", "MATCHING", "PLAN_MAP_LABELING"]);
-const DEFAULT_DURATION: Record<string, number> = { READING: 60, LISTENING: 30, WRITING: 60, SPEAKING: 15 };
+const DEFAULT_DURATION: Record<string, number> = { READING: 60, LISTENING: 30, WRITING: 60 };
 
 const SAMPLE: LegacyTest = {
   title: "Reading Test 21",
@@ -80,7 +80,7 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
 
   const isReading = t.type === "READING";
   const isListening = t.type === "LISTENING";
-  const isTasks = t.type === "WRITING" || t.type === "SPEAKING";
+  const isTasks = t.type === "WRITING";
   const nextNumber = () => Math.max(0, ...t.questions.map((q) => (q.number ?? 0) + (Array.isArray(q.correctAnswer) && q.type === "MCQ_MULTIPLE" ? q.correctAnswer.length - 1 : 0))) + 1;
 
   const addQuestion = (type: string) => {
@@ -216,11 +216,11 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
           </Card>
         ) : null}
 
-        {/* 2b. writing / speaking tasks */}
+        {/* 2b. writing tasks */}
         {isTasks ? (
           <Card>
             <CardHeader
-              title={t.type === "WRITING" ? "Tasks" : "Speaking parts"}
+              title="Tasks"
               action={
                 <Button size="sm" variant="outline" onClick={() => set({ questions: [...t.questions, { id: uid("task"), type: "SHORT_ANSWER", questionText: "", instruction: "", points: 1 }] })}>
                   <Plus size={14} /> Add

@@ -81,7 +81,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
             <div className="lg:col-span-2">
               <div className="mb-1.5 text-[13px] font-semibold text-ink-2">Skills</div>
               <div className="flex flex-wrap gap-3 text-[13.5px]">
-                {["listening", "reading", "writing", "speaking", "vocabulary"].map((s) => (
+                {["listening", "reading", "writing", "vocabulary"].map((s) => (
                   <label key={s} className="flex items-center gap-1.5 capitalize">
                     <input type="checkbox" name="skills" value={s} defaultChecked={editing?.skills.includes(s)} className="h-4 w-4 accent-[#ED1515]" /> {s}
                   </label>

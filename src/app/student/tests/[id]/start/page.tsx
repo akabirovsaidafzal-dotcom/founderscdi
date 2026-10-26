@@ -1,5 +1,5 @@
 import { and, desc, eq, sql } from "drizzle-orm";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { AttemptError, checkAccess } from "@/lib/attempts";
@@ -36,6 +36,8 @@ export default async function StartPage({ params, searchParams }: { params: Prom
   }
   const [test] = await db.select().from(schema.tests).where(eq(schema.tests.id, id));
   if (!test?.currentVersionId) notFound();
+  // old Speaking drafts stay in the bank but are never offered to students
+  if ((test.skill as string) === "speaking") redirect("/student/world");
   const [v] = await db.select().from(schema.testVersions).where(eq(schema.testVersions.id, test.currentVersionId));
   const content = v.content as TestContent;
   let scope: Scope = parseScope(sp.scope);

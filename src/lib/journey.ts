@@ -1,10 +1,9 @@
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { getDb, schema } from "./db";
-import { activePlan, resolveTaskHref } from "./plan";
-import { getSettings } from "./settings";
+import { activePlan, maybeReplan, REPLANNED, resolveTaskHref, vocabMilestone } from "./plan";
 import { normalizeCharacter, type CharacterId } from "@/components/world/avatar";
-import { SPEAKING_FOCUS } from "./weakness";
 import { isoDay } from "./dates";
+import { activityStreak } from "./student";
 
 /*
  * Founders Learning World — read model.
@@ -14,6 +13,8 @@ import { isoDay } from "./dates";
  */
 
 export type IslandKey = "reading" | "listening" | "writing";
+/** Map places for the plan's other areas (each has its own landmark on the island). */
+export type FeatureKey = "vocabulary" | "typing" | "library";
 export type CheckpointStatus = "mastered" | "needs" | "completed" | "next" | "todo" | "skipped";
 
 export type Checkpoint = {
@@ -30,7 +31,12 @@ export type Checkpoint = {
 
 export type Island = { key: IslandKey; total: number; done: number; mastered: number; checkpoints: Checkpoint[]; position: number; lastDoneId: string | null };
 
-export type IeltsResult = { overall: number; listening?: number; reading?: number; writing?: number; speaking?: number; testDate?: string; recordedAt: string };
+/** The student's own IELTS result. Older records may carry more fields; only these are read. */
+export type IeltsResult = { overall: number; listening?: number; reading?: number; writing?: number; testDate?: string; recordedAt: string };
+
+/** The one recommended step: the first open task for today (or overdue), else the next upcoming one. */
+export type NextStep = { id: string; title: string; why: string; minutes: number; href: string; place: IslandKey | FeatureKey; due: string; checkpointId: string | null };
+export type TodayTask = { id: string; title: string; minutes: number; done: boolean; place: IslandKey | FeatureKey | "review"; href: string };
 
 export type Journey = {
   hasPlan: boolean;
@@ -39,7 +45,12 @@ export type Journey = {
   avatar: CharacterId | null;
   islands: Record<IslandKey, Island>;
   current: IslandKey;
-  speaking: { url: string; focus: { id: string; label: string }[] };
+  next: NextStep | null;
+  today: TodayTask[];
+  streak: number;
+  milestone: { label: string; pct: number } | null;
+  /** Set when the plan was just reshuffled (missed days or new results). */
+  replanned: string | null;
   results: IeltsResult[];
   summitReady: boolean;
 };
@@ -49,30 +60,50 @@ const WINDOW_SIZE = 8;
 
 export function readResults(meta: Record<string, unknown> | null | undefined): IeltsResult[] {
   const raw = (meta?.ieltsResults as unknown[]) ?? [];
-  return Array.isArray(raw) ? (raw.filter((r) => r && typeof r === "object" && typeof (r as IeltsResult).overall === "number") as IeltsResult[]) : [];
+  if (!Array.isArray(raw)) return [];
+  // only the fields the app shows today are read; anything else stored with a result is left as it is
+  return raw
+    .filter((r) => r && typeof r === "object" && typeof (r as IeltsResult).overall === "number")
+    .map((r) => {
+      const x = r as IeltsResult;
+      return { overall: x.overall, listening: x.listening, reading: x.reading, writing: x.writing, testDate: x.testDate, recordedAt: x.recordedAt };
+    });
+}
+
+/** Which place on the map a plan task belongs to. */
+export function placeOf(t: { skill: string | null; ref: { kind: string; skill?: string } }): IslandKey | FeatureKey | "review" {
+  if (t.skill === "reading" || t.skill === "listening" || t.skill === "writing") return t.skill;
+  if (t.ref.kind === "vocab") return "vocabulary";
+  if (t.ref.kind === "typing") return "typing";
+  if (t.ref.kind === "library") return "library";
+  return "review";
 }
 
 export async function getJourney(studentId: string): Promise<Journey> {
+  // adaptive: a student who missed days (or whose results moved) gets a reshuffled plan, never a backlog
+  const replan = await maybeReplan(studentId).catch(() => null);
   const db = await getDb();
   const [user] = await db.select().from(schema.users).where(eq(schema.users.id, studentId));
   const meta = (user?.meta ?? {}) as Record<string, unknown>;
-  const s = await getSettings(db);
   const plan = await activePlan(studentId);
   const target = plan?.targetBand ?? user?.targetBand ?? null;
-  const q = (plan?.questionnaire ?? {}) as { speakingFocus?: string[] };
+  const today = isoDay();
 
   const empty = (key: IslandKey): Island => ({ key, total: 0, done: 0, mastered: 0, checkpoints: [], position: -1, lastDoneId: null });
   const islands: Record<IslandKey, Island> = { reading: empty("reading"), listening: empty("listening"), writing: empty("writing") };
   let current: IslandKey = "reading";
+  let next: NextStep | null = null;
+  const todayList: TodayTask[] = [];
 
   if (plan) {
-    const tasks = await db
+    const visible = sql`coalesce(${schema.planTasks.completedRef}, '') <> ${REPLANNED}`;
+    const all = await db
       .select()
       .from(schema.planTasks)
-      .where(and(eq(schema.planTasks.planId, plan.id), inArray(schema.planTasks.skill, ["reading", "listening", "writing"])))
+      .where(and(eq(schema.planTasks.planId, plan.id), visible))
       .orderBy(asc(schema.planTasks.dueDate), asc(schema.planTasks.sort));
+    const tasks = all.filter((t) => t.skill === "reading" || t.skill === "listening" || t.skill === "writing");
 
-    // results of the attempts that completed tasks → mastered / needs practice
     const refIds = tasks.map((t) => t.completedRef).filter((x): x is string => !!x && x.startsWith("att_"));
     const atts = refIds.length
       ? await db
@@ -120,7 +151,6 @@ export async function getJourney(studentId: string): Promise<Journey> {
       }
       const nextIdx = cps.findIndex((c) => c.status === "todo");
       if (nextIdx >= 0) cps[nextIdx].status = "next";
-      // the avatar stands on the last completed checkpoint before the next one
       let pos = -1;
       cps.forEach((c, i) => {
         if (["mastered", "needs", "completed"].includes(c.status) && (nextIdx === -1 || i < nextIdx)) pos = i;
@@ -129,15 +159,34 @@ export async function getJourney(studentId: string): Promise<Journey> {
       isl.position = pos;
       isl.lastDoneId = pos >= 0 ? cps[pos].id : null;
     }
-    // where the student is: the island of their most recent real completion, else the first open task
     if (latestDone) current = latestDone.skill;
     else {
       const firstOpen = tasks.find((t) => t.status === "todo");
       if (firstOpen?.skill) current = firstOpen.skill as IslandKey;
     }
+
+    // today's tasks (all areas), and the single next step
+    for (const t of all.filter((x) => x.dueDate === today && x.status !== "skipped"))
+      todayList.push({ id: t.id, title: t.title, minutes: t.minutes, done: t.status === "done", place: placeOf(t), href: await resolveTaskHref(studentId, t) });
+    const open = all.find((t) => t.status === "todo" && t.dueDate <= today) ?? all.find((t) => t.status === "todo");
+    if (open) {
+      const place = placeOf(open);
+      next = {
+        id: open.id,
+        title: open.title,
+        why: open.reason,
+        minutes: open.minutes,
+        href: await resolveTaskHref(studentId, open),
+        place: place === "review" ? current : place,
+        due: open.dueDate,
+        checkpointId: place === "reading" || place === "listening" || place === "writing" ? open.id : null,
+      };
+      if (next.checkpointId && (next.place === "reading" || next.place === "listening" || next.place === "writing")) current = next.place;
+    }
   }
 
   const totals = Object.values(islands).reduce((a, i) => ({ t: a.t + i.total, d: a.d + i.done }), { t: 0, d: 0 });
+  const [{ streak }, milestone] = await Promise.all([activityStreak(studentId), target ? vocabMilestone(studentId, target).catch(() => null) : Promise.resolve(null)]);
   return {
     hasPlan: !!plan,
     target,
@@ -145,12 +194,12 @@ export async function getJourney(studentId: string): Promise<Journey> {
     avatar: normalizeCharacter(meta.avatar),
     islands,
     current,
-    speaking: {
-      url: s.speaking.botUrl,
-      focus: (q.speakingFocus?.length ? q.speakingFocus : ["PART1", "PART2", "PART3"]).filter((f) => SPEAKING_FOCUS[f]).map((f) => ({ id: f, label: SPEAKING_FOCUS[f] })),
-    },
+    next,
+    today: todayList,
+    streak,
+    milestone,
+    replanned: replan ? (replan.reason === "missed" ? "Welcome back! We've reshuffled your week. Same finish line." : "Your results moved, so your plan was rebalanced.") : null,
     results: readResults(meta),
-    // the summit is always open for recording a real result; it is highlighted once most of the plan is done or the plan period is over
     summitReady: totals.t > 0 && (totals.d / totals.t >= 0.8 || (!!plan && plan.endDate <= isoDay())),
   };
 }

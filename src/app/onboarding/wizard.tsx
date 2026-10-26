@@ -3,13 +3,15 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, useTransition, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Check, Minus, Plus, Sparkles } from "lucide-react";
+import { useCallback, useState, useTransition, type CSSProperties } from "react";
+import { ArrowLeft, ArrowRight, Check, Minus, Plus, ShieldCheck, Sparkles } from "lucide-react";
 import { buildPlan } from "./actions";
 import type { Questionnaire } from "@/lib/plan";
 import { cx } from "@/components/ui";
 import { CATEGORY_LABEL } from "@/lib/tests/engine";
-import { LISTENING_TYPES, READING_TYPES, SPEAKING_FOCUS, WRITING_FOCUS } from "@/lib/weakness";
+import { LISTENING_TYPES, READING_TYPES, WRITING_FOCUS } from "@/lib/weakness";
+import type { Area, Track } from "@/lib/planner";
+import { PlacementCheck, type PlacementResult } from "./placement";
 import { BuildingBand } from "./building";
 import { SkyPanel, nowScene, type Time } from "./sky";
 
@@ -32,6 +34,20 @@ const LEVELS = [
   ["upper", "Upper-intermediate", "Comfortable, but IELTS feels tricky"],
   ["advanced", "Advanced", "I need polish and exam strategy"],
 ] as const;
+const TRACKS: [Track, string, string][] = [
+  ["ielts", "IELTS band", "A target band for the IELTS exam"],
+  ["general", "General English", "Everyday English, step by step"],
+  ["school", "School exam", "English for a school or university exam"],
+];
+const WEAKEST: [Area, string][] = [
+  ["reading", "Reading"],
+  ["listening", "Listening"],
+  ["writing", "Writing"],
+  ["vocabulary", "Vocabulary"],
+  ["typing", "Typing"],
+];
+const WEEKS = [4, 8, 12, 16, 24];
+const DAILY = [10, 20, 40, 60];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 
@@ -83,7 +99,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
     previousIelts: null,
     selfLevel: "intermediate",
     struggles: [],
-    dailyMinutes: 60,
+    dailyMinutes: 20,
     days: [1, 2, 3, 4, 5, 6],
     focus: "balanced",
     focusSkills: [],
@@ -91,26 +107,33 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
     age: 18,
     weakTypes: { reading: [], listening: [] },
     writingFocus: [],
-    speakingFocus: [],
+    track: "ielts",
+    weeks: 12,
+    weakest: null,
   });
+  const [placing, setPlacing] = useState(false);
   const [hard, setHard] = useState<string[]>([]);
   const [lastTime, setLastTime] = useState<Time | null>(null);
   const toggle = <T extends string>(list: T[] | undefined, id: T) => ((list ?? []).includes(id) ? (list ?? []).filter((x) => x !== id) : [...(list ?? []), id]);
   const set = <K extends keyof Questionnaire>(k: K, v: Questionnaire[K]) => setQ((p) => ({ ...p, [k]: v }));
-  const steps = ["You", "Target", "Level", "Challenges", "Schedule"];
+  const onPlaced = useCallback((r: PlacementResult) => {
+    setQ((p) => ({ ...p, placement: r, selfLevel: r.reading >= 7 ? "advanced" : r.reading >= 6 ? "upper" : r.reading >= 5 ? "intermediate" : "beginner" }));
+    setPlacing(false);
+  }, []);
+  const steps = ["You", "Target", "Level", "Focus", "Schedule"];
   const last = step === steps.length - 1;
   const [clock] = useState<Time>(() => nowScene());
   const picked: Time = lastTime && q.studyTimes?.includes(lastTime) ? lastTime : (q.studyTimes?.[q.studyTimes.length - 1] ?? clock);
   const scene: Time | null = step === 4 ? picked : null;
   const canNext = step === 0 ? (q.goals?.length ?? 0) > 0 : step === 4 ? q.days.length > 0 : true;
 
-  const submit = () => {
+  const submit = (override?: Questionnaire) => {
     setError(null);
     setBuilding(true);
     start(async () => {
       try {
         // the build animation plays for at least a few seconds, even when the server is instant
-        await Promise.all([buildPlan(q), new Promise((r) => setTimeout(r, 4600))]);
+        await Promise.all([buildPlan(override ?? q), new Promise((r) => setTimeout(r, 4600))]);
         router.replace("/student/plan?new=1");
       } catch {
         setBuilding(false);
@@ -130,6 +153,9 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
       <div className="relative mx-auto flex min-h-svh max-w-[760px] flex-col px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between gap-4">
           <Image src={scene === "night" ? "/brand/logo-white.png" : "/brand/logo-red.png"} alt="Founders" width={96} height={64} className="h-auto w-[86px] shrink-0" />
+          <button type="button" onClick={() => submit()} disabled={pending} className="ml-auto min-h-11 whitespace-nowrap rounded-xl px-2 text-[13px] font-semibold text-muted hover:text-ink">
+            Skip for now
+          </button>
           <div className="flex shrink-0 items-center gap-1.5" aria-label={`Step ${step + 1} of ${steps.length}`}>
             {steps.map((s, i) => (
               <div key={s} className={cx("h-1.5 rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", i <= step ? "w-8 bg-red" : "w-4 bg-line-2")} />
@@ -160,10 +186,21 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
             >
               {step === 0 && (
                 <>
-                  <H title={isRedo ? "Let’s rebuild your plan" : `Hi ${name}! Tell us about you`} sub="Your plan, reports and reminders are built around this." />
+                  <H title={isRedo ? "Let’s rebuild your plan" : `Hi ${name}! Tell us about you`} sub="Five short steps. Skip any time and we'll use sensible defaults." />
+                  <Label>What are you working towards?</Label>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {TRACKS.map(([v, l, d]) => (
+                      <Choice key={v} active={q.track === v} onClick={() => set("track", v)} className="h-auto py-3 text-left">
+                        <span>
+                          <span className="block font-semibold">{l}</span>
+                          <span className="block text-[12.5px] font-normal opacity-70">{d}</span>
+                        </span>
+                      </Choice>
+                    ))}
+                  </div>
                   <Label>How old are you?</Label>
                   <AgeStepper value={q.age ?? 18} onChange={(v) => set("age", v)} />
-                  <Label hint="Choose all that apply">Why do you need IELTS?</Label>
+                  <Label hint="Choose all that apply">Why do you need English?</Label>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {GOALS.map(([v, l]) => {
                       const on = !!q.goals?.includes(v);
@@ -186,7 +223,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
               )}
               {step === 1 && (
                 <>
-                  <H title="What band are you aiming for?" sub="Everything in your plan is measured against this number." />
+                  <H title={q.track === "ielts" ? "What band are you aiming for?" : "What level are you aiming for?"} sub={q.track === "ielts" ? "Everything in your plan is measured against this number." : "Shown on the IELTS band scale, so your progress is measured the same way."} />
                   <BandMeter value={q.targetBand} />
                   <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-9">
                     {BANDS.filter((b) => b >= 5).map((b) => (
@@ -205,16 +242,48 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
                       className="h-11 rounded-xl border border-line-2 bg-card px-3 text-[16px] sm:text-[14px]"
                     />
                     <Choice active={!q.examDate} onClick={() => set("examDate", null)}>
-                      Not booked yet
+                      No date yet
                     </Choice>
                     {q.examDate ? <Countdown date={q.examDate} /> : null}
                   </div>
+                  {!q.examDate ? (
+                    <>
+                      <Label>How many weeks do you have?</Label>
+                      <div className="flex flex-wrap gap-2">
+                        {WEEKS.map((w) => (
+                          <Choice key={w} active={q.weeks === w} onClick={() => set("weeks", w)}>
+                            {w} weeks
+                          </Choice>
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
                 </>
               )}
               {step === 2 && (
                 <>
-                  <H title="Where are you now?" sub="Your first tests will refine this automatically." />
-                  <Label>Have you taken IELTS before?</Label>
+                  <H title="Where are you now?" sub="A 4-minute check across Reading, Listening, Writing and Vocabulary. Your first tests refine it automatically." />
+                  {placing ? (
+                    <PlacementCheck onDone={onPlaced} onSkip={() => setPlacing(false)} />
+                  ) : (
+                    <>
+                  {q.placement ? (
+                    <div className="mt-5 rounded-2xl border border-line bg-card p-4">
+                      <div className="text-[13px] font-semibold">Your placement check</div>
+                      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {(["reading", "listening", "writing", "vocabulary"] as const).map((k) => (
+                          <div key={k} className="rounded-xl bg-paper-2 px-3 py-2">
+                            <div className="text-[12px] capitalize text-muted">{k}</div>
+                            <div className="tabular font-display text-[20px] font-extrabold">{q.placement?.[k]?.toFixed(1) ?? "—"}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  <button type="button" onClick={() => setPlacing(true)} className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white sm:w-auto">
+                    {q.placement ? "Take the check again" : "Start the 4-minute check"} <ArrowRight size={16} />
+                  </button>
+                  <Label>Or tell us yourself: have you taken IELTS before?</Label>
                   <div className="flex gap-2">
                     <Choice active={!!q.previousIelts} onClick={() => set("previousIelts", q.previousIelts ?? { listening: 6, reading: 6, writing: 5.5 })}>
                       Yes
@@ -258,14 +327,31 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
                       </div>
                     </>
                   )}
+                    </>
+                  )}
                 </>
               )}
               {step === 3 && (
                 <>
-                  <H title="What feels hardest?" sub="Pick the skills, then the exact question types. Your real answers keep updating this." />
-                  <Label hint="Choose all that apply">Skills that feel hard</Label>
+                  <H title="What feels hardest?" sub="Your plan gives this area extra time. Your real results keep updating it." />
+                  <Label>Your weakest area</Label>
                   <div className="flex flex-wrap gap-2">
-                    {["Reading", "Listening", "Writing", "Speaking"].map((g) => (
+                    {WEAKEST.map(([v, l]) => (
+                      <Choice
+                        key={v}
+                        active={q.weakest === v}
+                        onClick={() => {
+                          set("weakest", q.weakest === v ? null : v);
+                          if (["reading", "listening", "writing"].includes(v)) setHard([l]);
+                        }}
+                      >
+                        {l}
+                      </Choice>
+                    ))}
+                  </div>
+                  <Label hint="Optional, choose all that apply">Skills that also feel hard</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {["Reading", "Listening", "Writing"].map((g) => (
                       <Choice key={g} multi active={hard.includes(g)} onClick={() => setHard(toggle(hard, g))}>
                         {g}
                       </Choice>
@@ -293,15 +379,6 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
                     <FollowUp title="Writing — what is hardest?">
                       {Object.entries(WRITING_FOCUS).map(([id, label]) => (
                         <Choice key={id} multi active={!!q.writingFocus?.includes(id)} onClick={() => set("writingFocus", toggle(q.writingFocus, id))}>
-                          {label}
-                        </Choice>
-                      ))}
-                    </FollowUp>
-                  ) : null}
-                  {hard.includes("Speaking") ? (
-                    <FollowUp title="Speaking — what is hardest? (practised in the Founders Speaking bot)">
-                      {Object.entries(SPEAKING_FOCUS).map(([id, label]) => (
-                        <Choice key={id} multi active={!!q.speakingFocus?.includes(id)} onClick={() => set("speakingFocus", toggle(q.speakingFocus, id))}>
                           {label}
                         </Choice>
                       ))}
@@ -353,33 +430,17 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
                   </div>
                   <Label>Minutes per day</Label>
                   <div className="flex flex-wrap items-center gap-2">
-                    {[30, 45, 60, 90, 120].map((m) => (
+                    {DAILY.map((m) => (
                       <Choice key={m} active={q.dailyMinutes === m} onClick={() => set("dailyMinutes", m)}>
                         {m} min
                       </Choice>
                     ))}
                     <WeekHours minutes={q.dailyMinutes} days={q.days.length} />
                   </div>
-                  <Label hint="Choose one or more, or keep it balanced">Main focus</Label>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    <Choice active={!q.focusSkills?.length} onClick={() => setQ((p) => ({ ...p, focusSkills: [], focus: "balanced" }))}>
-                      Balanced
-                    </Choice>
-                    {(["listening", "reading", "writing"] as const).map((f) => (
-                      <Choice
-                        key={f}
-                        multi
-                        active={!!q.focusSkills?.includes(f)}
-                        onClick={() => {
-                          const focusSkills = toggle(q.focusSkills, f);
-                          setQ((p) => ({ ...p, focusSkills, focus: focusSkills[0] ?? "balanced" }));
-                        }}
-                        className="capitalize"
-                      >
-                        {f}
-                      </Choice>
-                    ))}
-                  </div>
+                  <p className="mt-6 flex items-start gap-2 rounded-xl bg-paper-2 px-3 py-2.5 text-[12.5px] text-muted">
+                    <ShieldCheck size={16} className="mt-0.5 shrink-0" />
+                    What we keep: your choices on these screens, your four level estimates and your plan, with your Founders account, only to build and update the plan. Nothing else is collected and nothing is shared.
+                  </p>
                 </>
               )}
             </motion.section>
@@ -397,6 +458,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
           <button
             disabled={pending || !canNext}
             onClick={() => (last ? submit() : setStep((s) => s + 1))}
+            hidden={placing}
             className="flex h-12 items-center gap-2 rounded-xl bg-red px-6 text-[15px] font-semibold text-[#fff] shadow-xs transition hover:bg-red-600 disabled:opacity-60"
           >
             {last ? "Build my plan" : "Continue"}

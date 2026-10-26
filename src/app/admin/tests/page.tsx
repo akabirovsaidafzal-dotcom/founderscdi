@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { and, asc, eq, ilike, sql } from "drizzle-orm";
+import { and, ne, asc, eq, ilike, sql } from "drizzle-orm";
 import { Eye, Lock, Pencil, Plus, Search, Upload } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
@@ -12,7 +12,7 @@ export const metadata = { title: "Test bank" };
 export default async function TestBank({ searchParams }: { searchParams: Promise<{ skill?: string; q?: string; status?: string; kind?: string }> }) {
   await requireUser(["admin", "content_manager"]);
   const sp = await searchParams;
-  const skill = ["listening", "reading", "writing", "speaking"].includes(sp.skill ?? "") ? sp.skill! : "all";
+  const skill = ["listening", "reading", "writing"].includes(sp.skill ?? "") ? sp.skill! : "all";
   const db = await getDb();
   const rows = await db
     .select({
@@ -25,7 +25,7 @@ export default async function TestBank({ searchParams }: { searchParams: Promise
     .leftJoin(schema.testVersions, eq(schema.testVersions.id, schema.tests.currentVersionId))
     .where(
       and(
-        skill !== "all" ? eq(schema.tests.skill, skill as "reading") : undefined,
+        skill !== "all" ? eq(schema.tests.skill, skill as "reading") : ne(schema.tests.skill, "speaking" as "reading"),
         sp.q ? ilike(schema.tests.title, `%${sp.q}%`) : undefined,
         sp.status ? eq(schema.tests.status, sp.status as "draft") : undefined,
         eq(schema.tests.kind, sp.kind === "drill" ? "drill" : "test"),
@@ -89,11 +89,10 @@ export default async function TestBank({ searchParams }: { searchParams: Promise
         <Tabs
           active={sp.kind === "drill" ? "drill" : skill}
           items={[
-            { key: "all", href: "/admin/tests", label: "All", count: c("listening") + c("reading") + c("writing") + c("speaking") },
+            { key: "all", href: "/admin/tests", label: "All", count: c("listening") + c("reading") + c("writing") },
             { key: "listening", href: "/admin/tests?skill=listening", label: "Listening", count: c("listening") },
             { key: "reading", href: "/admin/tests?skill=reading", label: "Reading", count: c("reading") },
             { key: "writing", href: "/admin/tests?skill=writing", label: "Writing", count: c("writing") },
-            { key: "speaking", href: "/admin/tests?skill=speaking", label: "Speaking (drafts)", count: c("speaking") },
             { key: "drill", href: "/admin/tests?kind=drill", label: "Focus drills" },
           ]}
         />

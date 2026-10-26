@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  // Speaking was removed: old links and bookmarks land on the map instead of a 404
+  async redirects() {
+    return [
+      { source: "/student/speaking", destination: "/student/world", permanent: true },
+      { source: "/student/speaking/:path*", destination: "/student/world", permanent: true },
+      { source: "/speaking", destination: "/student/world", permanent: true },
+      { source: "/speaking/:path*", destination: "/student/world", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

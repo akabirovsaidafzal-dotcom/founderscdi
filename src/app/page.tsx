@@ -259,9 +259,9 @@ function World() {
         <div>
           <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red">Learning world</div>
           <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Your progress is a journey across one island.</h2>
-          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/65">Reading jungle, Listening coast, Writing peaks and the Speaking lighthouse. Your character moves only when you finish real tasks — and the summit is your IELTS result.</p>
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/65">Reading jungle, Listening coast and Writing peaks, with Vocabulary, Typing and the Library on the way. Your character moves only when you finish real tasks, and the summit is your IELTS result.</p>
           <ul className="mt-6 space-y-2 text-[14.5px] text-white/80">
-            {["Checkpoints from your own study plan", "Mastered, completed and needs-practice at a glance", "Speaking practice in the Founders Telegram bot"].map((t) => (
+            {["Checkpoints from your own study plan", "Mastered, completed and needs-practice at a glance", "Your next step always highlighted, with one Continue button"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Map size={15} className="text-red" /> {t}
               </li>

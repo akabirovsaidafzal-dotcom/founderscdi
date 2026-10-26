@@ -12,16 +12,19 @@ const Q = z.object({
   previousIelts: z.object({ listening: z.number(), reading: z.number(), writing: z.number() }).nullable(),
   selfLevel: z.enum(["beginner", "intermediate", "upper", "advanced"]),
   struggles: z.array(z.string()).max(20),
-  dailyMinutes: z.number().min(15).max(240),
+  dailyMinutes: z.number().min(10).max(240),
   days: z.array(z.number().min(0).max(6)).min(1),
   focus: z.enum(["balanced", "listening", "reading", "writing"]),
   weakTypes: z.object({ reading: z.array(z.string()).max(20).optional(), listening: z.array(z.string()).max(20).optional() }).optional(),
   writingFocus: z.array(z.string()).max(10).optional(),
-  speakingFocus: z.array(z.string()).max(10).optional(),
   age: z.number().int().min(8).max(90).optional(),
   goals: z.array(z.enum(["university", "work", "immigration", "personal", "scholarship", "school"])).max(6).optional(),
   focusSkills: z.array(z.enum(["listening", "reading", "writing"])).max(3).optional(),
   studyTimes: z.array(z.enum(["morning", "afternoon", "evening", "night"])).max(4).optional(),
+  track: z.enum(["ielts", "general", "school"]).optional(),
+  weeks: z.number().int().min(1).max(52).nullable().optional(),
+  placement: z.object({ reading: z.number(), listening: z.number(), writing: z.number(), vocabulary: z.number() }).partial().optional(),
+  weakest: z.enum(["vocabulary", "reading", "listening", "writing", "typing", "library"]).nullable().optional(),
 });
 
 export async function buildPlan(input: Questionnaire) {
