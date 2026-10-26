@@ -42,7 +42,16 @@ export async function balance(studentId: string) {
   return Number(r?.total ?? 0);
 }
 
-/** Lifetime points earned (ignores spending) — drives progress towards the 1,000-point goal. */
+/** Points needed for the free official IELTS seat: the cost of the seat prize (the first prize), so texts never disagree with it. */
+export async function seatGoal() {
+  const db = await getDb();
+  const rows = await db.select({ title: schema.rewards.title, cost: schema.rewards.cost, sort: schema.rewards.sort }).from(schema.rewards);
+  const seat = rows.find((r) => /ielts.*seat|seat.*ielts|ielts exam/i.test(r.title)) ?? rows.sort((a, b) => a.sort - b.sort)[0];
+  return seat?.cost ?? 1_000_000;
+}
+export const fmtPoints = (n: number) => n.toLocaleString("en-US");
+
+/** Lifetime points earned (ignores spending) — drives progress towards the free-seat goal. */
 export async function earnedTotal(studentId: string) {
   const db = await getDb();
   const [r] = await db

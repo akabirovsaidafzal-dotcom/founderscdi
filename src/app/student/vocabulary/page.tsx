@@ -1,3 +1,4 @@
+import { TopicCover } from "@/components/vocab/topic-cover";
 import Link from "next/link";
 import { and, asc, avg, count, eq, gte, sql } from "drizzle-orm";
 import { Download } from "lucide-react";
@@ -6,7 +7,6 @@ import { freeVocabUnitIds, isVip } from "@/lib/tier";
 import { Locked } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { Card, PageHeader, Ring, Stat, buttonClass } from "@/components/ui";
-import { VocabIcon } from "@/components/vocab/icon";
 
 export const metadata = { title: "Vocabulary" };
 
@@ -63,15 +63,18 @@ export default async function VocabularyPage() {
           return (
             <Locked key={unit.id} locked={!!free && !free.has(unit.id)}>
             <Link href={`/student/vocabulary/${unit.slug}`} className="group">
-              <Card className="rise flex h-full items-start gap-4 p-5 transition group-hover:-translate-y-0.5 group-hover:shadow-card" style={{ animationDelay: `${(i % 8) * 30}ms` }}>
-                <Ring value={ws.length ? m / ws.length : 0} size={56} stroke={6} color={m === ws.length && ws.length ? "var(--green)" : "var(--red)"}>
-                  <VocabIcon name={unit.icon} className="h-5 w-5 text-ink" />
-                </Ring>
-                <div className="min-w-0">
-                  <div className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">Unit {i + 1}</div>
-                  <div className="font-display text-[16px] font-extrabold leading-tight">{unit.title}</div>
-                  <div className="mt-1 text-[12.5px] text-muted">
-                    {m}/{ws.length} mastered{seen && seen !== m ? ` · ${seen} seen` : ""}
+              <Card className="rise flex h-full flex-col overflow-hidden transition group-hover:-translate-y-0.5 group-hover:shadow-card" style={{ animationDelay: `${(i % 8) * 30}ms` }}>
+                <TopicCover title={`${unit.title} ${unit.topic}`} className="aspect-[16/7] shrink-0" />
+                <div className="flex flex-1 items-center gap-3.5 p-4">
+                  <Ring value={ws.length ? m / ws.length : 0} size={44} stroke={5} color={m === ws.length && ws.length ? "var(--green)" : "var(--red)"}>
+                    <span className="tabular text-[11px] font-bold text-ink">{ws.length ? Math.round((m / ws.length) * 100) : 0}%</span>
+                  </Ring>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">Unit {i + 1}</div>
+                    <div className="truncate font-display text-[16px] font-extrabold leading-tight">{unit.title}</div>
+                    <div className="mt-0.5 text-[12.5px] text-muted">
+                      {m}/{ws.length} mastered{seen && seen !== m ? ` · ${seen} seen` : ""}
+                    </div>
                   </div>
                 </div>
               </Card>

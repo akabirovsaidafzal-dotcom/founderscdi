@@ -6,7 +6,7 @@ import { canSeeStudent, requireUser } from "@/lib/auth";
 import { VipBadge } from "@/components/vip";
 import { getDb, schema } from "@/lib/db";
 import { activePlan } from "@/lib/plan";
-import { balance, earnedTotal, REASON_LABEL } from "@/lib/points";
+import { balance, earnedTotal, fmtPoints, REASON_LABEL, seatGoal } from "@/lib/points";
 import { addDays, fmtDate, fmtDateTime, isoDay, relTime } from "@/lib/dates";
 import { scopeLabel, CATEGORY_LABEL } from "@/lib/tests/engine";
 import { pendingWritingAttempts } from "@/lib/staff";
@@ -27,7 +27,7 @@ export default async function StudentProfile({ params, searchParams }: { params:
   const [s] = await db.select().from(schema.users).where(eq(schema.users.id, id));
   if (!s || s.role !== "student" || !canSeeStudent(viewer, s)) notFound();
   const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(eq(schema.users.role, "teacher")).orderBy(asc(schema.users.fullName));
-  const [bal, earned, plan] = await Promise.all([balance(id), earnedTotal(id), activePlan(id)]);
+  const [bal, earned, plan, goal] = await Promise.all([balance(id), earnedTotal(id), activePlan(id), seatGoal()]);
   const base = `/teacher/students/${id}`;
 
   return (
@@ -67,7 +67,7 @@ export default async function StudentProfile({ params, searchParams }: { params:
         </div>
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <Mini label="IELTSPoints balance" value={bal.toLocaleString()} />
-          <Mini label="Earned towards seat" value={`${earned}/1000`} />
+          <Mini label="Earned towards seat" value={`${fmtPoints(earned)}/${fmtPoints(goal)}`} />
           <Mini label="Plan" value={plan ? `v${plan.version}${plan.approvedBy ? " ✓" : ""}` : "none"} />
           <Mini label="Joined" value={fmtDate(s.createdAt)} />
         </div>

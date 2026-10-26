@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AiError, aiJson } from "@/lib/ai";
-import { TEST_FORMAT_GUIDE } from "@/lib/ai-knowledge";
+import { LEVEL_GUIDE, TEST_FORMAT_GUIDE } from "@/lib/ai-knowledge";
+import { CEFR, bandToCefr } from "@/lib/cefr";
 import type { Issue } from "@/lib/tests/engine";
 import type { Skill, TestContent } from "@/lib/tests/types";
 import { convertLegacy, type LegacyQ, type LegacyTest } from "@/lib/tests/legacy";
@@ -169,8 +170,8 @@ const AiLibrary = z.object({
   summary: z.string().describe("One or two sentences."),
   body: z.string().describe("The full cleaned text (article body or transcript). Paragraphs separated by blank lines."),
   url: z.string().describe("Source / audio / video link if present, else empty."),
-  level: z.enum(["B1", "B2", "C1", "C2"]),
-  band: z.number(),
+  level: z.enum(CEFR),
+  band: z.number().describe("The IELTS band a reader needs to understand this text comfortably (half bands)."),
   minutes: z.number().int(),
   skills: z.array(z.enum(["reading", "listening", "writing", "speaking"])),
   keyPoints: z.array(z.string()),
@@ -192,7 +193,7 @@ export async function aiConvertLibrary(input: { text: string }, kind: LibraryDra
   if (!input.text.trim()) throw new AiError("No text found in the file.");
   const o = await aiJson({
     task: "library",
-    system: `${LIBRARY_RULES}\n${studyPack ? STUDY_PACK.on : STUDY_PACK.off}\nBritish English for anything you write yourself.`,
+    system: `${LIBRARY_RULES}\n${studyPack ? STUDY_PACK.on : STUDY_PACK.off}\n${LEVEL_GUIDE}\nVocabulary items: label each word with its own level. British English for anything you write yourself.`,
     content: `Kind: ${kind}. Title: ${title}.\n\n${input.text}`,
     schema: AiLibrary,
   });
@@ -202,8 +203,9 @@ export async function aiConvertLibrary(input: { text: string }, kind: LibraryDra
     summary: o.summary,
     body: o.body,
     url: o.url,
-    level: o.level,
-    band: o.band,
+    // the level always follows the band by the official mapping
+    band: Math.min(9, Math.max(3, Math.round(o.band * 2) / 2)),
+    level: bandToCefr(Math.min(9, Math.max(3, Math.round(o.band * 2) / 2))),
     minutes: o.minutes,
     skills: o.skills,
     status: "draft",

@@ -32,10 +32,13 @@ export const CRITERIA_LABEL = (task: number) => ({
   gra: "Grammatical Range & Accuracy",
 });
 
-/** Task band = mean of the four criteria, rounded down to the nearest half band (IELTS convention). */
+/**
+ * Task band = the average of the four equally weighted criteria (ielts.org, "IELTS scoring in detail"),
+ * rounded like every IELTS band: to the nearest half band, .25 up to .5 and .75 up to the next whole band.
+ */
 export function taskBand(c: Criteria) {
   const avg = (c.ta + c.cc + c.lr + c.gra) / 4;
-  return Math.floor(avg * 2) / 2;
+  return Math.round(avg * 2) / 2;
 }
 
 /** Writing band: Task 2 counts double. Rounded to the nearest half band. */
@@ -48,7 +51,8 @@ export function writingBand(t1: number | null, t2: number | null) {
 
 export const aiConfigured = () => Boolean(process.env.WRITING_AI_ENDPOINT) || aiEnabled();
 
-export type EssayScore = Criteria & { feedback: string; comments: { quote: string; comment: string }[]; targets: string[] };
+export type EssayComment = { quote: string; comment: string; suggestion?: string; criterion?: "ta" | "cc" | "lr" | "gra" };
+export type EssayScore = Criteria & { feedback: string; comments: EssayComment[]; targets: string[] };
 
 const half = z.number().min(0).max(9).describe("Half band, e.g. 6.5");
 const hb = (n: number) => Math.min(9, Math.max(0, Math.round(n * 2) / 2));
@@ -58,7 +62,16 @@ const EssaySchema = z.object({
   lr: half,
   gra: half,
   feedback: z.string().describe("Max 90 words, plain English, addressed to the student."),
-  comments: z.array(z.object({ quote: z.string().describe("Exact words copied from the essay"), comment: z.string().describe("The fix, max 20 words") })).describe("Up to 4."),
+  comments: z
+    .array(
+      z.object({
+        quote: z.string().describe("Words copied EXACTLY from the essay (a phrase or one sentence), so they can be highlighted."),
+        criterion: z.enum(["ta", "cc", "lr", "gra"]).describe("The criterion this problem affects."),
+        suggestion: z.string().describe("The same text rewritten correctly / better, ready to replace the quote."),
+        comment: z.string().describe("Why, in max 20 plain words."),
+      }),
+    )
+    .describe("4 to 8 of the most useful fixes, across the criteria, in essay order."),
   targets: z.array(z.string()).describe("Up to 3 short next-step goals."),
 });
 
@@ -79,11 +92,11 @@ export async function assessEssay(t: { taskNumber: number; prompt: string; essay
   const r = await aiJson({
     task: "writing",
     system: `${WRITING_GUIDE[t.taskNumber === 1 ? 1 : 2]}
-Return: ta (Task ${t.taskNumber === 1 ? "Achievement" : "Response"}), cc, lr, gra as half bands; feedback ≤90 words to the student; up to 4 comments quoting the exact essay words with the fix; up to 3 next-step targets.`,
+Return: ta (Task ${t.taskNumber === 1 ? "Achievement" : "Response"}), cc, lr, gra as half bands; feedback ≤90 words to the student; 4–8 comments, each quoting the exact essay words, naming the criterion, giving a corrected rewrite of exactly that text and a short reason; up to 3 next-step targets.`,
     content: `Minimum: ${t.minWords} words.\nTask ${t.taskNumber} prompt:\n${t.prompt}\n\nEssay (${words} words):\n${t.essay}`,
     schema: EssaySchema,
   });
-  return { ta: hb(r.ta), cc: hb(r.cc), lr: hb(r.lr), gra: hb(r.gra), feedback: r.feedback, comments: r.comments.slice(0, 4), targets: r.targets.slice(0, 3) };
+  return { ta: hb(r.ta), cc: hb(r.cc), lr: hb(r.lr), gra: hb(r.gra), feedback: r.feedback, comments: r.comments.filter((c) => c.quote.trim()).slice(0, 8), targets: r.targets.slice(0, 3) };
 }
 
 export async function requestWritingAssessment(attemptId: string): Promise<{ queued: boolean; error?: string }> {

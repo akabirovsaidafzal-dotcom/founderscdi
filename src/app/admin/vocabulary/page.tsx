@@ -4,14 +4,15 @@ import { asc, eq, sql } from "drizzle-orm";
 import { Download, Plus, Trash2, Upload } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
-import { Badge, Button, Card, CardHeader, Field, Input, PageHeader, Select, Tabs, Textarea, buttonClass, cx } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, Field, Input, Notice, PageHeader, Select, Tabs, Textarea, buttonClass, cx } from "@/components/ui";
 import { deleteWord, importWords, saveTypingText, saveUnit, saveWord } from "./actions";
 import { VocabTools } from "./vocab-tools";
+import { RecheckLevels, TopicWithAi } from "./topic-ai";
 import { aiEnabled } from "@/lib/ai";
 
 export const metadata = { title: "Vocabulary & typing" };
 
-export default async function VocabAdmin({ searchParams }: { searchParams: Promise<{ tab?: string; unit?: string; text?: string }> }) {
+export default async function VocabAdmin({ searchParams }: { searchParams: Promise<{ tab?: string; unit?: string; text?: string; ai_error?: string }> }) {
   await requireUser(["admin", "content_manager"]);
   const sp = await searchParams;
   const tab = sp.tab === "typing" ? "typing" : "vocab";
@@ -50,9 +51,16 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                 <Plus size={15} />
               </button>
             </form>
+            <TopicWithAi ai={aiEnabled()} />
+            <RecheckLevels />
           </Card>
           {unit ? (
             <div className="space-y-5">
+              {sp.ai_error ? (
+                <Notice tone="red" title="The topic was created, but the AI couldn’t write its words">
+                  {sp.ai_error} Use “Generate words with AI” below to try again.
+                </Notice>
+              ) : null}
               <Card>
                 <CardHeader
                   title={unit.title}
@@ -103,7 +111,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                     </Field>
                     <Field label="Level">
                       <Select name="level" defaultValue={w.level}>
-                        {["B1", "B2", "C1", "C2"].map((l) => (
+                        {["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => (
                           <option key={l}>{l}</option>
                         ))}
                       </Select>
@@ -152,7 +160,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                   </Field>
                   <Field label="Level">
                     <Select name="level" defaultValue="C1">
-                      {["B1", "B2", "C1", "C2"].map((l) => (
+                      {["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => (
                         <option key={l}>{l}</option>
                       ))}
                     </Select>

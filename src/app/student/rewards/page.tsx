@@ -2,7 +2,7 @@ import { asc, desc, eq } from "drizzle-orm";
 import { Gift, Trophy } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
-import { balance, earnedTotal, REASON_LABEL } from "@/lib/points";
+import { balance, earnedTotal, fmtPoints, REASON_LABEL, seatGoal } from "@/lib/points";
 import { getSettings } from "@/lib/settings";
 import { relTime } from "@/lib/dates";
 import { Badge, Card, CardHeader, PageHeader, ProgressBar, Ring, cx } from "@/components/ui";
@@ -13,7 +13,7 @@ export const metadata = { title: "Rewards" };
 export default async function RewardsPage() {
   const u = await requireUser(["student"]);
   const db = await getDb();
-  const [bal, earned, s] = await Promise.all([balance(u.id), earnedTotal(u.id), getSettings(db)]);
+  const [bal, earned, s, goal] = await Promise.all([balance(u.id), earnedTotal(u.id), getSettings(db), seatGoal()]);
   const rewards = await db.select().from(schema.rewards).where(eq(schema.rewards.active, true)).orderBy(asc(schema.rewards.sort));
   const tx = await db.select().from(schema.pointTransactions).where(eq(schema.pointTransactions.studentId, u.id)).orderBy(desc(schema.pointTransactions.createdAt)).limit(40);
   const reds = await db
@@ -37,7 +37,7 @@ export default async function RewardsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="IELTSPoints" title="Rewards" subtitle="Earn points by studying. 1,000 points = a free official IELTS seat." />
+      <PageHeader eyebrow="IELTSPoints" title="Rewards" subtitle={`Earn points by studying. ${fmtPoints(goal)} points = a free official IELTS seat.`} />
       <div className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card className="relative overflow-hidden p-6">
           <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.16),transparent_70%)]" />
@@ -52,7 +52,7 @@ export default async function RewardsPage() {
               <div className="text-[13px] text-muted">Available to spend</div>
               <div className="font-display tabular text-[44px] font-extrabold leading-none">{bal.toLocaleString()}</div>
               <div className="mt-2 text-[13px] text-muted">
-                Lifetime earned <b className="text-ink">{earned.toLocaleString()}</b> / 1,000 towards the free IELTS seat
+                Lifetime earned <b className="text-ink">{earned.toLocaleString()}</b> / {fmtPoints(goal)} towards the free IELTS seat
               </div>
               <ProgressBar value={(earned / 1000) * 100} className="mt-3 w-64 max-w-full" />
             </div>
@@ -76,7 +76,7 @@ export default async function RewardsPage() {
         {rewards.map((r) => {
           const pending = reds.find((x) => x.r.rewardId === r.id && ["pending", "approved"].includes(x.r.status));
           return (
-            <Card key={r.id} className={cx("flex flex-col p-5", r.cost === 1000 && "border-red/40 bg-gradient-to-b from-red-50/70 to-card")}>
+            <Card key={r.id} className={cx("flex flex-col p-5", r.cost === goal && "border-red/40 bg-gradient-to-b from-red-50/70 to-card")}>
               <div className="flex items-center justify-between">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-white">
                   <Gift size={20} />

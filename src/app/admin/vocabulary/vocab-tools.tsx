@@ -40,7 +40,7 @@ export function VocabTools({ unitId, unitTitle, ai }: { unitId: string; unitTitl
             <Input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Topic, e.g. Renewable energy" aria-label="Topic" />
             <Input type="number" min={3} max={30} value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label="How many words" />
             <Select value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level">
-              {["B1", "B2", "C1", "C2"].map((l) => (
+              {["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => (
                 <option key={l}>{l}</option>
               ))}
             </Select>

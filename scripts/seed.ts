@@ -61,6 +61,7 @@ async function main() {
   }
   await staffLoginsV2();
   await libraryV2();
+  await levelsV2();
   await ensureSundays();
   if (process.env.SEED_DEMO === "1") {
     const { seedDemo } = await import("./seed-demo");
@@ -138,10 +139,10 @@ async function seedBase() {
   await db.insert(schema.typingTexts).values(TYPING_TEXTS.map((t, j) => ({ id: newId("tt"), sort: j, ...t })));
 
   await db.insert(schema.rewards).values([
-    { id: newId("rw"), title: "Free IELTS exam seat", description: "A fully paid official IELTS test registration through Founders.", cost: 1000, perStudentLimit: 1, sort: 0 },
-    { id: newId("rw"), title: "1-to-1 speaking session", description: "45 minutes with a Founders examiner-trained teacher, with written feedback.", cost: 400, sort: 1 },
-    { id: newId("rw"), title: "Free Sunday mock (priority seat)", description: "A guaranteed seat at the next offline CDI mock, even when it shows full.", cost: 300, sort: 2 },
-    { id: newId("rw"), title: "Founders merch pack", description: "Notebook, pen and tote bag.", cost: 200, stock: 50, sort: 3 },
+    { id: newId("rw"), title: "Free IELTS exam seat", description: "A fully paid official IELTS test registration through Founders.", cost: 1_000_000, perStudentLimit: 1, sort: 0 },
+    { id: newId("rw"), title: "1-to-1 speaking session", description: "45 minutes with a Founders examiner-trained teacher, with written feedback.", cost: 400_000, sort: 1 },
+    { id: newId("rw"), title: "Free Sunday mock (priority seat)", description: "A guaranteed seat at the next offline CDI mock, even when it shows full.", cost: 300_000, sort: 2 },
+    { id: newId("rw"), title: "Founders merch pack", description: "Notebook, pen and tote bag.", cost: 200_000, stock: 50, sort: 3 },
   ]);
 }
 
@@ -166,6 +167,27 @@ async function staffLoginsV2() {
       .where(eq(schema.users.username, translit(name)));
   await db.insert(schema.settings).values({ key: "staff_v2", value: { at: new Date().toISOString() } });
   console.log("Staff logins updated (superadmin, creator01, <teacher>01).");
+}
+
+/** Word and library levels re-checked once against the official IELTS↔CEFR rules and word frequency. */
+async function levelsV2() {
+  const db = await getDb();
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "levels_v2"));
+  if (done) return;
+  const { checkedWordLevel, bandToCefr } = await import("../src/lib/cefr");
+  const { mapLimit } = await import("../src/lib/pronounce");
+  const words = await db.select({ id: schema.vocabWords.id, word: schema.vocabWords.word, level: schema.vocabWords.level }).from(schema.vocabWords);
+  const checked = await mapLimit(words, 6, async (w) => ({ ...w, next: await checkedWordLevel(w.word, w.level) }));
+  let changed = 0;
+  for (const c of checked)
+    if (c.next !== c.level) {
+      await db.update(schema.vocabWords).set({ level: c.next }).where(eq(schema.vocabWords.id, c.id));
+      changed++;
+    }
+  const items = await db.select({ id: schema.libraryItems.id, band: schema.libraryItems.band, level: schema.libraryItems.level }).from(schema.libraryItems);
+  for (const it of items) if (typeof it.band === "number" && it.level !== bandToCefr(it.band)) await db.update(schema.libraryItems).set({ level: bandToCefr(it.band) }).where(eq(schema.libraryItems.id, it.id));
+  await db.insert(schema.settings).values({ key: "levels_v2", value: { at: new Date().toISOString(), words: words.length, changed } });
+  console.log(`Levels re-checked: ${changed} of ${words.length} words changed.`);
 }
 
 /** Starter library items with study packs (added once; edit or remove them in Admin → Library). */

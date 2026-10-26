@@ -7,8 +7,9 @@ import { Loader2, Sparkles, Target, Timer } from "lucide-react";
 import { Button, Card, CardHeader, cx } from "@/components/ui";
 import { submitLibraryEssay } from "./actions";
 import { AiChecking } from "@/components/writing/ai-checking";
+import { EssayReview, type ReviewComment } from "@/components/writing/essay-review";
 
-type Result = { ta: number; cc: number; lr: number; gra: number; feedback: string; comments: { quote: string; comment: string }[]; targets: string[] };
+type Result = { ta: number; cc: number; lr: number; gra: number; feedback: string; comments: ReviewComment[]; targets: string[] };
 type Last = { id: string; essay: string; words: number; band: number | null; result: Result | null; at: string } | null;
 
 const CRITERIA: [keyof Result, string][] = [
@@ -119,6 +120,11 @@ export function EssayWriter({ itemId, prompt, ai, last, history }: { itemId: str
           </Card>
         ) : null}
       </div>
+      {last?.result && last.essay ? (
+        <div id="essay-review" className="scroll-mt-24 lg:col-span-2">
+          <EssayReview essay={last.essay} comments={last.result.comments} task={2} />
+        </div>
+      ) : null}
       <AiChecking open={pending} essay={text} task={2} />
     </div>
   );
@@ -128,13 +134,11 @@ function ResultCard({ last }: { last: NonNullable<Last> }) {
   const r = last.result!;
   return (
     <Card className="p-5">
-      <div className="flex items-end justify-between">
-        <div>
-          <div className="text-[12px] font-semibold uppercase tracking-wider text-muted">Estimated band</div>
-          <div className="font-display text-[44px] font-extrabold leading-none">{last.band?.toFixed(1)}</div>
-        </div>
-        <span className="text-[12px] text-muted">{last.words} words</span>
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-[12px] font-semibold uppercase tracking-wider text-muted">Estimated band</div>
+        <span className="tabular rounded-full bg-paper-2 px-2.5 py-0.5 text-[12px] font-semibold text-ink-2">{last.words} words</span>
       </div>
+      <div className="mt-1 font-display text-[44px] font-extrabold leading-none tracking-[-0.02em]">{last.band?.toFixed(1)}</div>
       <div className="mt-4 grid grid-cols-2 gap-2">
         {CRITERIA.map(([k, label]) => (
           <div key={k} className="rounded-xl bg-paper px-3 py-2">
@@ -145,14 +149,10 @@ function ResultCard({ last }: { last: NonNullable<Last> }) {
       </div>
       {r.feedback ? <p className="mt-4 text-[14px] leading-relaxed">{r.feedback}</p> : null}
       {r.comments.length ? (
-        <ul className="mt-4 space-y-2">
-          {r.comments.map((c, i) => (
-            <li key={i} className="rounded-xl border border-line px-3 py-2 text-[13px]">
-              <span className="rounded bg-bad-bg px-1 text-bad line-through decoration-1">{c.quote}</span>
-              <span className="mt-1 block text-ink-2">{c.comment}</span>
-            </li>
-          ))}
-        </ul>
+        <a href="#essay-review" className="mt-4 flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 text-[13px] font-semibold transition hover:border-line-2">
+          <span>{r.comments.length} fixes highlighted in your essay</span>
+          <span className="shrink-0 whitespace-nowrap text-red">See below ↓</span>
+        </a>
       ) : null}
       {r.targets.length ? (
         <ul className="mt-4 space-y-1.5 text-[13px]">

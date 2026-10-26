@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, Flame, Gift, Target, Armchair } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { activePlan, resolveTaskHref, tasksBetween } from "@/lib/plan";
-import { earnedTotal } from "@/lib/points";
+import { earnedTotal, fmtPoints, seatGoal } from "@/lib/points";
 import { categoryStats, skillTrends } from "@/lib/progress";
 import { activityStreak, latestSubmitted, studentAssignments, upcomingSessions } from "@/lib/student";
 import { addDays, fmtDay, isoDay, relTime } from "@/lib/dates";
@@ -23,6 +23,7 @@ const SKILL_COLOR = { listening: "var(--listening)", reading: "var(--reading)", 
 export default async function StudentHome() {
   const u = await requireUser(["student"]);
   const today = isoDay();
+  const goal = await seatGoal();
   const [plan, todays, earned, trends, cats, assignments, sessions, activity, recent] = await Promise.all([
     activePlan(u.id),
     tasksBetween(u.id, addDays(today, -3), today),
@@ -130,17 +131,17 @@ export default async function StudentHome() {
               <div>
                 <div className="text-[12.5px] font-semibold text-muted">Free IELTS seat</div>
                 <div className="mt-1 font-display tabular text-[28px] font-extrabold leading-none">
-                  <CountUp value={Math.min(earned, 1000)} />
-                  <span className="text-[16px] text-muted"> / 1,000</span>
+                  <CountUp value={Math.min(earned, goal)} />
+                  <span className="text-[16px] text-muted"> / {fmtPoints(goal)}</span>
                 </div>
               </div>
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-red text-white">
                 <Gift size={20} />
               </div>
             </div>
-            <ProgressBar value={(earned / 1000) * 100} className="mt-4" />
+            <ProgressBar value={(earned / goal) * 100} className="mt-4" />
             <div className="mt-2 flex justify-between text-[12px] text-muted">
-              <span>{earned >= 1000 ? "Unlocked — redeem it now!" : `${1000 - earned} points to go`}</span>
+              <span>{earned >= goal ? "Unlocked — redeem it now!" : `${fmtPoints(goal - earned)} points to go`}</span>
               <Link href="/student/rewards" className="font-semibold text-ink hover:text-red">
                 Rewards →
               </Link>

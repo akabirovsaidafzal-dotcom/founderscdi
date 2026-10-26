@@ -131,7 +131,7 @@ export function Stage({ video, images }: { video: string; images: string[] }) {
             {[
               ["60+", "real tests"],
               ["3", "skills · L R W"],
-              ["1,000", "points = free IELTS seat"],
+              ["Free", "IELTS seat with IELTSPoints"],
             ].map(([n, l]) => (
               <div key={l} className="flex items-baseline gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5">
                 <span className="font-display tabular text-[19px] font-extrabold">{n}</span>

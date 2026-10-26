@@ -3,21 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BarChart3, BookA, CalendarCheck, Check, Crown, Gift, Headphones, Ticket, Map, Minus, MonitorCheck, PenLine, Phone, Sparkles, Timer } from "lucide-react";
 import { getUser, homeFor } from "@/lib/auth";
+import { fmtPoints, seatGoal } from "@/lib/points";
 import { FREE } from "@/lib/tier";
 import { buttonClass, cx } from "@/components/ui";
 
 export const metadata = { title: { absolute: "Founders CDI — prepare for IELTS, win a free seat" } };
 
 export default async function Home() {
-  const u = await getUser();
+  const [u, goal] = await Promise.all([getUser(), seatGoal()]);
   // the landing page always shows; signed-in visitors get a shortcut to their dashboard
   const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
 
   return (
     <main className="landing min-h-svh overflow-x-clip bg-paper text-ink">
       <Nav home={home} />
-      <Hero />
-      <Strip />
+      <Hero goal={goal} />
+      <Strip goal={goal} />
       <Seat />
       <Features />
       <World />
@@ -57,21 +58,21 @@ function Nav({ home }: { home: string | null }) {
   );
 }
 
-function Hero() {
+function Hero({ goal }: { goal: number }) {
   return (
     <section className="relative">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(60%_60%_at_70%_20%,rgb(237_21_21/0.10),transparent_70%)]" />
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-20">
         <div className="fade-in">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[12.5px] font-semibold text-ink-2 shadow-xs">
-            <Gift size={14} className="text-red" /> 1,000 IELTSPoints = a free official IELTS seat
+            <Gift size={14} className="text-red" /> {fmtPoints(goal)} IELTSPoints = a free official IELTS seat
           </span>
           <h1 className="mt-5 font-display text-[clamp(28px,calc(10.4vw-4px),60px)] font-extrabold uppercase leading-[0.98] tracking-[-0.025em] lg:text-[clamp(40px,calc(5.3vw-6px),58px)]">
             <span className="block whitespace-nowrap">Prepare for IELTS.</span>
             <span className="block whitespace-nowrap text-red">Win a free seat.</span>
           </h1>
           <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink-2">
-            Every test, drill and essay you finish earns IELTSPoints. Collect 1,000 and Founders pays for your official IELTS exam.
+            Every test, drill and essay you finish earns IELTSPoints. Collect {fmtPoints(goal)} and Founders pays for your official IELTS exam.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/login?tab=register" className={buttonClass("primary", "lg")}>
@@ -89,7 +90,7 @@ function Hero() {
         </div>
         <div className="relative">
           <ExamCard />
-          <SeatTicket />
+          <SeatTicket goal={goal} />
         </div>
       </div>
     </section>
@@ -97,7 +98,7 @@ function Hero() {
 }
 
 /** The free-seat goal as a boarding-pass style card, overlapping the exam screen on wider screens. */
-function SeatTicket() {
+function SeatTicket({ goal }: { goal: number }) {
   return (
     <div className="stage-in relative z-20 mx-auto mt-4 flex w-full max-w-[340px] items-center gap-4 rounded-2xl border border-line bg-card p-4 shadow-pop sm:absolute sm:-bottom-12 sm:-left-6 sm:mt-0 sm:w-[300px] lg:-left-10" style={{ animationDelay: ".25s" }}>
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red text-white">
@@ -107,7 +108,7 @@ function SeatTicket() {
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-[12.5px] font-semibold text-muted">Free IELTS seat</span>
           <span className="tabular text-[12.5px] font-bold">
-            820 <span className="font-medium text-muted">/ 1,000</span>
+            {fmtPoints(Math.round(goal * 0.82))} <span className="font-medium text-muted">/ {fmtPoints(goal)}</span>
           </span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-2">
@@ -167,7 +168,7 @@ function Q({ n, text, state, answer, given }: { n: number; text: string; state: 
   );
 }
 
-function Strip() {
+function Strip({ goal }: { goal: number }) {
   return (
     <section className="border-y border-line bg-card">
       <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-4">
@@ -175,7 +176,7 @@ function Strip() {
           ["60+", "real IELTS tests"],
           ["L · R · W", "full sections or one part"],
           ["Every Sunday", "offline CDI mock"],
-          ["1,000 pts", "= a free official IELTS seat"],
+          [`${fmtPoints(goal)} pts`, "= a free official IELTS seat"],
         ].map(([n, l]) => (
           <div key={l} className="px-2">
             <div className="font-display text-[26px] font-extrabold tracking-[-0.02em]">{n}</div>
@@ -190,7 +191,7 @@ function Strip() {
 const SEAT_STEPS = [
   { n: "01", title: "Practise", body: "Full tests, single parts, drills, essays and vocabulary — on the real CDI screen." },
   { n: "02", title: "Earn IELTSPoints", body: "Points for every finished test, plan task, improved score and Sunday mock." },
-  { n: "03", title: "Sit IELTS for free", body: "Reach 1,000 points and Founders books and pays for your official exam." },
+  { n: "03", title: "Sit IELTS for free", body: "Reach the free-seat goal and Founders books and pays for your official exam." },
 ];
 
 function Seat() {

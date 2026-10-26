@@ -9,6 +9,7 @@ import { CATEGORY_LABEL, scopeDuration, scopeLabel } from "@/lib/tests/engine";
 import type { AttemptResult } from "@/lib/tests/types";
 import { assessmentsFor, CRITERIA_LABEL, aiConfigured } from "@/lib/writing";
 import { CheckWritingNow } from "./writing/check-now";
+import { EssayReview } from "./writing/essay-review";
 import { getUser } from "@/lib/auth";
 import { fmtDateTime, fmtDuration } from "@/lib/dates";
 import { AccuracyBars } from "./charts";
@@ -300,6 +301,7 @@ function WritingReport({
                   <div className="whitespace-pre-wrap rounded-xl bg-paper p-4 text-[14.5px] leading-relaxed" style={{ fontFamily: "Arial, sans-serif" }}>
                     {essay || <span className="italic text-muted">No answer written.</span>}
                   </div>
+                  {shown?.comments?.length && essay ? <a href="#review-task" className="mt-2 inline-block text-[12.5px] font-semibold text-red">{shown.comments.length} fixes highlighted below ↓</a> : null}
                 </div>
               </div>
               {shown ? (
@@ -322,6 +324,11 @@ function WritingReport({
                         </li>
                       ))}
                     </ul>
+                  ) : null}
+                  {shown.comments?.length && essay ? (
+                    <div id="review-task" className="mt-5 scroll-mt-24">
+                      <EssayReview essay={essay} comments={shown.comments} task={n === 1 ? 1 : 2} />
+                    </div>
                   ) : null}
                   {shown.source === "ai" ? (
                     <p className="mt-3 flex items-center gap-1.5 text-[12px] text-muted">

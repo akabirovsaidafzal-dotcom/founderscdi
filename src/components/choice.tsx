@@ -48,7 +48,7 @@ export function OptionButton({
     >
       <span
         className={cx(
-          "grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full border-[1.5px] text-[11px] font-extrabold transition-colors duration-200",
+          "grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full border-[1.5px] font-display text-[11px] font-extrabold leading-none transition-colors duration-200 [&>*]:block",
           state === "selected" ? "border-red bg-red text-[#fff]" : state === "right" ? "border-ok bg-ok text-[#fff]" : state === "wrong" ? "border-bad bg-bad text-[#fff]" : state === "missed" ? "border-ok text-ok" : "border-line-2 text-muted group-hover:border-ink/40",
         )}
       >

@@ -1,5 +1,6 @@
 "use server";
 
+import { bandToCefr } from "@/lib/cefr";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -26,7 +27,8 @@ export async function saveLibraryItem(form: FormData) {
     url: String(form.get("url") ?? "").trim() || null,
     thumbnailUrl: String(form.get("thumbnailUrl") ?? "").trim() || null,
     skills: form.getAll("skills").map(String),
-    level: String(form.get("level") ?? "").trim() || null,
+    // with a band, the CEFR level is derived from it (official mapping), so the two never disagree
+    level: Number(form.get("band")) ? bandToCefr(Number(form.get("band"))) : String(form.get("level") ?? "").trim() || null,
     band: Number(form.get("band")) || null,
     minutes: Number(form.get("minutes")) || null,
     status,
@@ -97,7 +99,7 @@ export async function importLibrary(form: FormData) {
         body: d.body || null,
         url: d.url && /^https?:\/\//i.test(d.url) ? d.url : null,
         skills: d.skills,
-        level: d.level || null,
+        level: typeof d.band === "number" ? bandToCefr(d.band) : d.level || null,
         band: d.band ?? null,
         minutes: d.minutes ?? null,
         extras: d.extras,
