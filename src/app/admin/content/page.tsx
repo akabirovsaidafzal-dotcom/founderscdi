@@ -1,4 +1,5 @@
 import { CoverField } from "./cover-field";
+import { StudyPackEditor } from "./study-pack-editor";
 import { aiEnabled } from "@/lib/ai";
 import { FilePicker, SubmitButton } from "@/components/choice";
 import Link from "next/link";
@@ -12,6 +13,8 @@ import { deleteLibraryItem, importLibrary, saveLibraryItem } from "./actions";
 import { UploadInput } from "@/components/upload-input";
 
 export const metadata = { title: "Library" };
+// AI cover pictures and study-pack generation can take a while
+export const maxDuration = 300;
 
 export default async function ContentPage({ searchParams }: { searchParams: Promise<{ edit?: string; new?: string }> }) {
   await requireUser(["admin", "content_manager"]);
@@ -60,6 +63,10 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
             <Field label="Text (article body, essay or transcript)" className="lg:col-span-2">
               <Textarea name="body" rows={10} defaultValue={editing?.body ?? ""} />
             </Field>
+            <div className="rounded-2xl border border-line bg-paper/60 p-4 lg:col-span-2">
+              <div className="mb-3 text-[13px] font-semibold text-ink-2">Study pack (shown under the text)</div>
+              <StudyPackEditor key={editing?.id ?? "new"} quiz={editing?.extras?.quiz ?? []} vocab={editing?.extras?.vocab ?? []} ai={aiEnabled()} />
+            </div>
             <div className="grid grid-cols-3 gap-3 lg:col-span-2">
               <Field label="Level">
                 <Input name="level" defaultValue={editing?.level ?? ""} placeholder="B2 / C1" />

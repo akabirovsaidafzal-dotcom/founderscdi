@@ -35,10 +35,41 @@ export async function saveLibraryItem(form: FormData) {
     publishAt: publishAt ? new Date(`${publishAt}:00+05:00`) : null,
   };
   if (!values.title) throw new Error("Title is required");
-  if (id) await db.update(schema.libraryItems).set(values).where(eq(schema.libraryItems.id, id));
-  else await db.insert(schema.libraryItems).values({ id: newId("lib"), createdBy: u.id, ...values });
+  // study pack from the editor (quiz + key vocabulary); other extras (source, timeline, writing task…) are kept
+  const pack = studyPack(form);
+  if (id) {
+    const [old] = await db.select({ extras: schema.libraryItems.extras }).from(schema.libraryItems).where(eq(schema.libraryItems.id, id));
+    await db.update(schema.libraryItems).set({ ...values, ...(pack ? { extras: { ...(old?.extras ?? {}), ...pack } } : {}) }).where(eq(schema.libraryItems.id, id));
+  } else await db.insert(schema.libraryItems).values({ id: newId("lib"), createdBy: u.id, ...values, ...(pack ? { extras: pack } : {}) });
   await audit(u.id, id ? "library.update" : "library.create", "library_item", id, { title: values.title, status });
   redirect("/admin/content");
+}
+
+const PackQuiz = z.array(z.object({ q: z.string().max(500), options: z.array(z.string().max(300)).min(2).max(6), answer: z.number().int().min(0), why: z.string().max(600).optional() })).max(60);
+const PackVocab = z.array(z.object({ word: z.string().max(80), meaning: z.string().max(400), example: z.string().max(600).optional(), level: z.string().max(4).optional() })).max(80);
+
+function studyPack(form: FormData) {
+  const q = form.get("quizJson");
+  const v = form.get("vocabJson");
+  if (q === null && v === null) return null;
+  const parse = <T,>(raw: FormDataEntryValue | null, schema: z.ZodType<T>): T | undefined => {
+    try {
+      const r = schema.safeParse(JSON.parse(String(raw ?? "[]")));
+      return r.success ? r.data : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+  const quiz = parse(q, PackQuiz)
+    ?.map((x) => {
+      // drop empty options and keep the correct answer pointing at the same option
+      const kept = x.options.map((o, i) => ({ o: o.trim(), i })).filter((k) => k.o);
+      const answer = Math.max(0, kept.findIndex((k) => k.i === x.answer));
+      return { q: x.q.trim(), options: kept.map((k) => k.o), answer, ...(x.why?.trim() ? { why: x.why.trim() } : {}) };
+    })
+    .filter((x) => x.q && x.options.length >= 2);
+  const vocab = parse(v, PackVocab)?.filter((x) => x.word.trim() && x.meaning.trim());
+  return { ...(quiz ? { quiz } : {}), ...(vocab ? { vocab } : {}) };
 }
 
 export async function deleteLibraryItem(form: FormData) {

@@ -416,3 +416,6 @@ html[data-theme="dark"] [data-portal="student"] .exam-root {
   color: #1f2023;
 }
 html[data-theme="dark"] [data-portal="student"] mark.bg-blush { background-color: rgb(237 21 21 / 0.24); color: #f5a3a3; }
+/* question numbers outside the exam screen (library quiz, vocab) at night: a quiet outlined box, not a white block */
+html[data-theme="dark"] [data-portal="student"] :not(.exam-root) .qnum { background: transparent; color: #f7f6f4; border-color: rgb(247 246 244 / 0.28); }
+html[data-theme="dark"] [data-portal="student"] .exam-root .qnum { background: #fff; color: #1f2023; border-color: #1f2023; }
