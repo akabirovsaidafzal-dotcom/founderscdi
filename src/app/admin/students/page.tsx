@@ -1,3 +1,4 @@
+import { FilePicker, SubmitButton } from "@/components/choice";
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { Download, Search, Upload, UserPlus } from "lucide-react";
@@ -75,10 +76,10 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
           <Card>
             <CardHeader title="Bulk import (CSV / Excel → CSV)" subtitle="Columns: full name, teacher, group, phone, password (optional)" />
             <form action={importStudents} className="grid gap-3 p-5">
-              <input type="file" name="file" accept=".csv,text/csv" required className="text-[13px]" />
-              <Button variant="dark">
+              <FilePicker name="file" accept=".csv,text/csv" required label="Choose a .csv file" />
+              <SubmitButton pendingText="Importing…">
                 <Upload size={15} /> Import students
-              </Button>
+              </SubmitButton>
               <p className="text-[12px] text-muted">Save as CSV UTF-8. Teacher: full name or staff ID.</p>
             </form>
           </Card>

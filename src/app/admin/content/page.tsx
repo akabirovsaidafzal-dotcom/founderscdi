@@ -1,3 +1,4 @@
+import { FilePicker, SubmitButton } from "@/components/choice";
 import Link from "next/link";
 import { desc } from "drizzle-orm";
 import { Plus, Upload } from "lucide-react";
@@ -133,10 +134,10 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
       <Card className="mt-5">
         <CardHeader title="Import" subtitle="JSON from the File converter, or CSV: kind, title, summary, url, body, skills, level, band, minutes, status" />
         <form action={importLibrary} className="flex flex-wrap items-center gap-3 p-5">
-          <input type="file" name="file" accept=".csv,.json" required className="text-[13px]" />
-          <Button variant="dark" size="sm">
+          <FilePicker name="file" accept=".csv,.json" required compact label="Choose a .json or .csv file" />
+          <SubmitButton pendingText="Importing…">
             <Upload size={14} /> Import
-          </Button>
+          </SubmitButton>
         </form>
       </Card>
     </div>

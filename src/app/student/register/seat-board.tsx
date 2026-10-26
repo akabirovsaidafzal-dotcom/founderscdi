@@ -99,7 +99,8 @@ export function SeatBoard({
               setMsg(null);
               setOfferWait(false);
             }}
-            className={cx("w-full rounded-2xl border p-4 text-left transition", selected === x.id ? "border-ink bg-card shadow-card" : "border-line bg-card/60 hover:border-line-2")}
+            aria-pressed={selected === x.id}
+            className={cx("relative w-full rounded-2xl border-[1.5px] p-4 text-left transition-[background-color,border-color,box-shadow] duration-200", selected === x.id ? "border-red bg-red-50 shadow-[0_0_0_3px_rgb(237_21_21/0.12)]" : "border-line bg-card/60 hover:border-line-2")}
           >
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-bold">{fmt(x.date)}</span>
@@ -242,6 +243,11 @@ export function SeatBoard({
                     {busy ? "Booking…" : "Register for this Sunday"}
                   </Button>
                 )}
+                {!busy && (!telegram.trim() || !consent) ? (
+                  <p className="text-center text-[12.5px] font-medium text-muted">
+                    {!telegram.trim() ? "Add your Telegram username" : "Tick the agreement above"} to register.
+                  </p>
+                ) : null}
               </div>
             ) : (
               <div className="rounded-xl bg-paper px-4 py-3 text-[14px] text-muted">Registration for this date is closed.</div>

@@ -1,3 +1,4 @@
+import { FilePicker, SubmitButton } from "@/components/choice";
 import Link from "next/link";
 import { asc, eq, sql } from "drizzle-orm";
 import { Download, Plus, Trash2, Upload } from "lucide-react";
@@ -183,10 +184,10 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                 <CardHeader title="Import words (CSV)" subtitle="Columns: word, pos, definition, uz, ru, example, context, collocations, level" />
                 <form action={importWords} className="flex flex-wrap items-center gap-3 p-5">
                   <input type="hidden" name="unitId" value={unit.id} />
-                  <input type="file" name="file" accept=".csv" required className="text-[13px]" />
-                  <Button variant="dark" size="sm">
+                  <FilePicker name="file" accept=".csv" required compact label="Choose a .csv file" />
+                  <SubmitButton pendingText="Importing…">
                     <Upload size={14} /> Import into “{unit.title}”
-                  </Button>
+                  </SubmitButton>
                 </form>
               </Card>
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { OptionButton } from "@/components/choice";
 import { Ipa, speak } from "./ipa";
 
 import { AnimatePresence, motion } from "motion/react";
@@ -458,17 +459,9 @@ function Context({ words, record, onDone }: { words: Word[]; record: (id: string
           {options.map((o, k) => {
             const state = picked ? (o.id === w.id ? "right" : o.id === picked ? "wrong" : "idle") : "idle";
             return (
-              <button
-                key={o.id}
-                onClick={() => choose(o.id)}
-                className={cx(
-                  "flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-[14.5px] transition",
-                  state === "right" ? "border-green bg-green-50" : state === "wrong" ? "border-red bg-red-50" : "border-line hover:border-line-2 hover:bg-paper",
-                )}
-              >
-                <span className="font-display font-extrabold text-muted">{String.fromCharCode(65 + k)}</span>
+              <OptionButton key={o.id} state={state} letter={String.fromCharCode(65 + k)} disabled={!!picked} onClick={() => choose(o.id)} className="py-3 text-[14.5px]">
                 {o.definition}
-              </button>
+              </OptionButton>
             );
           })}
         </div>

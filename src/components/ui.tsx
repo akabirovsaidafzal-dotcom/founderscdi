@@ -8,7 +8,7 @@ export const cx = clsx;
 type BtnVariant = "primary" | "dark" | "outline" | "ghost" | "soft" | "danger";
 type BtnSize = "sm" | "md" | "lg";
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 select-none whitespace-nowrap";
 const btnVariants: Record<BtnVariant, string> = {
   primary: "bg-red text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.16),0_1px_2px_rgb(31_32_35_/_0.08)] hover:bg-red-deep",
   dark: "bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.12)] hover:bg-ink-soft",

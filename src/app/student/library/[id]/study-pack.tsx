@@ -1,9 +1,10 @@
 "use client";
 
+import { Hint, OptionButton } from "@/components/choice";
 import { Pronounce } from "@/components/vocab/ipa";
 
 import { useRef, useState } from "react";
-import { Check, Clock, Download, FileText, ListChecks, PenLine, RotateCcw, Sparkles, X } from "lucide-react";
+import { Check, Clock, Download, FileText, ListChecks, PenLine, RotateCcw, Sparkles } from "lucide-react";
 import type { LibraryExtras } from "@/lib/db/schema";
 import Link from "next/link";
 import { Badge, Button, Card, buttonClass, cx } from "@/components/ui";
@@ -159,22 +160,11 @@ function Quiz({ quiz }: { quiz: NonNullable<LibraryExtras["quiz"]> }) {
             <div className="mt-2 grid gap-1.5 pl-9 sm:grid-cols-2">
               {q.options.map((o, oi) => {
                 const on = picked[i] === oi;
-                const right = checked && oi === q.answer;
-                const wrong = checked && on && oi !== q.answer;
+                const state = checked ? (oi === q.answer ? (on ? "right" : "missed") : on ? "wrong" : "idle") : on ? "selected" : "idle";
                 return (
-                  <button
-                    key={oi}
-                    type="button"
-                    disabled={checked}
-                    onClick={() => setPicked((p) => ({ ...p, [i]: oi }))}
-                    className={cx(
-                      "flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[14px] transition",
-                      right ? "border-green bg-green-50 font-semibold text-green" : wrong ? "border-red/50 bg-red-50 text-red-600" : on ? "border-ink bg-paper-2 font-semibold" : "border-line hover:border-line-2",
-                    )}
-                  >
-                    {right ? <Check size={14} /> : wrong ? <X size={14} /> : <span className="h-3.5 w-3.5 rounded-full border-2 border-current opacity-40" />}
+                  <OptionButton key={oi} state={state} letter={String.fromCharCode(65 + oi)} disabled={checked} onClick={() => setPicked((p) => ({ ...p, [i]: oi }))}>
                     {o}
-                  </button>
+                  </OptionButton>
                 );
               })}
             </div>
@@ -194,9 +184,12 @@ function Quiz({ quiz }: { quiz: NonNullable<LibraryExtras["quiz"]> }) {
             <RotateCcw size={15} /> Try again
           </Button>
         ) : (
-          <Button onClick={() => setChecked(true)} disabled={Object.keys(picked).length < quiz.length}>
-            Check answers ({Object.keys(picked).length}/{quiz.length})
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={() => setChecked(true)} disabled={Object.keys(picked).length < quiz.length}>
+              Check answers ({Object.keys(picked).length}/{quiz.length})
+            </Button>
+            {Object.keys(picked).length < quiz.length ? <Hint>Answer all {quiz.length} questions to check them.</Hint> : null}
+          </div>
         )}
       </div>
     </Card>

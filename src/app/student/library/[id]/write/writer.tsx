@@ -83,10 +83,23 @@ export function EssayWriter({ itemId, prompt, ai, last, history }: { itemId: str
         </Card>
         {error ? <p className="rounded-lg bg-bad-bg px-3 py-2 text-[13px] text-bad">{error}</p> : null}
         <div className="flex flex-wrap items-center gap-3">
-          <Button size="lg" disabled={pending || words < 120 || !ai} onClick={submit}>
+          <Button size="lg" disabled={pending || words < 120 || !ai} onClick={submit} title={!ai ? "The AI checker isn’t connected yet" : words < 120 ? `Write at least 120 words (${words} so far)` : undefined}>
             {pending ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />} {pending ? "Checking…" : "Check with AI"}
           </Button>
-          <span className="text-[12.5px] text-muted">{ai ? "An estimate, not an official IELTS score." : "AI checking isn’t connected yet."}</span>
+          {!ai ? (
+            <span className="text-[13px] font-medium text-bad">AI checking isn’t connected yet.</span>
+          ) : words < 120 ? (
+            <span className="flex min-w-[220px] flex-1 items-center gap-3">
+              <span className="h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-paper-2">
+                <span className="block h-full rounded-full bg-red transition-[width] duration-300" style={{ width: `${(words / 120) * 100}%` }} />
+              </span>
+              <span className="text-[13px] font-medium text-ink-2">
+                Write <b className="tabular">{120 - words}</b> more word{120 - words === 1 ? "" : "s"} to unlock the AI check
+              </span>
+            </span>
+          ) : (
+            <span className="text-[12.5px] text-muted">An estimate, not an official IELTS score.</span>
+          )}
         </div>
       </div>
 
