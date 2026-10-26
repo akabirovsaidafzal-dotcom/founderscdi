@@ -15,21 +15,25 @@ export function UploadButton({ accept, onUploaded, label = "Upload", blob, class
   const [busy, setBusy] = useState(false);
   const [pct, setPct] = useState(0);
   const [err, setErr] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
   const go = async (file: File) => {
     setBusy(true);
     setErr(null);
     setPct(0);
+    setDone(null);
     try {
       if (blob) {
         const r = await upload(`founders/${file.name}`, file, { access: "public", handleUploadUrl: "/api/admin/blob", onUploadProgress: (e) => setPct(Math.round(e.percentage)) });
         onUploaded(r.url);
+        setDone(file.name);
       } else {
         const fd = new FormData();
         fd.append("file", file);
         const r = await fetch("/api/admin/upload-local", { method: "POST", body: fd });
         const d = await r.json();
-        if (!r.ok) throw new Error(d.error ?? "Upload failed");
+        if (!r.ok) throw new Error(r.status === 501 ? "File storage isn’t connected yet. In Vercel: Storage → Blob → Create and connect it to this project, then redeploy. Until then, paste a link." : (d.error ?? "Upload failed"));
         onUploaded(d.url);
+        setDone(file.name);
       }
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Upload failed");
@@ -59,7 +63,8 @@ export function UploadButton({ accept, onUploaded, label = "Upload", blob, class
           e.target.value = "";
         }}
       />
-      {err ? <span className="mt-1 text-[12px] text-red-600">{err}</span> : null}
+      {err ? <span className="mt-1 max-w-[340px] text-[12px] font-medium text-bad">{err}</span> : null}
+      {done && !err ? <span className="mt-1 max-w-[240px] truncate text-[12px] font-medium text-ok">Uploaded: {done}</span> : null}
     </span>
   );
 }

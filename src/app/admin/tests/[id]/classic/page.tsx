@@ -21,7 +21,7 @@ export default async function ClassicEditPage({ params }: { params: Promise<{ id
   return (
     <div>
       <PageHeader eyebrow="Test bank" title={t.title} subtitle={t.draft ? "Showing your unpublished draft." : undefined} />
-      <ClassicEditor testId={t.id} initial={toLegacy(content)} advancedHref={`/admin/tests/${t.id}`} />
+      <ClassicEditor blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} testId={t.id} initial={toLegacy(content)} advancedHref={`/admin/tests/${t.id}`} />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { convertLegacy, type LegacyQ, type LegacyTest } from "@/lib/tests/legacy
 import { countQuestions, validateContent } from "@/lib/tests/engine";
 import { Button, Card, CardHeader, Field, Input, Select, Textarea, buttonClass, cx } from "@/components/ui";
 import { saveClassic } from "../classic-actions";
+import { UploadButton } from "@/components/upload-button";
 
 /*
  * Classic editor — the same flow as the old founderscdi.uz admin:
@@ -56,7 +57,7 @@ const textToAnswer = (type: string, s: string): string | string[] => {
   return parts.length > 1 ? parts : (parts[0] ?? "");
 };
 
-export function ClassicEditor({ testId, initial, advancedHref }: { testId?: string; initial: LegacyTest; advancedHref?: string }) {
+export function ClassicEditor({ testId, initial, advancedHref, blob = false }: { testId?: string; initial: LegacyTest; advancedHref?: string; blob?: boolean }) {
   const router = useRouter();
   const [t, setT] = useState<LegacyTest>(initial);
   const [importOpen, setImportOpen] = useState(false);
@@ -165,8 +166,8 @@ export function ClassicEditor({ testId, initial, advancedHref }: { testId?: stri
               <Input value={t.description ?? ""} onChange={(e) => set({ description: e.target.value })} />
             </Field>
             {isListening ? (
-              <Field label="Audio URL (whole test)" className="sm:col-span-2">
-                <Input value={t.audioUrl ?? ""} onChange={(e) => set({ audioUrl: e.target.value })} placeholder="https://…/listening-21.mp3" />
+              <Field label="Audio (whole test) — paste a link or upload an MP3" className="sm:col-span-2">
+                <AudioField value={t.audioUrl ?? ""} onChange={(v) => set({ audioUrl: v })} blob={blob} placeholder="https://…/listening-21.mp3" />
               </Field>
             ) : null}
           </div>
@@ -260,7 +261,7 @@ export function ClassicEditor({ testId, initial, advancedHref }: { testId?: stri
             />
             <div className="space-y-3 p-5">
               {t.questions.map((q, i) => (
-                <QuestionCard key={q.id} q={q} i={i} t={t} setQ={setQ} move={move} remove={() => set({ questions: t.questions.filter((_, k) => k !== i) })} />
+                <QuestionCard key={q.id} q={q} i={i} t={t} setQ={setQ} move={move} blob={blob} remove={() => set({ questions: t.questions.filter((_, k) => k !== i) })} />
               ))}
               {!t.questions.length ? <p className="text-[13px] text-muted">Use “Add question…” — a new type starts a new group with its own instruction.</p> : null}
             </div>
@@ -322,7 +323,7 @@ export function ClassicEditor({ testId, initial, advancedHref }: { testId?: stri
   );
 }
 
-function QuestionCard({ q, i, t, setQ, move, remove }: { q: LegacyQ; i: number; t: LegacyTest; setQ: (i: number, p: Partial<LegacyQ>) => void; move: (i: number, d: -1 | 1) => void; remove: () => void }) {
+function QuestionCard({ q, i, t, setQ, move, remove, blob }: { q: LegacyQ; i: number; t: LegacyTest; setQ: (i: number, p: Partial<LegacyQ>) => void; move: (i: number, d: -1 | 1) => void; remove: () => void; blob: boolean }) {
   const starts = q.instruction !== undefined;
   const typeLabel = TYPES.find((x) => x.value === q.type)?.label ?? q.type;
   const options = q.options ?? [];
@@ -352,7 +353,11 @@ function QuestionCard({ q, i, t, setQ, move, remove }: { q: LegacyQ; i: number; 
           <Input value={q.title ?? ""} onChange={(e) => setQ(i, { title: e.target.value })} placeholder="Group title (optional), e.g. Poppy Reserve" aria-label="Group title" />
           <Textarea rows={2} className="sm:col-span-2" value={q.instruction ?? ""} onChange={(e) => setQ(i, { instruction: e.target.value })} placeholder="Instruction, e.g. Write NO MORE THAN TWO WORDS from the passage for each answer." />
           <Input className="sm:col-span-2" value={q.imageUrl ?? ""} onChange={(e) => setQ(i, { imageUrl: e.target.value || undefined })} placeholder="Image URL (map, plan, diagram — optional)" aria-label="Image URL" />
-          {t.type === "LISTENING" ? <Input className="sm:col-span-2" value={q.partAudioUrl ?? ""} onChange={(e) => setQ(i, { partAudioUrl: e.target.value || undefined })} placeholder="Part audio URL (optional, if each part has its own MP3)" /> : null}
+          {t.type === "LISTENING" ? (
+            <div className="sm:col-span-2">
+              <AudioField value={q.partAudioUrl ?? ""} onChange={(v) => setQ(i, { partAudioUrl: v || undefined })} blob={blob} placeholder="Part audio (optional, if each part has its own MP3): link or upload" />
+            </div>
+          ) : null}
           {q.type === "MATCHING" || q.type === "PLAN_MAP_LABELING" ? (
             <>
               <Input value={q.questionsLabel ?? ""} onChange={(e) => setQ(i, { questionsLabel: e.target.value || undefined })} placeholder="Questions label (e.g. Paragraphs)" />
@@ -512,4 +517,17 @@ function ImportModal({ onClose, onImport }: { onClose: () => void; onImport: (t:
 function toRoman(n: number) {
   const r = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
   return r[n] ?? String(n);
+}
+
+/** Audio: paste a link or upload a file (MP3, M4A, WAV, OGG); a player appears so the file can be checked. */
+function AudioField({ value, onChange, blob, placeholder }: { value: string; onChange: (v: string) => void; blob: boolean; placeholder?: string }) {
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-start gap-2">
+        <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1" />
+        <UploadButton accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" blob={blob} onUploaded={onChange} label="Upload audio" />
+      </div>
+      {value ? <audio src={value} controls preload="metadata" className="h-10 w-full" /> : null}
+    </div>
+  );
 }

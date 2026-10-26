@@ -13,7 +13,7 @@ export default async function NewTestPage({ searchParams }: { searchParams: Prom
   return (
     <div>
       <PageHeader eyebrow="Test bank" title="New test" />
-      <ClassicEditor initial={{ title: "", type, duration: DURATION[type], description: "", ...(type === "READING" ? { passages: [{ id: "passage-1", title: "", content: "" }] } : {}), questions: [] }} />
+      <ClassicEditor blob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} initial={{ title: "", type, duration: DURATION[type], description: "", ...(type === "READING" ? { passages: [{ id: "passage-1", title: "", content: "" }] } : {}), questions: [] }} />
     </div>
   );
 }
