@@ -12,6 +12,9 @@ export const PORTAL_HOSTS: Record<string, (p: Portal) => string> = {
   "founderscdi.vercel.app": (p) => `founderscdi-${p}.vercel.app`,
   "founderscdi.uz": (p) => `${p}.founderscdi.uz`,
   "www.founderscdi.uz": (p) => `${p}.founderscdi.uz`,
+  // new domain (once registered and added in Vercel): every current address keeps working alongside it
+  "foundersenglishschoolcdi.uz": (p) => `${p}.foundersenglishschoolcdi.uz`,
+  "www.foundersenglishschoolcdi.uz": (p) => `${p}.foundersenglishschoolcdi.uz`,
 };
 
 export function portalOf(host: string): { portal: Portal; main: string } | null {
