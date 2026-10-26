@@ -78,7 +78,7 @@ export default async function RewardsPage() {
           return (
             <Card key={r.id} className={cx("flex flex-col p-5", r.cost === goal && "border-red/40 bg-gradient-to-b from-red-50/70 to-card")}>
               <div className="flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-white">
+                <span className={cx("grid h-11 w-11 place-items-center rounded-2xl text-white", r.cost === goal ? "bg-red" : "bg-ink")}>
                   <Gift size={20} />
                 </span>
                 <span className="font-display tabular text-[22px] font-extrabold">{r.cost.toLocaleString()}</span>

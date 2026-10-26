@@ -239,7 +239,7 @@ export function AnnotationProvider({
       {noteEdit
         ? createPortal(
             <div className="fixed inset-0 z-[90] grid place-items-center bg-black/30 p-4" onMouseDown={(e) => e.target === e.currentTarget && setNoteEdit(null)}>
-              <div className="w-full max-w-md rounded-xl bg-white p-4 shadow-2xl" style={{ fontFamily: "Arial, sans-serif" }}>
+              <div className="w-full max-w-md rounded-xl bg-card p-4 text-ink shadow-2xl" style={{ fontFamily: "Arial, sans-serif" }}>
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-[15px] font-bold">Note</span>
                   <button onClick={() => setNoteEdit(null)} aria-label="Close" className="rounded p-1 hover:bg-black/5">

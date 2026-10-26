@@ -106,7 +106,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
               const list = tasks.filter((t) => t.dueDate === d);
               const isToday = d === today;
               return (
-                <div key={d} className={cx("flex gap-4 px-5 py-4", isToday && "bg-red-50/40")}>
+                <div key={d} className={cx("flex gap-4 px-5 py-4", isToday && "plan-today bg-red-50/40")}>
                   <div className="w-14 shrink-0 text-center">
                     <div className={cx("text-[11.5px] font-semibold uppercase", isToday ? "text-red" : "text-muted")}>{fmtDay(d, { weekday: "short" })}</div>
                     <div className={cx("font-display tabular text-[22px] font-extrabold", isToday ? "text-red" : d < today ? "text-muted" : "")}>{Number(d.slice(8))}</div>

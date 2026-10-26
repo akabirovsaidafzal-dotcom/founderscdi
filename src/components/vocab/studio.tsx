@@ -214,10 +214,10 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
       </AnimatePresence>
       <div className="mt-5 grid grid-cols-2 gap-3">
         <button onClick={() => answer(false)} className="flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-red/30 bg-red-50 text-[15px] font-bold text-red-600 transition hover:border-red active:scale-[0.98]">
-          <X size={18} /> Still learning <kbd className="ml-1 rounded bg-white/70 px-1.5 text-[11px]">1</kbd>
+          <X size={18} /> Still learning <kbd className="ml-1 rounded bg-card/70 px-1.5 text-[11px]">1</kbd>
         </button>
         <button onClick={() => answer(true)} className="flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-green/30 bg-green-50 text-[15px] font-bold text-green transition hover:border-green active:scale-[0.98]">
-          <Check size={18} /> I know it <kbd className="ml-1 rounded bg-white/70 px-1.5 text-[11px]">2</kbd>
+          <Check size={18} /> I know it <kbd className="ml-1 rounded bg-card/70 px-1.5 text-[11px]">2</kbd>
         </button>
       </div>
     </div>

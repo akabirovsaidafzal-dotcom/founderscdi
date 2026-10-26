@@ -170,12 +170,12 @@ export function Shell({
   );
 
   return (
-    <div className={`min-h-svh bg-paper text-ink lg:grid lg:grid-cols-[256px_minmax(0,1fr)] ${theme === "student" ? "tok-fade" : ""}`} style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
+    <div className={`min-h-svh bg-paper text-ink lg:grid lg:grid-cols-[256px_minmax(0,1fr)]`} style={THEMES[theme] as React.CSSProperties} data-portal={theme}>
       <aside className="sticky top-0 hidden h-svh border-r border-[var(--sb-line)] bg-[var(--sb)] lg:block">{sidebar}</aside>
       <AnimatePresence>
         {open ? (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-ink/40 lg:hidden" onClick={() => setOpen(false)} />
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />
             <motion.aside
               initial={{ x: -280 }}
               animate={{ x: 0 }}

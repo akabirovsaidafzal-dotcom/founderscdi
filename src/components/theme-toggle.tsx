@@ -11,8 +11,15 @@ export function ThemeToggle() {
   const flip = () => {
     const next = !dark;
     setDark(next);
-    if (next) document.documentElement.dataset.theme = "dark";
-    else delete document.documentElement.dataset.theme;
+    const apply = () => {
+      if (next) document.documentElement.dataset.theme = "dark";
+      else delete document.documentElement.dataset.theme;
+    };
+    // The whole page crossfades between two finished pictures, so no colour is ever caught half-way
+    // (fading each colour token on its own left text and fills out of step). No support: instant switch.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(apply);
+    else apply();
     try {
       localStorage.setItem("fcdi_theme", next ? "dark" : "light");
     } catch {}

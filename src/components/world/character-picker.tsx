@@ -46,12 +46,12 @@ export function CharacterPicker({ initial }: { initial: CharacterId | null }) {
                 active ? "border-red shadow-[0_18px_40px_-22px_rgb(237_21_21/0.75)]" : "border-line hover:-translate-y-0.5 hover:border-ink/25",
               )}
             >
-              <span className={cx("absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border-2 transition", active ? "border-red bg-red text-white" : "border-line bg-white text-transparent")}>
+              <span className={cx("absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border-2 transition", active ? "border-red bg-red text-white" : "border-line bg-card text-transparent")}>
                 <Check size={15} strokeWidth={3} />
               </span>
               {initial === id ? <span className="absolute left-3 top-3 rounded-full bg-paper-2 px-2 py-0.5 text-[11px] font-semibold text-muted">Current</span> : null}
               <span className="relative h-[200px] sm:h-[270px]">
-                <span className="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-24 -translate-x-1/2 rounded-[50%] bg-ink/15 blur-[3px]" />
+                <span className="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-24 -translate-x-1/2 rounded-[50%] bg-black/15 blur-[3px]" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={CHARACTERS[id].full} alt={`${CHARACTERS[id].name} character`} width={87} height={270} draggable={false} className={cx("relative h-full w-auto select-none object-contain transition duration-300", active ? "scale-[1.03]" : "opacity-90 group-hover:opacity-100")} />
               </span>
