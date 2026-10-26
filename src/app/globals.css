@@ -419,3 +419,10 @@ html[data-theme="dark"] [data-portal="student"] mark.bg-blush { background-color
 /* question numbers outside the exam screen (library quiz, vocab) at night: a quiet outlined box, not a white block */
 html[data-theme="dark"] [data-portal="student"] :not(.exam-root) .qnum { background: transparent; color: #f7f6f4; border-color: rgb(247 246 244 / 0.28); }
 html[data-theme="dark"] [data-portal="student"] .exam-root .qnum { background: #fff; color: #1f2023; border-color: #1f2023; }
+
+/* highlighting: the pending selection is painted by the site (the browser selection is cleared to keep
+   Edge / Yandex pop-ups away); bold inside highlightable instructions stays bold */
+::highlight(annot-pending) { background-color: rgb(250 204 21 / 0.55); color: inherit; }
+mark.rich-b:not([class*=" "]) { background: transparent; color: inherit; font-weight: 700; }
+mark.rich-b { font-weight: 700; }
+[data-annot] { -webkit-touch-callout: none; }

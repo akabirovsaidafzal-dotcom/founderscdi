@@ -338,6 +338,8 @@ const Box = ({ children, title, action }: { children: React.ReactNode; title: st
 );
 
 function TestEditor({ c, update, versions }: { c: TestContent; update: (fn: (d: TestContent) => void) => void; versions: { id: string; version: number; createdAt: string; notes: string | null }[] }) {
+  // the recording the test was opened with; only a new one changes the test time
+  const [firstAudio] = useState(c.audioUrl);
   return (
     <>
       <Box title="Test details">
@@ -359,7 +361,19 @@ function TestEditor({ c, update, versions }: { c: TestContent; update: (fn: (d: 
           <div>
             <Label>Audio file URL (MP3) — whole test</Label>
             <MediaField accept="audio/*" placeholder="https://…/listening-21.mp3" value={c.audioUrl ?? ""} onChange={(v) => update((d) => void (d.audioUrl = v))} />
-            {c.audioUrl ? <audio src={c.audioUrl} controls className="mt-2 w-full" /> : null}
+            {c.audioUrl ? (
+              <audio
+                src={c.audioUrl}
+                controls
+                preload="metadata"
+                className="mt-2 w-full"
+                onLoadedMetadata={(e) => {
+                  const d = e.currentTarget.duration;
+                  // test time = recording (whole minutes) + 5 minutes to check answers
+                  if (Number.isFinite(d) && d > 0 && c.audioUrl !== firstAudio) update((x) => void (x.durationMin = Math.ceil(d / 60) + 5));
+                }}
+              />
+            ) : null}
           </div>
         ) : null}
         <div>

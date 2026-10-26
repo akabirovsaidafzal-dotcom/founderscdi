@@ -167,7 +167,13 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
             </Field>
             {isListening ? (
               <Field label="Audio (whole test) — paste a link or upload an MP3" className="sm:col-span-2">
-                <AudioField value={t.audioUrl ?? ""} onChange={(v) => set({ audioUrl: v })} blob={blob} placeholder="https://…/listening-21.mp3" />
+                <AudioField
+                  value={t.audioUrl ?? ""}
+                  onChange={(v) => set({ audioUrl: v })}
+                  blob={blob}
+                  placeholder="https://…/listening-21.mp3"
+                  onDuration={(sec) => set({ duration: listeningMinutes(sec) })}
+                />
               </Field>
             ) : null}
           </div>
@@ -519,15 +525,43 @@ function toRoman(n: number) {
   return r[n] ?? String(n);
 }
 
-/** Audio: paste a link or upload a file (MP3, M4A, WAV, OGG); a player appears so the file can be checked. */
-function AudioField({ value, onChange, blob, placeholder }: { value: string; onChange: (v: string) => void; blob: boolean; placeholder?: string }) {
+/** Listening time = the recording, rounded up to whole minutes, + 5 minutes to check the answers. */
+const listeningMinutes = (sec: number) => Math.ceil(sec / 60) + 5;
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+
+/**
+ * Audio: paste a link or upload a file (MP3, M4A, WAV, OGG); a player appears so the file can be checked.
+ * With `onDuration`, the recording's length is reported once it is known (used to set the test time).
+ */
+function AudioField({ value, onChange, blob, placeholder, onDuration }: { value: string; onChange: (v: string) => void; blob: boolean; placeholder?: string; onDuration?: (sec: number) => void }) {
+  const [len, setLen] = useState<number | null>(null);
+  // only a newly added / replaced recording changes the time; reopening a test keeps the saved time
+  const [first] = useState(value);
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-start gap-2">
         <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1" />
         <UploadButton accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" blob={blob} onUploaded={onChange} label="Upload audio" />
       </div>
-      {value ? <audio src={value} controls preload="metadata" className="h-10 w-full" /> : null}
+      {value ? (
+        <audio
+          src={value}
+          controls
+          preload="metadata"
+          className="h-10 w-full"
+          onLoadedMetadata={(e) => {
+            const d = e.currentTarget.duration;
+            if (!Number.isFinite(d) || d <= 0) return;
+            setLen(d);
+            if (value !== first) onDuration?.(d);
+          }}
+        />
+      ) : null}
+      {onDuration && len && value !== first ? (
+        <p className="text-[12.5px] text-ok">
+          Recording {mmss(len)} → test time set to <b>{listeningMinutes(len)} min</b> (+5 min to check answers). You can still change it above.
+        </p>
+      ) : null}
     </div>
   );
 }

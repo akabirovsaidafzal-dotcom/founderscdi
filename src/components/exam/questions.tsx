@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 import { Check, Search, X, Minus } from "lucide-react";
 import type { Answers, Question, QuestionGroup } from "@/lib/tests/types";
-import { AnnotText, Rich, inline, type Layer } from "./annotate";
+import { AnnotInline, AnnotText, Rich, type Layer } from "./annotate";
 
 export type ReviewItem = {
   isCorrect: boolean;
@@ -54,8 +54,8 @@ export function GroupView(p: GroupProps) {
   return (
     <section className="mb-10" aria-label={groupRange(g)}>
       <h3 className="mb-1 text-[17px] font-bold">{groupRange(g)}</h3>
-      {g.instruction ? <Rich text={g.instruction} className="exam-text mb-3 text-[15px] leading-relaxed" /> : null}
-      {g.title ? <div className="mb-3 text-center text-[16px] font-bold">{g.title}</div> : null}
+      {g.instruction ? <Rich target={`g:${g.id}:i`} text={g.instruction} className="exam-text mb-3 text-[15px] leading-relaxed" /> : null}
+      {g.title ? <div className="mb-3 text-center text-[16px] font-bold"><AnnotInline target={`g:${g.id}:t`} text={g.title} /></div> : null}
       {g.imageUrl && g.render !== "MAP_LABELING" ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={g.imageUrl} alt="" className="mx-auto mb-4 max-h-[420px] w-auto max-w-full rounded border border-[#e2dfdb]" />
@@ -442,7 +442,7 @@ function BlankInput({ q, p }: { q: Question; p: GroupProps }) {
   );
 }
 
-function StemWithBlank({ text, children }: { text: string; children: React.ReactNode }) {
+function StemWithBlank({ text, children, target }: { text: string; children: React.ReactNode; target: string }) {
   const lines = text.split("\n");
   const blankLine = lines.findIndex((l) => l.includes("[BLANK]"));
   return (
@@ -452,9 +452,9 @@ function StemWithBlank({ text, children }: { text: string; children: React.React
         const [a, b] = has ? ln.split("[BLANK]") : [ln, ""];
         return (
           <div key={i} className={ln.trim() ? "exam-text" : "h-2"}>
-            {inline(a)}
+            {a ? <AnnotInline target={`${target}:${i}a`} text={a} /> : null}
             {has ? children : null}
-            {has ? inline(b) : null}
+            {has && b ? <AnnotInline target={`${target}:${i}b`} text={b} /> : null}
           </div>
         );
       })}
@@ -470,7 +470,7 @@ function Completion(p: GroupProps) {
       <div className={g.category === "SUMMARY_COMPLETION" && g.questions.length > 2 ? "rounded border border-[#e2dfdb] bg-white px-4 py-3" : ""}>
         {g.questions.map((q) => (
           <QBox key={q.id} q={q} p={p}>
-            <StemWithBlank text={q.text}>
+            <StemWithBlank text={q.text} target={`q:${q.id}`}>
               <BlankInput q={q} p={p} />
             </StemWithBlank>
           </QBox>
@@ -486,12 +486,12 @@ function withBlanks(cells: string[][], qs: Question[]) {
   return cells.map((row) => row.map((cell) => cell.split("[BLANK]").map((text, i, arr) => ({ text, q: i < arr.length - 1 ? (qs[k++] ?? null) : null }))));
 }
 
-function Gaps({ pieces, p }: { pieces: { text: string; q: Question | null }[]; p: GroupProps }) {
+function Gaps({ pieces, p, target }: { pieces: { text: string; q: Question | null }[]; p: GroupProps; target: string }) {
   return (
     <>
       {pieces.map((piece, i) => (
         <Fragment key={i}>
-          {inline(piece.text)}
+          {piece.text ? <AnnotInline target={`${target}:${i}`} text={piece.text} /> : null}
           {piece.q ? (
             <span id={`q-${piece.q.id}`} data-qid={piece.q.id} className="scroll-mt-24">
               <BlankInput q={piece.q} p={p} />
@@ -537,7 +537,7 @@ function TableCompletion(p: GroupProps) {
             <tr key={ri}>
               {row.map((pieces, ci) => (
                 <td key={ci} className="border border-[#6b6a70] px-2 py-1.5 align-top">
-                  <Gaps pieces={pieces} p={p} />
+                  <Gaps pieces={pieces} p={p} target={`t:${g.id}:${ri}:${ci}`} />
                 </td>
               ))}
             </tr>
@@ -563,7 +563,7 @@ function FlowChart(p: GroupProps) {
         {steps.map((pieces, i) => (
           <Fragment key={i}>
             <div className="rounded border border-[#6b6a70] bg-white px-3 py-2 text-center text-[15px]">
-              <Gaps pieces={pieces} p={p} />
+              <Gaps pieces={pieces} p={p} target={`f:${g.id}:${i}`} />
             </div>
             {i < steps.length - 1 ? <div className="py-1 text-center text-[18px] leading-none text-[#3a3b40]">↓</div> : null}
           </Fragment>

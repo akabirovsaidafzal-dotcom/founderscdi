@@ -116,17 +116,42 @@ export function AnnotationProvider({
     if (!parts.length) return setPending(null);
     const rect = range.getBoundingClientRect();
     setPending({ x: rect.left + rect.width / 2, y: rect.top, parts });
+    // Take the selection over: show it with our own tint and clear the browser's, so browser add-ons
+    // (Edge "Ask Copilot", Yandex search/translate pop-ups…) have nothing to act on. Only Highlight / Note remain.
+    const H = (globalThis as { Highlight?: new (...r: Range[]) => unknown }).Highlight;
+    const reg = (globalThis.CSS as unknown as { highlights?: Map<string, unknown> } | undefined)?.highlights;
+    if (H && reg) reg.set("annot-pending", new H(range.cloneRange()));
+    sel.removeAllRanges();
   }, [enabled]);
 
+  const clearPendingTint = () => (globalThis.CSS as unknown as { highlights?: Map<string, unknown> } | undefined)?.highlights?.delete("annot-pending");
+
   useEffect(() => {
-    const up = () => setTimeout(readSelection, 0);
-    document.addEventListener("mouseup", up);
-    document.addEventListener("keyup", up);
-    document.addEventListener("touchend", up);
+    // capture phase + synchronous, so the selection is gone before the browser shows its own menu
+    const up = (e: Event) => {
+      if ((e.target as HTMLElement | null)?.closest?.("[data-annot-ui]")) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed) readSelection();
+      else
+        setPending((p) => {
+          if (p) clearPendingTint();
+          return null;
+        });
+    };
+    const late = (e: Event) => setTimeout(() => up(e), 0);
+    // no browser context menu on exam text (as in the real computer-delivered test)
+    const menu = (e: MouseEvent) => {
+      if ((e.target as HTMLElement | null)?.closest?.("[data-annot], .exam-root")) e.preventDefault();
+    };
+    document.addEventListener("mouseup", up, true);
+    document.addEventListener("keyup", late, true);
+    document.addEventListener("touchend", late, true);
+    document.addEventListener("contextmenu", menu, true);
     return () => {
-      document.removeEventListener("mouseup", up);
-      document.removeEventListener("keyup", up);
-      document.removeEventListener("touchend", up);
+      document.removeEventListener("mouseup", up, true);
+      document.removeEventListener("keyup", late, true);
+      document.removeEventListener("touchend", late, true);
+      document.removeEventListener("contextmenu", menu, true);
     };
   }, [readSelection]);
 
@@ -154,6 +179,7 @@ export function AnnotationProvider({
     const created: Annotation[] = pending.parts.map((p) => ({ id: Math.random().toString(36).slice(2, 10), ...p, kind, note: kind === "note" ? "" : undefined }));
     onChange([...valueRef.current, ...created]);
     window.getSelection()?.removeAllRanges();
+    clearPendingTint();
     setPending(null);
     if (kind === "note") setNoteEdit({ id: created[0].id, text: "" });
   };
@@ -176,6 +202,7 @@ export function AnnotationProvider({
       {pending && enabled
         ? createPortal(
             <div
+              data-annot-ui
               className="fixed z-[80] flex -translate-x-1/2 -translate-y-full gap-1 rounded-lg bg-[#1f2023] p-1 shadow-xl"
               style={{ left: pending.x, top: pending.y - 8 }}
               onMouseDown={(e) => e.preventDefault()}
@@ -194,7 +221,7 @@ export function AnnotationProvider({
         ? createPortal(
             <>
               <div className="fixed inset-0 z-[79]" onClick={() => setHit(null)} />
-              <div className="fixed z-[80] -translate-x-1/2 -translate-y-full rounded-lg bg-[#1f2023] p-1 shadow-xl" style={{ left: hit.x, top: hit.y - 8 }}>
+              <div data-annot-ui className="fixed z-[80] -translate-x-1/2 -translate-y-full rounded-lg bg-[#1f2023] p-1 shadow-xl" style={{ left: hit.x, top: hit.y - 8 }}>
                 <ToolBtn
                   onClick={() => {
                     onChange(valueRef.current.filter((a) => !hit.ids.includes(a.id)));
@@ -266,17 +293,36 @@ function ToolBtn({ onClick, icon, children }: { onClick: () => void; icon: React
 
 /* ───────── Markdown-lite for instructions and completion stems ───────── */
 
-export function Rich({ text, className }: { text: string; className?: string }) {
+/** With a `target`, every line can be highlighted and noted (bold kept); without, plain formatted text. */
+export function Rich({ text, className, target }: { text: string; className?: string; target?: string }) {
   const lines = text.split("\n");
   return (
     <div className={className}>
       {lines.map((ln, i) => (
         <div key={i} className={ln.trim() ? undefined : "h-2"}>
-          {inline(ln)}
+          {target && ln.trim() ? <AnnotInline target={`${target}:${i}`} text={ln} /> : inline(ln)}
         </div>
       ))}
     </div>
   );
+}
+
+/** Highlightable text that keeps **bold** markers as bold (they are layers, so offsets stay on the plain text). */
+export function AnnotInline({ target, text, className }: { target: string; text: string; className?: string }) {
+  const { plain, bold } = useMemo(() => {
+    let out = "";
+    const b: Layer[] = [];
+    for (const part of text.split(/(\*\*[^*]+\*\*)/g)) {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        const t = part.slice(2, -2);
+        b.push({ start: out.length, end: out.length + t.length, className: "rich-b" });
+        out += t;
+      } else out += part;
+    }
+    return { plain: out, bold: b };
+  }, [text]);
+  if (!plain) return null;
+  return <AnnotText target={target} text={plain} layers={bold} className={className} />;
 }
 
 export function inline(s: string): React.ReactNode[] {
