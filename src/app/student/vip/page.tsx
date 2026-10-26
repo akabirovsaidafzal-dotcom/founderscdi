@@ -45,7 +45,7 @@ export default async function VipPage() {
 
 function Plan({ name, note, items, current, vip }: { name: string; note: string; items: [string, string][]; current: boolean; vip?: boolean }) {
   return (
-    <Card className={cx("relative overflow-hidden p-6", vip && "border-[#1f2023] bg-[#1f2023] text-[#fff]")}>
+    <Card className={cx("relative overflow-hidden p-6", vip && "!border-[#1f2023] !bg-[#1f2023] text-[#fff]")}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 font-display text-[20px] font-extrabold">
           {vip ? <Crown size={18} className="text-red" /> : null} {name}
