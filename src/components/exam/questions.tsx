@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { Check, Search, X, Minus, Play } from "lucide-react";
+import { Check, Search, X, Minus } from "lucide-react";
 import type { Answers, Question, QuestionGroup } from "@/lib/tests/types";
 import { AnnotText, Rich, inline, type Layer } from "./annotate";
 
@@ -26,10 +26,7 @@ export type GroupProps = {
   onFocusQ?: (qid: string) => void;
   onEvidence?: (qid: string) => void;
   flags?: Set<string>;
-  /** Listening analysis: play the audio from where this answer is heard. */
-  listen?: Listen;
 };
-export type Listen = { play: (qid: string) => void; label: (qid: string) => string | null; now: string | null };
 
 const nums = (q: Question) => q.numbers ?? [q.number];
 
@@ -104,15 +101,13 @@ function QBox({ q, p, children }: { q: Question; p: GroupProps; children: React.
       className={`relative mb-5 scroll-mt-24 rounded-md transition-colors ${active && !p.review ? "q-active bg-[#eeecea] outline outline-1 outline-[#e2dfdb]" : ""} ${p.answers[q.id] ? "q-answered" : ""} ${p.review ? "pl-1" : ""}`}
     >
       {children}
-      {r ? <ReviewLine r={r} q={q} onEvidence={p.onEvidence} listen={p.listen} /> : null}
+      {r ? <ReviewLine r={r} q={q} onEvidence={p.onEvidence} /> : null}
       {p.flags?.has(q.id) && !p.review ? <span className="absolute -left-3 top-1 h-3 w-1.5 rounded bg-[#c70f0f]" title="Marked for review" /> : null}
     </div>
   );
 }
 
-function ReviewLine({ r, q, onEvidence, listen }: { r: ReviewItem; q: Question; onEvidence?: (id: string) => void; listen?: Listen }) {
-  const cue = listen?.label(q.id) ?? null;
-  const playing = listen?.now === q.id;
+function ReviewLine({ r, q, onEvidence }: { r: ReviewItem; q: Question; onEvidence?: (id: string) => void }) {
   const blank = !r.isCorrect && !r.given;
   const tone = r.isCorrect ? "var(--ok)" : blank ? "var(--skip-line)" : "var(--bad)";
   return (
@@ -128,18 +123,8 @@ function ReviewLine({ r, q, onEvidence, listen }: { r: ReviewItem; q: Question; 
               {r.isCorrect ? <Check size={12} strokeWidth={3} /> : blank ? <Minus size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
               {r.isCorrect ? "Correct" : r.given ? "Incorrect" : "Not answered"}
             </span>
-            {cue ? (
-              <button
-                onClick={() => listen!.play(q.id)}
-                aria-label={`Listen from ${cue}`}
-                className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-semibold transition active:scale-95 ${playing ? "border-[#1f2023] bg-[#1f2023] text-white" : "border-[#e2dfdb] bg-[#eeecea] text-[#3a3b40] hover:bg-[#e2dfdb]"}`}
-              >
-                {playing ? <span className="eq-bars" aria-hidden><i /><i /><i /></span> : <Play size={11} fill="currentColor" />}
-                {playing ? "Playing" : "Listen"} <span className="tabular font-medium opacity-70">{cue}</span>
-              </button>
-            ) : null}
             {r.hasEvidence && onEvidence ? (
-              <button onClick={() => onEvidence(q.id)} className={`${cue ? "" : "ml-auto "}inline-flex items-center gap-1.5 rounded-full border border-[#e2dfdb] bg-[#eeecea] px-3 py-1 text-[12px] font-semibold text-[#3a3b40] transition hover:bg-[#e2dfdb] active:scale-95`}>
+              <button onClick={() => onEvidence(q.id)} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#e2dfdb] bg-[#eeecea] px-3 py-1 text-[12px] font-semibold text-[#3a3b40] transition hover:bg-[#e2dfdb] active:scale-95">
                 <Search size={12} /> Show in text
               </button>
             ) : null}
@@ -525,7 +510,7 @@ function ReviewList({ p }: { p: GroupProps }) {
       {p.group.questions.map((q) => (
         <div key={q.id}>
           <span className="text-[13px] font-bold">Q{q.number}</span>
-          <ReviewLine r={p.review![q.id]} q={q} onEvidence={p.onEvidence} listen={p.listen} />
+          <ReviewLine r={p.review![q.id]} q={q} onEvidence={p.onEvidence} />
         </div>
       ))}
     </div>

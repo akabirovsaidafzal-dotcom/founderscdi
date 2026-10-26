@@ -1,3 +1,4 @@
+import { TestAiButton } from "@/components/writing/check-now";
 import { revalidatePath } from "next/cache";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { requireUser } from "@/lib/auth";
@@ -124,6 +125,11 @@ export default async function SettingsPage() {
                 <div>
                   <div className="font-semibold">{e.label}</div>
                   <div className="text-[12.5px] text-muted">{e.note}</div>
+                  {e.label === "Writing AI" && e.ok ? (
+                    <div className="mt-2">
+                      <TestAiButton />
+                    </div>
+                  ) : null}
                 </div>
               </div>
             ))}

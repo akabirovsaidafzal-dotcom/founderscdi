@@ -5,7 +5,7 @@ import { applyScope } from "./tests/engine";
 import type { TestContent } from "./tests/types";
 import { notify } from "./audit";
 import { z } from "zod";
-import { aiEnabled, aiJson } from "./ai";
+import { aiEnabled, aiError, aiJson } from "./ai";
 import { WRITING_GUIDE } from "./ai-knowledge";
 
 /*
@@ -86,8 +86,10 @@ Return: ta (Task ${t.taskNumber === 1 ? "Achievement" : "Response"}), cc, lr, gr
   return { ta: hb(r.ta), cc: hb(r.cc), lr: hb(r.lr), gra: hb(r.gra), feedback: r.feedback, comments: r.comments.slice(0, 4), targets: r.targets.slice(0, 3) };
 }
 
-export async function requestWritingAssessment(attemptId: string) {
+export async function requestWritingAssessment(attemptId: string): Promise<{ queued: boolean; error?: string }> {
   if (!aiConfigured()) return { queued: false as const };
+  let error: string | undefined;
+  let scored = 0;
   const db = await getDb();
   const [a] = await db.select().from(schema.attempts).where(eq(schema.attempts.id, attemptId));
   if (!a) return { queued: false as const };
@@ -112,10 +114,13 @@ export async function requestWritingAssessment(attemptId: string) {
         comments: r.comments ?? [],
         targets: r.targets ?? [],
       });
+      scored++;
     } catch (e) {
       console.error("AI writing assessment failed", e);
+      error = aiError(e);
     }
   }
+  if (!scored) return { queued: false, error: error ?? "Nothing to check — each task needs at least 20 words." };
   await notify(a.studentId, {
     kind: "writing",
     title: "Your writing has an AI estimate",
@@ -123,7 +128,7 @@ export async function requestWritingAssessment(attemptId: string) {
     link: `/student/history/${attemptId}`,
     dedupeKey: `ai:${attemptId}`,
   });
-  return { queued: true as const };
+  return { queued: true, error };
 }
 
 /** The assessment shown to the student: teacher beats AI; official beats both. */

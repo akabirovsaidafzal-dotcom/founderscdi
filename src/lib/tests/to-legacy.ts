@@ -88,7 +88,6 @@ export function toLegacy(c: TestContent): LegacyTest {
           ...(c.skill === "reading" ? { passageId: passages![pi].id } : {}),
           ...(q.wordLimit ? { wordLimit: q.wordLimit } : {}),
           ...(q.sameLine ? { isInSameLine: true } : {}),
-          ...(typeof q.audioSec === "number" ? { audioSec: q.audioSec } : {}),
           ...(q.options?.length ? { options: q.options } : {}),
         };
         if (first) {

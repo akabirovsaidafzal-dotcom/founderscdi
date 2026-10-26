@@ -8,6 +8,7 @@ import { explainResult } from "@/lib/progress";
 import { CATEGORY_LABEL, scopeDuration, scopeLabel } from "@/lib/tests/engine";
 import type { AttemptResult } from "@/lib/tests/types";
 import { assessmentsFor, CRITERIA_LABEL, aiConfigured } from "@/lib/writing";
+import { CheckWritingNow } from "./writing/check-now";
 import { fmtDateTime, fmtDuration } from "@/lib/dates";
 import { AccuracyBars } from "./charts";
 import { Badge, BandPill, Card, CardHeader, LinkButton, Notice, buttonClass, cx, skillTone, SkillIcon } from "./ui";
@@ -245,9 +246,10 @@ function WritingReport({
       {!assess.rows.length ? (
         <Notice tone="amber" title="Awaiting assessment">
           {aiConfigured()
-            ? "AI estimate in progress."
+            ? "The AI estimate usually appears within a minute. If it hasn’t, check it now."
             : "Your teacher will assess this writing. AI scoring will appear here once it’s connected."}{" "}
           All AI scores are estimates, not official IELTS results.
+          {aiConfigured() ? <CheckWritingNow attemptId={attemptId} /> : null}
         </Notice>
       ) : null}
       {content.parts

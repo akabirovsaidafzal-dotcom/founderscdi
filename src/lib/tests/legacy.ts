@@ -36,8 +36,6 @@ export type LegacyQ = {
   tableData?: { headers: string[]; rows: string[][] };
   flowchartData?: { title?: string; steps: { text: string; isQuestion?: boolean }[] };
   partAudioUrl?: string;
-  /** Listening: where in the audio the answer is heard, in seconds. */
-  audioSec?: number;
 };
 
 export type LegacyTest = {
@@ -281,7 +279,6 @@ export function convertLegacy(raw: LegacyTest): TestContent {
       ...(alternatives?.length ? { alternatives } : {}),
       ...(q.wordLimit ? { wordLimit: q.wordLimit } : {}),
       ...(q.isInSameLine ? { sameLine: true } : {}),
-      ...(typeof q.audioSec === "number" ? { audioSec: q.audioSec } : {}),
     };
     if (g.render === "MCQ_MULTIPLE") {
       const k = Array.isArray(answer) ? answer.length : 1;

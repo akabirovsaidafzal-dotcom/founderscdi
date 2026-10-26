@@ -54,7 +54,7 @@ export function ReviewViewer({
     el.classList.add("active-ev");
   };
 
-  const audio = useListen(content, part, partIndex, audioUrl ?? content.audioUrl ?? null, setActive);
+  const audio = useListen(content, part, audioUrl ?? content.audioUrl ?? null);
 
   const groups = part.groups
     .map((g) => ({ ...g, questions: onlyMistakes ? g.questions.filter((q) => review[q.id] && !review[q.id].isCorrect) : g.questions }))
@@ -114,7 +114,7 @@ export function ReviewViewer({
           </label>
         </div>
         <div className="border-b border-line bg-paper/50 px-4 py-2">{legend}</div>
-        {audio.src ? <ListenBar a={audio} review={review} part={part} /> : null}
+        {audio.src ? <ListenBar a={audio} title={part.audioUrl ? `Part ${part.number} recording` : "Full recording"} /> : null}
 
         <div className={cx("exam-root grid", paras.length ? "lg:grid-cols-2" : "")} style={{ background: "#fff" }}>
           {paras.length ? (
@@ -135,7 +135,7 @@ export function ReviewViewer({
             ) : null}
             {groups.length ? (
               groups.map((g) => (
-                <GroupView key={g.id} group={g} answers={answers} setAnswer={() => {}} review={review} activeQ={active} onFocusQ={setActive} onEvidence={paras.length ? showEvidence : undefined} listen={audio.src ? audio.listen : undefined} />
+                <GroupView key={g.id} group={g} answers={answers} setAnswer={() => {}} review={review} activeQ={active} onFocusQ={setActive} onEvidence={paras.length ? showEvidence : undefined} />
               ))
             ) : (
               <div className="py-16 text-center text-[14px] text-muted" style={{ fontFamily: "var(--font-onest)" }}>

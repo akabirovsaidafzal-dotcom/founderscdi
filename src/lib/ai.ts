@@ -72,10 +72,16 @@ async function openaiJson<S extends z.ZodType>({ task, system, content, schema }
     throw new AiError("The AI service didn't answer in time. Try again.");
   }
   if (!res.ok) {
-    if (res.status === 401) throw new AiError("The AI key was rejected. Check OPENAI_API_KEY.");
-    if (res.status === 429) throw new AiError("The AI is busy or the account has no credit left. Try again later.");
-    if (res.status === 404) throw new AiError(`The AI model “${model}” isn't available on this key.`);
-    throw new AiError("The AI service had a problem. Try again.");
+    // OpenAI explains the failure in error.code / error.message; keep it (minus anything key-like) for the logs and admins
+    const err = ((await res.json().catch(() => null)) as { error?: { code?: string; type?: string; message?: string } } | null)?.error;
+    const detail = (err?.message ?? "").replace(/sk-[A-Za-z0-9_*-]+/g, "[key]").slice(0, 240);
+    console.error(`OpenAI ${res.status} ${err?.code ?? err?.type ?? ""} (${model}): ${detail}`);
+    if (res.status === 401) throw new AiError("The OpenAI key was rejected. Check OPENAI_API_KEY in Vercel.");
+    if (err?.code === "insufficient_quota" || err?.type === "insufficient_quota")
+      throw new AiError("The OpenAI account has no credit. Add a payment method at platform.openai.com → Settings → Billing.");
+    if (res.status === 429) throw new AiError("The AI is busy right now. Try again in a minute.");
+    if (res.status === 404 || err?.code === "model_not_found") throw new AiError(`The AI model “${model}” isn't available on this OpenAI key.`);
+    throw new AiError(`The AI service returned an error (${res.status}${detail ? `: ${detail}` : ""}).`);
   }
   const j = (await res.json()) as { choices?: { message?: { content?: string | null; refusal?: string | null }; finish_reason?: string }[] };
   const c = j.choices?.[0];
@@ -139,6 +145,18 @@ function validate<S extends z.ZodType>(schema: S, raw: string | null | undefined
   const r = schema.safeParse(data);
   if (!r.success) throw new AiError("The AI answer didn't match the expected format. Try again.");
   return r.data;
+}
+
+/** A tiny real request, so admins can see whether the AI works (and why not). */
+export async function aiSelfTest(): Promise<{ ok: true; provider: string; model: string } | { ok: false; error: string }> {
+  const provider = aiProvider();
+  if (!provider) return { ok: false, error: new AiUnavailable().message };
+  try {
+    await aiJson({ task: "sentence", system: "Reply with ok=true.", content: "ping", schema: z.object({ ok: z.boolean() }) });
+    return { ok: true, provider, model: provider === "openai" ? openaiModel("writing") : ANTHROPIC_MODEL };
+  } catch (e) {
+    return { ok: false, error: aiError(e) };
+  }
 }
 
 /** Friendly message for any AI failure (never leaks keys or internals). */

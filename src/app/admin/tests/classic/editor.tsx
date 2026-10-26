@@ -427,14 +427,6 @@ function QuestionCard({ q, i, t, setQ, move, remove }: { q: LegacyQ; i: number; 
             ))}
           </Select>
         ) : null}
-        {t.type === "LISTENING" ? (
-          <Input
-            defaultValue={q.audioSec != null ? fmtTime(q.audioSec) : ""}
-            onBlur={(e) => setQ(i, { audioSec: parseTime(e.target.value) })}
-            placeholder="Answer heard at mm:ss"
-            aria-label="Time in the audio where the answer is heard"
-          />
-        ) : null}
         {COMPLETION.has(q.type) ? (
           <label className="flex items-center gap-2 text-[12.5px] text-ink-2">
             <input type="checkbox" checked={!!q.isInSameLine} onChange={(e) => setQ(i, { isInSameLine: e.target.checked || undefined })} className="h-4 w-4 accent-[#ed1515]" /> Same line as previous
@@ -443,14 +435,6 @@ function QuestionCard({ q, i, t, setQ, move, remove }: { q: LegacyQ; i: number; 
       </div>
     </div>
   );
-}
-
-const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-/** "3:42", "03:42" or "222" → seconds; empty or invalid → undefined. */
-function parseTime(v: string) {
-  const m = v.trim().match(/^(?:(\d+):)?(\d{1,2})$/) ?? v.trim().match(/^(\d+)$/);
-  if (!m) return undefined;
-  return m.length === 3 && m[1] !== undefined ? Number(m[1]) * 60 + Number(m[2]) : Number(m[m.length - 1]);
 }
 
 function JsonField({ label, value, onChange, sample }: { label: string; value: unknown; onChange: (v: unknown) => void; sample: unknown }) {
