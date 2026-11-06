@@ -1,0 +1,591 @@
+{
+ "title": "Cambridge 21 · Test 2 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 21 Academic, Test 2, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "13 January",
+    "13th January",
+    "the 13th of January",
+    "13 Jan",
+    "13.01",
+    "13.1",
+    "January 13",
+    "January 13th"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "One-day classes at Steynford College",
+   "tableData": {
+    "headers": [
+     "Course",
+     "Date",
+     "Cost",
+     "Notes"
+    ],
+    "rows": [
+     [
+      "Vietnamese food",
+      "[BLANK]",
+      "£59",
+      "It provides information on the use of herbs.\nThere are no places at present."
+     ],
+     [
+      "Bread making",
+      "20 March",
+      "£[BLANK]",
+      "There is also an extra charge for ingredients.\nParticipants make white bread, sourdough and [BLANK]."
+     ],
+     [
+      "Face massage",
+      "23 February",
+      "£35",
+      "The teacher trained in [BLANK].\nBring a [BLANK]."
+     ],
+     [
+      "Candle making",
+      "[BLANK]",
+      "£52",
+      "Only [BLANK] ingredients are used.\nThe candles can be used as presents."
+     ],
+     [
+      "Silk painting",
+      "18 May",
+      "£[BLANK]",
+      "Bring an apron or old [BLANK]."
+     ],
+     [
+      "DIY for beginners",
+      "24 February",
+      "£125",
+      "Learn how to\n• use a drill, saw and [BLANK]\n• put up a shelf."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "TABLE_COMPLETION",
+   "questionText": "£[BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "48",
+    "forty-eight"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "TABLE_COMPLETION",
+   "questionText": "There is also an extra charge for ingredients.\nParticipants make white bread, sourdough and [BLANK].",
+   "points": 1,
+   "correctAnswer": "pizza",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The teacher trained in [BLANK].\nBring a ______.",
+   "points": 1,
+   "correctAnswer": "India",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The teacher trained in ______.\nBring a [BLANK].",
+   "points": 1,
+   "correctAnswer": "mirror",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "6 April",
+    "6th April",
+    "the 6th of April",
+    "06.04",
+    "6.4",
+    "April 6",
+    "April 6th"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Only [BLANK] ingredients are used.\nThe candles can be used as presents.",
+   "points": 1,
+   "correctAnswer": "natural",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "£[BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "67.50",
+    "sixty-seven fifty"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Bring an apron or old [BLANK].",
+   "points": 1,
+   "correctAnswer": "shirt",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Learn how to\n• use a drill, saw and [BLANK]\n• put up a shelf.",
+   "points": 1,
+   "correctAnswer": "hammer",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO pieces of advice are given about the Marsden Coastal Walk?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Stop for lunch in an ancient town."
+    },
+    {
+     "id": "B",
+     "text": "Don't miss the ruins of a certain building."
+    },
+    {
+     "id": "C",
+     "text": "Catch a boat to the start of this walk."
+    },
+    {
+     "id": "D",
+     "text": "Be careful of the steep and rocky paths."
+    },
+    {
+     "id": "E",
+     "text": "Don't worry about getting lost."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things are said about the Melby Heritage Walk?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "This walk is mostly downhill."
+    },
+    {
+     "id": "B",
+     "text": "The paths can get busy during the day."
+    },
+    {
+     "id": "C",
+     "text": "This is a circular walk."
+    },
+    {
+     "id": "D",
+     "text": "A tower stands on the site of an older structure."
+    },
+    {
+     "id": "E",
+     "text": "There are far-reaching views the whole way."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Exhibition",
+   "points": 1,
+   "correctAnswer": "F",
+   "instruction": "Label the map below.\nWrite the correct letter, **A–I**, next to Questions 15–20.",
+   "questionRange": "15-20",
+   "imageUrl": "/cambridge/c21/t2-l15.png",
+   "options": [
+    {
+     "id": "A",
+     "text": ""
+    },
+    {
+     "id": "B",
+     "text": ""
+    },
+    {
+     "id": "C",
+     "text": ""
+    },
+    {
+     "id": "D",
+     "text": ""
+    },
+    {
+     "id": "E",
+     "text": ""
+    },
+    {
+     "id": "F",
+     "text": ""
+    },
+    {
+     "id": "G",
+     "text": ""
+    },
+    {
+     "id": "H",
+     "text": ""
+    },
+    {
+     "id": "I",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Baths",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Tools",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Vehicles",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Ponies",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Education centre",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO facts in the sessions on food safety were new information for Nadia and Fergus?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the amount of plastic in the ocean"
+    },
+    {
+     "id": "B",
+     "text": "the number of diseases caused by contaminated food"
+    },
+    {
+     "id": "C",
+     "text": "the amount of food that is wasted"
+    },
+    {
+     "id": "D",
+     "text": "the number of people who are obese"
+    },
+    {
+     "id": "E",
+     "text": "the result of treating animals with antibiotics"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO features of a project aiming to prevent food fraud impressed Fergus?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the new technology it used"
+    },
+    {
+     "id": "B",
+     "text": "the publicity it received"
+    },
+    {
+     "id": "C",
+     "text": "the use of multiple tests on food items"
+    },
+    {
+     "id": "D",
+     "text": "the variety of dietary requirements included"
+    },
+    {
+     "id": "E",
+     "text": "the way information was made widely accessible"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO topics do both students recommend should be included in the course?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "sustainable fishing"
+    },
+    {
+     "id": "B",
+     "text": "targeted nutrition"
+    },
+    {
+     "id": "C",
+     "text": "global differences in consumption"
+    },
+    {
+     "id": "D",
+     "text": "sustainable agriculture"
+    },
+    {
+     "id": "E",
+     "text": "digital technology and food"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "25-26"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Initial aim",
+   "points": 1,
+   "correctAnswer": "C",
+   "instruction": "Complete the flow-chart below.\nChoose **FOUR** answers from the box and write the correct letter, **A–F**, next to Questions 27–30.",
+   "questionRange": "27-30",
+   "title": "Student project: developing a new food product",
+   "options": [
+    {
+     "id": "A",
+     "text": "This was challenging but enjoyable."
+    },
+    {
+     "id": "B",
+     "text": "This led to some disagreement."
+    },
+    {
+     "id": "C",
+     "text": "This was easy to decide on."
+    },
+    {
+     "id": "D",
+     "text": "This was helped by the guidelines provided."
+    },
+    {
+     "id": "E",
+     "text": "This seemed like an unnecessary stage."
+    },
+    {
+     "id": "F",
+     "text": "This involved selecting a new ingredient."
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "Literature review",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "Product development",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "Product production",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Problems with overtourism\n• [BLANK] is one of the worst problems.",
+   "points": 1,
+   "correctAnswer": "pollution",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Challenges facing the cruise ship industry"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• A tourist [BLANK] is being introduced in some cities to reduce numbers, e.g. Barcelona.",
+   "points": 1,
+   "correctAnswer": "tax",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Bruges: action was taken to limit day trips from the nearby port because the city was becoming a 'theme park' (e.g. many shops were only stocking [BLANK] and souvenirs).",
+   "points": 1,
+   "correctAnswer": "chocolate",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Dubrovnik: limits the number of tourists by managing the [BLANK] of cruise ship arrivals.",
+   "points": 1,
+   "correctAnswer": "timing",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Problems of perception\n• Cruises are generally associated with the elderly.\n• There is an assumption about the [BLANK] of cruises.",
+   "points": 1,
+   "correctAnswer": "cost",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• People think there may be too many [BLANK].",
+   "points": 1,
+   "correctAnswer": "rules",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Solutions\nCruise lines are attracting younger customers by:\n• becoming more sustainable e.g. using hybrid engines.\n• having a wide range of activities e.g. boxing, [BLANK] and well-being programmes.",
+   "points": 1,
+   "correctAnswer": "diving",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• offering a diverse selection of food including [BLANK] options.",
+   "points": 1,
+   "correctAnswer": "vegan",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• providing reliable [BLANK].",
+   "points": 1,
+   "correctAnswer": [
+    "wifi",
+    "wi-fi"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• improving marketing on social media with high quality [BLANK].",
+   "points": 1,
+   "correctAnswer": "videos",
+   "wordLimit": 1
+  }
+ ]
+}

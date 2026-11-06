@@ -1,0 +1,638 @@
+{
+ "title": "Cambridge 19 · Test 2 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 19 Academic, Test 2, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "FORM_COMPLETION",
+   "questionText": "Coordinator: Gary [BLANK]",
+   "points": 1,
+   "correctAnswer": "Mathieson",
+   "wordLimit": 1,
+   "instruction": "Complete the form below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-6",
+   "title": "Guitar Group"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "FORM_COMPLETION",
+   "questionText": "Level: [BLANK]",
+   "points": 1,
+   "correctAnswer": "beginners",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "FORM_COMPLETION",
+   "questionText": "Place: the [BLANK]",
+   "points": 1,
+   "correctAnswer": "college",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "FORM_COMPLETION",
+   "questionText": "[BLANK] Street",
+   "points": 1,
+   "correctAnswer": "New",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "FORM_COMPLETION",
+   "questionText": "First floor, Room T347\nTime: Thursday morning at [BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "11",
+    "eleven am",
+    "eleven"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "FORM_COMPLETION",
+   "questionText": "Recommended website: 'The perfect [BLANK]'",
+   "points": 1,
+   "correctAnswer": "instrument",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "using an app or by [BLANK]",
+   "points": 1,
+   "correctAnswer": "ear",
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "7-10",
+   "title": "A typical 45-minute guitar lesson",
+   "tableData": {
+    "headers": [
+     "Time",
+     "Activity",
+     "Notes"
+    ],
+    "rows": [
+     [
+      "5 minutes",
+      "tuning guitars",
+      "using an app or by [BLANK]"
+     ],
+     [
+      "10 minutes",
+      "strumming chords using our thumbs",
+      "keeping time while the teacher is [BLANK]"
+     ],
+     [
+      "15 minutes",
+      "playing songs",
+      "often listening to a [BLANK] of a song"
+     ],
+     [
+      "10 minutes",
+      "playing single notes and simple tunes",
+      "playing together, then [BLANK]"
+     ],
+     [
+      "5 minutes",
+      "noting things to practise at home",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "keeping time while the teacher is [BLANK]",
+   "points": 1,
+   "correctAnswer": "clapping",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "often listening to a [BLANK] of a song",
+   "points": 1,
+   "correctAnswer": "recording",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "playing together, then [BLANK]",
+   "points": 1,
+   "correctAnswer": "alone",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "What made David leave London and move to Northsea?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "He was eager to develop a hobby."
+    },
+    {
+     "id": "B",
+     "text": "He wanted to work shorter hours."
+    },
+    {
+     "id": "C",
+     "text": "He found his job in website design unsatisfying."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-16",
+   "title": "Working as a lifeboat volunteer"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "The Lifeboat Institution in Northsea was built with money provided by",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "a local organisation."
+    },
+    {
+     "id": "B",
+     "text": "a local resident."
+    },
+    {
+     "id": "C",
+     "text": "the local council."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "In his health assessment, the doctor was concerned about the fact that David",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "might be colour blind."
+    },
+    {
+     "id": "B",
+     "text": "was rather short-sighted."
+    },
+    {
+     "id": "C",
+     "text": "had undergone eye surgery."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_SINGLE",
+   "questionText": "After arriving at the lifeboat station, they aim to launch the boat within",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "five minutes."
+    },
+    {
+     "id": "B",
+     "text": "six to eight minutes."
+    },
+    {
+     "id": "C",
+     "text": "eight and a half minutes."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "As a 'helmsman', David has the responsibility of deciding",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "who will be the members of his crew."
+    },
+    {
+     "id": "B",
+     "text": "what equipment it will be necessary to take."
+    },
+    {
+     "id": "C",
+     "text": "if the lifeboat should be launched."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MCQ_SINGLE",
+   "questionText": "As well as going out on the lifeboat, David",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "gives talks on safety at sea."
+    },
+    {
+     "id": "B",
+     "text": "helps with fundraising."
+    },
+    {
+     "id": "C",
+     "text": "recruits new volunteers."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things does David say about the lifeboat volunteer training?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "The residential course developed his leadership skills."
+    },
+    {
+     "id": "B",
+     "text": "The training in use of ropes and knots was quite brief."
+    },
+    {
+     "id": "C",
+     "text": "The training exercises have built up his mental strength."
+    },
+    {
+     "id": "D",
+     "text": "The casualty care activities were particularly challenging for him."
+    },
+    {
+     "id": "E",
+     "text": "The wave tank activities provided practice in survival techniques."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "17-18"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things does David find most motivating about the work he does?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "B"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "working as part of a team"
+    },
+    {
+     "id": "B",
+     "text": "experiences when working in winter"
+    },
+    {
+     "id": "C",
+     "text": "being thanked by those he has helped"
+    },
+    {
+     "id": "D",
+     "text": "the fact that it keeps him fit"
+    },
+    {
+     "id": "E",
+     "text": "the chance to develop new equipment"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "19-20"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "At first, Don thought the topic of recycling footwear might be too",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "limited in scope."
+    },
+    {
+     "id": "B",
+     "text": "hard to research."
+    },
+    {
+     "id": "C",
+     "text": "boring for listeners."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-24"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "When discussing trainers, Bella and Don disagree about",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "how popular they are among young people."
+    },
+    {
+     "id": "B",
+     "text": "how suitable they are for school."
+    },
+    {
+     "id": "C",
+     "text": "how quickly they wear out."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "Bella says that she sometimes recycles shoes because",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "they no longer fit."
+    },
+    {
+     "id": "B",
+     "text": "she no longer likes them."
+    },
+    {
+     "id": "C",
+     "text": "they are no longer in fashion."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MCQ_SINGLE",
+   "questionText": "What did the article say that confused Don?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "Public consumption of footwear has risen."
+    },
+    {
+     "id": "B",
+     "text": "Less footwear is recycled now than in the past."
+    },
+    {
+     "id": "C",
+     "text": "People dispose of more footwear than they used to."
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "the high-heeled shoes",
+   "points": 1,
+   "correctAnswer": "E",
+   "instruction": "What reasons did the recycling manager give for rejecting footwear, according to the students?\nChoose **FOUR** answers from the box and write the correct letter, **A–F**, next to Questions 25–28.",
+   "questionRange": "25-28",
+   "optionsLabel": "Reasons",
+   "questionsLabel": "Footwear",
+   "options": [
+    {
+     "id": "A",
+     "text": "one shoe was missing"
+    },
+    {
+     "id": "B",
+     "text": "the colour of one shoe had faded"
+    },
+    {
+     "id": "C",
+     "text": "one shoe had a hole in it"
+    },
+    {
+     "id": "D",
+     "text": "the shoes were brand new"
+    },
+    {
+     "id": "E",
+     "text": "the shoes were too dirty"
+    },
+    {
+     "id": "F",
+     "text": "the stitching on the shoes was broken"
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "the ankle boots",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "the baby shoes",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "the trainers",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MCQ_SINGLE",
+   "questionText": "Why did the project to make 'new' shoes out of old shoes fail?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "People believed the 'new' pairs of shoes were unhygienic."
+    },
+    {
+     "id": "B",
+     "text": "There were not enough good parts to use in the old shoes."
+    },
+    {
+     "id": "C",
+     "text": "The shoes in the 'new' pairs were not completely alike."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "29-30"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MCQ_SINGLE",
+   "questionText": "Bella and Don agree that they can present their topic",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "from a new angle."
+    },
+    {
+     "id": "B",
+     "text": "with relevant images."
+    },
+    {
+     "id": "C",
+     "text": "in a straightforward way."
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• more than 1,000 species, 0.05–1.2 millimetres long\n• also known as water 'bears' (due to how they [BLANK]) and 'moss piglets'",
+   "points": 1,
+   "correctAnswer": "move",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Tardigrades"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Physical appearance\n• a [BLANK] round body and four pairs of legs",
+   "points": 1,
+   "correctAnswer": "short",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• claws or [BLANK] for gripping",
+   "points": 1,
+   "correctAnswer": "discs",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• absence of respiratory organs\n• body filled with a liquid that carries both [BLANK] and blood",
+   "points": 1,
+   "correctAnswer": "oxygen",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• mouth shaped like a [BLANK] with teeth called stylets",
+   "points": 1,
+   "correctAnswer": "tube",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Habitat\n• often found at the bottom of a lake or on plants\n• very resilient and can exist in very low or high [BLANK]",
+   "points": 1,
+   "correctAnswer": "temperatures",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Cryptobiosis\n• In dry conditions, they roll into a ball called a 'tun'.\n• They stay alive with a much lower metabolism than usual.\n• A type of [BLANK] ensures their DNA is not damaged.",
+   "points": 1,
+   "correctAnswer": "protein",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Research is underway to find out how many days they can stay alive in [BLANK].",
+   "points": 1,
+   "correctAnswer": "space",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Feeding\n• consume liquids, e.g., those found in moss or [BLANK]",
+   "points": 1,
+   "correctAnswer": "seaweed",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• may eat other tardigrades\nConservation status\n• They are not considered to be [BLANK].",
+   "points": 1,
+   "correctAnswer": "endangered",
+   "wordLimit": 1
+  }
+ ]
+}

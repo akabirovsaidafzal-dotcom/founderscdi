@@ -1,0 +1,583 @@
+{
+ "title": "Cambridge 19 · Test 4 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 19 Academic, Test 4, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Name of supervisor: [BLANK]",
+   "points": 1,
+   "correctAnswer": "Kaeden",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-6",
+   "title": "First day at work"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Where to leave coat and bag: use [BLANK] in staffroom",
+   "points": 1,
+   "correctAnswer": [
+    "lockers",
+    "locker"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• See Tiffany in HR: to give [BLANK] number",
+   "points": 1,
+   "correctAnswer": "passport",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "to collect [BLANK]",
+   "points": 1,
+   "correctAnswer": "uniform",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Location of HR office: on [BLANK] floor",
+   "points": 1,
+   "correctAnswer": [
+    "third",
+    "3rd"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Supervisor's mobile number: [BLANK]",
+   "points": 1,
+   "correctAnswer": "0412 665 903",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Use [BLANK] labels",
+   "points": 1,
+   "correctAnswer": "yellow",
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "7-10",
+   "title": "Responsibilities",
+   "tableData": {
+    "headers": [
+     "",
+     "Task 1",
+     "Task 2",
+     "Notes"
+    ],
+    "rows": [
+     [
+      "Bakery section",
+      "Check sell-by dates",
+      "Change price labels",
+      "Use [BLANK] labels"
+     ],
+     [
+      "Sushi takeaway counter",
+      "Re-stock with [BLANK] boxes if needed",
+      "Wipe preparation area and clean the sink",
+      "Do not clean any knives"
+     ],
+     [
+      "Meat and fish counters",
+      "Clean the serving area, including the weighing scales",
+      "Collect [BLANK] for the fish from the cold-room",
+      "Must wear special [BLANK]"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Re-stock with [BLANK] boxes if needed",
+   "points": 1,
+   "correctAnswer": "plastic",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Collect [BLANK] for the fish from the cold-room",
+   "points": 1,
+   "correctAnswer": "ice",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Must wear special [BLANK]",
+   "points": 1,
+   "correctAnswer": "gloves",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO problems with some training programmes for new runners does Liz mention?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "There is a risk of serious injury."
+    },
+    {
+     "id": "B",
+     "text": "They are unsuitable for certain age groups."
+    },
+    {
+     "id": "C",
+     "text": "They are unsuitable for people with health issues."
+    },
+    {
+     "id": "D",
+     "text": "It is difficult to stay motivated."
+    },
+    {
+     "id": "E",
+     "text": "There is a lack of individual support."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO tips does Liz recommend for new runners?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "doing two runs a week"
+    },
+    {
+     "id": "B",
+     "text": "running in the evening"
+    },
+    {
+     "id": "C",
+     "text": "going on runs with a friend"
+    },
+    {
+     "id": "D",
+     "text": "listening to music during runs"
+    },
+    {
+     "id": "E",
+     "text": "running very slowly"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MATCHING",
+   "questionText": "Ceri",
+   "points": 1,
+   "correctAnswer": "A",
+   "instruction": "What reason prevented each of the following members of the Compton Park Runners Club from joining until recently?\nWrite the correct letter, **A**, **B**, or **C** next to Questions 15–18.",
+   "questionRange": "15-18",
+   "optionsLabel": "Reasons",
+   "questionsLabel": "Club members",
+   "options": [
+    {
+     "id": "A",
+     "text": "a lack of confidence"
+    },
+    {
+     "id": "B",
+     "text": "a dislike of running"
+    },
+    {
+     "id": "C",
+     "text": "a lack of time"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "James",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "Leo",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "Mark",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does Liz say about running her first marathon?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "It had always been her ambition."
+    },
+    {
+     "id": "B",
+     "text": "Her husband persuaded her to do it."
+    },
+    {
+     "id": "C",
+     "text": "She nearly gave up before the end."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "19-20"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MCQ_SINGLE",
+   "questionText": "Liz says new runners should sign up for a race",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "every six months."
+    },
+    {
+     "id": "B",
+     "text": "within a few weeks of taking up running."
+    },
+    {
+     "id": "C",
+     "text": "after completing several practice runs."
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "Kieran thinks the packing advice given by Jane's grandfather is",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "common sense."
+    },
+    {
+     "id": "B",
+     "text": "hard to follow."
+    },
+    {
+     "id": "C",
+     "text": "over-protective."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-25"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "How does Jane feel about the books her grandfather has given her?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "They are not worth keeping."
+    },
+    {
+     "id": "B",
+     "text": "They should go to a collector."
+    },
+    {
+     "id": "C",
+     "text": "They have sentimental value for her."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "Jane and Kieran agree that hardback books should be",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "put out on display."
+    },
+    {
+     "id": "B",
+     "text": "given as gifts to visitors."
+    },
+    {
+     "id": "C",
+     "text": "more attractively designed."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MCQ_SINGLE",
+   "questionText": "While talking about taking a book from a shelf, Jane",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "describes the mistakes other people make doing it."
+    },
+    {
+     "id": "B",
+     "text": "reflects on a significant childhood experience."
+    },
+    {
+     "id": "C",
+     "text": "explains why some books are easier to remove than others."
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_SINGLE",
+   "questionText": "What do Jane and Kieran suggest about new books?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "Their parents liked buying them as presents."
+    },
+    {
+     "id": "B",
+     "text": "They would like to buy more of them."
+    },
+    {
+     "id": "C",
+     "text": "Not everyone can afford them."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "rare books",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "Where does Jane's grandfather keep each of the following types of books in his shop?\nChoose **FIVE** answers from the box and write the correct letter, **A–G**, next to Questions 26–30.",
+   "questionRange": "26-30",
+   "optionsLabel": "Location of books",
+   "questionsLabel": "Types of books",
+   "options": [
+    {
+     "id": "A",
+     "text": "near the entrance"
+    },
+    {
+     "id": "B",
+     "text": "in the attic"
+    },
+    {
+     "id": "C",
+     "text": "at the back of the shop"
+    },
+    {
+     "id": "D",
+     "text": "on a high shelf"
+    },
+    {
+     "id": "E",
+     "text": "near the stairs"
+    },
+    {
+     "id": "F",
+     "text": "in a specially designed space"
+    },
+    {
+     "id": "G",
+     "text": "within the café"
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "children's books",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "unwanted books",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "requested books",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "coursebooks",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Reforestation projects should:\n• include a range of tree species\n• not include invasive species because of possible [BLANK] with native species",
+   "points": 1,
+   "correctAnswer": "competition",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Tree planting"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• aim to capture carbon, protect the environment and provide sustainable sources of [BLANK] for local people",
+   "points": 1,
+   "correctAnswer": "food",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• use tree seeds with a high genetic diversity to increase resistance to [BLANK] and climate change",
+   "points": 1,
+   "correctAnswer": "disease",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• plant trees on previously forested land which is in a bad condition, not select land which is being used for [BLANK]",
+   "points": 1,
+   "correctAnswer": "agriculture",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Large-scale reforestation projects\n• Base planning decisions on information from accurate [BLANK].",
+   "points": 1,
+   "correctAnswer": "maps",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Drones are useful for identifying areas in Brazil which are endangered by keeping [BLANK] and illegal logging.",
+   "points": 1,
+   "correctAnswer": "cattle",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Lampang Province, Northern Thailand\n• A forest was restored in an area damaged by mining.\n• A variety of native fig trees were planted, which are important for\n– supporting many wildlife species\n– increasing the [BLANK] of recovery by attracting animals and birds,",
+   "points": 1,
+   "correctAnswer": "speed",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "e.g., [BLANK] were soon attracted to the area.",
+   "points": 1,
+   "correctAnswer": "monkeys",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Involving local communities\n• Destruction of mangrove forests in Madagascar made it difficult for people to make a living from [BLANK].",
+   "points": 1,
+   "correctAnswer": "fishing",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The mangrove reforestation project:\n– provided employment for local people\n– restored a healthy ecosystem\n– protects against the higher risk of [BLANK].",
+   "points": 1,
+   "correctAnswer": "flooding",
+   "wordLimit": 1
+  }
+ ]
+}

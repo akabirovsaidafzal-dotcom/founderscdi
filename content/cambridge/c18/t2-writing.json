@@ -1,0 +1,23 @@
+{
+ "title": "Cambridge 18 · Test 2 · Writing",
+ "type": "WRITING",
+ "duration": 60,
+ "description": "Cambridge IELTS 18 Academic, Test 2, Writing",
+ "questions": [
+  {
+   "id": "w1",
+   "type": "SHORT_ANSWER",
+   "questionText": "The chart below shows the number of households in the US by their annual income in 2007, 2011 and 2015.",
+   "points": 3,
+   "instruction": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+   "imageUrl": "/cambridge/c18/t2-w1.png"
+  },
+  {
+   "id": "w2",
+   "type": "SHORT_ANSWER",
+   "questionText": "Write about the following topic:\n\nSome university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification.\n\nDiscuss both these views and give your own opinion.",
+   "points": 6,
+   "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+  }
+ ]
+}

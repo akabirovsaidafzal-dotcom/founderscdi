@@ -536,7 +536,7 @@ function TableCompletion(p: GroupProps) {
           {rows.map((row, ri) => (
             <tr key={ri}>
               {row.map((pieces, ci) => (
-                <td key={ci} className="border border-[#6b6a70] px-2 py-1.5 align-top">
+                <td key={ci} className="whitespace-pre-line border border-[#6b6a70] px-2 py-1.5 align-top">
                   <Gaps pieces={pieces} p={p} target={`t:${g.id}:${ri}:${ci}`} />
                 </td>
               ))}
@@ -562,7 +562,7 @@ function FlowChart(p: GroupProps) {
         {g.flowchart!.title ? <div className="mb-2 text-center text-[15px] font-bold">{g.flowchart!.title}</div> : null}
         {steps.map((pieces, i) => (
           <Fragment key={i}>
-            <div className="rounded border border-[#6b6a70] bg-white px-3 py-2 text-center text-[15px]">
+            <div className="whitespace-pre-line rounded border border-[#6b6a70] bg-white px-3 py-2 text-center text-[15px]">
               <Gaps pieces={pieces} p={p} target={`f:${g.id}:${i}`} />
             </div>
             {i < steps.length - 1 ? <div className="py-1 text-center text-[18px] leading-none text-[#3a3b40]">↓</div> : null}

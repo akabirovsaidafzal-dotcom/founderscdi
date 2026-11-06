@@ -1,0 +1,23 @@
+{
+ "title": "Cambridge 20 · Test 4 · Writing",
+ "type": "WRITING",
+ "duration": 60,
+ "description": "Cambridge IELTS 20 Academic, Test 4, Writing",
+ "questions": [
+  {
+   "id": "w1",
+   "type": "SHORT_ANSWER",
+   "questionText": "The diagram below shows how fabric is manufactured from bamboo.",
+   "points": 3,
+   "instruction": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+   "imageUrl": "/cambridge/c20/t4-w1.png"
+  },
+  {
+   "id": "w2",
+   "type": "SHORT_ANSWER",
+   "questionText": "Write about the following topic:\n\nMany aspects of the way people dress today are influenced by global fashion trends.\n\nHow has global fashion become such a strong influence on people's lives? Do you think this is a positive or negative development?",
+   "points": 6,
+   "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+  }
+ ]
+}

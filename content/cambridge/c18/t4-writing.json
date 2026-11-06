@@ -1,0 +1,23 @@
+{
+ "title": "Cambridge 18 · Test 4 · Writing",
+ "type": "WRITING",
+ "duration": 60,
+ "description": "Cambridge IELTS 18 Academic, Test 4, Writing",
+ "questions": [
+  {
+   "id": "w1",
+   "type": "SHORT_ANSWER",
+   "questionText": "The graph below shows the average monthly change in the prices of three metals during 2014.",
+   "points": 3,
+   "instruction": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+   "imageUrl": "/cambridge/c18/t4-w1.png"
+  },
+  {
+   "id": "w2",
+   "type": "SHORT_ANSWER",
+   "questionText": "Write about the following topic:\n\nIn many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people.\n\nTo what extent do the advantages of having an ageing population outweigh the disadvantages?",
+   "points": 6,
+   "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+  }
+ ]
+}

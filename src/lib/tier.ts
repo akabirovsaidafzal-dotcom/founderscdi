@@ -1,3 +1,4 @@
+import { isFreeCambridge } from "./cambridge";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import type { SessionUser } from "./auth";
@@ -79,7 +80,7 @@ export class VipRequired extends Error {
 }
 
 /** Server-side check before a test or mock section starts. */
-export async function assertCanStart(u: Pick<SessionUser, "id" | "role" | "tier">, test: { id: string; kind: string }, opts: { assignment?: { id: string; kind: string } | null; scopeKind: string }) {
+export async function assertCanStart(u: Pick<SessionUser, "id" | "role" | "tier">, test: { id: string; kind: string; tags?: string[] }, opts: { assignment?: { id: string; kind: string } | null; scopeKind: string }) {
   if (isVip(u)) return;
   if (opts.assignment?.kind === "exam_mock") {
     const used = await usedMockIds(u.id);
@@ -87,5 +88,9 @@ export async function assertCanStart(u: Pick<SessionUser, "id" | "role" | "tier"
     throw new VipRequired("Another exam mock");
   }
   if (opts.assignment || test.kind === "drill" || opts.scopeKind === "questions") return;
+  if (test.kind === "cambridge") {
+    if (isFreeCambridge(test.tags ?? [])) return;
+    throw new VipRequired("This Cambridge test");
+  }
   if (!(await freeTestIds()).has(test.id)) throw new VipRequired("This test");
 }

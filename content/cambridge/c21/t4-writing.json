@@ -1,0 +1,23 @@
+{
+ "title": "Cambridge 21 · Test 4 · Writing",
+ "type": "WRITING",
+ "duration": 60,
+ "description": "Cambridge IELTS 21 Academic, Test 4, Writing",
+ "questions": [
+  {
+   "id": "w1",
+   "type": "SHORT_ANSWER",
+   "questionText": "The chart and table below show the results of a survey of library users at a university.",
+   "points": 3,
+   "instruction": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+   "imageUrl": "/cambridge/c21/t4-w1.png"
+  },
+  {
+   "id": "w2",
+   "type": "SHORT_ANSWER",
+   "questionText": "Write about the following topic:\n\nSome people argue that primary schools focus too much on formal learning.\n\nTo what extent do you agree with this opinion?\n\nHow important do you think it is for children to play as well as learn in the primary school classroom?",
+   "points": 6,
+   "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+  }
+ ]
+}

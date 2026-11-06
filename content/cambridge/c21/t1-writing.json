@@ -1,0 +1,23 @@
+{
+ "title": "Cambridge 21 · Test 1 · Writing",
+ "type": "WRITING",
+ "duration": 60,
+ "description": "Cambridge IELTS 21 Academic, Test 1, Writing",
+ "questions": [
+  {
+   "id": "w1",
+   "type": "SHORT_ANSWER",
+   "questionText": "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.",
+   "points": 3,
+   "instruction": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least **150 words**.",
+   "imageUrl": "/cambridge/c21/t1-w1.png"
+  },
+  {
+   "id": "w2",
+   "type": "SHORT_ANSWER",
+   "questionText": "Write about the following topic:\n\nThe best way to provide enough homes in large cities is to build tall apartment blocks.\n\nTo what extent do you agree or disagree with this statement?",
+   "points": 6,
+   "instruction": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least **250 words**."
+  }
+ ]
+}

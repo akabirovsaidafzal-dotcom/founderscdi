@@ -1,0 +1,537 @@
+{
+ "title": "Cambridge 21 · Test 3 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 21 Academic, Test 3, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Name of ferry company: [BLANK] Ferries",
+   "points": 1,
+   "correctAnswer": "Northern",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "Ferry to Shetland Islands"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Ferries depart seven times per [BLANK] in summer",
+   "points": 1,
+   "correctAnswer": "week",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Cost for four people with car: a little less than £[BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "250",
+    "two hundred and fifty"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Cancellation policy: receive a [BLANK] (if cancelled a month in advance)",
+   "points": 1,
+   "correctAnswer": "voucher",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Advice\n• Cabins: book one with a [BLANK] – luxury cabins have a TV",
+   "points": 1,
+   "correctAnswer": "window",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Bring snacks and [BLANK] for the children",
+   "points": 1,
+   "correctAnswer": "books",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• A [BLANK] is required for the dog kennels",
+   "points": 1,
+   "correctAnswer": "blanket",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Try to see [BLANK] in the morning",
+   "points": 1,
+   "correctAnswer": "dolphins",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• If time, visit [BLANK] Castle",
+   "points": 1,
+   "correctAnswer": "Drum",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The [BLANK] restaurant in a nearby village is recommended",
+   "points": 1,
+   "correctAnswer": "Italian",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO explanations for the popularity of street food are given?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "low price"
+    },
+    {
+     "id": "B",
+     "text": "locally sourced"
+    },
+    {
+     "id": "C",
+     "text": "freshly made"
+    },
+    {
+     "id": "D",
+     "text": "convenience"
+    },
+    {
+     "id": "E",
+     "text": "unusual food"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO places are recommended for new street food businesses?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "music festivals"
+    },
+    {
+     "id": "B",
+     "text": "food markets"
+    },
+    {
+     "id": "C",
+     "text": "weddings"
+    },
+    {
+     "id": "D",
+     "text": "parties"
+    },
+    {
+     "id": "E",
+     "text": "parks"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does the speaker say about getting equipment for a street food business?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "High quality equipment is a good investment."
+    },
+    {
+     "id": "B",
+     "text": "It's best to buy second-hand equipment."
+    },
+    {
+     "id": "C",
+     "text": "Renting equipment can be cheap."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "15-16"
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MCQ_SINGLE",
+   "questionText": "What advice is given about creating a product for a street food business?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "Provide information about the ingredients."
+    },
+    {
+     "id": "B",
+     "text": "It is important to have an original product."
+    },
+    {
+     "id": "C",
+     "text": "The presentation is an important factor."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "Thai Basil",
+   "points": 1,
+   "correctAnswer": "F",
+   "instruction": "What problem did the owners of each of the following street food businesses experience?\nChoose **FOUR** answers from the box and write the correct letter, **A–F**, next to Questions 17–20.",
+   "questionRange": "17-20",
+   "optionsLabel": "Problems",
+   "questionsLabel": "Street food businesses",
+   "options": [
+    {
+     "id": "A",
+     "text": "Some ingredients were too expensive."
+    },
+    {
+     "id": "B",
+     "text": "The meals took a long time to prepare."
+    },
+    {
+     "id": "C",
+     "text": "They had no money for marketing."
+    },
+    {
+     "id": "D",
+     "text": "It was difficult to get a permit to sell food."
+    },
+    {
+     "id": "E",
+     "text": "A competitor was selling similar food in their area."
+    },
+    {
+     "id": "F",
+     "text": "They worked very long hours."
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "Basque",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MATCHING",
+   "questionText": "Lou's kitchen",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MATCHING",
+   "questionText": "Chip Chop",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO points do the speakers make about the terms 'ethical' and 'sustainable' fashion?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Their definitions keep changing."
+    },
+    {
+     "id": "B",
+     "text": "People think they mean the same thing."
+    },
+    {
+     "id": "C",
+     "text": "The term 'eco-friendly' is preferable."
+    },
+    {
+     "id": "D",
+     "text": "They are often used imprecisely."
+    },
+    {
+     "id": "E",
+     "text": "Companies should avoid using them on clothing labels."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO claims about wool production do the speakers disagree with?",
+   "points": 2,
+   "correctAnswer": [
+    "D",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Sheep are generally well-treated."
+    },
+    {
+     "id": "B",
+     "text": "Wool is easy to recycle."
+    },
+    {
+     "id": "C",
+     "text": "Wool is a long-lasting fabric."
+    },
+    {
+     "id": "D",
+     "text": "Wool production involves few chemicals."
+    },
+    {
+     "id": "E",
+     "text": "Sheep do less environmental damage than other livestock."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "Lyocell",
+   "points": 1,
+   "correctAnswer": "G",
+   "instruction": "What comment do the speakers make about each of the following semi-synthetic fabrics?\nChoose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 25–30.",
+   "questionRange": "25-30",
+   "optionsLabel": "Comments",
+   "questionsLabel": "Semi-synthetic fabrics",
+   "options": [
+    {
+     "id": "A",
+     "text": "The production process is fuel efficient."
+    },
+    {
+     "id": "B",
+     "text": "It is the least sustainable of alternative fabrics."
+    },
+    {
+     "id": "C",
+     "text": "Production costs are high."
+    },
+    {
+     "id": "D",
+     "text": "It provides additional health benefits."
+    },
+    {
+     "id": "E",
+     "text": "It is not durable in the long-term."
+    },
+    {
+     "id": "F",
+     "text": "It needs to be produced in a certain way to be sustainable."
+    },
+    {
+     "id": "G",
+     "text": "Chemicals required for production can be reused."
+    },
+    {
+     "id": "H",
+     "text": "This is from a wholly sustainable source."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "Cupro",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Bamboo",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "EcoVero",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "Cork",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "Hemp",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Definition: an animal or plant that causes harm to an environment after being introduced by humans\nAn invasive species can be a problem when it:\n• eats native species.\n• introduces a new [BLANK].",
+   "points": 1,
+   "correctAnswer": "disease",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Invasive species"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• takes food from native species.\n• threatens an entire [BLANK].",
+   "points": 1,
+   "correctAnswer": "ecosystem",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "How invasive species spread\n• accidentally e.g. via people returning from their [BLANK] or on cargo ships",
+   "points": 1,
+   "correctAnswer": [
+    "holiday",
+    "holidays"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• intentionally e.g. for pest control, or as [BLANK]",
+   "points": 1,
+   "correctAnswer": "pets",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Examples of invasive species\n• Rhinella marina (toads)\n– were introduced to Australia from Hawaii in 1935 to eat a type of insect that was damaging the [BLANK] plantations.",
+   "points": 1,
+   "correctAnswer": "sugar",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– failed to solve the problem and became widespread in the north of Australia.\n– are poisonous for any species that eats them and reduce the food available for native frogs.\n• Japanese knotweed plants were popular among 19th-century gardeners in the UK.\n• Rhododendron plants prevent [BLANK] from reaching native plants.",
+   "points": 1,
+   "correctAnswer": "light",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Grey squirrels from N. America reduce sources of food for the UK's native red squirrels and spread a [BLANK] that kills red squirrels.",
+   "points": 1,
+   "correctAnswer": "virus",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Tackling invasive species\n• Monitoring helps us to understand the [BLANK] of invasive species and the impact they have.",
+   "points": 1,
+   "correctAnswer": [
+    "behaviour",
+    "behavior"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Setting up a national [BLANK] makes it easier to track them.",
+   "points": 1,
+   "correctAnswer": "database",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Asking the public to [BLANK] and report them helps with monitoring.",
+   "points": 1,
+   "correctAnswer": "photograph",
+   "wordLimit": 1
+  }
+ ]
+}

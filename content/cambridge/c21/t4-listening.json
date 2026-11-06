@@ -1,0 +1,513 @@
+{
+ "title": "Cambridge 21 · Test 4 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 21 Academic, Test 4, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "FORM_COMPLETION",
+   "questionText": "Name: Martyn [BLANK]",
+   "points": 1,
+   "correctAnswer": "Leigh",
+   "wordLimit": 1,
+   "instruction": "Complete the form below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "1-10",
+   "title": "Survey about shopping in Broadbeach"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "FORM_COMPLETION",
+   "questionText": "Today's journey to Broadbeach town centre: used his [BLANK]",
+   "points": 1,
+   "correctAnswer": "motorbike",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "FORM_COMPLETION",
+   "questionText": "Purpose of today's trip: has visited the [BLANK]",
+   "points": 1,
+   "correctAnswer": "hairdresser",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "FORM_COMPLETION",
+   "questionText": "looking for a new [BLANK]",
+   "points": 1,
+   "correctAnswer": "suit",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "FORM_COMPLETION",
+   "questionText": "collecting [BLANK] (after repair)",
+   "points": 1,
+   "correctAnswer": "laptop",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "FORM_COMPLETION",
+   "questionText": "Preferred day for shopping: [BLANK]",
+   "points": 1,
+   "correctAnswer": "Monday",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "FORM_COMPLETION",
+   "questionText": "Opinions about shopping in the town centre\nFinds the service in shops is excellent\nThinks there are too many places selling [BLANK]",
+   "points": 1,
+   "correctAnswer": "coffee",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "FORM_COMPLETION",
+   "questionText": "Would like more places to buy [BLANK]",
+   "points": 1,
+   "correctAnswer": "books",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "FORM_COMPLETION",
+   "questionText": "Opinions about new out-of-town Shopping Centre\nLikes the [BLANK] best",
+   "points": 1,
+   "correctAnswer": "plants",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "FORM_COMPLETION",
+   "questionText": "Believes the [BLANK] is unnecessary",
+   "points": 1,
+   "correctAnswer": "cinema",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "In which TWO areas of the business exhibition did James Craig promote his company last year?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the Digital Marketing Centre"
+    },
+    {
+     "id": "B",
+     "text": "the TalkCon Zone"
+    },
+    {
+     "id": "C",
+     "text": "the Breakout area"
+    },
+    {
+     "id": "D",
+     "text": "the Business Village"
+    },
+    {
+     "id": "E",
+     "text": "the Business Connections Zone"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO facts are given about discounts on popular brands available to exhibitors?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "B"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "They are available to all members of exhibiting companies."
+    },
+    {
+     "id": "B",
+     "text": "They can be used for both food and clothing."
+    },
+    {
+     "id": "C",
+     "text": "They only apply if people spend at least £400."
+    },
+    {
+     "id": "D",
+     "text": "They can be used by family members."
+    },
+    {
+     "id": "E",
+     "text": "The percentage saved is always the same."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MATCHING",
+   "questionText": "Jim Clowrie",
+   "points": 1,
+   "correctAnswer": "C",
+   "instruction": "Which topic will each of the following speakers focus on?\nChoose **SIX** answers from the box and write the correct letter, **A–G**, next to Questions 15–20.",
+   "questionRange": "15-20",
+   "optionsLabel": "Topics",
+   "questionsLabel": "Speakers",
+   "options": [
+    {
+     "id": "A",
+     "text": "Supporting job seekers"
+    },
+    {
+     "id": "B",
+     "text": "Dealing with personal problems"
+    },
+    {
+     "id": "C",
+     "text": "Effects of an unexpectedly rapid expansion"
+    },
+    {
+     "id": "D",
+     "text": "A global range of business experiences"
+    },
+    {
+     "id": "E",
+     "text": "Coping with financial set-backs"
+    },
+    {
+     "id": "F",
+     "text": "Developing a company in response to changing markets"
+    },
+    {
+     "id": "G",
+     "text": "Combining business success with contributions to charities"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "David France",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "Oliver Stanton",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "Francesca Heptonstall",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MATCHING",
+   "questionText": "Salman Khan",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MATCHING",
+   "questionText": "Annie Craven",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "Which aspect of their presentation are Mia and Leo both concerned about?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "meeting the deadline"
+    },
+    {
+     "id": "B",
+     "text": "finding suitable examples"
+    },
+    {
+     "id": "C",
+     "text": "including original ideas"
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-23",
+   "title": "Presentation on houses of the future"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students decide to focus their assignment on housing for",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "family groups."
+    },
+    {
+     "id": "B",
+     "text": "old people."
+    },
+    {
+     "id": "C",
+     "text": "single people."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students agree that demand for accommodation in urban areas should be met by",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "repurposing offices and factories."
+    },
+    {
+     "id": "B",
+     "text": "constructing tall buildings."
+    },
+    {
+     "id": "C",
+     "text": "developing creative ideas for smaller homes."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MATCHING",
+   "questionText": "use of roof space for gardens",
+   "points": 1,
+   "correctAnswer": "B",
+   "instruction": "What opinion is given about each of the following developments?\nChoose **SEVEN** answers from the box and write the correct letter, **A–I**, next to Questions 24–30.",
+   "questionRange": "24-30",
+   "optionsLabel": "Opinions",
+   "questionsLabel": "Developments",
+   "options": [
+    {
+     "id": "A",
+     "text": "This could cause unnecessary anxiety."
+    },
+    {
+     "id": "B",
+     "text": "This would be especially beneficial for city residents."
+    },
+    {
+     "id": "C",
+     "text": "This would be challenging for young people."
+    },
+    {
+     "id": "D",
+     "text": "This would have environmental benefits."
+    },
+    {
+     "id": "E",
+     "text": "This could encourage creativity."
+    },
+    {
+     "id": "F",
+     "text": "This could lead to social problems."
+    },
+    {
+     "id": "G",
+     "text": "This could enable retired people to share a project."
+    },
+    {
+     "id": "H",
+     "text": "This would help some people but cause problems for others."
+    },
+    {
+     "id": "I",
+     "text": "This would suit both existing and new members of a household."
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "shared working spaces",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "moveable internal walls",
+   "points": 1,
+   "correctAnswer": "I"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "smart mirrors in bathrooms",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "bike sheds with charging points",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "restriction of cars to certain areas",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "communal vegetable plots",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Background\n• Surgery impacts patients because they may experience discomfort or unwelcome changes to their [BLANK].",
+   "points": 1,
+   "correctAnswer": "routine",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Music therapy for surgical patients"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Current post-surgical strategies focus mainly on pain relief.\nRecent research\n• A study reviewed data from about 100 [BLANK] and found that listening to music",
+   "points": 1,
+   "correctAnswer": "trials",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– improved hospital patients' sense of wellbeing.\n– reduced the length of their stay.\n• The patients in the study all listened to music with a [BLANK] effect.",
+   "points": 1,
+   "correctAnswer": "calming",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The music was mostly played through music [BLANK].",
+   "points": 1,
+   "correctAnswer": "pillows",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Patients reported an absence or low levels of [BLANK].",
+   "points": 1,
+   "correctAnswer": "anxiety",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Medical records confirmed that patients who were played music in hospital needed less [BLANK] than those who weren't played music.",
+   "points": 1,
+   "correctAnswer": "medication",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The best results were achieved when patients were played music while they were [BLANK].",
+   "points": 1,
+   "correctAnswer": "awake",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The study concluded that playing music was effective because it served as a [BLANK].",
+   "points": 1,
+   "correctAnswer": "distraction",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The researchers recommend playing either music or sounds from [BLANK] to all surgical patients.",
+   "points": 1,
+   "correctAnswer": "nature",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• A future study will investigate the best [BLANK] for the music.",
+   "points": 1,
+   "correctAnswer": "volume",
+   "wordLimit": 1
+  }
+ ]
+}

@@ -1,0 +1,567 @@
+{
+ "title": "Cambridge 20 · Test 4 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 20 Academic, Test 4, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Accommodation\n– [BLANK] Hotel on George Street",
+   "points": 1,
+   "correctAnswer": [
+    "Kings",
+    "King's"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "Advice on family visit"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– cost of family room per night: £[BLANK] (approx.)",
+   "points": 1,
+   "correctAnswer": [
+    "125",
+    "one hundred and twenty-five",
+    "one hundred twenty-five"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Recommended trips\n– a [BLANK] tour of the city centre (starts in Carlton Square)",
+   "points": 1,
+   "correctAnswer": "walking",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– a trip by [BLANK] to the old fort",
+   "points": 1,
+   "correctAnswer": "boat",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Science Museum\n– best day to visit: [BLANK]",
+   "points": 1,
+   "correctAnswer": "Tuesday",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– see the exhibition about [BLANK], which opens soon",
+   "points": 1,
+   "correctAnswer": "space",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Food\nClacton Market:\n– good for [BLANK] food",
+   "points": 1,
+   "correctAnswer": "vegetarian",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– need to have lunch before [BLANK] p.m.",
+   "points": 1,
+   "correctAnswer": [
+    "2.30",
+    "two thirty"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Theatre tickets\n– save up to [BLANK]% on ticket prices at bargaintickets.com",
+   "points": 1,
+   "correctAnswer": [
+    "75",
+    "seventy-five"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Free activities\n– Blakewell Gardens:\n– Roots Music Festival\n– climb Telegraph Hill to see a view of the [BLANK]",
+   "points": 1,
+   "correctAnswer": "port",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things does the speaker say about visiting the football stadium with children?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Children can get their photo taken with a football player."
+    },
+    {
+     "id": "B",
+     "text": "There is a competition for children today."
+    },
+    {
+     "id": "C",
+     "text": "Parents must stay with their children at all times."
+    },
+    {
+     "id": "D",
+     "text": "Children will need sunhats and drinks."
+    },
+    {
+     "id": "E",
+     "text": "The café has a special offer on meals for children."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO features of the stadium tour are new this year?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "VIP tour"
+    },
+    {
+     "id": "B",
+     "text": "360 cinema experience"
+    },
+    {
+     "id": "C",
+     "text": "audio guide"
+    },
+    {
+     "id": "D",
+     "text": "dressing room tour"
+    },
+    {
+     "id": "E",
+     "text": "tours in other languages"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MATCHING",
+   "questionText": "1870",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "Which event in the history of football in the UK took place in each of the following years?\nChoose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 15–20.",
+   "questionRange": "15-20",
+   "optionsLabel": "Events in the history of football",
+   "options": [
+    {
+     "id": "A",
+     "text": "the introduction of pay for the players"
+    },
+    {
+     "id": "B",
+     "text": "a change to the design of the goal"
+    },
+    {
+     "id": "C",
+     "text": "the first use of lights for matches"
+    },
+    {
+     "id": "D",
+     "text": "the introduction of goalkeepers"
+    },
+    {
+     "id": "E",
+     "text": "the first international match"
+    },
+    {
+     "id": "F",
+     "text": "two changes to the rules of the game"
+    },
+    {
+     "id": "G",
+     "text": "the introduction of a fee for spectators"
+    },
+    {
+     "id": "H",
+     "text": "an agreement on the length of a game"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "1874",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "1875",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "1877",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MATCHING",
+   "questionText": "1878",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MATCHING",
+   "questionText": "1880",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO benefits for children of learning to write did both students find surprising?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "improved fine motor skills"
+    },
+    {
+     "id": "B",
+     "text": "improved memory"
+    },
+    {
+     "id": "C",
+     "text": "improved concentration"
+    },
+    {
+     "id": "D",
+     "text": "improved imagination"
+    },
+    {
+     "id": "E",
+     "text": "improved spatial awareness"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "For children with dyspraxia, which TWO problems with handwriting do the students think are easiest to correct?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "not spacing letters correctly"
+    },
+    {
+     "id": "B",
+     "text": "not writing in a straight line"
+    },
+    {
+     "id": "C",
+     "text": "applying too much pressure when writing"
+    },
+    {
+     "id": "D",
+     "text": "confusing letter shapes"
+    },
+    {
+     "id": "E",
+     "text": "writing very slowly"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does the woman say about using laptops to teach writing to children with dyslexia?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "Children often lack motivation to learn that way."
+    },
+    {
+     "id": "B",
+     "text": "Children become fluent relatively quickly."
+    },
+    {
+     "id": "C",
+     "text": "Children react more positively if they make a mistake."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "25-30",
+   "title": "Teaching handwriting"
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MCQ_SINGLE",
+   "questionText": "When discussing whether to teach cursive or print writing, the woman thinks that",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "cursive writing disadvantages a certain group of children."
+    },
+    {
+     "id": "B",
+     "text": "print writing is associated with lower academic performance."
+    },
+    {
+     "id": "C",
+     "text": "most teachers in the UK prefer a traditional approach to handwriting."
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MCQ_SINGLE",
+   "questionText": "According to the students, what impact does poor handwriting have on exam performance?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "There is evidence to suggest grades are affected by poor handwriting."
+    },
+    {
+     "id": "B",
+     "text": "Neat handwriting is less important now than it used to be."
+    },
+    {
+     "id": "C",
+     "text": "Candidates write more slowly and produce shorter answers."
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MCQ_SINGLE",
+   "questionText": "What prediction does the man make about the future of handwriting?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "Touch typing will be taught before writing by hand."
+    },
+    {
+     "id": "B",
+     "text": "Children will continue to learn to write by hand."
+    },
+    {
+     "id": "C",
+     "text": "People will dislike handwriting on digital devices."
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MCQ_SINGLE",
+   "questionText": "The woman is concerned that relying on digital devices has made it difficult for her to",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "take detailed notes."
+    },
+    {
+     "id": "B",
+     "text": "spell and punctuate."
+    },
+    {
+     "id": "C",
+     "text": "read old documents."
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MCQ_SINGLE",
+   "questionText": "How do the students feel about their own handwriting?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "concerned they are unable to write quickly"
+    },
+    {
+     "id": "B",
+     "text": "embarrassed by comments made about it"
+    },
+    {
+     "id": "C",
+     "text": "regretful that they have lost the habit"
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "The importance of birds of prey to the local communities\n– They destroy [BLANK] and other rodents.",
+   "points": 1,
+   "correctAnswer": "rats",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Research in the area around the Chembe Bird Sanctuary"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– They help to prevent farmers from being bitten by [BLANK].",
+   "points": 1,
+   "correctAnswer": "snakes",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– They have been an important part of the local culture for many years.\n– They now support the economy by encouraging [BLANK] in the area.",
+   "points": 1,
+   "correctAnswer": "tourism",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Falling numbers of birds of prey\n– The birds may be accidentally killed\n– by [BLANK] when they are hunting or sleeping",
+   "points": 1,
+   "correctAnswer": "traffic",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– by electrocution from contact with power lines, especially at times when there is a lot of [BLANK]",
+   "points": 1,
+   "correctAnswer": "rain",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– Local farmers may illegally shoot them or [BLANK] them.",
+   "points": 1,
+   "correctAnswer": "poison",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Ways of protecting chickens from birds of prey\n– clearing away vegetation from the area (unhelpful)\n– providing a [BLANK] for chickens (expensive)",
+   "points": 1,
+   "correctAnswer": "building",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– frightening birds of prey by\n– keeping a [BLANK]",
+   "points": 1,
+   "correctAnswer": "dog",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– making a [BLANK] – e.g. with metal objects",
+   "points": 1,
+   "correctAnswer": "noise",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "A [BLANK] of methods is usually most effective.",
+   "points": 1,
+   "correctAnswer": "combination",
+   "wordLimit": 1
+  }
+ ]
+}

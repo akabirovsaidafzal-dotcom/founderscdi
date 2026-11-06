@@ -1,0 +1,550 @@
+{
+ "title": "Cambridge 18 · Test 4 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 18 Academic, Test 4, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Role: [BLANK]",
+   "points": 1,
+   "correctAnswer": "receptionist",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "Job details from employment agency"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Location: Fordham [BLANK] Centre",
+   "points": 1,
+   "correctAnswer": "Medical",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "[BLANK] Road, Fordham",
+   "points": 1,
+   "correctAnswer": "Chastons",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Work involves\n• dealing with enquiries\n• making [BLANK] and reorganising them",
+   "points": 1,
+   "correctAnswer": "appointments",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• maintaining the internal [BLANK]",
+   "points": 1,
+   "correctAnswer": "database",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• general administration\nRequirements\n• [BLANK] (essential)",
+   "points": 1,
+   "correctAnswer": "experience",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• a calm and [BLANK] manner",
+   "points": 1,
+   "correctAnswer": "confident",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• good IT skills\nOther information\n• a [BLANK] job – further opportunities may be available",
+   "points": 1,
+   "correctAnswer": "temporary",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• hours: 7.45 a.m. to [BLANK] p.m. Monday to Friday",
+   "points": 1,
+   "correctAnswer": "1.15",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• [BLANK] is available onsite",
+   "points": 1,
+   "correctAnswer": "parking",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "The museum building was originally",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "a factory."
+    },
+    {
+     "id": "B",
+     "text": "a private home."
+    },
+    {
+     "id": "C",
+     "text": "a hall of residence."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-14"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "The university uses part of the museum building as",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "teaching rooms."
+    },
+    {
+     "id": "B",
+     "text": "a research library."
+    },
+    {
+     "id": "C",
+     "text": "administration offices."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does the guide say about the entrance fee?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Visitors decide whether or not they wish to pay."
+    },
+    {
+     "id": "B",
+     "text": "Only children and students receive a discount."
+    },
+    {
+     "id": "C",
+     "text": "The museum charges extra for special exhibitions."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_SINGLE",
+   "questionText": "What are visitors advised to leave in the cloakroom?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "cameras"
+    },
+    {
+     "id": "B",
+     "text": "coats"
+    },
+    {
+     "id": "C",
+     "text": "bags"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MATCHING",
+   "questionText": "Four Seasons",
+   "points": 1,
+   "correctAnswer": "F",
+   "instruction": "What information does the speaker give about each of the following areas of the museum?\nChoose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 15–20.",
+   "questionRange": "15-20",
+   "optionsLabel": "Information",
+   "questionsLabel": "Areas of museum",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parents must supervise their children."
+    },
+    {
+     "id": "B",
+     "text": "There are new things to see."
+    },
+    {
+     "id": "C",
+     "text": "It is closed today."
+    },
+    {
+     "id": "D",
+     "text": "This is only for school groups."
+    },
+    {
+     "id": "E",
+     "text": "There is a quiz for visitors."
+    },
+    {
+     "id": "F",
+     "text": "It features something created by students."
+    },
+    {
+     "id": "G",
+     "text": "An expert is here today."
+    },
+    {
+     "id": "H",
+     "text": "There is a one-way system."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "Farmhouse Kitchen",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "A Year on the Farm",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "Wagon Walk",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MATCHING",
+   "questionText": "Bees are Magic",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MATCHING",
+   "questionText": "The Pond",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO educational skills were shown in the video of children doing origami?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "solving problems"
+    },
+    {
+     "id": "B",
+     "text": "following instructions"
+    },
+    {
+     "id": "C",
+     "text": "working cooperatively"
+    },
+    {
+     "id": "D",
+     "text": "learning through play"
+    },
+    {
+     "id": "E",
+     "text": "developing hand-eye coordination"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MATCHING",
+   "questionText": "Sid",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "Which comment do the students make about each of the following children in the video?\nChoose **FIVE** answers from the box and write the correct letter, **A–G**, next to Questions 23–27.",
+   "questionRange": "23-27",
+   "optionsLabel": "Comments",
+   "questionsLabel": "Children",
+   "options": [
+    {
+     "id": "A",
+     "text": "demonstrated independence"
+    },
+    {
+     "id": "B",
+     "text": "asked for teacher support"
+    },
+    {
+     "id": "C",
+     "text": "developed a competitive attitude"
+    },
+    {
+     "id": "D",
+     "text": "seemed to find the activity calming"
+    },
+    {
+     "id": "E",
+     "text": "seemed pleased with the results"
+    },
+    {
+     "id": "F",
+     "text": "seemed confused"
+    },
+    {
+     "id": "G",
+     "text": "seemed to find the activity easy"
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MATCHING",
+   "questionText": "Jack",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "Naomi",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "Anya",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Zara",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MCQ_SINGLE",
+   "questionText": "Before starting an origami activity in class, the students think it is important for the teacher to",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "make models that demonstrate the different stages."
+    },
+    {
+     "id": "B",
+     "text": "check children understand the terminology involved."
+    },
+    {
+     "id": "C",
+     "text": "tell children not to worry if they find the activity difficult."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "28-30"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students agree that some teachers might be unwilling to use origami in class because",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "they may not think that crafts are important."
+    },
+    {
+     "id": "B",
+     "text": "they may not have the necessary skills."
+    },
+    {
+     "id": "C",
+     "text": "they may worry that it will take up too much time."
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MCQ_SINGLE",
+   "questionText": "Why do the students decide to use origami in their maths teaching practice?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "to correct a particular misunderstanding"
+    },
+    {
+     "id": "B",
+     "text": "to set a challenge"
+    },
+    {
+     "id": "C",
+     "text": "to introduce a new concept"
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "His novel, Les Misérables\n• It has been adapted for theatre and cinema.\n• We know more about its overall [BLANK] than about its author.",
+   "points": 1,
+   "correctAnswer": "plot",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Victor Hugo"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "His early career\n• In Paris, his career was successful and he led the Romantic movement.\n• He spoke publicly about social issues, such as [BLANK] and education.",
+   "points": 1,
+   "correctAnswer": "poverty",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Napoleon III disliked his views and exiled him.\nHis exile from France\n• Victor Hugo had to live elsewhere in [BLANK].",
+   "points": 1,
+   "correctAnswer": "Europe",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• He used his income from the sale of some [BLANK] he had written to buy a house on Guernsey.",
+   "points": 1,
+   "correctAnswer": "poetry",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "His house on Guernsey\n• Victor Hugo lived in this house until the end of the Empire in France.\n• The ground floor contains portraits, [BLANK] and tapestries that he valued.",
+   "points": 1,
+   "correctAnswer": "drawings",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• He bought cheap [BLANK] made of wood and turned this into beautiful wall carvings.",
+   "points": 1,
+   "correctAnswer": "furniture",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The first floor consists of furnished areas with wallpaper and [BLANK] that have a Chinese design.",
+   "points": 1,
+   "correctAnswer": "lamps",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The library still contains many of his favourite books.\n• He wrote in a room at the top of the house that had a view of the [BLANK].",
+   "points": 1,
+   "correctAnswer": [
+    "harbour",
+    "harbor"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• He entertained other writers as well as poor [BLANK] in his house.",
+   "points": 1,
+   "correctAnswer": "children",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Victor Hugo's [BLANK] gave ownership of the house to the city of Paris in 1927.",
+   "points": 1,
+   "correctAnswer": "relatives",
+   "wordLimit": 1
+  }
+ ]
+}

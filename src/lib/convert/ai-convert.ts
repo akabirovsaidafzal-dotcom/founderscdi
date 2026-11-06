@@ -140,8 +140,8 @@ export function normalizeClassic(o: z.infer<typeof ClassicAi>, skill: Skill, tit
   };
 }
 
-async function classicFromAi(content: string, system: string, skill: Skill, title: string): Promise<TestContent> {
-  const o = await aiJson({ task: "convert", system, content, schema: ClassicAi });
+async function classicFromAi(content: string, system: string, skill: Skill, title: string, pdf?: Uint8Array): Promise<TestContent> {
+  const o = await aiJson({ task: "convert", system, content, schema: ClassicAi, pdf });
   const test = convertLegacy(normalizeClassic(o, skill, title));
   // a listening transcript can't be split into sections reliably, so it stays whole on Part 1
   if (skill === "listening" && o.transcript.trim() && test.parts[0]) test.parts[0].transcript = o.transcript.trim();
@@ -151,6 +151,19 @@ async function classicFromAi(content: string, system: string, skill: Skill, titl
 export async function aiConvertTest(input: { text: string }, skill: Skill, title: string): Promise<TestContent> {
   if (!input.text.trim()) throw new AiError("No text found in the file. Scanned PDFs need to be typed or exported as text first.");
   return classicFromAi(`Skill: ${skill}. Title: ${title}.\n\n${input.text}`, RULES, skill, title);
+}
+
+/** Scanned pages (no text layer): the model reads the page images of a small PDF holding only this paper. */
+export async function aiConvertScanned(pdf: Uint8Array, skill: Skill, title: string, note = ""): Promise<TestContent> {
+  return classicFromAi(
+    `Skill: ${skill}. Title: ${title}.
+The attached PDF pages are the paper. Read every word on them and convert it. Skip Speaking. ${note}`.trim(),
+    `${RULES}
+The input is page images: transcribe the printed text exactly as printed before structuring it. Charts, maps and pictures can't be copied: leave imageUrl empty.`,
+    skill,
+    title,
+    pdf,
+  );
 }
 
 export async function aiFixTest(test: TestContent, issues: Issue[]): Promise<TestContent> {

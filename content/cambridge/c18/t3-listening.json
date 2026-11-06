@@ -1,0 +1,583 @@
+{
+ "title": "Cambridge 18 · Test 3 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 18 Academic, Test 3, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "FORM_COMPLETION",
+   "questionText": "Name: Dan Green\nEmail address: dan1068@market.com\nHome address: 52 [BLANK] Street, Peacetown",
+   "points": 1,
+   "correctAnswer": "Marrowfield",
+   "wordLimit": 1,
+   "instruction": "Complete the form below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-4",
+   "title": "Wayside Camera Club membership form"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "FORM_COMPLETION",
+   "questionText": "Heard about us: from a [BLANK]",
+   "points": 1,
+   "correctAnswer": "relative",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "FORM_COMPLETION",
+   "questionText": "Reasons for joining: to enter competitions\nto [BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "socialise",
+    "socialize"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "FORM_COMPLETION",
+   "questionText": "Type of membership: [BLANK] membership (£30)",
+   "points": 1,
+   "correctAnswer": "full",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "TABLE_COMPLETION",
+   "questionText": "'[BLANK]'",
+   "points": 1,
+   "correctAnswer": "Domestic Life",
+   "wordLimit": 2,
+   "instruction": "Complete the table below.\nWrite **NO MORE THAN TWO WORDS** for each answer.",
+   "questionRange": "5-10",
+   "title": "Photography competitions",
+   "tableData": {
+    "headers": [
+     "Title of competition",
+     "Instructions",
+     "Feedback to Dan"
+    ],
+    "rows": [
+     [
+      "'[BLANK]'",
+      "A scene in the home",
+      "The picture's composition was not good."
+     ],
+     [
+      "'Beautiful Sunsets'",
+      "Scene must show some [BLANK]",
+      "The [BLANK] was wrong."
+     ],
+     [
+      "'[BLANK]'",
+      "Scene must show [BLANK]",
+      "The photograph was too [BLANK]"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Scene must show some [BLANK]",
+   "points": 1,
+   "correctAnswer": "clouds",
+   "wordLimit": 2
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The [BLANK] was wrong.",
+   "points": 1,
+   "correctAnswer": "timing",
+   "wordLimit": 2
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "'[BLANK]'",
+   "points": 1,
+   "correctAnswer": "Animal Magic",
+   "wordLimit": 2
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Scene must show [BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "animal movement",
+    "movement"
+   ],
+   "wordLimit": 2
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The photograph was too [BLANK]",
+   "points": 1,
+   "correctAnswer": "dark",
+   "wordLimit": 2
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO warnings does Dan give about picking mushrooms?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Don't pick more than one variety of mushroom at a time."
+    },
+    {
+     "id": "B",
+     "text": "Don't pick mushrooms near busy roads."
+    },
+    {
+     "id": "C",
+     "text": "Don't eat mushrooms given to you."
+    },
+    {
+     "id": "D",
+     "text": "Don't eat mushrooms while picking them."
+    },
+    {
+     "id": "E",
+     "text": "Don't pick old mushrooms."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO ideas about wild mushrooms does Dan say are correct?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Mushrooms should always be peeled before eating."
+    },
+    {
+     "id": "B",
+     "text": "Mushrooms eaten by animals may be unsafe."
+    },
+    {
+     "id": "C",
+     "text": "Cooking destroys toxins in mushrooms."
+    },
+    {
+     "id": "D",
+     "text": "Brightly coloured mushrooms can be edible."
+    },
+    {
+     "id": "E",
+     "text": "All poisonous mushrooms have a bad smell."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "What advice does Dan give about picking mushrooms in parks?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "Choose wooded areas."
+    },
+    {
+     "id": "B",
+     "text": "Don't disturb wildlife."
+    },
+    {
+     "id": "C",
+     "text": "Get there early."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "15-20"
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MCQ_SINGLE",
+   "questionText": "Dan says it is a good idea for beginners to",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "use a mushroom app."
+    },
+    {
+     "id": "B",
+     "text": "join a group."
+    },
+    {
+     "id": "C",
+     "text": "take a reference book."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does Dan say is important for conservation?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "selecting only fully grown mushrooms"
+    },
+    {
+     "id": "B",
+     "text": "picking a limited amount of mushrooms"
+    },
+    {
+     "id": "C",
+     "text": "avoiding areas where rare mushroom species grow"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MCQ_SINGLE",
+   "questionText": "According to Dan, some varieties of wild mushrooms are in decline because there is",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "a huge demand for them from restaurants."
+    },
+    {
+     "id": "B",
+     "text": "a lack of rain in this part of the country."
+    },
+    {
+     "id": "C",
+     "text": "a rise in building developments locally."
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MCQ_SINGLE",
+   "questionText": "Dan says that when storing mushrooms, people should",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "keep them in the fridge for no more than two days."
+    },
+    {
+     "id": "B",
+     "text": "keep them in a brown bag in a dark room."
+    },
+    {
+     "id": "C",
+     "text": "leave them for a period after washing them."
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does Dan say about trying new varieties of mushrooms?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Experiment with different recipes."
+    },
+    {
+     "id": "B",
+     "text": "Expect some to have a strong taste."
+    },
+    {
+     "id": "C",
+     "text": "Cook them for a long time."
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO opinions about the Luddites do the students express?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Their actions were ineffective."
+    },
+    {
+     "id": "B",
+     "text": "They are still influential today."
+    },
+    {
+     "id": "C",
+     "text": "They have received unfair criticism."
+    },
+    {
+     "id": "D",
+     "text": "They were proved right."
+    },
+    {
+     "id": "E",
+     "text": "Their attitude is understandable."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO predictions about the future of work are the students doubtful about?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Work will be more rewarding."
+    },
+    {
+     "id": "B",
+     "text": "Unemployment will fall."
+    },
+    {
+     "id": "C",
+     "text": "People will want to delay retiring."
+    },
+    {
+     "id": "D",
+     "text": "Working hours will be shorter."
+    },
+    {
+     "id": "E",
+     "text": "People will change jobs more frequently."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "Accountants",
+   "points": 1,
+   "correctAnswer": "G",
+   "instruction": "What comment do the students make about each of the following jobs?\nChoose **SIX** answers from the box and write the correct letter, **A–G**, next to Questions 25–30.",
+   "questionRange": "25-30",
+   "optionsLabel": "Comments",
+   "questionsLabel": "Jobs",
+   "options": [
+    {
+     "id": "A",
+     "text": "These jobs are likely to be at risk."
+    },
+    {
+     "id": "B",
+     "text": "Their role has become more interesting in recent years."
+    },
+    {
+     "id": "C",
+     "text": "The number of people working in this sector has fallen dramatically."
+    },
+    {
+     "id": "D",
+     "text": "This job will require more qualifications."
+    },
+    {
+     "id": "E",
+     "text": "Higher disposable income has led to a huge increase in jobs."
+    },
+    {
+     "id": "F",
+     "text": "There is likely to be a significant rise in demand for this service."
+    },
+    {
+     "id": "G",
+     "text": "Both employment and productivity have risen."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "Hairdressers",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Administrative staff",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "Agricultural workers",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "Care workers",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "Bank clerks",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "A Space Traffic Management system\n• is a concept similar to Air Traffic Control, but for satellites rather than planes.\n• would aim to set up legal and [BLANK] ways of improving safety.",
+   "points": 1,
+   "correctAnswer": "technical",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Space Traffic Management"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• does not actually exist at present.\nProblems in developing effective Space Traffic Management\n• Satellites are now quite [BLANK] and therefore more widespread",
+   "points": 1,
+   "correctAnswer": "cheap",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "(e.g. there are constellations made up of [BLANK] of satellites).",
+   "points": 1,
+   "correctAnswer": "thousands",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• At present, satellites are not required to transmit information to help with their [BLANK].",
+   "points": 1,
+   "correctAnswer": "identification",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• There are few systems for [BLANK] satellites.",
+   "points": 1,
+   "correctAnswer": "tracking",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Small pieces of debris may be difficult to identify.\n• Operators may be unwilling to share details of satellites used for [BLANK] or commercial reasons.",
+   "points": 1,
+   "correctAnswer": "military",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• It may be hard to collect details of the object's [BLANK] at a given time.",
+   "points": 1,
+   "correctAnswer": "location",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Scientists can only make [BLANK] about where the satellite will go.",
+   "points": 1,
+   "correctAnswer": "prediction",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Solutions\n• Common standards should be agreed on for the presentation of information.\n• The information should be combined in one [BLANK].",
+   "points": 1,
+   "correctAnswer": "database",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• A coordinated system must be designed to create [BLANK] in its users.",
+   "points": 1,
+   "correctAnswer": "trust",
+   "wordLimit": 1
+  }
+ ]
+}

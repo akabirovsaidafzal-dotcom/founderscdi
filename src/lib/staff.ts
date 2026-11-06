@@ -21,6 +21,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/teacher/writing", label: "Writing reviews", icon: "PenLine", section: "Teaching" },
   { href: "/teacher/reports", label: "Reports", icon: "BarChart3", section: "Teaching" },
   { href: "/admin/tests", label: "Test bank", icon: "Layers", section: "Content" },
+  { href: "/admin/cambridge", label: "Cambridge tests", icon: "BookOpenCheck", section: "Content" },
   { href: "/admin/content", label: "Library", icon: "Library", section: "Content" },
   { href: "/admin/convert", label: "File converter", icon: "FileCog", section: "Content" },
   { href: "/admin/news", label: "News", icon: "Newspaper", section: "Content" },
@@ -34,6 +35,7 @@ export const ADMIN_NAV: NavItem[] = [
 
 export const CONTENT_NAV: NavItem[] = [
   { href: "/admin/tests", label: "Test bank", icon: "Layers" },
+  { href: "/admin/cambridge", label: "Cambridge tests", icon: "BookOpenCheck" },
   { href: "/admin/content", label: "Library", icon: "Library" },
   { href: "/admin/convert", label: "File converter", icon: "FileCog" },
   { href: "/admin/news", label: "News", icon: "Newspaper" },

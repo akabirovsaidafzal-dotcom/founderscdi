@@ -1,0 +1,625 @@
+{
+ "title": "Cambridge 20 · Test 3 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 20 Academic, Test 3, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Prices range from $105 to $[BLANK] per room per month",
+   "points": 1,
+   "correctAnswer": [
+    "239",
+    "two hundred thirty-nine",
+    "two hundred and thirty-nine"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "Furniture Rental Companies",
+   "tableData": {
+    "headers": [
+     "Name of company",
+     "Information about costs",
+     "Additional notes"
+    ],
+    "rows": [
+     [
+      "Peak Rentals",
+      "Prices range from $105 to $[BLANK] per room per month",
+      "The furniture is very [BLANK]\nDelivers in 1–2 days\nSpecial offer: free [BLANK] with every living room set"
+     ],
+     [
+      "[BLANK] and Oliver",
+      "Mid-range prices\n12% monthly fee for [BLANK]",
+      "Also offers a cleaning service"
+     ],
+     [
+      "Larch Furniture",
+      "Offers cheapest prices for renting furniture and [BLANK] items",
+      "Must have own [BLANK]\nMinimum contract length: six months"
+     ],
+     [
+      "[BLANK] Rentals",
+      "See the [BLANK] for the most up-to-date prices",
+      "[BLANK] are allowed within 7 days of delivery"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The furniture is very [BLANK]\nDelivers in 1–2 days\nSpecial offer: free ______ with every living room set",
+   "points": 1,
+   "correctAnswer": "modern",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The furniture is very ______\nDelivers in 1–2 days\nSpecial offer: free [BLANK] with every living room set",
+   "points": 1,
+   "correctAnswer": "lamp",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK] and Oliver",
+   "points": 1,
+   "correctAnswer": "Aaron",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Mid-range prices\n12% monthly fee for [BLANK]",
+   "points": 1,
+   "correctAnswer": "damage",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Offers cheapest prices for renting furniture and [BLANK] items",
+   "points": 1,
+   "correctAnswer": "electronic",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Must have own [BLANK]\nMinimum contract length: six months",
+   "points": 1,
+   "correctAnswer": "insurance",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK] Rentals",
+   "points": 1,
+   "correctAnswer": [
+    "space",
+    "Space"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "See the [BLANK] for the most up-to-date prices",
+   "points": 1,
+   "correctAnswer": "app",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK] are allowed within 7 days of delivery",
+   "points": 1,
+   "correctAnswer": "exchanges",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "Who was responsible for starting the community project?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "the castle owners"
+    },
+    {
+     "id": "B",
+     "text": "a national charity"
+    },
+    {
+     "id": "C",
+     "text": "the local council"
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-16"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "How was the gold coin found?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Heavy rain had removed some of the soil."
+    },
+    {
+     "id": "B",
+     "text": "The ground was dug up by wild rabbits."
+    },
+    {
+     "id": "C",
+     "text": "A person with a metal detector searched the area."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "What led the archaeologists to believe there was an ancient village on this site?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "the lucky discovery of old records"
+    },
+    {
+     "id": "B",
+     "text": "the bases of several structures visible in the grass"
+    },
+    {
+     "id": "C",
+     "text": "the unusual stones found near the castle"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_SINGLE",
+   "questionText": "What are the team still hoping to find?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "everyday pottery"
+    },
+    {
+     "id": "B",
+     "text": "animal bones"
+    },
+    {
+     "id": "C",
+     "text": "pieces of jewellery"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "What was found on the other side of the river to the castle?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "the remains of a large palace"
+    },
+    {
+     "id": "B",
+     "text": "the outline of fields"
+    },
+    {
+     "id": "C",
+     "text": "a number of small huts"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MCQ_SINGLE",
+   "questionText": "What do the team plan to do after work ends this summer?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "prepare a display for a museum"
+    },
+    {
+     "id": "B",
+     "text": "take part in a television programme"
+    },
+    {
+     "id": "C",
+     "text": "start to organise school visits"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "bridge foundations",
+   "points": 1,
+   "correctAnswer": "B",
+   "instruction": "Label the map below.\nWrite the correct letter, **A–G**, next to Questions 17–20.",
+   "questionRange": "17-20",
+   "imageUrl": "/cambridge/c20/t3-l17.png",
+   "options": [
+    {
+     "id": "A",
+     "text": ""
+    },
+    {
+     "id": "B",
+     "text": ""
+    },
+    {
+     "id": "C",
+     "text": ""
+    },
+    {
+     "id": "D",
+     "text": ""
+    },
+    {
+     "id": "E",
+     "text": ""
+    },
+    {
+     "id": "F",
+     "text": ""
+    },
+    {
+     "id": "G",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "rubbish pit",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "meeting hall",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "fish pond",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "Finn was pleased to discover that their topic",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "was not familiar to their module leader."
+    },
+    {
+     "id": "B",
+     "text": "had not been chosen by other students."
+    },
+    {
+     "id": "C",
+     "text": "did not prove to be difficult to research."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-26"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "Maya says a mistaken belief about theatre programmes is that",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "theatres pay companies to produce them."
+    },
+    {
+     "id": "B",
+     "text": "few theatre-goers buy them nowadays."
+    },
+    {
+     "id": "C",
+     "text": "they contain far more adverts than previously."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "Finn was surprised that, in early British theatre, programmes",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "were difficult for audiences to obtain."
+    },
+    {
+     "id": "B",
+     "text": "were given out free of charge."
+    },
+    {
+     "id": "C",
+     "text": "were seen as a kind of contract."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MCQ_SINGLE",
+   "questionText": "Maya feels their project should include an explanation of why companies of actors",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "promoted their own plays."
+    },
+    {
+     "id": "B",
+     "text": "performed plays outdoors."
+    },
+    {
+     "id": "C",
+     "text": "had to tour with their plays."
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_SINGLE",
+   "questionText": "Finn and Maya both think that, compared to nineteenth-century programmes, those from the eighteenth century",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "were more original."
+    },
+    {
+     "id": "B",
+     "text": "were more colourful."
+    },
+    {
+     "id": "C",
+     "text": "were more informative."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MCQ_SINGLE",
+   "questionText": "Maya doesn't fully understand why, in the twentieth century,",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "very few theatre programmes were printed in the USA."
+    },
+    {
+     "id": "B",
+     "text": "British theatre programmes failed to develop for so long."
+    },
+    {
+     "id": "C",
+     "text": "theatre programmes in Britain copied fashions from the USA."
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Ruy Blas",
+   "points": 1,
+   "correctAnswer": "F",
+   "instruction": "What comment is made about the programme for each of the following shows?\nChoose **FOUR** answers from the box and write the correct letter, **A–F**, next to Questions 27–30.",
+   "questionRange": "27-30",
+   "optionsLabel": "Comments about programme",
+   "questionsLabel": "Shows",
+   "options": [
+    {
+     "id": "A",
+     "text": "Its origin is somewhat controversial."
+    },
+    {
+     "id": "B",
+     "text": "It is historically significant for a country."
+    },
+    {
+     "id": "C",
+     "text": "It was effective at attracting audiences."
+    },
+    {
+     "id": "D",
+     "text": "It is included in a recent project."
+    },
+    {
+     "id": "E",
+     "text": "It contains insights into the show."
+    },
+    {
+     "id": "F",
+     "text": "It resembles an artwork."
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "Man of La Mancha",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "The Tragedy of Jane Shore",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "The Sailors' Festival",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Definition\n– Designing products that can be accessed by a diverse range of people without the need for any [BLANK]",
+   "points": 1,
+   "correctAnswer": "adaptation",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Inclusive design"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– Not the same as universal design: that is design for everyone, including catering for people with [BLANK] problems.",
+   "points": 1,
+   "correctAnswer": "cognitive",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Examples of inclusive design\n– [BLANK] which are adjustable, avoiding back or neck problems",
+   "points": 1,
+   "correctAnswer": "desks",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– [BLANK] in public toilets which are easier to use",
+   "points": 1,
+   "correctAnswer": "taps",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– To assist the elderly:\n– designers avoid using [BLANK] in interfaces",
+   "points": 1,
+   "correctAnswer": "blue",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– people can make commands using a mouse, keyboard or their [BLANK]",
+   "points": 1,
+   "correctAnswer": "voice",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Impact of non-inclusive designs\n• Access\n– Loss of independence for disabled people.\n• Safety\n– Seatbelts are especially problematic for [BLANK] women.",
+   "points": 1,
+   "correctAnswer": "pregnant",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– PPE jackets are often unsuitable because of the size of women's [BLANK]",
+   "points": 1,
+   "correctAnswer": "shoulders",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– PPE for female [BLANK] officers dealing with emergencies is the worst.",
+   "points": 1,
+   "correctAnswer": "police",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Comfort in the workplace\n– The [BLANK] in offices is often too low for women.",
+   "points": 1,
+   "correctAnswer": "temperature",
+   "wordLimit": 1
+  }
+ ]
+}

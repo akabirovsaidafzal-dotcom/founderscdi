@@ -1,0 +1,572 @@
+{
+ "title": "Cambridge 20 · Test 2 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 20 Academic, Test 2, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Local councils can arrange practical support to help those caring for elderly people at home.\nThis can give the carer:\n• time for other responsibilities\n• a [BLANK]",
+   "points": 1,
+   "correctAnswer": "break",
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Assessment of mother's needs\nThis may include discussion of:\n• how much [BLANK] the caring involves",
+   "points": 1,
+   "correctAnswer": "time",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• what types of tasks are involved, e.g.\n– help with dressing\n– helping her have a [BLANK]",
+   "points": 1,
+   "correctAnswer": "shower",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– shopping\n– helping with meals\n– dealing with [BLANK]",
+   "points": 1,
+   "correctAnswer": "money",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• any aspects of caring that are especially difficult, e.g.\n– loss of [BLANK]",
+   "points": 1,
+   "correctAnswer": "memory",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– [BLANK] her",
+   "points": 1,
+   "correctAnswer": "lifting",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– preventing a [BLANK]",
+   "points": 1,
+   "correctAnswer": "fall",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Types of support that may be offered to carers\n• transport costs, e.g. cost of a [BLANK]",
+   "points": 1,
+   "correctAnswer": "taxi",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• car-related costs, e.g. fuel and [BLANK]",
+   "points": 1,
+   "correctAnswer": "insurance",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• help with housework\n• help to reduce [BLANK]",
+   "points": 1,
+   "correctAnswer": "stress",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MATCHING",
+   "questionText": "walking around the town centre",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "What is the role of the volunteers in each of the following activities?\nChoose **SIX** answers from the box and write the correct letter, **A–I**, next to Questions 11–16.",
+   "questionRange": "11-16",
+   "optionsLabel": "Roles of the volunteers",
+   "questionsLabel": "Activities",
+   "options": [
+    {
+     "id": "A",
+     "text": "providing entertainment"
+    },
+    {
+     "id": "B",
+     "text": "providing publicity about a council service"
+    },
+    {
+     "id": "C",
+     "text": "contacting local businesses"
+    },
+    {
+     "id": "D",
+     "text": "giving advice to visitors"
+    },
+    {
+     "id": "E",
+     "text": "collecting feedback on events"
+    },
+    {
+     "id": "F",
+     "text": "selling tickets"
+    },
+    {
+     "id": "G",
+     "text": "introducing guest speakers at an event"
+    },
+    {
+     "id": "H",
+     "text": "encouraging cooperation between local organisations"
+    },
+    {
+     "id": "I",
+     "text": "helping people find their seats"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MATCHING",
+   "questionText": "helping at concerts",
+   "points": 1,
+   "correctAnswer": "I"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MATCHING",
+   "questionText": "getting involved with community groups",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MATCHING",
+   "questionText": "helping with a magazine",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MATCHING",
+   "questionText": "participating at lunches for retired people",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "helping with the website",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MCQ_SINGLE",
+   "questionText": "Which event requires the largest number of volunteers?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "the music festival"
+    },
+    {
+     "id": "B",
+     "text": "the science festival"
+    },
+    {
+     "id": "C",
+     "text": "the book festival"
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "17-20"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MCQ_SINGLE",
+   "questionText": "What is the most important requirement for volunteers at the festivals?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "interpersonal skills"
+    },
+    {
+     "id": "B",
+     "text": "personal interest in the event"
+    },
+    {
+     "id": "C",
+     "text": "flexibility"
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MCQ_SINGLE",
+   "questionText": "New volunteers will start working in the week beginning",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 September."
+    },
+    {
+     "id": "B",
+     "text": "9 September."
+    },
+    {
+     "id": "C",
+     "text": "23 September."
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MCQ_SINGLE",
+   "questionText": "What is the next annual event for volunteers?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "a boat trip"
+    },
+    {
+     "id": "B",
+     "text": "a barbecue"
+    },
+    {
+     "id": "C",
+     "text": "a party"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MATCHING",
+   "questionText": "Population",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "What is Rosie and Colin's opinion about each of the following aspects of human geography?\nChoose **FIVE** answers from the box and write the correct letter, **A–G**, next to Questions 21–25.",
+   "questionRange": "21-25",
+   "optionsLabel": "Opinions",
+   "questionsLabel": "Aspects of human geography",
+   "options": [
+    {
+     "id": "A",
+     "text": "The information given about this was too vague."
+    },
+    {
+     "id": "B",
+     "text": "This may not be relevant to their course."
+    },
+    {
+     "id": "C",
+     "text": "This will involve only a small number of statistics."
+    },
+    {
+     "id": "D",
+     "text": "It will be easy to find facts about this."
+    },
+    {
+     "id": "E",
+     "text": "The facts about this may not be reliable."
+    },
+    {
+     "id": "F",
+     "text": "No useful research has been done on this."
+    },
+    {
+     "id": "G",
+     "text": "The information provided about this was interesting."
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MATCHING",
+   "questionText": "Health",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MATCHING",
+   "questionText": "Economies",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MATCHING",
+   "questionText": "Culture",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "Poverty",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MCQ_SINGLE",
+   "questionText": "Rosie says that in her own city the main problem is",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "crime."
+    },
+    {
+     "id": "B",
+     "text": "housing."
+    },
+    {
+     "id": "C",
+     "text": "unemployment."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "26-30"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MCQ_SINGLE",
+   "questionText": "What recent additions to the outskirts of their cities are both students happy about?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "conference centres"
+    },
+    {
+     "id": "B",
+     "text": "sports centres"
+    },
+    {
+     "id": "C",
+     "text": "retail centres"
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students agree that developing disused industrial sites may",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "have unexpected costs."
+    },
+    {
+     "id": "B",
+     "text": "damage the urban environment."
+    },
+    {
+     "id": "C",
+     "text": "destroy valuable historical buildings."
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students will mention Masdar City as an example of an attempt to achieve",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "daily collections for waste recycling."
+    },
+    {
+     "id": "B",
+     "text": "sustainable energy use."
+    },
+    {
+     "id": "C",
+     "text": "free transport for everyone."
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MCQ_SINGLE",
+   "questionText": "When discussing the ecotown of Greenhill Abbots, Colin is uncertain about",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "what its objectives were."
+    },
+    {
+     "id": "B",
+     "text": "why there was opposition to it."
+    },
+    {
+     "id": "C",
+     "text": "how much of it has actually been built."
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The growth in interest in food fashions started with [BLANK] of food being shared on social media.",
+   "points": 1,
+   "correctAnswer": [
+    "photos",
+    "photographs",
+    "pictures"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Developing food trends"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The UK food industry is constantly developing products which are new or different.\n• Influencers on social media become 'ambassadors' for a brand.\n– Sales of [BLANK] food brands have grown rapidly this way.",
+   "points": 1,
+   "correctAnswer": "vegan",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Supermarkets track demand for ingredients on social media.\n– Famous [BLANK] are influential.",
+   "points": 1,
+   "correctAnswer": [
+    "chefs",
+    "cooks"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Marketing campaigns\n• The avocado:\n– [BLANK] were invited to visit growers in South Africa.",
+   "points": 1,
+   "correctAnswer": [
+    "journalists",
+    "reporters"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– Advertising focused on its [BLANK] benefits.",
+   "points": 1,
+   "correctAnswer": "health",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Oat milk:\n– A Swedish brand's media campaign received publicity by upsetting competitors.\n– Promotion in the USA through [BLANK] shops reduced the need for advertising.",
+   "points": 1,
+   "correctAnswer": "coffee",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– It appealed to consumers who are concerned about the [BLANK].",
+   "points": 1,
+   "correctAnswer": "environment",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Norwegian skrei:\n– has helped strengthen the [BLANK] of Norwegian seafood.",
+   "points": 1,
+   "correctAnswer": "reputation",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Ethical concerns\n• Quinoa:\n– Its success led to an increase in its [BLANK].",
+   "points": 1,
+   "correctAnswer": [
+    "price",
+    "cost"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– Overuse of resources resulted in poor quality [BLANK].",
+   "points": 1,
+   "correctAnswer": "soil",
+   "wordLimit": 1
+  }
+ ]
+}

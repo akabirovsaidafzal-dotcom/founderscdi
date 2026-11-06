@@ -14,6 +14,7 @@ import {
   BarChart3,
   Bell,
   BookA,
+  BookOpenCheck,
   CalendarCheck,
   CalendarClock,
   ClipboardList,
@@ -40,6 +41,7 @@ import {
 } from "lucide-react";
 
 const Icons = {
+  BookOpenCheck,
   Armchair,
   Map: MapIcon,
   BarChart3,

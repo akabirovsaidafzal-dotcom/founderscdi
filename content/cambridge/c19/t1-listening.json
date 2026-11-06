@@ -1,0 +1,544 @@
+{
+ "title": "Cambridge 19 · Test 1 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 19 Academic, Test 1, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "The park\nArea: [BLANK] hectares",
+   "points": 1,
+   "correctAnswer": [
+    "69",
+    "sixty-nine"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "Hinchingbrooke Country Park"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Habitats: wetland, grassland and woodland\nWetland: lakes, ponds and a [BLANK]",
+   "points": 1,
+   "correctAnswer": "stream",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Wildlife includes birds, insects and animals\nSubjects studied in educational visits include\nScience: Children look at [BLANK] about plants, etc.",
+   "points": 1,
+   "correctAnswer": "data",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Geography: includes learning to use a [BLANK] and compass",
+   "points": 1,
+   "correctAnswer": "map",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "History: changes in land use\nLeisure and tourism: mostly concentrates on the park's [BLANK]",
+   "points": 1,
+   "correctAnswer": "visitors",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Music: Children make [BLANK] with natural materials, and experiment with rhythm and speed.",
+   "points": 1,
+   "correctAnswer": "sounds",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Benefits of outdoor educational visits\nThey give children a feeling of [BLANK] that they may not have elsewhere.",
+   "points": 1,
+   "correctAnswer": "freedom",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Children learn new [BLANK] and gain self-confidence.",
+   "points": 1,
+   "correctAnswer": "skills",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Practical issues\nCost per child: £[BLANK]",
+   "points": 1,
+   "correctAnswer": "4.95",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Adults, such as [BLANK], free",
+   "points": 1,
+   "correctAnswer": "leaders",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "During the visit to Malatte, in France, members especially enjoyed",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "going to a theme park."
+    },
+    {
+     "id": "B",
+     "text": "experiencing a river trip."
+    },
+    {
+     "id": "C",
+     "text": "visiting a cheese factory."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-15",
+   "title": "Stanthorpe Twinning Association"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "What will happen in Stanthorpe to mark the 25th anniversary of the Twinning Association?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "A tree will be planted."
+    },
+    {
+     "id": "B",
+     "text": "A garden seat will be bought."
+    },
+    {
+     "id": "C",
+     "text": "A footbridge will be built."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "Which event raised most funds this year?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "the film show"
+    },
+    {
+     "id": "B",
+     "text": "the pancake evening"
+    },
+    {
+     "id": "C",
+     "text": "the cookery demonstration"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_SINGLE",
+   "questionText": "For the first evening with the French visitors host families are advised to",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "take them for a walk round the town."
+    },
+    {
+     "id": "B",
+     "text": "go to a local restaurant."
+    },
+    {
+     "id": "C",
+     "text": "have a meal at home."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "On Saturday evening there will be the chance to",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "listen to a concert."
+    },
+    {
+     "id": "B",
+     "text": "watch a match."
+    },
+    {
+     "id": "C",
+     "text": "take part in a competition."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Farm shop",
+   "points": 1,
+   "correctAnswer": "G",
+   "instruction": "Label the map below.\nWrite the correct letter, **A–H**, next to Questions 16–20.",
+   "questionRange": "16-20",
+   "title": "Farley House",
+   "imageUrl": "/cambridge/c19/t1-l16.png",
+   "options": [
+    {
+     "id": "A",
+     "text": ""
+    },
+    {
+     "id": "B",
+     "text": ""
+    },
+    {
+     "id": "C",
+     "text": ""
+    },
+    {
+     "id": "D",
+     "text": ""
+    },
+    {
+     "id": "E",
+     "text": ""
+    },
+    {
+     "id": "F",
+     "text": ""
+    },
+    {
+     "id": "G",
+     "text": ""
+    },
+    {
+     "id": "H",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Disabled entry",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Adventure playground",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Kitchen gardens",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "The Temple of the Four Winds",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things did Colin find most satisfying about his bread reuse project?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "receiving support from local restaurants"
+    },
+    {
+     "id": "B",
+     "text": "finding a good way to prevent waste"
+    },
+    {
+     "id": "C",
+     "text": "overcoming problems in a basic process"
+    },
+    {
+     "id": "D",
+     "text": "experimenting with designs and colours"
+    },
+    {
+     "id": "E",
+     "text": "learning how to apply 3-D printing"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO ways do the students agree that touch-sensitive sensors for food labels could be developed in future?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "for use on medical products"
+    },
+    {
+     "id": "B",
+     "text": "to show that food is no longer fit to eat"
+    },
+    {
+     "id": "C",
+     "text": "for use with drinks as well as foods"
+    },
+    {
+     "id": "D",
+     "text": "to provide applications for blind people"
+    },
+    {
+     "id": "E",
+     "text": "to indicate the weight of certain foods"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "Use of local products",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "What is the students' opinion about each of the following food trends?\nChoose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 25–30.",
+   "questionRange": "25-30",
+   "optionsLabel": "Opinions",
+   "questionsLabel": "Food trends",
+   "options": [
+    {
+     "id": "A",
+     "text": "This is only relevant to young people."
+    },
+    {
+     "id": "B",
+     "text": "This may have disappointing results."
+    },
+    {
+     "id": "C",
+     "text": "This already seems to be widespread."
+    },
+    {
+     "id": "D",
+     "text": "Retailers should do more to encourage this."
+    },
+    {
+     "id": "E",
+     "text": "More financial support is needed for this."
+    },
+    {
+     "id": "F",
+     "text": "Most people know little about this."
+    },
+    {
+     "id": "G",
+     "text": "There should be stricter regulations about this."
+    },
+    {
+     "id": "H",
+     "text": "This could be dangerous."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "Reduction in unnecessary packaging",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Gluten-free and lactose-free food",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "Use of branded products related to celebrity chefs",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "Development of 'ghost kitchens' for takeaway food",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "Use of mushrooms for common health concerns",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• an important Neolithic archaeological site in the northwest of Ireland\nDiscovery\n• In the 1930s, a local teacher realised that stones beneath the bog surface were once [BLANK].",
+   "points": 1,
+   "correctAnswer": "walls",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Céide Fields"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• His [BLANK] became an archaeologist and undertook an investigation of the site:",
+   "points": 1,
+   "correctAnswer": "son",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– a traditional method used by local people to dig for [BLANK] was used to identify where stones were located",
+   "points": 1,
+   "correctAnswer": "fuel",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– carbon dating later proved the site was Neolithic.\n• Items are well preserved in the bog because of a lack of [BLANK].",
+   "points": 1,
+   "correctAnswer": "oxygen",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Neolithic farmers\n• Houses were [BLANK] in shape and had a hole in the roof.",
+   "points": 1,
+   "correctAnswer": "rectangular",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Neolithic innovations include:\n– cooking indoors\n– pots used for storage and to make [BLANK].",
+   "points": 1,
+   "correctAnswer": "lamps",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Each field at Céide was large enough to support a big [BLANK].",
+   "points": 1,
+   "correctAnswer": "family",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The fields were probably used to restrict the grazing of animals – no evidence of structures to house them during [BLANK].",
+   "points": 1,
+   "correctAnswer": "winter",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Reasons for the decline in farming\n• a decline in [BLANK] quality",
+   "points": 1,
+   "correctAnswer": "soil",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• an increase in [BLANK]",
+   "points": 1,
+   "correctAnswer": "rain",
+   "wordLimit": 1
+  }
+ ]
+}

@@ -1,0 +1,580 @@
+{
+ "title": "Cambridge 18 · Test 1 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 18 Academic, Test 1, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "FORM_COMPLETION",
+   "questionText": "Name: Sadie Jones\nYear of birth: 1991\nPostcode: [BLANK]",
+   "points": 1,
+   "correctAnswer": "DW30 7YZ",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "title": "Transport survey"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "FORM_COMPLETION",
+   "questionText": "Travelling by bus\nDate of bus journey: [BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "24th April",
+    "24 April"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "FORM_COMPLETION",
+   "questionText": "Reason for trip: shopping and visit to the [BLANK]",
+   "points": 1,
+   "correctAnswer": "dentist",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "FORM_COMPLETION",
+   "questionText": "Travelled by bus because cost of [BLANK] too high",
+   "points": 1,
+   "correctAnswer": "parking",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "FORM_COMPLETION",
+   "questionText": "Got on bus at [BLANK] Street",
+   "points": 1,
+   "correctAnswer": "Claxby",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "FORM_COMPLETION",
+   "questionText": "Complaints about bus service:\n- bus today was [BLANK]",
+   "points": 1,
+   "correctAnswer": "late",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "FORM_COMPLETION",
+   "questionText": "- frequency of buses in the [BLANK]",
+   "points": 1,
+   "correctAnswer": "evening",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "FORM_COMPLETION",
+   "questionText": "Travelling by car\nGoes to the [BLANK] by car",
+   "points": 1,
+   "correctAnswer": "supermarket",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "FORM_COMPLETION",
+   "questionText": "Travelling by bicycle\nDislikes travelling by bike in the city centre because of the [BLANK]",
+   "points": 1,
+   "correctAnswer": "pollution",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "FORM_COMPLETION",
+   "questionText": "Doesn't own a bike because of a lack of [BLANK]",
+   "points": 1,
+   "correctAnswer": "storage",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "Why does the speaker apologise about the seats?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "They are too small."
+    },
+    {
+     "id": "B",
+     "text": "There are not enough of them."
+    },
+    {
+     "id": "C",
+     "text": "Some of them are very close together."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-13",
+   "title": "Becoming a volunteer for ACE"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does the speaker say about the age of volunteers?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "The age of volunteers is less important than other factors."
+    },
+    {
+     "id": "B",
+     "text": "Young volunteers are less reliable than older ones."
+    },
+    {
+     "id": "C",
+     "text": "Most volunteers are about 60 years old."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does the speaker say about training?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "It is continuous."
+    },
+    {
+     "id": "B",
+     "text": "It is conducted by a manager."
+    },
+    {
+     "id": "C",
+     "text": "It takes place online."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO issues does the speaker ask the audience to consider before they apply to be volunteers?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "their financial situation"
+    },
+    {
+     "id": "B",
+     "text": "their level of commitment"
+    },
+    {
+     "id": "C",
+     "text": "their work experience"
+    },
+    {
+     "id": "D",
+     "text": "their ambition"
+    },
+    {
+     "id": "E",
+     "text": "their availability"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "14-15"
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "Fundraising",
+   "points": 1,
+   "correctAnswer": "B",
+   "instruction": "What does the speaker suggest would be helpful for each of the following areas of voluntary work?\nChoose **FIVE** answers from the box and write the correct letter, **A–G**, next to Questions 16–20.",
+   "questionRange": "16-20",
+   "optionsLabel": "Helpful things volunteers might offer",
+   "questionsLabel": "Area of voluntary work",
+   "options": [
+    {
+     "id": "A",
+     "text": "experience on stage"
+    },
+    {
+     "id": "B",
+     "text": "original, new ideas"
+    },
+    {
+     "id": "C",
+     "text": "parenting skills"
+    },
+    {
+     "id": "D",
+     "text": "an understanding of food and diet"
+    },
+    {
+     "id": "E",
+     "text": "retail experience"
+    },
+    {
+     "id": "F",
+     "text": "a good memory"
+    },
+    {
+     "id": "G",
+     "text": "a good level of fitness"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "Litter collection",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "'Playmates'",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MATCHING",
+   "questionText": "Storyclub",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MATCHING",
+   "questionText": "First Aid",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "What problem did Chantal have at the start of the talk?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Her view of the speaker was blocked."
+    },
+    {
+     "id": "B",
+     "text": "She was unable to find an empty seat."
+    },
+    {
+     "id": "C",
+     "text": "The students next to her were talking."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-26",
+   "title": "Talk on jobs in fashion design"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "What were Hugo and Chantal surprised to hear about the job market?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "It has become more competitive than it used to be."
+    },
+    {
+     "id": "B",
+     "text": "There is more variety in it than they had realised."
+    },
+    {
+     "id": "C",
+     "text": "Some areas of it are more exciting than others."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "Hugo and Chantal agree that the speaker's message was",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "unfair to them at times."
+    },
+    {
+     "id": "B",
+     "text": "hard for them to follow."
+    },
+    {
+     "id": "C",
+     "text": "critical of the industry."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MCQ_SINGLE",
+   "questionText": "What do Hugo and Chantal criticise about their school careers advice?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "when they received the advice"
+    },
+    {
+     "id": "B",
+     "text": "how much advice was given"
+    },
+    {
+     "id": "C",
+     "text": "who gave the advice"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_SINGLE",
+   "questionText": "When discussing their future, Hugo and Chantal disagree on",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "which is the best career in fashion."
+    },
+    {
+     "id": "B",
+     "text": "when to choose a career in fashion."
+    },
+    {
+     "id": "C",
+     "text": "why they would like a career in fashion."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MCQ_SINGLE",
+   "questionText": "How does Hugo feel about being an unpaid assistant?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "He is realistic about the practice."
+    },
+    {
+     "id": "B",
+     "text": "He feels the practice is dishonest."
+    },
+    {
+     "id": "C",
+     "text": "He thinks others want to change the practice."
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO mistakes did the speaker admit she made in her first job?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "being dishonest to her employer"
+    },
+    {
+     "id": "B",
+     "text": "paying too much attention to how she looked"
+    },
+    {
+     "id": "C",
+     "text": "expecting to become well known"
+    },
+    {
+     "id": "D",
+     "text": "trying to earn a lot of money"
+    },
+    {
+     "id": "E",
+     "text": "openly disliking her client"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "27-28"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO pieces of retail information do Hugo and Chantal agree would be useful?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the reasons people return fashion items"
+    },
+    {
+     "id": "B",
+     "text": "how much time people have to shop for clothes"
+    },
+    {
+     "id": "C",
+     "text": "fashion designs people want but can't find"
+    },
+    {
+     "id": "D",
+     "text": "the best time of year for fashion buying"
+    },
+    {
+     "id": "E",
+     "text": "the most popular fashion sizes"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "29-30"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Reasons for overpopulation at Majete National Park\n• strict enforcement of anti-poaching laws\n• successful breeding\nProblems caused by elephant overpopulation\n• greater competition, causing hunger for elephants\n• damage to [BLANK] in the park",
+   "points": 1,
+   "correctAnswer": "fences",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Elephant translocation"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "The translocation process\n• a suitable group of elephants from the same [BLANK] was selected",
+   "points": 1,
+   "correctAnswer": "family",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• vets and park staff made use of [BLANK] to help guide the elephants into an open plain",
+   "points": 1,
+   "correctAnswer": "helicopters",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• elephants were immobilised with tranquilisers\n– this process had to be completed quickly to reduce [BLANK]",
+   "points": 1,
+   "correctAnswer": "stress",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– elephants had to be turned on their [BLANK] to avoid damage to their lungs",
+   "points": 1,
+   "correctAnswer": "sides",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– elephants' [BLANK] had to be monitored constantly",
+   "points": 1,
+   "correctAnswer": "breathing",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– tracking devices were fitted to the matriarchs\n– data including the size of their tusks and [BLANK] was taken",
+   "points": 1,
+   "correctAnswer": "feet",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• elephants were taken by truck to their new reserve\nAdvantages of translocation at Nkhotakota Wildlife Park\n• [BLANK] opportunities",
+   "points": 1,
+   "correctAnswer": "employment",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• a reduction in the number of poachers and [BLANK]",
+   "points": 1,
+   "correctAnswer": "weapons",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• an example of conservation that other parks can follow\n• an increase in [BLANK] as a contributor to GDP",
+   "points": 1,
+   "correctAnswer": "tourism",
+   "wordLimit": 1
+  }
+ ]
+}

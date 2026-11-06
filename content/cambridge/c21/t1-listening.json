@@ -1,0 +1,569 @@
+{
+ "title": "Cambridge 21 · Test 1 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 21 Academic, Test 1, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "TABLE_COMPLETION",
+   "questionText": "small groups (max [BLANK] people)",
+   "points": 1,
+   "correctAnswer": [
+    "10",
+    "ten"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-6",
+   "title": "Oyster Bay Sailing Club Courses",
+   "tableData": {
+    "headers": [
+     "Name of course",
+     "What you learn",
+     "Cost",
+     "Other information"
+    ],
+    "rows": [
+     [
+      "Taster day",
+      "introduction to sailing",
+      "£120 if booking one place",
+      "small groups (max [BLANK] people)"
+     ],
+     [
+      "Level 1",
+      "basic theory e.g. understanding the [BLANK] and tides\nbasic sailing skills including [BLANK] information",
+      "£200\n[BLANK] available for club members\nall inclusive (plus a useful [BLANK])",
+      "a [BLANK] at the end of the course for all participants"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "TABLE_COMPLETION",
+   "questionText": "basic theory e.g. understanding the [BLANK] and tides\nbasic sailing skills including ______ information",
+   "points": 1,
+   "correctAnswer": "weather",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "TABLE_COMPLETION",
+   "questionText": "basic theory e.g. understanding the ______ and tides\nbasic sailing skills including [BLANK] information",
+   "points": 1,
+   "correctAnswer": "safety",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "TABLE_COMPLETION",
+   "questionText": "£200\n[BLANK] available for club members\nall inclusive (plus a useful ______)",
+   "points": 1,
+   "correctAnswer": "discount",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "TABLE_COMPLETION",
+   "questionText": "£200\n______ available for club members\nall inclusive (plus a useful [BLANK])",
+   "points": 1,
+   "correctAnswer": "dictionary",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "TABLE_COMPLETION",
+   "questionText": "a [BLANK] at the end of the course for all participants",
+   "points": 1,
+   "correctAnswer": "certificate",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Participants must be able to swim.\n• Bring suitable clothing, a [BLANK] and toiletries (e.g. shampoo).",
+   "points": 1,
+   "correctAnswer": "towel",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "7-10",
+   "title": "General information"
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• There is a [BLANK] at the club.",
+   "points": 1,
+   "correctAnswer": [
+    "cafe",
+    "café"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Online training [BLANK] are recommended.",
+   "points": 1,
+   "correctAnswer": "videos",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• [BLANK] are available for course participants.",
+   "points": 1,
+   "correctAnswer": "Lockers",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "What should trainees always expect to get when working on low budget short films?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "travel expenses"
+    },
+    {
+     "id": "B",
+     "text": "a minimum wage"
+    },
+    {
+     "id": "C",
+     "text": "meals"
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-16",
+   "title": "Working as a makeup trainee"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "According to the speaker, on big budget films trainees may get experience of",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "makeup for special effects."
+    },
+    {
+     "id": "B",
+     "text": "working with different ethnicities."
+    },
+    {
+     "id": "C",
+     "text": "creating a variety of hair styles."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "The speaker says a problem for makeup artists is",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "dealing with difficult directors."
+    },
+    {
+     "id": "B",
+     "text": "being shouted at by their supervisor."
+    },
+    {
+     "id": "C",
+     "text": "waiting around for hours doing nothing."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_SINGLE",
+   "questionText": "How did the speaker feel when she met famous actors for the first time?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "very shy"
+    },
+    {
+     "id": "B",
+     "text": "very proud"
+    },
+    {
+     "id": "C",
+     "text": "very disappointed"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "What advice does the speaker give about makeup kits?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Always carry a basic kit with you."
+    },
+    {
+     "id": "B",
+     "text": "Only buy the best products for a makeup kit."
+    },
+    {
+     "id": "C",
+     "text": "Ask other makeup artists to check your kit."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MCQ_SINGLE",
+   "questionText": "What advice does the speaker give about creating a portfolio?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "Keep print and digital photos."
+    },
+    {
+     "id": "B",
+     "text": "Only include a small selection of photos."
+    },
+    {
+     "id": "C",
+     "text": "Get permission to use photos."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MATCHING",
+   "questionText": "Prepping an actor",
+   "points": 1,
+   "correctAnswer": "C",
+   "instruction": "What ability is required for each of the following duties?\nWrite the correct letter, **A**, **B**, or **C**, next to Questions 17–20.",
+   "questionRange": "17-20",
+   "optionsLabel": "Abilities",
+   "questionsLabel": "Duties",
+   "options": [
+    {
+     "id": "A",
+     "text": "being well-organised"
+    },
+    {
+     "id": "B",
+     "text": "being flexible"
+    },
+    {
+     "id": "C",
+     "text": "working quickly"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "MATCHING",
+   "questionText": "Continuity",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MATCHING",
+   "questionText": "General",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "MATCHING",
+   "questionText": "Applying makeup",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO features of the lecture on ocean biodiversity had the greatest impact on the students?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "D"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the references to local problems"
+    },
+    {
+     "id": "B",
+     "text": "the broad focus of the examples"
+    },
+    {
+     "id": "C",
+     "text": "the practical suggestions for solutions"
+    },
+    {
+     "id": "D",
+     "text": "the type of issues discussed"
+    },
+    {
+     "id": "E",
+     "text": "the implications for government policy"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO details about the research project particularly impressed the students?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the team's previous successes"
+    },
+    {
+     "id": "B",
+     "text": "its wide geographical scale"
+    },
+    {
+     "id": "C",
+     "text": "the use of new technology"
+    },
+    {
+     "id": "D",
+     "text": "the extensive statistical evidence"
+    },
+    {
+     "id": "E",
+     "text": "the large range of specialists involved"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MATCHING",
+   "questionText": "Article on invasive lionfish",
+   "points": 1,
+   "correctAnswer": "G",
+   "instruction": "What is the students' opinion of each of the following resources related to ocean biodiversity?\nChoose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 25–30.",
+   "questionRange": "25-30",
+   "optionsLabel": "Opinions",
+   "questionsLabel": "Resources",
+   "options": [
+    {
+     "id": "A",
+     "text": "This is aimed at a very specialist audience."
+    },
+    {
+     "id": "B",
+     "text": "This is now rather outdated."
+    },
+    {
+     "id": "C",
+     "text": "This was an effective description of a new danger."
+    },
+    {
+     "id": "D",
+     "text": "This suggests possible ways to improve the situation."
+    },
+    {
+     "id": "E",
+     "text": "This does not give a balanced account."
+    },
+    {
+     "id": "F",
+     "text": "This is too predictable to be useful."
+    },
+    {
+     "id": "G",
+     "text": "This gives insufficient evidence for its claims."
+    },
+    {
+     "id": "H",
+     "text": "This gives a clear explanation of the problems."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "MATCHING",
+   "questionText": "Documentary on microplastics",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Podcast on ocean pollution",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "Book on coastal ecosystems",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "Article on metal toxicity",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "Podcast on floating marine cities",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Three resources which are essential for industrial civilisation\n• [BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "metals",
+    "metal"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Sources of rubber"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• fossil fuels\n• rubber\nNatural rubber\nThis mainly comes from the Para rubber tree, now cultivated in South-East Asia.\nThe supply is limited because\n• the growth of the tree is [BLANK].",
+   "points": 1,
+   "correctAnswer": "slow",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• production cannot easily be adjusted because of increasing or decreasing [BLANK].",
+   "points": 1,
+   "correctAnswer": "demand",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• the tree only grows near the [BLANK].",
+   "points": 1,
+   "correctAnswer": "equator",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• extracting the latex (rubber) is labour-intensive\n• it is very difficult to [BLANK] rubber after production.",
+   "points": 1,
+   "correctAnswer": "recycle",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "New threats include\n• lack of genetic diversity, leading to danger of disease caused by a [BLANK].",
+   "points": 1,
+   "correctAnswer": "fungus",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• a shift to the cultivation of palm oil\n• extreme [BLANK] events.",
+   "points": 1,
+   "correctAnswer": "weather",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Synthetic rubber\n• may be used for engine parts and cooking utensils\n• is less [BLANK] than natural rubber",
+   "points": 1,
+   "correctAnswer": "strong",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• is unsuitable for many purposes e.g. the tyres of aircraft.\nAn alternative source of natural rubber\n• A wild flower (a type of dandelion) has rubber in its [BLANK].",
+   "points": 1,
+   "correctAnswer": "roots",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• It can be grown in many locations and does not require good [BLANK].",
+   "points": 1,
+   "correctAnswer": "soil",
+   "wordLimit": 1
+  }
+ ]
+}

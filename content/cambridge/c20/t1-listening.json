@@ -1,0 +1,625 @@
+{
+ "title": "Cambridge 20 · Test 1 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 20 Academic, Test 1, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Good for people who are especially keen on [BLANK]",
+   "points": 1,
+   "correctAnswer": "fish",
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-10",
+   "tableData": {
+    "headers": [
+     "Name of restaurant",
+     "Location",
+     "Reason for recommendation",
+     "Other comments"
+    ],
+    "rows": [
+     [
+      "The Junction",
+      "Greyson Street, near the station",
+      "Good for people who are especially keen on [BLANK]",
+      "Quite expensive\nThe [BLANK] is a good place for a drink"
+     ],
+     [
+      "Paloma",
+      "In Bow Street next to the cinema",
+      "[BLANK] food, good for sharing",
+      "Staff are very friendly\nNeed to pay £50 deposit\nA limited selection of [BLANK] food on the menu"
+     ],
+     [
+      "The [BLANK]",
+      "At the top of a [BLANK]",
+      "A famous chef\nAll the [BLANK] are very good\nOnly uses [BLANK] ingredients",
+      "Set lunch costs £[BLANK] per person\nPortions probably of [BLANK] size"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Quite expensive\nThe [BLANK] is a good place for a drink",
+   "points": 1,
+   "correctAnswer": "roof",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK] food, good for sharing",
+   "points": 1,
+   "correctAnswer": "Spanish",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Staff are very friendly\nNeed to pay £50 deposit\nA limited selection of [BLANK] food on the menu",
+   "points": 1,
+   "correctAnswer": "vegetarian",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "TABLE_COMPLETION",
+   "questionText": "The [BLANK]",
+   "points": 1,
+   "correctAnswer": "Audley",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "TABLE_COMPLETION",
+   "questionText": "At the top of a [BLANK]",
+   "points": 1,
+   "correctAnswer": "hotel",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "A famous chef\nAll the [BLANK] are very good\nOnly uses ______ ingredients",
+   "points": 1,
+   "correctAnswer": "reviews",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "A famous chef\nAll the ______ are very good\nOnly uses [BLANK] ingredients",
+   "points": 1,
+   "correctAnswer": "local",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Set lunch costs £[BLANK] per person\nPortions probably of ______ size",
+   "points": 1,
+   "correctAnswer": [
+    "30",
+    "thirty"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Set lunch costs £______ per person\nPortions probably of [BLANK] size",
+   "points": 1,
+   "correctAnswer": "average",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_SINGLE",
+   "questionText": "Heather says pottery differs from other art forms because",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "it lasts longer in the ground."
+    },
+    {
+     "id": "B",
+     "text": "it is practised by more people."
+    },
+    {
+     "id": "C",
+     "text": "it can be repaired more easily."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "11-16"
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MCQ_SINGLE",
+   "questionText": "Archaeologists sometimes identify the use of ancient pottery from",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "the clay it was made with."
+    },
+    {
+     "id": "B",
+     "text": "the marks that are on it."
+    },
+    {
+     "id": "C",
+     "text": "the basic shape of it."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_SINGLE",
+   "questionText": "Some people join Heather's pottery class because they want to",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "create an item that looks very old."
+    },
+    {
+     "id": "B",
+     "text": "find something that they are good at."
+    },
+    {
+     "id": "C",
+     "text": "make something that will outlive them."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MCQ_SINGLE",
+   "questionText": "What does Heather value most about being a potter?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "its calming effect"
+    },
+    {
+     "id": "B",
+     "text": "its messy nature"
+    },
+    {
+     "id": "C",
+     "text": "its physical benefits"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MCQ_SINGLE",
+   "questionText": "Most of the visitors to Edelman Pottery",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "bring friends to join courses."
+    },
+    {
+     "id": "B",
+     "text": "have never made a pot before."
+    },
+    {
+     "id": "C",
+     "text": "try to learn techniques too quickly."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MCQ_SINGLE",
+   "questionText": "Heather reminds her visitors that they should",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "put on their aprons."
+    },
+    {
+     "id": "B",
+     "text": "change their clothes."
+    },
+    {
+     "id": "C",
+     "text": "take off their jewellery."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things does Heather explain about kilns?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "what their function is"
+    },
+    {
+     "id": "B",
+     "text": "when they were invented"
+    },
+    {
+     "id": "C",
+     "text": "ways of keeping them safe"
+    },
+    {
+     "id": "D",
+     "text": "where to put one in your home"
+    },
+    {
+     "id": "E",
+     "text": "what some people use instead of one"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "17-18"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO points does Heather make about a potter's tools?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Some are hard to hold."
+    },
+    {
+     "id": "B",
+     "text": "Some are worth buying."
+    },
+    {
+     "id": "C",
+     "text": "Some are essential items."
+    },
+    {
+     "id": "D",
+     "text": "Some have memorable names."
+    },
+    {
+     "id": "E",
+     "text": "Some are available for use by participants."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "19-20"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO things do the students both believe are responsible for the increase in loneliness?",
+   "points": 2,
+   "correctAnswer": [
+    "C",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "social media"
+    },
+    {
+     "id": "B",
+     "text": "smaller nuclear families"
+    },
+    {
+     "id": "C",
+     "text": "urban design"
+    },
+    {
+     "id": "D",
+     "text": "longer lifespans"
+    },
+    {
+     "id": "E",
+     "text": "a mobile workforce"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "21-22"
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO health risks associated with loneliness do the students agree are based on solid evidence?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "a weakened immune system"
+    },
+    {
+     "id": "B",
+     "text": "dementia"
+    },
+    {
+     "id": "C",
+     "text": "cancer"
+    },
+    {
+     "id": "D",
+     "text": "obesity"
+    },
+    {
+     "id": "E",
+     "text": "cardiovascular disease"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "23-24"
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO opinions do both the students express about the evolutionary theory of loneliness?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "B"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "It has little practical relevance."
+    },
+    {
+     "id": "B",
+     "text": "It needs further investigation."
+    },
+    {
+     "id": "C",
+     "text": "It is misleading."
+    },
+    {
+     "id": "D",
+     "text": "It should be more widely accepted."
+    },
+    {
+     "id": "E",
+     "text": "It is difficult to understand."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "25-26"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MCQ_SINGLE",
+   "questionText": "When comparing loneliness to depression, the students",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "doubt that there will ever be a medical cure for loneliness."
+    },
+    {
+     "id": "B",
+     "text": "claim that the link between loneliness and mental health is overstated."
+    },
+    {
+     "id": "C",
+     "text": "express frustration that loneliness is not taken more seriously."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "27-30",
+   "title": "Loneliness and mental health"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MCQ_SINGLE",
+   "questionText": "Why do the students decide to start their presentation with an example from their own experience?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "to explain how difficult loneliness can be"
+    },
+    {
+     "id": "B",
+     "text": "to highlight a situation that most students will recognise"
+    },
+    {
+     "id": "C",
+     "text": "to emphasise that feeling lonely is more common for men than women"
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students agree that talking to strangers is a good strategy for dealing with loneliness because",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "it creates a sense of belonging."
+    },
+    {
+     "id": "B",
+     "text": "it builds self-confidence."
+    },
+    {
+     "id": "C",
+     "text": "it makes people feel more positive."
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MCQ_SINGLE",
+   "questionText": "The students find it difficult to understand why solitude is considered to be",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "similar to loneliness."
+    },
+    {
+     "id": "B",
+     "text": "necessary for mental health."
+    },
+    {
+     "id": "C",
+     "text": "an enjoyable experience."
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Historical background\n• Nearly all major cities were built on a river.\n• Rivers were traditionally used by city dwellers for transport, fishing and recreation.\n• Industrial development and rising populations later led to:\n– more sewage from houses being discharged into the river\n– pollution from [BLANK] on the river bank.",
+   "points": 1,
+   "correctAnswer": "factories",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Reclaiming urban rivers"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• In 1957, the River Thames in London was declared biologically [BLANK].",
+   "points": 1,
+   "correctAnswer": "dead",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Recent improvements\n• Seals and even a [BLANK] have been seen in the River Thames.",
+   "points": 1,
+   "correctAnswer": "whale",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Riverside warehouses are converted to restaurants and [BLANK].",
+   "points": 1,
+   "correctAnswer": "apartments",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• In Los Angeles, there are plans to:\n– build a riverside [BLANK].",
+   "points": 1,
+   "correctAnswer": "park",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– display [BLANK] projects.",
+   "points": 1,
+   "correctAnswer": "art",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• In Paris, [BLANK] are created on the sides of the river every summer.",
+   "points": 1,
+   "correctAnswer": "beaches",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Transport possibilities\n• Over 2 billion passengers already travel by [BLANK] in cities round the world.",
+   "points": 1,
+   "correctAnswer": "ferry",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Changes in shopping habits mean the number of deliveries that are made is increasing.\n• Instead of road transport, goods could be transported by large freight barges and electric [BLANK]",
+   "points": 1,
+   "correctAnswer": "bikes",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "or, in future, by [BLANK].",
+   "points": 1,
+   "correctAnswer": "drone",
+   "wordLimit": 1,
+   "isInSameLine": true
+  }
+ ]
+}

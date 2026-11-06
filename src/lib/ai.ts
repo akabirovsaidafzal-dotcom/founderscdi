@@ -36,7 +36,7 @@ const openaiModel = (task: AiTask) => (task === "writing" && process.env.OPENAI_
 const ANTHROPIC_MODEL = "claude-opus-5-5";
 
 /** One structured call. The answer is validated against `schema` before it's returned. */
-export async function aiJson<S extends z.ZodType>(opts: { task: AiTask; system: string; content: string; schema: S }): Promise<z.infer<S>> {
+export async function aiJson<S extends z.ZodType>(opts: { task: AiTask; system: string; content: string; schema: S; pdf?: Uint8Array }): Promise<z.infer<S>> {
   const provider = aiProvider();
   if (!provider) throw new AiUnavailable();
   const content = opts.content.length > MAX_IN[opts.task] ? opts.content.slice(0, MAX_IN[opts.task]) : opts.content;
@@ -45,14 +45,23 @@ export async function aiJson<S extends z.ZodType>(opts: { task: AiTask; system: 
 
 /* ───────── OpenAI (Chat Completions + strict JSON schema) ───────── */
 
-async function openaiJson<S extends z.ZodType>({ task, system, content, schema }: { task: AiTask; system: string; content: string; schema: S }): Promise<z.infer<S>> {
+async function openaiJson<S extends z.ZodType>({ task, system, content, schema, pdf }: { task: AiTask; system: string; content: string; schema: S; pdf?: Uint8Array }): Promise<z.infer<S>> {
   const model = openaiModel(task);
   const reasoning = /^(o\d|gpt-5)/i.test(model.replace(/^ft:/, ""));
   const body: Record<string, unknown> = {
     model,
     messages: [
       { role: reasoning ? "developer" : "system", content: system },
-      { role: "user", content },
+      {
+        role: "user",
+        // a scanned PDF goes in as a file: the model reads the page images and their text
+        content: pdf
+          ? [
+              { type: "file", file: { filename: "pages.pdf", file_data: `data:application/pdf;base64,${Buffer.from(pdf).toString("base64")}` } },
+              { type: "text", text: content },
+            ]
+          : content,
+      },
     ],
     response_format: { type: "json_schema", json_schema: { name: task, strict: true, schema: strictSchema(z.toJSONSchema(schema) as JsonSchema) } },
     max_completion_tokens: MAX_OUT[task],
@@ -111,7 +120,7 @@ function strictSchema(s: JsonSchema): JsonSchema {
 /* ───────── Anthropic (alternative provider) ───────── */
 
 let anthropic: Anthropic | null = null;
-async function anthropicJson<S extends z.ZodType>({ task, system, content, schema }: { task: AiTask; system: string; content: string; schema: S }): Promise<z.infer<S>> {
+async function anthropicJson<S extends z.ZodType>({ task, system, content, schema, pdf }: { task: AiTask; system: string; content: string; schema: S; pdf?: Uint8Array }): Promise<z.infer<S>> {
   anthropic ??= new Anthropic({ timeout: 5 * 60_000, maxRetries: 2 });
   try {
     const res = await anthropic.beta.messages.parse({
@@ -121,7 +130,17 @@ async function anthropicJson<S extends z.ZodType>({ task, system, content, schem
       fallbacks: "default",
       output_config: { effort: "low", format: betaZodOutputFormat(schema) },
       system,
-      messages: [{ role: "user", content }],
+      messages: [
+        {
+          role: "user",
+          content: pdf
+            ? [
+                { type: "document", source: { type: "base64", media_type: "application/pdf", data: Buffer.from(pdf).toString("base64") } },
+                { type: "text", text: content },
+              ]
+            : content,
+        },
+      ],
     });
     if (res.stop_reason === "refusal") throw new AiError("The AI declined this request.");
     if (res.stop_reason === "max_tokens") throw new AiError("The input is too long for one AI request. Split it into smaller parts.");

@@ -12,6 +12,7 @@ const NAV: NavItem[] = [
   { href: "/student/plan", label: "My plan", icon: "CalendarCheck" },
   { href: "/student/world", label: "Learning world", icon: "Map" },
   { href: "/student/tests", label: "Tests", icon: "ClipboardList", section: "Practice" },
+  { href: "/student/cambridge", label: "Cambridge tests", icon: "BookOpenCheck", section: "Practice" },
   { href: "/student/mocks", label: "Exam mocks", icon: "CalendarClock", section: "Practice" },
   { href: "/student/history", label: "History of tests", icon: "History", section: "Practice" },
   { href: "/student/progress", label: "Progress tracker", icon: "TrendingUp", section: "Practice" },

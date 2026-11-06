@@ -88,7 +88,7 @@ export const tests = pgTable(
     slug: text("slug").notNull().unique(),
     skill: text("skill").$type<Skill>().notNull(),
     // test = Cambridge-style practice test; drill = short remedial exercise for one question type
-    kind: text("kind").$type<"test" | "drill">().notNull().default("test"),
+    kind: text("kind").$type<"test" | "drill" | "cambridge">().notNull().default("test"),
     number: integer("number").notNull(),
     title: text("title").notNull(),
     status: text("status").$type<TestStatus>().notNull().default("draft"),

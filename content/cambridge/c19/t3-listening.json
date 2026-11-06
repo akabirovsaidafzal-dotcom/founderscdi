@@ -1,0 +1,599 @@
+{
+ "title": "Cambridge 19 · Test 3 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 19 Academic, Test 3, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Where to go\n• Kite Place – near the [BLANK]",
+   "points": 1,
+   "correctAnswer": [
+    "harbour",
+    "harbor"
+   ],
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "1-6",
+   "title": "Local food shops"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Fish market\n• cross the [BLANK] and turn right",
+   "points": 1,
+   "correctAnswer": "bridge",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• best to go before [BLANK] pm, earlier than closing time",
+   "points": 1,
+   "correctAnswer": [
+    "3.30",
+    "three thirty",
+    "half past three",
+    "half three"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Organic shop\n• called '[BLANK]'",
+   "points": 1,
+   "correctAnswer": [
+    "Rose",
+    "rose"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• below a restaurant in the large, grey building\n• look for the large [BLANK] outside",
+   "points": 1,
+   "correctAnswer": "sign",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Supermarket\n• take a [BLANK] minibus, number 289",
+   "points": 1,
+   "correctAnswer": "purple",
+   "wordLimit": 1
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "a handful of [BLANK] (type of seaweed)",
+   "points": 1,
+   "correctAnswer": "samphire",
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "7-10",
+   "title": "Shopping",
+   "tableData": {
+    "headers": [
+     "",
+     "To buy",
+     "Other ideas"
+    ],
+    "rows": [
+     [
+      "Fish market",
+      "a dozen prawns",
+      "a handful of [BLANK] (type of seaweed)"
+     ],
+     [
+      "Organic shop",
+      "beans and a [BLANK] for dessert",
+      "spices and [BLANK]"
+     ],
+     [
+      "Bakery",
+      "a brown loaf",
+      "a [BLANK] tart"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "beans and a [BLANK] for dessert",
+   "points": 1,
+   "correctAnswer": "melon",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "spices and [BLANK]",
+   "points": 1,
+   "correctAnswer": "coconut",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "a [BLANK] tart",
+   "points": 1,
+   "correctAnswer": "strawberry",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MATCHING",
+   "questionText": "Superheroes",
+   "points": 1,
+   "correctAnswer": "C",
+   "instruction": "What information is given about each of the following festival workshops?\nChoose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 11–16.",
+   "questionRange": "11-16",
+   "optionsLabel": "Information",
+   "questionsLabel": "Festival workshops",
+   "options": [
+    {
+     "id": "A",
+     "text": "involves painting and drawing"
+    },
+    {
+     "id": "B",
+     "text": "will be led by a prize-winning author"
+    },
+    {
+     "id": "C",
+     "text": "is aimed at children with a disability"
+    },
+    {
+     "id": "D",
+     "text": "involves a drama activity"
+    },
+    {
+     "id": "E",
+     "text": "focuses on new relationships"
+    },
+    {
+     "id": "F",
+     "text": "is aimed at a specific age group"
+    },
+    {
+     "id": "G",
+     "text": "explores an unhappy feeling"
+    },
+    {
+     "id": "H",
+     "text": "raises awareness of a particular culture"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "type": "MATCHING",
+   "questionText": "Just do it",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MATCHING",
+   "questionText": "Count on me",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "type": "MATCHING",
+   "questionText": "Speak up",
+   "points": 1,
+   "correctAnswer": "G"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "MATCHING",
+   "questionText": "Jump for joy",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "MATCHING",
+   "questionText": "Sticks and stones",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO reasons does the speaker give for recommending Alive and Kicking?",
+   "points": 2,
+   "correctAnswer": [
+    "D",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "It will appeal to both boys and girls."
+    },
+    {
+     "id": "B",
+     "text": "The author is well known."
+    },
+    {
+     "id": "C",
+     "text": "It has colourful illustrations."
+    },
+    {
+     "id": "D",
+     "text": "It is funny."
+    },
+    {
+     "id": "E",
+     "text": "It deals with an important topic."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "17-18"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO pieces of advice does the speaker give to parents about reading?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "Encourage children to write down new vocabulary."
+    },
+    {
+     "id": "B",
+     "text": "Allow children to listen to audio books."
+    },
+    {
+     "id": "C",
+     "text": "Get recommendations from librarians."
+    },
+    {
+     "id": "D",
+     "text": "Give children a choice about what they read."
+    },
+    {
+     "id": "E",
+     "text": "Only read aloud to children until they can read independently."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "19-20"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "How does Clare feel about the students in her Year 12 science class?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "worried that they are not making progress"
+    },
+    {
+     "id": "B",
+     "text": "challenged by their poor behaviour in class"
+    },
+    {
+     "id": "C",
+     "text": "frustrated at their lack of interest in the subject"
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-25",
+   "title": "Science experiment for Year 12 students"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "How does Jake react to Clare's suggestion about an experiment based on children's diet?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "He is concerned that the results might not be meaningful."
+    },
+    {
+     "id": "B",
+     "text": "He feels some of the data might be difficult to obtain."
+    },
+    {
+     "id": "C",
+     "text": "He suspects that the conclusions might be upsetting."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "What problem do they agree may be involved in an experiment involving animals?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Any results may not apply to humans."
+    },
+    {
+     "id": "B",
+     "text": "It may be complicated to get permission."
+    },
+    {
+     "id": "C",
+     "text": "Students may not be happy about animal experiments."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MCQ_SINGLE",
+   "questionText": "What question do they decide the experiment should address?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "Are mice capable of controlling their food intake?"
+    },
+    {
+     "id": "B",
+     "text": "Does an increase in sugar lead to health problems?"
+    },
+    {
+     "id": "C",
+     "text": "How much do supplements of different kinds affect health?"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_SINGLE",
+   "questionText": "Clare might also consider doing another experiment involving",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "other types of food supplement."
+    },
+    {
+     "id": "B",
+     "text": "different genetic strains of mice."
+    },
+    {
+     "id": "C",
+     "text": "varying amounts of exercise."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "number": 26,
+   "type": "FLOW_CHART_COMPLETION",
+   "questionText": "Choose mice which are all the same [BLANK].",
+   "points": 1,
+   "correctAnswer": "C",
+   "instruction": "Complete the flowchart below.\nChoose **FIVE** answers from the box and write the correct letter, **A–H**, next to Questions 26–30.",
+   "questionRange": "26-30",
+   "flowchartData": {
+    "steps": [
+     {
+      "text": "Choose mice which are all the same [BLANK]."
+     },
+     {
+      "text": "Divide the mice into two groups, each with a different [BLANK]."
+     },
+     {
+      "text": "Put each group in a separate cage.\nFeed group A commercial mouse food.\nFeed group B the same, but also sugar contained in [BLANK]."
+     },
+     {
+      "text": "Take measurements using an electronic scale.\nPlace them in a weighing chamber to prevent [BLANK]."
+     },
+     {
+      "text": "Do all necessary [BLANK]."
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "size"
+    },
+    {
+     "id": "B",
+     "text": "escape"
+    },
+    {
+     "id": "C",
+     "text": "age"
+    },
+    {
+     "id": "D",
+     "text": "water"
+    },
+    {
+     "id": "E",
+     "text": "cereal"
+    },
+    {
+     "id": "F",
+     "text": "calculations"
+    },
+    {
+     "id": "G",
+     "text": "changes"
+    },
+    {
+     "id": "H",
+     "text": "colour"
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "FLOW_CHART_COMPLETION",
+   "questionText": "Divide the mice into two groups, each with a different [BLANK].",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "FLOW_CHART_COMPLETION",
+   "questionText": "Put each group in a separate cage.\nFeed group A commercial mouse food.\nFeed group B the same, but also sugar contained in [BLANK].",
+   "points": 1,
+   "correctAnswer": "E"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "FLOW_CHART_COMPLETION",
+   "questionText": "Take measurements using an electronic scale.\nPlace them in a weighing chamber to prevent [BLANK].",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "FLOW_CHART_COMPLETION",
+   "questionText": "Do all necessary [BLANK].",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Where microplastics come from\n• fibres from some [BLANK] during washing",
+   "points": 1,
+   "correctAnswer": "clothing",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Microplastics"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• the breakdown of large pieces of plastic\n• waste from industry\n• the action of vehicle tyres on roads\nEffects of microplastics\n• They cause injuries to the [BLANK] of wildlife and affect their digestive systems.",
+   "points": 1,
+   "correctAnswer": "mouths",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• They enter the food chain, e.g., in bottled and tap water, [BLANK] and seafood.",
+   "points": 1,
+   "correctAnswer": "salt",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• They may not affect human health, but they are already banned in skin cleaning products and [BLANK] in some countries.",
+   "points": 1,
+   "correctAnswer": "toothpaste",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Microplastics enter the soil through the air, rain and [BLANK].",
+   "points": 1,
+   "correctAnswer": [
+    "fertilisers",
+    "fertilizers"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Microplastics in the soil – a study by Anglia Ruskin University\n• Earthworms are important because they add [BLANK] to the soil.",
+   "points": 1,
+   "correctAnswer": "nutrients",
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The study aimed to find whether microplastics in earthworms affect the [BLANK] of plants.",
+   "points": 1,
+   "correctAnswer": "growth",
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The study found that microplastics caused:\n– [BLANK] loss in earthworms",
+   "points": 1,
+   "correctAnswer": "weight",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "– fewer seeds to germinate\n– a rise in the level of [BLANK] in the soil.",
+   "points": 1,
+   "correctAnswer": "acid",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "The study concluded:\n– soil should be seen as an important natural process.\n– changes to soil damage both ecosystems and [BLANK].",
+   "points": 1,
+   "correctAnswer": "society",
+   "wordLimit": 1
+  }
+ ]
+}

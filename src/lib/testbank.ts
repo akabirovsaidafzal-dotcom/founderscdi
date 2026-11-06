@@ -19,8 +19,9 @@ export function slugify(s: string) {
     .slice(0, 60);
 }
 
-export async function publishVersion(db: DB, testId: string, content: TestContent, userId: string | null, notes?: string) {
-  const errors = validateContent(content).filter((i) => i.level === "error");
+export async function publishVersion(db: DB, testId: string, content: TestContent, userId: string | null, notes?: string, opts: { allowMissingAudio?: boolean } = {}) {
+  // Cambridge listening papers go live before the admin uploads the recording; students see "audio coming soon"
+  const errors = validateContent(content).filter((i) => i.level === "error" && !(opts.allowMissingAudio && i.where === "Audio"));
   if (errors.length) throw new Error(`Cannot publish: ${errors.length} problem(s). First: ${errors[0].where} — ${errors[0].message}`);
   const [{ v }] = await db
     .select({ v: sql<number>`coalesce(max(${schema.testVersions.version}), 0)::int` })
@@ -50,12 +51,13 @@ export async function createTest(
   input: {
     content: TestContent;
     number?: number;
-    kind?: "test" | "drill";
+    kind?: "test" | "drill" | "cambridge";
     visibility?: "practice" | "mock_only";
     tags?: string[];
     publish?: boolean;
     userId?: string | null;
     slug?: string;
+    allowMissingAudio?: boolean;
   },
 ) {
   const { content } = input;
@@ -84,6 +86,6 @@ export async function createTest(
     draft: input.publish ? null : content,
     createdBy: input.userId ?? null,
   });
-  if (input.publish) await publishVersion(db, id, content, input.userId ?? null, "Initial version");
+  if (input.publish) await publishVersion(db, id, content, input.userId ?? null, "Initial version", { allowMissingAudio: input.allowMissingAudio });
   return id;
 }

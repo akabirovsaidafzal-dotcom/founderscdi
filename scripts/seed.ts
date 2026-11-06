@@ -64,6 +64,7 @@ async function main() {
   await levelsV2();
   await coversV1();
   await newsV1();
+  await cambridgeBooks();
   await ensureSundays();
   if (process.env.SEED_DEMO === "1") {
     const { seedDemo } = await import("./seed-demo");
@@ -183,6 +184,39 @@ async function newsV1() {
     console.log(`School news imported: ${r.added}.`);
   } catch (e) {
     console.warn("School news import skipped:", e instanceof Error ? e.message : e);
+  }
+}
+
+/**
+ * Cambridge IELTS Academic books (content/cambridge/c<book>/t<test>-<skill>.json, classic format).
+ * One settings key per book, and each paper is skipped if its slot already exists, so admins'
+ * later edits are never overwritten. Listening audio is added by the admin.
+ */
+async function cambridgeBooks() {
+  const root = path.join(process.cwd(), "content", "cambridge");
+  if (!fs.existsSync(root)) return;
+  const db = await getDb();
+  const { convertLegacy } = await import("../src/lib/tests/legacy");
+  const { CAMBRIDGE_KIND, cambridgeNumber, cambridgeTags } = await import("../src/lib/cambridge");
+  for (const dir of fs.readdirSync(root).filter((d) => /^c\d+$/.test(d)).sort()) {
+    const book = Number(dir.slice(1));
+    const key = `cambridge_${dir}_v1`;
+    const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, key));
+    if (done) continue;
+    const files = fs.readdirSync(path.join(root, dir)).filter((x) => /^t\d-(listening|reading|writing)\.json$/.test(x)).sort();
+    if (!files.length) continue;
+    let n = 0;
+    for (const f of files) {
+      const [, t, skill] = /^t(\d)-(\w+)\.json$/.exec(f)!;
+      const slug = `cambridge-${book}-test-${t}-${skill}`;
+      const [exists] = await db.select({ id: schema.tests.id }).from(schema.tests).where(eq(schema.tests.slug, slug));
+      if (exists) continue;
+      const content = convertLegacy(JSON.parse(fs.readFileSync(path.join(root, dir, f), "utf8")));
+      await createTest(db, { content, kind: CAMBRIDGE_KIND, number: cambridgeNumber(book, Number(t)), tags: cambridgeTags(book, Number(t)), slug, publish: true, allowMissingAudio: true });
+      n++;
+    }
+    await db.insert(schema.settings).values({ key, value: { at: new Date().toISOString(), papers: n } });
+    console.log(`Cambridge ${book}: ${n} papers added.`);
   }
 }
 

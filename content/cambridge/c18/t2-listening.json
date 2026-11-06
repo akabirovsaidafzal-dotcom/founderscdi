@@ -1,0 +1,570 @@
+{
+ "title": "Cambridge 18 · Test 2 · Listening",
+ "type": "LISTENING",
+ "duration": 30,
+ "description": "Cambridge IELTS 18 Academic, Test 2, Listening",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Benefits\n• [BLANK] provided for all staff",
+   "points": 1,
+   "correctAnswer": "training",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "1-5",
+   "title": "Working at Milo's Restaurants"
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• [BLANK] during weekdays at all Milo's Restaurants",
+   "points": 1,
+   "correctAnswer": "discount",
+   "wordLimit": 1
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• [BLANK] provided after midnight",
+   "points": 1,
+   "correctAnswer": "taxi",
+   "wordLimit": 1
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Person specification\n• must be prepared to work well in a team\n• must care about maintaining a high standard of [BLANK]",
+   "points": 1,
+   "correctAnswer": "service",
+   "wordLimit": 1
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• must have a qualification in [BLANK]",
+   "points": 1,
+   "correctAnswer": "English",
+   "wordLimit": 1
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "type": "TABLE_COMPLETION",
+   "questionText": "[BLANK] Street",
+   "points": 1,
+   "correctAnswer": "Wivenhoe",
+   "wordLimit": 1,
+   "instruction": "Complete the table below.\nWrite **ONE WORD AND/OR A NUMBER** for each answer.",
+   "questionRange": "6-10",
+   "tableData": {
+    "headers": [
+     "Location",
+     "Job title",
+     "Responsibilities include",
+     "Pay and conditions"
+    ],
+    "rows": [
+     [
+      "[BLANK] Street",
+      "Breakfast supervisor",
+      "Checking portions, etc. are correct\nMaking sure [BLANK] is clean",
+      "Starting salary £[BLANK] per hour\nStart work at 5.30 a.m."
+     ],
+     [
+      "City Road",
+      "Junior chef",
+      "Supporting senior chefs\nMaintaining stock and organising [BLANK]",
+      "Annual salary £23,000\nNo work on a [BLANK] once a month"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Checking portions, etc. are correct\nMaking sure [BLANK] is clean",
+   "points": 1,
+   "correctAnswer": "equipment",
+   "wordLimit": 1
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Starting salary £[BLANK] per hour\nStart work at 5.30 a.m.",
+   "points": 1,
+   "correctAnswer": "9.75",
+   "wordLimit": 1
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Supporting senior chefs\nMaintaining stock and organising [BLANK]",
+   "points": 1,
+   "correctAnswer": "deliveries",
+   "wordLimit": 1
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "type": "TABLE_COMPLETION",
+   "questionText": "Annual salary £23,000\nNo work on a [BLANK] once a month",
+   "points": 1,
+   "correctAnswer": "Sunday",
+   "wordLimit": 1
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "What are the TWO main reasons why this site has been chosen for the housing development?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "E"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "It has suitable geographical features."
+    },
+    {
+     "id": "B",
+     "text": "There is easy access to local facilities."
+    },
+    {
+     "id": "C",
+     "text": "It has good connections with the airport."
+    },
+    {
+     "id": "D",
+     "text": "The land is of little agricultural value."
+    },
+    {
+     "id": "E",
+     "text": "It will be convenient for workers."
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "11-12"
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO aspects of the planned housing development have people given positive feedback about?",
+   "points": 2,
+   "correctAnswer": [
+    "B",
+    "C"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "the facilities for cyclists"
+    },
+    {
+     "id": "B",
+     "text": "the impact on the environment"
+    },
+    {
+     "id": "C",
+     "text": "the encouragement of good relations between residents"
+    },
+    {
+     "id": "D",
+     "text": "the low cost of all the accommodation"
+    },
+    {
+     "id": "E",
+     "text": "the rural location"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "13-14"
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "School",
+   "points": 1,
+   "correctAnswer": "G",
+   "instruction": "Label the map below.\nWrite the correct letter, **A–I**, next to Questions 15–20.",
+   "questionRange": "15-20",
+   "imageUrl": "/cambridge/c18/t2-l15.png",
+   "options": [
+    {
+     "id": "A",
+     "text": ""
+    },
+    {
+     "id": "B",
+     "text": ""
+    },
+    {
+     "id": "C",
+     "text": ""
+    },
+    {
+     "id": "D",
+     "text": ""
+    },
+    {
+     "id": "E",
+     "text": ""
+    },
+    {
+     "id": "F",
+     "text": ""
+    },
+    {
+     "id": "G",
+     "text": ""
+    },
+    {
+     "id": "H",
+     "text": ""
+    },
+    {
+     "id": "I",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Sports centre",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Clinic",
+   "points": 1,
+   "correctAnswer": "D"
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Community centre",
+   "points": 1,
+   "correctAnswer": "B"
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Supermarket",
+   "points": 1,
+   "correctAnswer": "H"
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "type": "PLAN_MAP_LABELING",
+   "questionText": "Playground",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "type": "MCQ_SINGLE",
+   "questionText": "Why do the students think the Laki eruption of 1783 is so important?",
+   "points": 1,
+   "correctAnswer": "C",
+   "options": [
+    {
+     "id": "A",
+     "text": "It was the most severe eruption in modern times."
+    },
+    {
+     "id": "B",
+     "text": "It led to the formal study of volcanoes."
+    },
+    {
+     "id": "C",
+     "text": "It had a profound effect on society."
+    }
+   ],
+   "instruction": "Choose the correct letter, **A**, **B** or **C**.",
+   "questionRange": "21-24"
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "type": "MCQ_SINGLE",
+   "questionText": "What surprised Adam about observations made at the time?",
+   "points": 1,
+   "correctAnswer": "A",
+   "options": [
+    {
+     "id": "A",
+     "text": "the number of places producing them"
+    },
+    {
+     "id": "B",
+     "text": "the contradictions in them"
+    },
+    {
+     "id": "C",
+     "text": "the lack of scientific data to support them"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "type": "MCQ_SINGLE",
+   "questionText": "According to Michelle, what did the contemporary sources say about the Laki haze?",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "People thought it was similar to ordinary fog."
+    },
+    {
+     "id": "B",
+     "text": "It was associated with health issues."
+    },
+    {
+     "id": "C",
+     "text": "It completely blocked out the sun for weeks."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "type": "MCQ_SINGLE",
+   "questionText": "Adam corrects Michelle when she claims that Benjamin Franklin",
+   "points": 1,
+   "correctAnswer": "B",
+   "options": [
+    {
+     "id": "A",
+     "text": "came to the wrong conclusion about the cause of the haze."
+    },
+    {
+     "id": "B",
+     "text": "was the first to identify the reason for the haze."
+    },
+    {
+     "id": "C",
+     "text": "supported the opinions of other observers about the haze."
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "number": 25,
+   "type": "MCQ_MULTIPLE",
+   "questionText": "Which TWO issues following the Laki eruption surprised the students?",
+   "points": 2,
+   "correctAnswer": [
+    "A",
+    "B"
+   ],
+   "options": [
+    {
+     "id": "A",
+     "text": "how widespread the effects were"
+    },
+    {
+     "id": "B",
+     "text": "how long-lasting the effects were"
+    },
+    {
+     "id": "C",
+     "text": "the number of deaths it caused"
+    },
+    {
+     "id": "D",
+     "text": "the speed at which the volcanic ash cloud spread"
+    },
+    {
+     "id": "E",
+     "text": "how people ignored the warning signs"
+    }
+   ],
+   "instruction": "Choose **TWO** letters, **A–E**.",
+   "questionRange": "25-26"
+  },
+  {
+   "id": "q27",
+   "number": 27,
+   "type": "MATCHING",
+   "questionText": "Iceland",
+   "points": 1,
+   "correctAnswer": "D",
+   "instruction": "What comment do the students make about the impact of the Laki eruption on the following countries?\nChoose **FOUR** answers from the box and write the correct letter, **A–F**, next to Questions 27–30.",
+   "questionRange": "27-30",
+   "optionsLabel": "Comments",
+   "questionsLabel": "Countries",
+   "options": [
+    {
+     "id": "A",
+     "text": "This country suffered the most severe loss of life."
+    },
+    {
+     "id": "B",
+     "text": "The impact on agriculture was predictable."
+    },
+    {
+     "id": "C",
+     "text": "There was a significant increase in deaths of young people."
+    },
+    {
+     "id": "D",
+     "text": "Animals suffered from a sickness."
+    },
+    {
+     "id": "E",
+     "text": "This country saw the highest rise in food prices in the world."
+    },
+    {
+     "id": "F",
+     "text": "It caused a particularly harsh winter."
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "number": 28,
+   "type": "MATCHING",
+   "questionText": "Egypt",
+   "points": 1,
+   "correctAnswer": "A"
+  },
+  {
+   "id": "q29",
+   "number": 29,
+   "type": "MATCHING",
+   "questionText": "UK",
+   "points": 1,
+   "correctAnswer": "C"
+  },
+  {
+   "id": "q30",
+   "number": 30,
+   "type": "MATCHING",
+   "questionText": "USA",
+   "points": 1,
+   "correctAnswer": "F"
+  },
+  {
+   "id": "q31",
+   "number": 31,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Reason for choice of subject\n• They are [BLANK] but can be overlooked by consumers and designers.",
+   "points": 1,
+   "correctAnswer": "convenient",
+   "wordLimit": 1,
+   "instruction": "Complete the notes below.\nWrite **ONE WORD ONLY** for each answer.",
+   "questionRange": "31-40",
+   "title": "Pockets"
+  },
+  {
+   "id": "q32",
+   "number": 32,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Pockets in men's clothes\n• Men started to wear [BLANK] in the 18th century.",
+   "points": 1,
+   "correctAnswer": "suits",
+   "wordLimit": 1
+  },
+  {
+   "id": "q33",
+   "number": 33,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• A [BLANK] sewed pockets into the lining of the garments.",
+   "points": 1,
+   "correctAnswer": "tailor",
+   "wordLimit": 1
+  },
+  {
+   "id": "q34",
+   "number": 34,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• The wearer could use the pockets for small items.\n• Bigger pockets might be made for men who belonged to a certain type of [BLANK].",
+   "points": 1,
+   "correctAnswer": "profession",
+   "wordLimit": 1
+  },
+  {
+   "id": "q35",
+   "number": 35,
+   "type": "NOTE_COMPLETION",
+   "questionText": "Pockets in women's clothes\n• Women's pockets were less [BLANK] than men's.",
+   "points": 1,
+   "correctAnswer": "visible",
+   "wordLimit": 1
+  },
+  {
+   "id": "q36",
+   "number": 36,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Women were very concerned about pickpockets.\n• Pockets were produced in pairs using [BLANK] to link them together.",
+   "points": 1,
+   "correctAnswer": [
+    "strings",
+    "string"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q37",
+   "number": 37,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Pockets hung from the women's [BLANK] under skirts and petticoats.",
+   "points": 1,
+   "correctAnswer": [
+    "waists",
+    "waist"
+   ],
+   "wordLimit": 1
+  },
+  {
+   "id": "q38",
+   "number": 38,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Items such as [BLANK] could be reached through a gap in the material.",
+   "points": 1,
+   "correctAnswer": "perfume",
+   "wordLimit": 1
+  },
+  {
+   "id": "q39",
+   "number": 39,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Pockets, of various sizes, stayed inside clothing for many decades.\n• When dresses changed shape, hidden pockets had a negative effect on the [BLANK] of women.",
+   "points": 1,
+   "correctAnswer": "image",
+   "wordLimit": 1
+  },
+  {
+   "id": "q40",
+   "number": 40,
+   "type": "NOTE_COMPLETION",
+   "questionText": "• Bags called 'pouches' became popular, before women carried a [BLANK].",
+   "points": 1,
+   "correctAnswer": "handbag",
+   "wordLimit": 1
+  }
+ ]
+}

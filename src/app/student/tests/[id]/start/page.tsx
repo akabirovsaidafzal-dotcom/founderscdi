@@ -7,6 +7,7 @@ import { VipRequired, assertCanStart } from "@/lib/tier";
 import { VipLockCard } from "@/components/vip";
 import { applyScope, countQuestions, parseScope, scopeDuration, scopeKey, scopeLabel, CATEGORY_LABEL, type Scope } from "@/lib/tests/engine";
 import type { TestContent } from "@/lib/tests/types";
+import { audioMissing } from "@/lib/cambridge";
 import { ReadyScreen } from "@/components/exam/ready-screen";
 import { Card, LinkButton } from "@/components/ui";
 
@@ -40,6 +41,16 @@ export default async function StartPage({ params, searchParams }: { params: Prom
   if ((test.skill as string) === "speaking") redirect("/student/world");
   const [v] = await db.select().from(schema.testVersions).where(eq(schema.testVersions.id, test.currentVersionId));
   const content = v.content as TestContent;
+  if (audioMissing(content))
+    return (
+      <Card className="mx-auto mt-10 max-w-lg p-8 text-center">
+        <div className="font-display text-[20px] font-extrabold">Audio coming soon</div>
+        <p className="mt-2 text-[14px] text-muted">The recording for this listening test hasn’t been added yet. Try the Reading or Writing paper meanwhile.</p>
+        <LinkButton href={test.kind === "cambridge" ? "/student/cambridge" : "/student/tests"} className="mt-5" variant="dark">
+          Back to tests
+        </LinkButton>
+      </Card>
+    );
   let scope: Scope = parseScope(sp.scope);
   if (sp.group) {
     // focused practice on one question group of a real test (used by drills)
