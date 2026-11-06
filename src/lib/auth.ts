@@ -1,19 +1,12 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { SignJWT, jwtVerify } from "jose";
 import { eq, sql } from "drizzle-orm";
+import { SESSION_COOKIE, type SessionClaims, cookieOptions, nowSec, sessionState, signSession, verifySession } from "./session-policy";
 import { getDb, schema } from "./db";
 import type { Role } from "./db/schema";
 import { isoDay } from "./dates";
 
-const COOKIE = "fcdi_session";
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
-
-function secret() {
-  const s = process.env.AUTH_SECRET;
-  if (!s && process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET must be set in production.");
-  return new TextEncoder().encode(s ?? "dev-only-secret-change-me-dev-only-secret");
-}
+const COOKIE = SESSION_COOKIE;
 
 export type SessionUser = typeof schema.users.$inferSelect;
 
@@ -22,20 +15,10 @@ export { hashPassword, verifyPassword } from "./password";
 /** Starts a session and returns its id (each browser tab must prove it holds this id — see tab-lock). */
 export async function startSession(user: { id: string; role: Role }) {
   const sid = crypto.randomUUID();
-  const token = await new SignJWT({ role: user.role, sid })
-    .setProtectedHeader({ alg: "HS256" })
-    .setSubject(user.id)
-    .setIssuedAt()
-    .setExpirationTime(`${MAX_AGE}s`)
-    .sign(secret());
+  const now = nowSec();
+  const token = await signSession({ uid: user.id, role: user.role, sid, auth: now, act: now });
   const jar = await cookies();
-  jar.set(COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: MAX_AGE,
-  });
+  jar.set(COOKIE, token, cookieOptions(user.role));
   return sid;
 }
 
@@ -44,16 +27,26 @@ export async function endSession() {
   jar.delete(COOKIE);
 }
 
-async function readSession(): Promise<{ uid: string; sid: string | null } | null> {
+/** The signed session, or null when missing, forged, idle too long or past its absolute lifetime (see session-policy). */
+export async function readClaims(): Promise<SessionClaims | null> {
   const jar = await cookies();
-  const token = jar.get(COOKIE)?.value;
-  if (!token) return null;
-  try {
-    const { payload } = await jwtVerify(token, secret());
-    return payload.sub ? { uid: payload.sub, sid: typeof payload.sid === "string" ? payload.sid : null } : null;
-  } catch {
-    return null;
-  }
+  const c = await verifySession(jar.get(COOKIE)?.value);
+  return c && sessionState(c) === "ok" ? c : null;
+}
+
+/** Records user activity: re-signs the cookie with a fresh activity time (absolute lifetime unchanged). Route handlers / actions only. */
+export async function touchSession(): Promise<SessionClaims | null> {
+  const c = await readClaims();
+  if (!c) return null;
+  const next = { ...c, act: nowSec() };
+  const jar = await cookies();
+  jar.set(COOKIE, await signSession(next), cookieOptions(c.role));
+  return next;
+}
+
+async function readSession(): Promise<{ uid: string; sid: string | null } | null> {
+  const c = await readClaims();
+  return c ? { uid: c.uid, sid: c.sid } : null;
 }
 
 /** Id of the current session (null for sessions created before per-tab sign-in). */
@@ -93,7 +86,13 @@ export const homeFor = (role: Role) =>
 /** Server-side guard for pages and actions. */
 export async function requireUser(roles?: Role[]): Promise<SessionUser> {
   const u = await getUser();
-  if (!u) redirect(roles && !roles.includes("student") ? "/staff" : "/login");
+  if (!u) {
+    // a genuine session that ran out (idle / absolute) gets a short "signed out" note on the sign-in page
+    const c = await verifySession((await cookies()).get(COOKIE)?.value);
+    const ended = (await headers()).get("x-session-ended") === "1" || (c !== null && sessionState(c) !== "ok");
+    const q = ended ? "?expired=1" : "";
+    redirect((roles && !roles.includes("student") ? "/staff" : "/login") + q);
+  }
   if (roles && !roles.includes(u.role)) redirect(homeFor(u.role));
   return u;
 }

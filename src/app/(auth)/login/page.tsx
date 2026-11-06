@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { ExpiredNotice } from "./expired-notice";
 import path from "node:path";
 import { asc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
@@ -26,7 +27,9 @@ function loginImages() {
   }
 }
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ tab?: string; expired?: string }> }) {
+  const sp = await searchParams;
+  const expired = sp.expired ? <ExpiredNotice /> : null;
   const u = await getUser();
   const sid = u ? await currentSid() : null;
   const resume = u ? <ResumeIfUnlocked sid={sid} to={u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)} /> : null;
@@ -37,11 +40,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     return (
       <>
         {resume}
+        {expired}
         <StaffLogin portal={portal} showBack={false} studentHref={main ? `//${main}/login` : "/login"} />
       </>
     );
 
-  const { tab } = await searchParams;
+  const { tab } = sp;
   const db = await getDb();
   const teachers = await db
     .select({ id: schema.users.id, name: schema.users.fullName })
@@ -54,6 +58,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <main className="relative grid min-h-svh bg-paper lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
       {resume}
+      {expired}
       <Stage video={video} images={loginImages()} />
       <section className="relative flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">

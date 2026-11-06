@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { SessionGuard } from "@/components/session-guard";
 import { notFound, redirect } from "next/navigation";
 import { currentSid, requireUser } from "@/lib/auth";
 import { TabGate } from "@/components/tab-lock";
@@ -86,6 +87,7 @@ export default async function ExamPage({ params }: { params: Promise<{ attemptId
       mockTitle={mockTitle}
       durationMin={scopeDuration(full, attempt.scope)}
     />
+      <SessionGuard />
     </TabGate>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SessionGuard } from "./session-guard";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -250,6 +251,7 @@ export function Shell({
         </header>
         {theme === "student" ? <GlassDefs /> : null}
         <main className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <SessionGuard />
       </div>
     </div>
   );

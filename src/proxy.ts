@@ -14,6 +14,7 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 
 import { HOME, PORTAL_HOSTS, STAFF_PATH, portalOf } from "./lib/portals";
+import { SESSION_COOKIE, TOUCH_EVERY, cookieOptions, nowSec, sessionState, signSession, verifySession } from "./lib/session-policy";
 
 function redirectTo(req: NextRequest, host: string, pathname: string, keepQuery = true) {
   const url = new URL(req.url);
@@ -23,10 +24,12 @@ function redirectTo(req: NextRequest, host: string, pathname: string, keepQuery 
   return NextResponse.redirect(url);
 }
 
-export function proxy(req: NextRequest) {
+function route(req: NextRequest, ended = false) {
   const host = (req.headers.get("host") ?? "").toLowerCase();
   const { pathname } = req.nextUrl;
   const headers = new Headers(req.headers);
+  headers.delete("x-session-ended");
+  if (ended) headers.set("x-session-ended", "1"); // lets the page say why the user has to sign in again
   const p = portalOf(host);
 
   if (!p) {
@@ -53,6 +56,33 @@ export function proxy(req: NextRequest) {
   // student pages live on the main site
   if (/^\/(student|onboarding|exam)(\/|$)/.test(pathname)) return redirectTo(req, p.main, pathname);
   return NextResponse.next({ request: { headers } });
+}
+
+/*
+ * Session timeouts (see lib/session-policy): a page view, client navigation or form/server action is user
+ * activity and slides the idle window (at most once a minute). Background calls (/api) never extend it.
+ * A session that ran out is removed here; protected pages then send the user to sign in again.
+ */
+function isActivity(req: NextRequest) {
+  const h = req.headers;
+  if (h.get("next-router-prefetch") || h.get("purpose") === "prefetch" || h.get("sec-purpose")?.includes("prefetch")) return false;
+  if (req.method === "POST") return !!h.get("next-action");
+  return req.method === "GET" && (!!h.get("rsc") || (h.get("accept") ?? "").includes("text/html"));
+}
+
+export async function proxy(req: NextRequest) {
+  const token = req.cookies.get(SESSION_COOKIE)?.value;
+  const c = token ? await verifySession(token) : null;
+  if (!c) return route(req);
+  if (sessionState(c) !== "ok") {
+    const res = route(req, true);
+    res.cookies.delete(SESSION_COOKIE);
+    return res;
+  }
+  const res = route(req);
+  const now = nowSec();
+  if (isActivity(req) && now - c.act >= TOUCH_EVERY) res.cookies.set(SESSION_COOKIE, await signSession({ ...c, act: now }), cookieOptions(c.role));
+  return res;
 }
 
 export const config = {
