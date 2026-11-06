@@ -218,12 +218,14 @@ function Vault({ portal, studentHref }: { portal: Portal; studentHref: string })
           </div>
         ))}
         {/* scanner */}
+        {/* full-size track moved with translateY (percent of the card height), so the sweep never triggers layout */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 h-10"
-          style={{ background: "linear-gradient(180deg, transparent, var(--glow), transparent)" }}
-          animate={{ top: ["-20%", "100%"] }}
+          className="pointer-events-none absolute inset-0"
+          animate={{ y: ["-20%", "100%"] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", repeatType: "reverse" }}
-        />
+        >
+          <div className="h-10" style={{ background: "linear-gradient(180deg, transparent, var(--glow), transparent)" }} />
+        </motion.div>
       </div>
 
       <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[var(--ln)] p-3.5">

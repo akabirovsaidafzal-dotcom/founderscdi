@@ -225,10 +225,17 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         </button>
 
         {/* the student's character */}
-        <div className="world-walker pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[92%]" style={pos(walkerAt)} aria-hidden>
-          <span className="block h-[40px] sm:h-[64px]" style={{ aspectRatio: CHARACTERS[character].ratio }}>
-            <img src={CHARACTERS[character].full} alt="" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgb(31_32_35/0.35)]", !compact && `char-${pose}`)} />
-          </span>
+        {/* walker: a full-size track moved with translate3d (percent of the map), so the walk is compositor-only */}
+        <div
+          className="world-walker pointer-events-none absolute inset-0 z-20"
+          style={{ transform: `translate3d(${(walkerAt[0] / W) * 100}%, ${(walkerAt[1] / H) * 100}%, 0)` }}
+          aria-hidden
+        >
+          <div className="absolute left-0 top-0 -translate-x-1/2 -translate-y-[92%]">
+            <span className="block h-[40px] sm:h-[64px]" style={{ aspectRatio: CHARACTERS[character].ratio }}>
+              <img src={CHARACTERS[character].full} alt="" width={21} height={64} draggable={false} className={cx("h-full w-full object-contain drop-shadow-[0_4px_4px_rgb(31_32_35/0.35)]", !compact && `char-${pose}`)} />
+            </span>
+          </div>
         </div>
 
         {next && heroAt && !compact ? <HeroNode at={heroAt} title={next.title} minutes={next.minutes} href={next.href} place={next.place} /> : null}
@@ -532,7 +539,7 @@ function IslandPanel({ k, journey, onCp }: { k: IslandKey; journey: Journey; onC
             </span>
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-paper-2">
-            <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: m.color }} />
+            <div className="h-full origin-left rounded-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ transform: `scaleX(${pct / 100})`, background: m.color }} />
           </div>
           {isl.checkpoints.length ? (
             <ol className="mt-4 space-y-1.5">

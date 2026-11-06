@@ -150,7 +150,7 @@ export function PlacementCheck({ onDone, onSkip }: { onDone: (r: PlacementResult
         </button>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-2" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={idx}>
-        <motion.div className="h-full rounded-full bg-red" initial={false} animate={{ width: `${(idx / total) * 100}%` }} transition={{ type: "spring", stiffness: 160, damping: 24 }} />
+        <motion.div className="h-full origin-left rounded-full bg-red" initial={false} animate={{ scaleX: idx / total }} transition={{ type: "spring", stiffness: 160, damping: 24 }} />
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={idx} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className="mt-5 rounded-2xl border border-line bg-card p-5 shadow-xs">

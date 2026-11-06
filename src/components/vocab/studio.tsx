@@ -171,7 +171,7 @@ function Flashcards({ words, prog, record, onDone, next }: { words: Word[]; prog
         </div>
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-paper-2">
-        <motion.div className="h-full bg-red" animate={{ width: `${(i / deck.length) * 100}%` }} />
+        <motion.div className="h-full origin-left bg-red" initial={false} animate={{ scaleX: deck.length ? i / deck.length : 0 }} />
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={card.id} initial={{ opacity: 0, x: 40, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -48, rotate: -2, transition: { duration: 0.18, ease: "easeIn" } }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>

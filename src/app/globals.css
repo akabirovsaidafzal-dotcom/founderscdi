@@ -295,7 +295,7 @@ html, body { overscroll-behavior-y: none; }
 @keyframes char-step { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
 @keyframes char-jump { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-14px) scale(1.04); } }
 
-.world-walker { transition: left 1.2s cubic-bezier(.65,0,.35,1), top 1.2s cubic-bezier(.65,0,.35,1); will-change: left, top; }
+.world-walker { transition: transform 1.2s cubic-bezier(.65,0,.35,1); will-change: transform; }
 .world-cp { transition: transform .25s cubic-bezier(.22,1,.36,1); }
 .world-cp:hover, .world-cp:focus-visible { transform: scale(1.12); outline: none; }
 .world-cp:focus-visible > span:last-child { box-shadow: 0 0 0 3px #1F2023; }

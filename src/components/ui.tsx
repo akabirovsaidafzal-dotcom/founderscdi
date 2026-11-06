@@ -105,7 +105,10 @@ export function ProgressBar({ value, tone = "red", className }: { value: number;
   const c = { red: "bg-red", green: "bg-green", ink: "bg-ink", blue: "bg-blue", amber: "bg-amber" }[tone];
   return (
     <div className={cx("h-2 w-full overflow-hidden rounded-full bg-paper-2", className)}>
-      <div className={cx("bar-grow h-full rounded-full transition-[width] duration-700", c)} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
+      {/* scaleX instead of width: the change runs on the compositor, no layout per frame */}
+      <div className="h-full origin-left transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ transform: `scaleX(${Math.max(0, Math.min(100, value)) / 100})` }}>
+        <div className={cx("bar-grow h-full rounded-full", c)} />
+      </div>
     </div>
   );
 }

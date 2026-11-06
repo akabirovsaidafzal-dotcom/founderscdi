@@ -92,7 +92,7 @@ export function EssayWriter({ itemId, prompt, ai, last, history }: { itemId: str
           ) : words < 120 ? (
             <span className="flex min-w-[220px] flex-1 items-center gap-3">
               <span className="h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-paper-2">
-                <span className="block h-full rounded-full bg-red transition-[width] duration-300" style={{ width: `${(words / 120) * 100}%` }} />
+                <span className="block h-full origin-left rounded-full bg-red transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)]" style={{ transform: `scaleX(${Math.min(1, words / 120)})` }} />
               </span>
               <span className="text-[13px] font-medium text-ink-2">
                 Write <b className="tabular">{120 - words}</b> more word{120 - words === 1 ? "" : "s"} to unlock the AI check

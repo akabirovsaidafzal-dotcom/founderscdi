@@ -536,7 +536,7 @@ function BandMeter({ value }: { value: number }) {
           return (
             <div key={band} className="flex flex-1 flex-col items-center gap-1">
               <div className="relative w-full overflow-hidden rounded-md bg-paper-2" style={{ height: 14 + i * 6.5 }}>
-                <motion.div className="absolute inset-x-0 bottom-0 bg-red" initial={false} animate={{ height: `${fill * 100}%` }} transition={{ duration: 0.35, delay: i * 0.025 }} />
+                <motion.div className="absolute inset-0 origin-bottom bg-red" initial={false} animate={{ scaleY: fill }} transition={{ duration: 0.35, delay: i * 0.025 }} />
               </div>
               <span className="tabular text-[10.5px] font-semibold text-muted">{band}</span>
             </div>

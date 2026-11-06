@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Onest } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/motion-provider";
 
 const onest = Onest({ subsets: ["latin", "cyrillic"], variable: "--font-onest", display: "swap" });
 const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manrope", display: "swap" });
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* the student's light/dark choice, applied before the first paint so pages never flash */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("fcdi_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
       </head>
-      <body className="min-h-svh">{children}</body>
+      <body className="min-h-svh">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
