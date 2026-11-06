@@ -5,7 +5,8 @@ import { attemptCounts } from "@/lib/student";
 import { byBook, cambridgeTests, isFreeCambridge, testTag, CAMBRIDGE_SKILLS, type CambridgeRow } from "@/lib/cambridge";
 import { isVip } from "@/lib/tier";
 import { Locked } from "@/components/vip";
-import { BandPill, Card, EmptyState, PageHeader, SkillIcon, Tabs, buttonClass, cx } from "@/components/ui";
+import { CambridgeBooks } from "./books";
+import { BandPill, Card, EmptyState, PageHeader, SkillIcon, buttonClass, cx } from "@/components/ui";
 
 export const metadata = { title: "Cambridge tests" };
 
@@ -39,6 +40,47 @@ export default async function CambridgePage({ searchParams }: { searchParams: Pr
   const done = (b: (typeof books)[number]) => b.tests.reduce((a, t) => a + CAMBRIDGE_SKILLS.filter((s) => t.skills[s] && countOf(t.skills[s]!.id)).length, 0);
   const total = (b: (typeof books)[number]) => b.tests.reduce((a, t) => a + CAMBRIDGE_SKILLS.filter((s) => t.skills[s]).length, 0);
 
+  const panel = (bk: (typeof books)[number]) => (
+    <>
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 className="font-display text-[22px] font-extrabold tracking-tight">Cambridge IELTS {bk.book} Academic</h2>
+            <p className="mt-0.5 text-[13.5px] text-muted">
+              {bk.tests.length} tests · {done(bk)} of {total(bk)} papers attempted
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {bk.tests.map(({ test, skills }, i) => (
+            <Locked key={test} locked={!vip && !isFreeCambridge([testTag(test)])} className={cx("rise", `rise-${(i % 5) + 1}`)}>
+            <Card className="flex h-full flex-col overflow-hidden">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+                <div className="flex items-center gap-3">
+                  <span className="font-display tabular grid h-10 w-10 place-items-center rounded-xl bg-ink text-[17px] font-extrabold text-white">{test}</span>
+                  <div>
+                    <div className="font-display text-[17px] font-extrabold leading-tight">Test {test}</div>
+                    <div className="text-[12px] font-medium text-muted">Cambridge {bk.book}</div>
+                  </div>
+                </div>
+                {!vip && test === 1 ? <span className="rounded-full bg-green-50 px-2.5 py-0.5 text-[11.5px] font-semibold text-green">Free</span> : null}
+              </div>
+              <div className="divide-y divide-line/70">
+                {CAMBRIDGE_SKILLS.map((s) => {
+                  const r = skills[s];
+                  if (!r) return null;
+                  return (
+                    <PaperRow key={s} r={r} total={countOf(r.id)} best={bestOf(r.id)} countOf={countOf} />
+                  );
+                })}
+              </div>
+            </Card>
+            </Locked>
+          ))}
+        </div>
+    </>
+  );
+
   return (
     <div>
       <PageHeader
@@ -46,44 +88,10 @@ export default async function CambridgePage({ searchParams }: { searchParams: Pr
         title="Cambridge tests"
         subtitle="Authentic Cambridge IELTS Academic papers. Every Listening, Reading and Writing paper is its own test, marked and analysed like the rest of your practice."
       />
-      <Tabs active={String(active.book)} items={books.map((b) => ({ key: String(b.book), href: `/student/cambridge?book=${b.book}`, label: `Cambridge ${b.book}`, count: b.tests.length }))} />
-
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <h2 className="font-display text-[22px] font-extrabold tracking-tight">Cambridge IELTS {active.book} Academic</h2>
-          <p className="mt-0.5 text-[13.5px] text-muted">
-            {active.tests.length} tests · {done(active)} of {total(active)} papers attempted
-          </p>
-        </div>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        {active.tests.map(({ test, skills }, i) => (
-          <Locked key={test} locked={!vip && !isFreeCambridge([testTag(test)])} className={cx("rise", `rise-${(i % 5) + 1}`)}>
-          <Card className="flex h-full flex-col overflow-hidden">
-            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-              <div className="flex items-center gap-3">
-                <span className="font-display tabular grid h-10 w-10 place-items-center rounded-xl bg-ink text-[17px] font-extrabold text-white">{test}</span>
-                <div>
-                  <div className="font-display text-[17px] font-extrabold leading-tight">Test {test}</div>
-                  <div className="text-[12px] font-medium text-muted">Cambridge {active.book}</div>
-                </div>
-              </div>
-              {!vip && test === 1 ? <span className="rounded-full bg-green-50 px-2.5 py-0.5 text-[11.5px] font-semibold text-green">Free</span> : null}
-            </div>
-            <div className="divide-y divide-line/70">
-              {CAMBRIDGE_SKILLS.map((s) => {
-                const r = skills[s];
-                if (!r) return null;
-                return (
-                  <PaperRow key={s} r={r} total={countOf(r.id)} best={bestOf(r.id)} countOf={countOf} />
-                );
-              })}
-            </div>
-          </Card>
-          </Locked>
-        ))}
-      </div>
+      <CambridgeBooks
+        initial={String(active.book)}
+        books={books.map((b) => ({ key: String(b.book), label: `Cambridge ${b.book}`, count: b.tests.length, panel: panel(b) }))}
+      />
     </div>
   );
 }
