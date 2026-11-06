@@ -1,12 +1,18 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Download, Loader2 } from "lucide-react";
+import { Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui";
 import { syncSchoolNews } from "./actions";
 
-/** Brings in posts from foundersenglishschool.uz that aren't here yet (posts already imported are left as edited). */
-export function ImportSchoolNews() {
+const VIA: Record<string, string> = { admin: "by an admin", cron: "automatically", deploy: "on deploy" };
+
+function when(iso: string) {
+  return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tashkent" });
+}
+
+/** Syncs posts from foundersenglishschool.uz: adds new ones, updates changed ones, keeps posts edited here. Also runs daily and on every deploy. */
+export function ImportSchoolNews({ last }: { last: { at: string; via: string } | null }) {
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   return (
@@ -18,17 +24,21 @@ export function ImportSchoolNews() {
         onClick={() =>
           start(async () => {
             const r = await syncSchoolNews();
-            setMsg(
-              r.ok
-                ? { ok: true, text: r.added ? `${r.added} new post${r.added === 1 ? "" : "s"} imported.` : "Everything from the school website is already here." }
-                : { ok: false, text: r.error },
-            );
+            if (!r.ok) return setMsg({ ok: false, text: r.error });
+            const parts = [r.added && `${r.added} new`, r.updated && `${r.updated} updated`, r.kept && `${r.kept} kept as edited here`].filter(Boolean);
+            setMsg({ ok: true, text: parts.length ? `${parts.join(" · ")}.` : "Up to date with the school website." });
           })
         }
       >
-        {pending ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Import from foundersenglishschool.uz
+        {pending ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />} Sync from school site
       </Button>
-      {msg ? <span className={`text-[13px] font-semibold ${msg.ok ? "text-ok" : "text-bad"}`}>{msg.text}</span> : null}
+      {msg ? (
+        <span className={`text-[13px] font-semibold ${msg.ok ? "text-ok" : "text-bad"}`}>{msg.text}</span>
+      ) : last ? (
+        <span className="text-[13px] text-muted">
+          Last synced {when(last.at)} {VIA[last.via] ?? ""} · runs daily and on every deploy
+        </span>
+      ) : null}
     </div>
   );
 }

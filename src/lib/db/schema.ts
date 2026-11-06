@@ -582,6 +582,8 @@ export const news = pgTable("news", {
   publishedAt: ts("published_at").notNull().defaultNow(),
   /** id on foundersenglishschool.uz when imported, so it is imported once */
   sourceId: text("source_id").unique(),
+  /** fingerprint of the content as last synced from the school site; if the post no longer matches it, it was edited here and the sync leaves it alone */
+  sourceHash: text("source_hash"),
   createdBy: text("created_by"),
   createdAt: created(),
 });

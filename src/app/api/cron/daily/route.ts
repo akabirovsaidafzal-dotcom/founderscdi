@@ -8,6 +8,7 @@ import { notify } from "@/lib/audit";
 import { addDays, isoDay, weekday } from "@/lib/dates";
 import { periodReport } from "@/lib/progress";
 import { runMockAutomation } from "@/lib/mock-reminders";
+import { runNewsSync } from "@/lib/news";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -16,6 +17,7 @@ export const maxDuration = 60;
  * Daily job (Vercel Cron, 08:00 Tashkent). Idempotent — notifications use dedupe keys.
  *  - auto-submits abandoned attempts whose time ran out
  *  - retries failed Telegram deliveries, creates upcoming Sunday sessions
+ *  - syncs news from foundersenglishschool.uz
  *  - reminders: today’s plan tasks, exam mocks tomorrow, Sunday mock tomorrow, inactive students
  *  - weekly (Mondays) and monthly (1st) progress reports
  */
@@ -30,6 +32,15 @@ export async function GET(req: Request) {
   out.finalized = await finalizeExpired();
   out.telegram = (await retryPendingDeliveries(50)).sent;
   await ensureUpcomingSessions();
+
+  // school website news: add new posts, update changed ones (posts edited here are kept)
+  try {
+    const n = await runNewsSync(null, "cron");
+    out.newsAdded = n.added;
+    out.newsUpdated = n.updated;
+  } catch {
+    out.newsFailed = 1;
+  }
 
   // plan reminders
   const due = await db

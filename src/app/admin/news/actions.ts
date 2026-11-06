@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { audit } from "@/lib/audit";
-import { importSchoolNews, slugify } from "@/lib/news";
+import { runNewsSync, slugify, type NewsSyncResult } from "@/lib/news";
 
 const staff = () => requireUser(["admin", "content_manager"]);
 
@@ -55,10 +55,10 @@ export async function deleteNews(form: FormData) {
   redirect("/admin/news");
 }
 
-export async function syncSchoolNews(): Promise<{ ok: true; added: number; total: number } | { ok: false; error: string }> {
+export async function syncSchoolNews(): Promise<({ ok: true } & NewsSyncResult) | { ok: false; error: string }> {
   const u = await staff();
   try {
-    const r = await importSchoolNews(u.id);
+    const r = await runNewsSync(u.id, "admin");
     await audit(u.id, "news.import", "news", null, r);
     refresh();
     return { ok: true, ...r };

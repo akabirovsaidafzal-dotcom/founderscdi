@@ -172,18 +172,14 @@ async function staffLoginsV2() {
   console.log("Staff logins updated (superadmin, creator01, <teacher>01).");
 }
 
-/** First import of the school website's news (later ones: Admin → News → Import). */
+/** School website news, synced on every deploy (idempotent: adds new posts, updates changed ones, keeps posts edited here). */
 async function newsV1() {
-  const db = await getDb();
-  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, "news_v1"));
-  if (done) return;
   try {
-    const { importSchoolNews } = await import("../src/lib/news");
-    const r = await importSchoolNews();
-    await db.insert(schema.settings).values({ key: "news_v1", value: { at: new Date().toISOString(), ...r } });
-    console.log(`School news imported: ${r.added}.`);
+    const { runNewsSync } = await import("../src/lib/news");
+    const r = await runNewsSync(null, "deploy");
+    console.log(`School news synced: ${r.added} new, ${r.updated} updated, ${r.kept} kept (of ${r.total}).`);
   } catch (e) {
-    console.warn("School news import skipped:", e instanceof Error ? e.message : e);
+    console.warn("School news sync skipped:", e instanceof Error ? e.message : e);
   }
 }
 

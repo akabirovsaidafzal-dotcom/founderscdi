@@ -4,7 +4,7 @@ import { ExternalLink, Pencil, Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { aiEnabled } from "@/lib/ai";
-import { fmtNewsDate } from "@/lib/news";
+import { fmtNewsDate, lastNewsSync } from "@/lib/news";
 import { Badge, Button, Card, CardHeader, Field, Input, PageHeader, Select, Textarea, buttonClass } from "@/components/ui";
 import { CoverField } from "../content/cover-field";
 import { deleteNews, saveNews } from "./actions";
@@ -19,6 +19,7 @@ export default async function AdminNews({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const db = await getDb();
   const items = await db.select().from(schema.news).orderBy(desc(schema.news.publishedAt));
+  const lastSync = await lastNewsSync();
   const editing = sp.edit ? items.find((n) => n.id === sp.edit) : null;
   const showForm = Boolean(sp.new || editing);
   // date input value in Tashkent time
@@ -42,7 +43,7 @@ export default async function AdminNews({ searchParams }: { searchParams: Promis
         }
       />
       <div className="mb-5">
-        <ImportSchoolNews />
+        <ImportSchoolNews last={lastSync} />
       </div>
 
       {showForm ? (
