@@ -53,7 +53,7 @@ type Handlers = {
 
 const CHAIR = 0x2a2b31;
 // "From above": room's long side horizontal, so it fills a wide stage (reference PRESETS.top)
-const TOP = { theta: -Math.PI / 2, phi: 0.06 };
+const TOP = { theta: -Math.PI / 2, phi: 0.02 };
 const OVERVIEW = { theta: -0.75, phi: 1.02 };
 const FOV = 45;
 const CORNERS = (() => {
@@ -64,6 +64,8 @@ const CORNERS = (() => {
         v.push(new THREE.Vector3(x, y, z));
   return v;
 })();
+/** The floor rectangle only: "From above" is a plan view of the floor, walls hidden. */
+const FLOOR = CORNERS.filter((v) => v.y === 0);
 type Framing = {
   theta: number;
   phi: number;
@@ -82,13 +84,13 @@ function place(c: THREE.PerspectiveCamera, f: Framing) {
   c.updateMatrixWorld();
 }
 /** Projected extent of the room's bounding box in NDC: centre and half-sizes. */
-function extent(c: THREE.PerspectiveCamera) {
+function extent(c: THREE.PerspectiveCamera, pts: THREE.Vector3[] = CORNERS) {
   let x0 = Infinity,
     x1 = -Infinity,
     y0 = Infinity,
     y1 = -Infinity;
   const p = new THREE.Vector3();
-  for (const k of CORNERS) {
+  for (const k of pts) {
     p.copy(k).project(c);
     x0 = Math.min(x0, p.x);
     x1 = Math.max(x1, p.x);
@@ -107,6 +109,7 @@ export function fitView(
   angle: { theta: number; phi: number },
   aspect: number,
   margin = 1,
+  pts: THREE.Vector3[] = CORNERS,
 ): Framing {
   const c = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 100);
   const f: Framing = {
@@ -118,7 +121,7 @@ export function fitView(
     up = new THREE.Vector3();
   for (let i = 0; i < 24; i++) {
     place(c, f);
-    const e = extent(c);
+    const e = extent(c, pts);
     const hh = f.radius * Math.tan(THREE.MathUtils.degToRad(FOV / 2)),
       hw = hh * aspect;
     right.setFromMatrixColumn(c.matrixWorld, 0);
@@ -180,7 +183,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const scene = new THREE.Scene();
   renderer.setClearColor(0x000000, 0);
   // mid grey, the room\'s own tone: no page white or black shows around the room in any view
-  scene.background = new THREE.Color(0x8d939d);
+  scene.background = new THREE.Color(0xa4a9b1);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
   // r155+ lights are physically based: the reference's intensities times PI give the same look
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9aa4, 0.85 * Math.PI));
@@ -264,6 +267,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     right: new THREE.Group(),
     left: new THREE.Group(),
     ceil: new THREE.Group(),
+    back: new THREE.Group(), // back wall, window, blinds, skirting: hidden in the plan view
   };
   Object.values(groups).forEach((g) => scene.add(g));
   const buckets = new Map<
@@ -480,7 +484,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     [
       [RL, H, -W / 2, H / 2, 0, Math.PI / 2, groups.left],
       [RL, H, W / 2, H / 2, 0, -Math.PI / 2, groups.right],
-      [W, H, 0, H / 2, -RL / 2, 0, groups.room],
+      [W, H, 0, H / 2, -RL / 2, 0, groups.back],
     ] as const
   ).forEach(([w, hh, x, y, z, ry, grp]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), wallM);
@@ -489,12 +493,12 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     m.receiveShadow = true;
     grp.add(m);
   });
-  box(0.02, 0.08, RL, M.base, -W / 2 + 0.01, 0.04, 0);
-  box(0.02, 0.08, RL, M.base, W / 2 - 0.01, 0.04, 0);
-  box(W, 0.08, 0.02, M.base, 0, 0.04, -RL / 2 + 0.01);
+  box(0.02, 0.08, RL, M.base, -W / 2 + 0.01, 0.04, 0, 0, 0, 0, groups.back);
+  box(0.02, 0.08, RL, M.base, W / 2 - 0.01, 0.04, 0, 0, 0, 0, groups.back);
+  box(W, 0.08, 0.02, M.base, 0, 0.04, -RL / 2 + 0.01, 0, 0, 0, groups.back);
 
   // back wall: window and dark blinds
-  box(1.7, 1.7, 0.02, M.window, 0, 1.45, -RL / 2 + 0.01);
+  box(1.7, 1.7, 0.02, M.window, 0, 1.45, -RL / 2 + 0.01, 0, 0, 0, groups.back);
   for (let i = 0; i < 15; i++)
     box(
       1.6,
@@ -504,6 +508,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       0,
       1.45 + 0.76 - i * 0.105,
       -RL / 2 + 0.03,
+      0,
+      0,
+      0,
+      groups.back,
     );
 
   // right wall: results frames, title, AC (hidden when the camera is outside that wall)
@@ -1130,7 +1138,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       pitch: -0.2,
       fov: 74,
     }),
-    top: (): Pose => ({ mode: "orbit", ...fitView(TOP, aspect(), 0.995) }),
+    top: (): Pose => ({
+      mode: "orbit",
+      ...fitView(TOP, aspect(), 0.995, FLOOR),
+    }),
     overview: (): Pose => ({ mode: "orbit", ...fitView(OVERVIEW, aspect()) }),
     seat: (id: number): Pose => {
       const o = seatById(id) ?? seatObjs[0];
@@ -1144,6 +1155,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     },
   };
   let preset: CameraPreset | null = "room";
+  let planView = false;
+  let lastPlan = false;
 
   function paint() {
     for (const o of seatObjs) {
@@ -1244,9 +1257,14 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     const p = camera.position,
       inside =
         Math.abs(p.x) < W / 2 && Math.abs(p.z) < RL / 2 && p.y < H - 0.05;
-    groups.ceil.visible = inside; // ceiling, front wall and door: only from inside
-    groups.right.visible = p.x < W / 2;
-    groups.left.visible = p.x > -W / 2;
+    // "From above" is a plan of the floor only: every wall, wall top and the ceiling hide
+    const plan = planView && (!tween || tween.k > 0.5);
+    groups.ceil.visible = inside && !plan; // ceiling, front wall and door: only from inside
+    groups.right.visible = p.x < W / 2 && !plan;
+    groups.left.visible = p.x > -W / 2 && !plan;
+    groups.back.visible = !plan;
+    if (plan !== lastPlan && SHADOWS) renderer.shadowMap.needsUpdate = true; // hidden walls drop their shadows
+    lastPlan = plan;
     const seated = sitAt != null && (!tween || tween.k > 0.55);
     for (const o of seatObjs) {
       const own = seated && sitAt === o.id; // your own chair and number hide once you sit down
@@ -1491,6 +1509,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     },
     flyTo(p) {
       preset = p;
+      planView = p === "top";
       if (p === "seat") {
         const id = focusId ?? sitAt;
         if (id == null) return;
@@ -1505,6 +1524,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     },
     focusSeat(id) {
       if (!seatById(id)) return;
+      planView = false;
       preset = "seat";
       sitAt = id;
       paint();

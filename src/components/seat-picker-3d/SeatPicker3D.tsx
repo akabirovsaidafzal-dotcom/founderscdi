@@ -116,7 +116,7 @@ export default function SeatPicker3D({
   const hasFocus = selectedId != null || seats.some((s) => s.status === "held");
 
   return (
-    <div className="relative h-[min(64svh,600px)] min-h-[320px] w-full overflow-hidden bg-[#8d939d]">
+    <div className="relative h-[min(64svh,600px)] min-h-[320px] w-full overflow-hidden bg-[#a4a9b1]">
       <div
         ref={stage}
         className="absolute inset-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full [&>canvas]:cursor-grab [&>canvas]:touch-pan-y [&>canvas]:outline-none [&>canvas:focus-visible]:ring-[3px] [&>canvas:focus-visible]:ring-inset [&>canvas:focus-visible]:ring-red"
