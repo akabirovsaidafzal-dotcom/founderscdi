@@ -28,7 +28,7 @@ const SeatPicker3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="-mx-5 -mt-5 h-[min(64svh,600px)] min-h-[320px] animate-pulse bg-[#eceef1] sm:-mx-8 sm:-mt-8" />
+      <div className="-mx-5 -mt-5 h-[min(64svh,600px)] min-h-[320px] animate-pulse bg-[#8d939d] sm:-mx-8 sm:-mt-8" />
     ),
   },
 );

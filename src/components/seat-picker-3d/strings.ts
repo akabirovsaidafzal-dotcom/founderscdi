@@ -25,6 +25,7 @@ export const STR = {
   none: "No seat selected yet.",
   takenNow: (n: number) => `Seat ${n} was just taken. Pick another.`,
   inRoom: "In the room",
+  fromAbove: "From above",
   outside: "Outside view",
   fromSeat: "From my seat",
   hint: "Drag to look around · Ctrl + scroll or pinch to zoom · click a seat number to sit there",

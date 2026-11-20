@@ -22,7 +22,7 @@ import {
 } from "./seatLayout";
 
 export type SeatVisual = "free" | "taken" | "held" | "selected";
-export type CameraPreset = "room" | "overview" | "seat";
+export type CameraPreset = "room" | "top" | "overview" | "seat";
 
 export type RoomApi = {
   setSeats(states: Map<number, SeatVisual>, focusId: number | null): void;
@@ -52,6 +52,8 @@ type Handlers = {
 };
 
 const CHAIR = 0x2a2b31;
+// "From above": room's long side horizontal, so it fills a wide stage (reference PRESETS.top)
+const TOP = { theta: -Math.PI / 2, phi: 0.06 };
 const OVERVIEW = { theta: -0.75, phi: 1.02 };
 const FOV = 45;
 const CORNERS = (() => {
@@ -104,6 +106,7 @@ function extent(c: THREE.PerspectiveCamera) {
 export function fitView(
   angle: { theta: number; phi: number },
   aspect: number,
+  margin = 1,
 ): Framing {
   const c = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 100);
   const f: Framing = {
@@ -121,7 +124,7 @@ export function fitView(
     right.setFromMatrixColumn(c.matrixWorld, 0);
     up.setFromMatrixColumn(c.matrixWorld, 1);
     f.target.addScaledVector(right, e.cx * hw).addScaledVector(up, e.cy * hh);
-    f.radius *= Math.max(e.ex, e.ey);
+    f.radius *= Math.max(e.ex, e.ey) / margin;
   }
   return f;
 }
@@ -175,7 +178,9 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const sig = { signal: ac.signal };
 
   const scene = new THREE.Scene();
-  renderer.setClearColor(0x000000, 0); // transparent: only the room shows
+  renderer.setClearColor(0x000000, 0);
+  // mid grey, the room\'s own tone: no page white or black shows around the room in any view
+  scene.background = new THREE.Color(0x8d939d);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
   // r155+ lights are physically based: the reference's intensities times PI give the same look
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9aa4, 0.85 * Math.PI));
@@ -752,7 +757,9 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     }));
   const ringGeo = new THREE.RingGeometry(0.5, 0.58, 56);
   const tabGeo = (() => {
-    const back = new THREE.PlaneGeometry(0.2, 0.2).rotateY(Math.PI).translate(0, 0, -0.019);
+    const back = new THREE.PlaneGeometry(0.2, 0.2)
+      .rotateY(Math.PI)
+      .translate(0, 0, -0.019);
     const front = new THREE.PlaneGeometry(0.2, 0.2).translate(0, 0, 0.019);
     return mergeGeos([back, front]);
   })();
@@ -1123,6 +1130,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       pitch: -0.2,
       fov: 74,
     }),
+    top: (): Pose => ({ mode: "orbit", ...fitView(TOP, aspect(), 0.995) }),
     overview: (): Pose => ({ mode: "orbit", ...fitView(OVERVIEW, aspect()) }),
     seat: (id: number): Pose => {
       const o = seatById(id) ?? seatObjs[0];
@@ -1302,7 +1310,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     );
     ray.setFromCamera(ndc, camera);
     // skip the seat you are sitting at (the camera is inside its volume)
-    const first = (list: THREE.Mesh[]) => ray.intersectObjects(list, false).find((x) => x.object.userData.seatId !== sitAt);
+    const first = (list: THREE.Mesh[]) =>
+      ray
+        .intersectObjects(list, false)
+        .find((x) => x.object.userData.seatId !== sitAt);
     const hit = first(tagHits) ?? first(hitMeshes);
     return hit ? (hit.object.userData.seatId as number) : null;
   }
@@ -1457,8 +1468,12 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     renderer.setSize(w, hh, false);
     camera.aspect = w / hh;
     camera.updateProjectionMatrix();
-    if (preset === "overview" && mode === "orbit" && !tween)
-      commit(PRESETS.overview());
+    if (
+      (preset === "overview" || preset === "top") &&
+      mode === "orbit" &&
+      !tween
+    )
+      commit(PRESETS[preset]());
     kick();
   }
   const ro = new ResizeObserver(resize);
@@ -1506,7 +1521,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       if (!o) return null;
       const v = o.label.position.clone().project(camera);
       const r = canvas.getBoundingClientRect();
-      return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
+      return {
+        x: r.left + ((v.x + 1) / 2) * r.width,
+        y: r.top + ((1 - v.y) / 2) * r.height,
+      };
     },
     debug: () => ({
       mode,
