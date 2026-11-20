@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
@@ -17,7 +17,8 @@ export async function saveSession(form: FormData) {
   const id = String(form.get("id") ?? "");
   const v = {
     date: String(form.get("date")),
-    startTime: String(form.get("startTime") ?? "09:00"),
+    startTime: String(form.get("startTime") || "10:00"),
+    endTime: String(form.get("endTime") || "13:00"),
     location: String(form.get("location") ?? "").trim(),
     capacity: Math.max(1, Number(form.get("capacity")) || 10),
     status: (["open", "closed", "cancelled"].includes(String(form.get("status"))) ? form.get("status") : "open") as "open" | "closed" | "cancelled",
@@ -25,6 +26,11 @@ export async function saveSession(form: FormData) {
   if (id) {
     const [cur] = await db.select().from(schema.mockSessions).where(eq(schema.mockSessions.id, id));
     if (cur && v.capacity < cur.seatsTaken) throw new Error(`Capacity can’t be below the ${cur.seatsTaken} seats already booked.`);
+    const [top] = await db
+      .select({ n: sql<number>`coalesce(max(${schema.mockRegistrations.seatNo}), 0)::int` })
+      .from(schema.mockRegistrations)
+      .where(and(eq(schema.mockRegistrations.sessionId, id), sql`${schema.mockRegistrations.status} in ('registered','attended','no_show')`));
+    if (cur && v.capacity < Number(top?.n ?? 0)) throw new Error(`Seat ${top?.n} is booked, so capacity can’t be below ${top?.n}.`);
     await db.update(schema.mockSessions).set(v).where(eq(schema.mockSessions.id, id));
   } else await db.insert(schema.mockSessions).values({ id: newId("ms"), ...v }).onConflictDoNothing();
   await audit(u.id, id ? "mock_session.update" : "mock_session.create", "mock_session", id || null, v);

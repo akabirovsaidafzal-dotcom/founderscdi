@@ -16,7 +16,7 @@ export default async function RegisterPage() {
       <PageHeader
         eyebrow="Founders · offline"
         title="Sunday mock exam"
-        subtitle="Real CDI mock every Sunday at the centre. 10 seats per session."
+        subtitle="Real CDI mock every Sunday at the centre, 10:00–13:00. Pick your own seat in the room. Book weeks ahead."
       />
       <SeatBoard initial={JSON.parse(JSON.stringify(sessions))} phone={u.phone ?? ""} telegram={u.telegram ?? ""} linked={!!u.telegramChatId} botReady={!!process.env.TELEGRAM_BOT_TOKEN} />
     </div>

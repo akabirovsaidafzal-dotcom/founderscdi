@@ -14,7 +14,7 @@ export type PointRules = {
 
 export type AppSettings = {
   points: PointRules;
-  mock: { capacity: number; startTime: string; location: string; weeksAhead: number };
+  mock: { capacity: number; startTime: string; endTime: string; location: string; weeksAhead: number };
   telegram: { chatId: string };
   exam: { gracePeriodSec: number; requireFullscreen: boolean };
   teacherChange: { requireApproval: boolean };
@@ -32,7 +32,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     drillCompleted: 6,
     dailyStreak: 2,
   },
-  mock: { capacity: 10, startTime: "09:00", location: "Founders English School — main branch", weeksAhead: 6 },
+  mock: { capacity: 10, startTime: "10:00", endTime: "13:00", location: "Founders English School — main branch", weeksAhead: 6 },
   telegram: { chatId: "@FOUNDERS_IELTS_REGISTRATION" },
   exam: { gracePeriodSec: 90, requireFullscreen: true },
   teacherChange: { requireApproval: false },

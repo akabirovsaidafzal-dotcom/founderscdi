@@ -71,6 +71,13 @@
       "when": 1793934993142,
       "tag": "0009_news_source_hash",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795173886822,
+      "tag": "0010_mock_seat_picker",
+      "breakpoints": true
     }
   ]
 }

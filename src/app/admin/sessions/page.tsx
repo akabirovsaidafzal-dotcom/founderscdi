@@ -80,7 +80,7 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
                 <Badge tone={s.status === "open" ? "green" : s.status === "cancelled" ? "red" : "neutral"}>{s.status}</Badge>
               </div>
               <div className="mt-1 text-[12.5px] text-muted">
-                {s.startTime} · {s.seatsTaken}/{s.capacity} booked
+                {s.startTime}–{s.endTime} · {s.seatsTaken}/{s.capacity} booked
               </div>
             </Link>
           ))}
@@ -88,7 +88,8 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
             <div className="mb-2 text-[13px] font-bold">Extra session</div>
             <form action={saveSession} className="grid gap-2">
               <Input type="date" name="date" required />
-              <Input name="startTime" defaultValue="09:00" />
+              <Input name="startTime" defaultValue="10:00" />
+              <Input name="endTime" defaultValue="13:00" />
               <Input name="location" defaultValue="Founders English School — main branch" />
               <Input type="number" name="capacity" defaultValue={10} min={1} />
               <Button size="sm" variant="dark">Create</Button>
@@ -99,11 +100,14 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
           <div className="space-y-5">
             <Card>
               <CardHeader title={`${fmtDay(cur.date, { weekday: "long", day: "numeric", month: "long" })}`} subtitle={`${regs.filter((r) => r.r.status === "registered" || r.r.status === "attended").length} registered · ${regs.filter((r) => r.r.status === "waitlist").length} waiting`} />
-              <form action={saveSession} className="grid gap-3 p-5 sm:grid-cols-5">
+              <form action={saveSession} className="grid gap-3 p-5 sm:grid-cols-6">
                 <input type="hidden" name="id" value={cur.id} />
                 <input type="hidden" name="date" value={cur.date} />
                 <Field label="Start">
                   <Input name="startTime" defaultValue={cur.startTime} />
+                </Field>
+                <Field label="End">
+                  <Input name="endTime" defaultValue={cur.endTime} />
                 </Field>
                 <Field label="Capacity">
                   <Input type="number" name="capacity" defaultValue={cur.capacity} min={cur.seatsTaken || 1} />

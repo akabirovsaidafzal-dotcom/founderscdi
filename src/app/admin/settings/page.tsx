@@ -22,7 +22,7 @@ async function savePoints(form: FormData) {
 async function saveOps(form: FormData) {
   "use server";
   const u = await requireUser(["admin"]);
-  const mock = { capacity: Number(form.get("capacity")) || 10, startTime: String(form.get("startTime") || "09:00"), location: String(form.get("location") || ""), weeksAhead: Number(form.get("weeksAhead")) || 6 };
+  const mock = { capacity: Number(form.get("capacity")) || 10, startTime: String(form.get("startTime") || "10:00"), endTime: String(form.get("endTime") || "13:00"), location: String(form.get("location") || ""), weeksAhead: Number(form.get("weeksAhead")) || 6 };
   const exam = { gracePeriodSec: Number(form.get("grace")) || 90, requireFullscreen: form.get("requireFullscreen") === "on" };
   const teacherChange = { requireApproval: form.get("requireApproval") === "on" };
   const telegram = { chatId: String(form.get("chatId") || "@FOUNDERS_IELTS_REGISTRATION") };
@@ -81,6 +81,9 @@ export default async function SettingsPage() {
             </Field>
             <Field label="Start time">
               <Input name="startTime" defaultValue={s.mock.startTime} />
+            </Field>
+            <Field label="End time">
+              <Input name="endTime" defaultValue={s.mock.endTime} />
             </Field>
             <Field label="Location" className="sm:col-span-2">
               <Input name="location" defaultValue={s.mock.location} />

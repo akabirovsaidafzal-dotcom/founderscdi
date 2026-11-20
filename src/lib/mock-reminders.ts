@@ -3,13 +3,18 @@ import { getDb, schema } from "./db";
 import { notify } from "./audit";
 import { addDays, fmtDay } from "./dates";
 import { esc, queueTelegram, queueTelegramTo, syncTelegramUpdates } from "./telegram";
+import { registrationClosesAt, startsAt } from "./mock-rules";
+import { assignMissingSeats } from "./mock-registration";
+
+export { startsAt };
 
 /*
  * Sunday mock automation, run by the scheduler (every hour) — idempotent, so extra runs are harmless.
  *  - students: Telegram + in-app reminders 2 days, 1 day, 12 h, 6 h and 1 h before the start.
  *    Each registration remembers which reminders were handled; a student who registers late
  *    only gets the reminders still ahead of them (never a burst of old ones).
- *  - Founders inbox: the list so far 1 day before, and the FINAL list when registration closes (1 h before).
+ *  - Founders inbox: the list so far 1 day before, and the FINAL list when registration closes (Saturday 23:00).
+ *    At that moment anyone still without a seat (moved up from the waiting list) gets the lowest free one.
  */
 
 const STEPS = [
@@ -21,8 +26,7 @@ const STEPS = [
 ] as const;
 
 const HOUR = 3600_000;
-export const startsAt = (s: { date: string; startTime: string }) => new Date(`${s.date}T${s.startTime}:00+05:00`).getTime();
-const when = (s: { date: string; startTime: string }) => `${fmtDay(s.date, { weekday: "long", day: "numeric", month: "long" })}, ${s.startTime}`;
+const when = (s: { date: string; startTime: string; endTime: string }) => `${fmtDay(s.date, { weekday: "long", day: "numeric", month: "long" })}, ${s.startTime}–${s.endTime}`;
 
 export async function runMockAutomation(now = Date.now()) {
   await syncTelegramUpdates().catch((e) => console.error("tg sync", e));
@@ -37,6 +41,8 @@ export async function runMockAutomation(now = Date.now()) {
   for (const s of sessions) {
     const start = startsAt(s);
     if (now >= start) continue;
+    const closes = registrationClosesAt(s.date);
+    if (now >= closes) await assignMissingSeats(s.id);
     const regs = await db
       .select({ r: schema.mockRegistrations, chatId: schema.users.telegramChatId, teacherId: schema.users.teacherId, publicId: schema.users.publicId })
       .from(schema.mockRegistrations)
@@ -72,8 +78,8 @@ export async function runMockAutomation(now = Date.now()) {
 
     // lists for the Founders inbox
     for (const kind of ["24h", "final"] as const) {
-      const at = kind === "24h" ? start - 24 * HOUR : start - 1 * HOUR;
-      if (now < at || (kind === "24h" && now >= start - 1 * HOUR)) continue;
+      const at = kind === "24h" ? start - 24 * HOUR : closes;
+      if (now < at || (kind === "24h" && now >= closes)) continue;
       const ref = `${s.id}:${kind}`;
       const [sent] = await db
         .select({ id: schema.deliveries.id })
@@ -101,7 +107,7 @@ export async function sessionList(sessionId: string, final: boolean) {
     (await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(eq(schema.users.role, "teacher"))).map((t) => [t.id, t.name]),
   );
   const line = (x: (typeof rows)[number], i: number) =>
-    `${i + 1}. <b>${esc(x.r.fullName)}</b> · ${x.publicId}\n    📞 ${esc(x.r.phone ?? "—")} · ${esc(x.r.telegram ?? x.tg ?? "—")}${x.teacherId ? ` · ${esc(teachers.get(x.teacherId) ?? "")}` : " · external"}`;
+    `${x.r.status === "registered" ? `🪑${x.r.seatNo ?? "?"}` : `${i + 1}.`} <b>${esc(x.r.fullName)}</b> · ${x.publicId}\n    📞 ${esc(x.r.phone ?? "—")} · ${esc(x.r.telegram ?? x.tg ?? "—")}${x.teacherId ? ` · ${esc(teachers.get(x.teacherId) ?? "")}` : " · external"}`;
   const seated = rows.filter((x) => x.r.status === "registered");
   const waiting = rows.filter((x) => x.r.status === "waitlist");
   return [

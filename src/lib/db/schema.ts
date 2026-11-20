@@ -314,7 +314,8 @@ export const redemptions = pgTable("redemptions", {
 export const mockSessions = pgTable("mock_sessions", {
   id: text("id").primaryKey(),
   date: text("date").notNull().unique(), // ISO date (Sunday)
-  startTime: text("start_time").notNull().default("09:00"),
+  startTime: text("start_time").notNull().default("10:00"),
+  endTime: text("end_time").notNull().default("13:00"),
   location: text("location").notNull(),
   capacity: integer("capacity").notNull().default(10),
   seatsTaken: integer("seats_taken").notNull().default(0),
@@ -342,6 +343,10 @@ export const mockRegistrations = pgTable(
     uniqueIndex("mock_reg_active_unique")
       .on(t.sessionId, t.studentId)
       .where(sql`status in ('registered','waitlist','attended','no_show')`),
+    // one student per seat: a second booking of the same seat fails at the database
+    uniqueIndex("mock_reg_seat_unique")
+      .on(t.sessionId, t.seatNo)
+      .where(sql`status in ('registered','attended','no_show') and seat_no is not null`),
   ],
 );
 
