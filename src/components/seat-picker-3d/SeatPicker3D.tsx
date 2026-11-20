@@ -143,7 +143,7 @@ export default function SeatPicker3D({
               </button>
             ))}
           </div>
-          <div className="pointer-events-none absolute bottom-2.5 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-[#ffffff]/85 px-3 py-1 text-[11.5px] text-[#6b6b73] sm:block">
+          <div className="pointer-events-none absolute bottom-2.5 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-[11.5px] text-[#6b6b73] sm:block">
             {t.hint}
           </div>
         </>

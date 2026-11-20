@@ -308,7 +308,7 @@ function Notifications({ items }: { items: Notif[] }) {
                       <span className="min-w-0">
                         <span className="block text-[13.5px] font-semibold leading-snug">{n.title}</span>
                         {n.body ? <span className="mt-0.5 block text-[12.5px] leading-snug text-muted">{n.body}</span> : null}
-                        <span className="mt-1 block text-[11px] text-muted/80">{new Date(n.createdAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+                        <span className="mt-1 block text-[11px] text-muted">{new Date(n.createdAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
                       </span>
                     </Link>
                   ))

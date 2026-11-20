@@ -146,6 +146,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
     <main
       className="tok-fade relative min-h-svh overflow-hidden bg-paper text-ink"
       style={scene === "night" ? NIGHT : undefined}
+      data-night={scene === "night" ? "" : undefined}
     >
       {(Object.keys(PAGE_TINT) as Time[]).map((k) => (
         <div key={k} aria-hidden className="pointer-events-none absolute inset-0 transition-opacity duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]" style={{ background: PAGE_TINT[k], opacity: scene === k ? 1 : 0 }} />
@@ -597,7 +598,7 @@ function Label({ children, hint }: { children: React.ReactNode; hint?: string })
   return (
     <div className="mb-2.5 mt-7 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
       <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">{children}</span>
-      {hint ? <span className="text-[12px] text-muted/80">· {hint}</span> : null}
+      {hint ? <span className="text-[12px] text-muted">· {hint}</span> : null}
     </div>
   );
 }

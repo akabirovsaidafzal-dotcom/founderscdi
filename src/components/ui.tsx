@@ -176,7 +176,7 @@ export function Tabs({ items, active }: { items: { href: string; label: ReactNod
           )}
         >
           {t.label}
-          {t.count !== undefined ? <span className={cx("tabular text-[11.5px]", active === t.key ? "text-white/60" : "text-muted/70")}>{t.count}</span> : null}
+          {t.count !== undefined ? <span className={cx("tabular text-[11.5px]", active === t.key ? "text-white/60" : "text-muted")}>{t.count}</span> : null}
         </Link>
       ))}
     </div>

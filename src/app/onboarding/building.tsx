@@ -97,7 +97,7 @@ export function BuildingBand({ target, days, minutes }: { target: number; days: 
         <h2 className="mt-6 text-center font-display text-[22px] font-extrabold tracking-[-0.02em]">Building your plan</h2>
         <ul className="mx-auto mt-4 max-w-[320px] space-y-2.5 text-[14px]">
           {lines.map((l, i) => (
-            <li key={l} className={`flex items-center gap-2.5 transition-colors duration-300 ${i <= done ? "text-ink" : "text-muted/60"}`}>
+            <li key={l} className={`flex items-center gap-2.5 transition-colors duration-300 ${i <= done ? "text-ink" : "text-muted"}`}>
               <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full transition-colors duration-300 ${i < done ? "bg-ok text-[#fff]" : "border border-line-2"}`}>
                 {i < done ? (
                   <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 28 }}>

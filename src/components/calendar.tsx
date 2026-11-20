@@ -60,7 +60,7 @@ export function MonthCalendar({ month, events, basePath }: { month: string; even
                 d === today && "ring-2 ring-red/60",
               )}
             >
-              {d ? <div className={cx("tabular text-[12px] font-semibold", d < today ? "text-muted/60" : "text-ink-2")}>{Number(d.slice(8))}</div> : null}
+              {d ? <div className={cx("tabular text-[12px] font-semibold", d < today ? "text-muted" : "text-ink")}>{Number(d.slice(8))}</div> : null}
               <div className="mt-1 space-y-1">
                 {ev.slice(0, 2).map((e, k) =>
                   e.href ? (

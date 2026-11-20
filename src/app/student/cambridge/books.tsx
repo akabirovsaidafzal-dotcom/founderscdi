@@ -47,7 +47,7 @@ export function CambridgeBooks({ books, initial }: { books: Book[]; initial: str
             >
               {on ? <motion.span layoutId="cambridge-book-pill" className="absolute inset-0 rounded-lg bg-ink" transition={{ type: "spring", stiffness: 480, damping: 38 }} /> : null}
               <span className="relative">{b.label}</span>
-              <span className={cx("tabular relative text-[11.5px] transition-colors duration-300", on ? "text-white/60" : "text-muted/70")}>{b.count}</span>
+              <span className={cx("tabular relative text-[11.5px] transition-colors duration-300", on ? "text-white/60" : "text-muted")}>{b.count}</span>
             </button>
           );
         })}
