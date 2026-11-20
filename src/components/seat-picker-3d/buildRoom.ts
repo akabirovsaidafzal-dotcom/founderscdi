@@ -718,7 +718,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     }
 
   // proctor desk at the entrance end, facing the room; fire extinguisher by the blinds
-  const PZ = 2.78;
+  const PZ = 2.7; // proctor desk; its chair sits between it and the front wall, facing the room
   box(0.7, 0.04, 0.5, M.black, 0, 0.72, PZ);
   (
     [
@@ -1042,8 +1042,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   // proctor chair behind the proctor desk
   {
     const m = new THREE.Mesh(chairGeo[-1], lit(CHAIR, 0.7));
-    m.position.set(0, 0, PZ + 0.48);
-    m.rotation.y = -Math.PI / 2;
+    m.position.set(0, 0, PZ + 0.42);
+    m.rotation.y = Math.PI / 2; // chair geometry faces +x; turn it to face -z (the desk and the room)
     m.castShadow = SHADOWS;
     scene.add(m);
   }
