@@ -12,17 +12,38 @@
  * edges, and roomAspect() gives the box the room's own shape, so there is no empty space around it.
  */
 import * as THREE from "three";
-import { ROOM, ROW_GAP, ROWS_PER_SIDE, SEATS, rowZ, type SeatSide } from "./seatLayout";
+import {
+  ROOM,
+  ROW_GAP,
+  ROWS_PER_SIDE,
+  SEATS,
+  rowZ,
+  type SeatSide,
+} from "./seatLayout";
 
 export type SeatVisual = "free" | "taken" | "held" | "selected";
-export type CameraPreset = "overview" | "top" | "seat";
+export type CameraPreset = "room" | "overview" | "seat";
 
 export type RoomApi = {
   setSeats(states: Map<number, SeatVisual>, focusId: number | null): void;
   flyTo(preset: CameraPreset): void;
   focusSeat(id: number): void;
   destroy(): void;
-  stats(): { calls: number; triangles: number; geometries: number; textures: number };
+  stats(): {
+    calls: number;
+    triangles: number;
+    geometries: number;
+    textures: number;
+  };
+  debug(): {
+    mode: string;
+    sitAt: number | null;
+    pos: number[];
+    fov: number;
+    ceil: boolean;
+  };
+  /** Where a seat's number tag is on screen (client px), for tests. */
+  screenOf(id: number): { x: number; y: number } | null;
 };
 
 type Handlers = {
@@ -30,42 +51,73 @@ type Handlers = {
   onHover(id: number | null, x: number, y: number): void;
 };
 
-const CHAIR = 0x55585f;
+const CHAIR = 0x2a2b31;
 const OVERVIEW = { theta: -0.75, phi: 1.02 };
-const TOP = { theta: 0, phi: 0.06 };
 const FOV = 45;
 const CORNERS = (() => {
   const v: THREE.Vector3[] = [];
-  for (const x of [-ROOM.W / 2, ROOM.W / 2]) for (const y of [0, ROOM.H]) for (const z of [-ROOM.L / 2, ROOM.L / 2]) v.push(new THREE.Vector3(x, y, z));
+  for (const x of [-ROOM.W / 2, ROOM.W / 2])
+    for (const y of [0, ROOM.H])
+      for (const z of [-ROOM.L / 2, ROOM.L / 2])
+        v.push(new THREE.Vector3(x, y, z));
   return v;
 })();
-type Framing = { theta: number; phi: number; radius: number; target: THREE.Vector3 };
+type Framing = {
+  theta: number;
+  phi: number;
+  radius: number;
+  target: THREE.Vector3;
+};
 
 function place(c: THREE.PerspectiveCamera, f: Framing) {
   const sp = Math.sin(f.phi);
-  c.position.set(f.target.x + f.radius * sp * Math.sin(f.theta), f.target.y + f.radius * Math.cos(f.phi), f.target.z + f.radius * sp * Math.cos(f.theta));
+  c.position.set(
+    f.target.x + f.radius * sp * Math.sin(f.theta),
+    f.target.y + f.radius * Math.cos(f.phi),
+    f.target.z + f.radius * sp * Math.cos(f.theta),
+  );
   c.lookAt(f.target);
   c.updateMatrixWorld();
 }
 /** Projected extent of the room's bounding box in NDC: centre and half-sizes. */
 function extent(c: THREE.PerspectiveCamera) {
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  let x0 = Infinity,
+    x1 = -Infinity,
+    y0 = Infinity,
+    y1 = -Infinity;
   const p = new THREE.Vector3();
   for (const k of CORNERS) {
     p.copy(k).project(c);
-    x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+    x0 = Math.min(x0, p.x);
+    x1 = Math.max(x1, p.x);
+    y0 = Math.min(y0, p.y);
+    y1 = Math.max(y1, p.y);
   }
-  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, ex: (x1 - x0) / 2, ey: (y1 - y0) / 2 };
+  return {
+    cx: (x0 + x1) / 2,
+    cy: (y0 + y1) / 2,
+    ex: (x1 - x0) / 2,
+    ey: (y1 - y0) / 2,
+  };
 }
 /** Camera distance and target so the whole room exactly fills a view of this aspect, from this angle. */
-export function fitView(angle: { theta: number; phi: number }, aspect: number): Framing {
+export function fitView(
+  angle: { theta: number; phi: number },
+  aspect: number,
+): Framing {
   const c = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 100);
-  const f: Framing = { ...angle, radius: 10, target: new THREE.Vector3(0, ROOM.H / 2, 0) };
-  const right = new THREE.Vector3(), up = new THREE.Vector3();
+  const f: Framing = {
+    ...angle,
+    radius: 10,
+    target: new THREE.Vector3(0, ROOM.H / 2, 0),
+  };
+  const right = new THREE.Vector3(),
+    up = new THREE.Vector3();
   for (let i = 0; i < 24; i++) {
     place(c, f);
     const e = extent(c);
-    const hh = f.radius * Math.tan(THREE.MathUtils.degToRad(FOV / 2)), hw = hh * aspect;
+    const hh = f.radius * Math.tan(THREE.MathUtils.degToRad(FOV / 2)),
+      hw = hh * aspect;
     right.setFromMatrixColumn(c.matrixWorld, 0);
     up.setFromMatrixColumn(c.matrixWorld, 1);
     f.target.addScaledVector(right, e.cx * hw).addScaledVector(up, e.cy * hh);
@@ -86,12 +138,18 @@ export function roomAspect(angle: { theta: number; phi: number } = OVERVIEW) {
 }
 
 export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
-  const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 700;
+  const IS_MOBILE =
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    Math.min(innerWidth, innerHeight) < 700;
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({
+      antialias: !IS_MOBILE,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
     if (!renderer.getContext()) return null;
   } catch {
     return null;
@@ -107,7 +165,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   }
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute("aria-label", "3D view of the mock room. Use the seat buttons to choose a seat.");
+  canvas.setAttribute(
+    "aria-label",
+    "3D view of the mock room. Use the seat buttons to choose a seat.",
+  );
   canvas.className = "seat3d-canvas";
   stage.appendChild(canvas);
   const ac = new AbortController();
@@ -118,22 +179,49 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
   // r155+ lights are physically based: the reference's intensities times PI give the same look
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9aa4, 0.85 * Math.PI));
-  const sun = new THREE.DirectionalLight(0xffffff, (SHADOWS ? 0.6 : 0.55) * Math.PI);
+  const sun = new THREE.DirectionalLight(
+    0xffffff,
+    (SHADOWS ? 0.6 : 0.55) * Math.PI,
+  );
   sun.position.set(3, 8, 5);
   if (SHADOWS) {
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
-    Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 2, far: 16 });
+    Object.assign(sun.shadow.camera, {
+      left: -4.5,
+      right: 4.5,
+      top: 4.5,
+      bottom: -4.5,
+      near: 2,
+      far: 16,
+    });
     sun.shadow.bias = -0.0008;
   }
   scene.add(sun);
 
   /* ----- materials and textures ----- */
-  const lit = (c: number, r = 0.7): THREE.Material => (IS_MOBILE ? new THREE.MeshLambertMaterial({ color: c }) : new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 }));
-  const litMap = (map: THREE.Texture, r = 0.8): THREE.Material => (IS_MOBILE ? new THREE.MeshLambertMaterial({ map }) : new THREE.MeshStandardMaterial({ map, roughness: r, metalness: 0 }));
-  const basic = (map: THREE.Texture, extra: THREE.MeshBasicMaterialParameters = {}) => new THREE.MeshBasicMaterial({ map, ...extra });
+  const lit = (c: number, r = 0.7): THREE.Material =>
+    IS_MOBILE
+      ? new THREE.MeshLambertMaterial({ color: c })
+      : new THREE.MeshStandardMaterial({
+          color: c,
+          roughness: r,
+          metalness: 0,
+        });
+  const litMap = (map: THREE.Texture, r = 0.8): THREE.Material =>
+    IS_MOBILE
+      ? new THREE.MeshLambertMaterial({ map })
+      : new THREE.MeshStandardMaterial({ map, roughness: r, metalness: 0 });
+  const basic = (
+    map: THREE.Texture,
+    extra: THREE.MeshBasicMaterialParameters = {},
+  ) => new THREE.MeshBasicMaterial({ map, ...extra });
   const textures: THREE.Texture[] = [];
-  function tex(w: number, hh: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) {
+  function tex(
+    w: number,
+    hh: number,
+    draw: (c: CanvasRenderingContext2D, w: number, h: number) => void,
+  ) {
     const c = document.createElement("canvas");
     c.width = w;
     c.height = hh;
@@ -154,19 +242,41 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     black: lit(0x15161a, 0.6),
     dark: lit(0x26272c, 0.8),
     gold: lit(0xc9a227, 0.35),
-    slatA: lit(0xa7adb5, 0.8),
-    slatB: lit(0xb9bec5, 0.8),
+    slatA: lit(0x2b2f36, 0.8),
+    slatB: lit(0x3a3f47, 0.8),
+    base: lit(0x9096a0, 0.8),
+    frame: lit(0x5a5e68, 0.7),
+    door: lit(0x8a6a48, 0.6),
+    grey: lit(0xb9bcc2, 0.6),
     window: lit(0xf4f4f4, 0.9),
     red: lit(0xcc1111, 0.5),
     paper: lit(0xf4efe2, 0.9),
   };
 
   /* ----- static-geometry batching ----- */
-  const groups = { room: new THREE.Group(), right: new THREE.Group(), left: new THREE.Group(), ceil: new THREE.Group() };
+  const groups = {
+    room: new THREE.Group(),
+    right: new THREE.Group(),
+    left: new THREE.Group(),
+    ceil: new THREE.Group(),
+  };
   Object.values(groups).forEach((g) => scene.add(g));
-  const buckets = new Map<THREE.Group, Map<THREE.Material, THREE.BufferGeometry[]>>();
+  const buckets = new Map<
+    THREE.Group,
+    Map<THREE.Material, THREE.BufferGeometry[]>
+  >();
   const _o = new THREE.Object3D();
-  function put(geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number, ry = 0, rx = 0, rz = 0, grp = groups.room) {
+  function put(
+    geo: THREE.BufferGeometry,
+    mat: THREE.Material,
+    x: number,
+    y: number,
+    z: number,
+    ry = 0,
+    rx = 0,
+    rz = 0,
+    grp = groups.room,
+  ) {
     _o.position.set(x, y, z);
     _o.rotation.set(rx, ry, rz);
     _o.updateMatrix();
@@ -177,9 +287,30 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     if (!l) m.set(mat, (l = []));
     l.push(geo);
   }
-  const box = (w: number, hh: number, d: number, mat: THREE.Material, x: number, y: number, z: number, ry = 0, rx = 0, rz = 0, grp = groups.room) =>
-    put(new THREE.BoxGeometry(w, hh, d), mat, x, y, z, ry, rx, rz, grp);
-  function putL(geo: THREE.BufferGeometry, mat: THREE.Material, cx: number, cy: number, cz: number, ry: number, lx: number, ly: number, lz: number) {
+  const box = (
+    w: number,
+    hh: number,
+    d: number,
+    mat: THREE.Material,
+    x: number,
+    y: number,
+    z: number,
+    ry = 0,
+    rx = 0,
+    rz = 0,
+    grp = groups.room,
+  ) => put(new THREE.BoxGeometry(w, hh, d), mat, x, y, z, ry, rx, rz, grp);
+  function putL(
+    geo: THREE.BufferGeometry,
+    mat: THREE.Material,
+    cx: number,
+    cy: number,
+    cz: number,
+    ry: number,
+    lx: number,
+    ly: number,
+    lz: number,
+  ) {
     const c = Math.cos(ry),
       s = Math.sin(ry);
     put(geo, mat, cx + lx * c + lz * s, cy + ly, cz - lx * s + lz * c, ry);
@@ -227,11 +358,11 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   }
 
   const carpet = tex(256, 256, (c, w, hh) => {
-    c.fillStyle = "#cfccc6";
+    c.fillStyle = "#a2a7af";
     c.fillRect(0, 0, w, hh);
     for (let i = 0; i < 2600; i++) {
-      const v = 186 + ((rnd() * 30) | 0);
-      c.fillStyle = `rgb(${v},${v},${v + 4})`;
+      const v = 150 + ((rnd() * 28) | 0);
+      c.fillStyle = `rgb(${v},${v + 1},${v + 5})`;
       c.fillRect(rnd() * w, rnd() * hh, 2, 2);
     }
   });
@@ -258,7 +389,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     c.fillStyle = "#f4f4f2";
     c.fillRect(0, 0, w, hh);
     c.fillStyle = "#d9d9d6";
-    for (let y = 8; y < hh - 8; y += 14) for (let x = 5; x < w - 5; x += 9) c.fillRect(x, y, 7, 10);
+    for (let y = 8; y < hh - 8; y += 14)
+      for (let x = 5; x < w - 5; x += 9) c.fillRect(x, y, 7, 10);
   });
   const screenTex = tex(320, 200, (c, w) => {
     c.fillStyle = "#f3f1f1";
@@ -307,16 +439,38 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     c.fillStyle = g;
     c.fillRect(0, 0, w, hh);
   });
-  const MM = { deskMat: litMap(deskMatTex, 0.9), keys: litMap(keysTex, 0.6), screen: basic(screenTex), ceil: basic(ceilTex, { color: 0xdddddd }) };
-  const textPlane = (w: number, hh: number, pw: number, ph: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) =>
-    new THREE.Mesh(new THREE.PlaneGeometry(w, hh), new THREE.MeshBasicMaterial({ map: tex(pw, ph, draw), transparent: true }));
+  const MM = {
+    deskMat: litMap(deskMatTex, 0.9),
+    keys: litMap(keysTex, 0.6),
+    screen: basic(screenTex),
+    ceil: basic(ceilTex, { color: 0xdddddd }),
+  };
+  const textPlane = (
+    w: number,
+    hh: number,
+    pw: number,
+    ph: number,
+    draw: (c: CanvasRenderingContext2D, w: number, h: number) => void,
+  ) =>
+    new THREE.Mesh(
+      new THREE.PlaneGeometry(w, hh),
+      new THREE.MeshBasicMaterial({
+        map: tex(pw, ph, draw),
+        transparent: true,
+      }),
+    );
 
   /* ----- room shell (front wall left out: cut-away view) ----- */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, RL), litMap(carpet, 0.95));
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(W, RL),
+    litMap(carpet, 0.95),
+  );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
-  const wallM = IS_MOBILE ? new THREE.MeshLambertMaterial({ color: 0xdfe2e6 }) : new THREE.MeshStandardMaterial({ color: 0xdfe2e6, roughness: 0.95 });
+  const wallM = IS_MOBILE
+    ? new THREE.MeshLambertMaterial({ color: 0xeceef1 })
+    : new THREE.MeshStandardMaterial({ color: 0xeceef1, roughness: 0.95 });
   (
     [
       [RL, H, -W / 2, H / 2, 0, Math.PI / 2, groups.left],
@@ -330,13 +484,22 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     m.receiveShadow = true;
     grp.add(m);
   });
-  box(0.02, 0.08, RL, M.dark, -W / 2 + 0.01, 0.04, 0);
-  box(0.02, 0.08, RL, M.dark, W / 2 - 0.01, 0.04, 0);
-  box(W, 0.08, 0.02, M.dark, 0, 0.04, -RL / 2 + 0.01);
+  box(0.02, 0.08, RL, M.base, -W / 2 + 0.01, 0.04, 0);
+  box(0.02, 0.08, RL, M.base, W / 2 - 0.01, 0.04, 0);
+  box(W, 0.08, 0.02, M.base, 0, 0.04, -RL / 2 + 0.01);
 
   // back wall: window and dark blinds
   box(1.7, 1.7, 0.02, M.window, 0, 1.45, -RL / 2 + 0.01);
-  for (let i = 0; i < 15; i++) box(1.6, 0.085, 0.035, i % 2 ? M.slatB : M.slatA, 0, 1.45 + 0.76 - i * 0.105, -RL / 2 + 0.03);
+  for (let i = 0; i < 15; i++)
+    box(
+      1.6,
+      0.085,
+      0.035,
+      i % 2 ? M.slatB : M.slatA,
+      0,
+      1.45 + 0.76 - i * 0.105,
+      -RL / 2 + 0.03,
+    );
 
   // right wall: results frames, title, AC (hidden when the camera is outside that wall)
   const scoreMats: Record<string, THREE.Material> = {};
@@ -350,7 +513,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
         c.font = "800 16px Arial";
         c.fillText("IELTS", 12, 24);
         c.fillStyle = "#c9ccd2";
-        for (let i = 0; i < 6; i++) c.fillRect(12, 38 + i * 12, 100 - (i % 3) * 14, 6);
+        for (let i = 0; i < 6; i++)
+          c.fillRect(12, 38 + i * 12, 100 - (i % 3) * 14, 6);
         c.fillStyle = "#9aa0aa";
         c.fillRect(124, 32, 44, 56);
         c.fillStyle = "#d6dae0";
@@ -368,22 +532,76 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
         c.fillText(s, 58, 226);
       }),
     ));
-  const scores = ["8.5", "8.0", "8.0", "8.0", "8.0", "8.0", "7.5", "7.5", "7.5", "7.5", "7.5", "7.0", "7.0", "7.5", "7.0", "7.0"];
+  const scores = [
+    "8.5",
+    "8.0",
+    "8.0",
+    "8.0",
+    "8.0",
+    "8.0",
+    "7.5",
+    "7.5",
+    "7.5",
+    "7.5",
+    "7.5",
+    "7.0",
+    "7.0",
+    "7.5",
+    "7.0",
+    "7.0",
+  ];
   const frame = (z: number, y: number, s: string) => {
-    box(0.36, 0.5, 0.025, M.gold, W / 2 - 0.02, y, z, -Math.PI / 2, 0, 0, groups.right);
-    put(new THREE.PlaneGeometry(0.29, 0.43), certMat(s), W / 2 - 0.034, y, z, -Math.PI / 2, 0, 0, groups.right);
+    box(
+      0.36,
+      0.5,
+      0.025,
+      M.gold,
+      W / 2 - 0.02,
+      y,
+      z,
+      -Math.PI / 2,
+      0,
+      0,
+      groups.right,
+    );
+    put(
+      new THREE.PlaneGeometry(0.29, 0.43),
+      certMat(s),
+      W / 2 - 0.034,
+      y,
+      z,
+      -Math.PI / 2,
+      0,
+      0,
+      groups.right,
+    );
   };
-  for (let i = 0; i < 11; i++) frame(-3.0 + i * 0.6, 1.55, scores[i % scores.length]);
-  for (let i = 0; i < 5; i++) frame(-2.4 + i * 0.6, 0.95, scores[(i + 5) % scores.length]);
-  box(0.2, 0.28, 0.9, M.white, W / 2 - 0.11, 2.25, -2.4, 0, 0, 0, groups.right);
+  for (let i = 0; i < 11; i++)
+    frame(-3.0 + i * 0.6, 1.55, scores[i % scores.length]);
+  for (let i = 0; i < 5; i++)
+    frame(-2.4 + i * 0.6, 0.95, scores[(i + 5) % scores.length]);
+  box(
+    0.2,
+    0.28,
+    0.9,
+    M.white,
+    W / 2 - 0.11,
+    2.25,
+    -2.75,
+    0,
+    0,
+    0,
+    groups.right,
+  );
   // measured so it always fits (it was clipped at the ends), centred, and redrawn once web fonts load
   const drawTitle = (c: CanvasRenderingContext2D, w: number, hh: number) => {
     const text = "TOP IELTS RESULTS";
-    const family = getComputedStyle(document.body).fontFamily || "Arial, sans-serif";
+    const family =
+      getComputedStyle(document.body).fontFamily || "Arial, sans-serif";
     let size = 200;
     c.font = `italic 900 ${size}px ${family}`;
     const m = c.measureText(text);
-    size = Math.floor(size * Math.min((w * 0.94) / m.width, (hh * 0.8) / size));
+    size = Math.floor(size * Math.min((w * 0.9) / m.width, (hh * 0.8) / size));
     c.clearRect(0, 0, w, hh);
     c.font = `italic 900 ${size}px ${family}`;
     c.fillStyle = "#d6112b";
@@ -392,7 +610,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     c.fillText(text, w / 2, hh / 2);
   };
   const title = textPlane(3.6, 0.45, 2048, 256, drawTitle);
-  const titleTex = (title.material as THREE.MeshBasicMaterial).map as THREE.CanvasTexture;
+  const titleTex = (title.material as THREE.MeshBasicMaterial)
+    .map as THREE.CanvasTexture;
   document.fonts?.ready.then(() => {
     if (ac.signal.aborted) return;
     const cv = titleTex.image as HTMLCanvasElement;
@@ -400,7 +619,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     titleTex.needsUpdate = true;
     kick();
   });
-  title.position.set(W / 2 - 0.01, 2.12, 0);
+  title.position.set(W / 2 - 0.01, 2.1, 0);
   title.rotation.y = -Math.PI / 2;
   groups.right.add(title);
 
@@ -411,7 +630,19 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       [-0.4, 1],
     ] as const
   ).forEach(([z, i]) => {
-    box(1.0, 0.7, 0.03, M.white, -W / 2 + 0.03, 1.5, z, Math.PI / 2, 0, 0, groups.left);
+    box(
+      1.0,
+      0.7,
+      0.03,
+      M.white,
+      -W / 2 + 0.03,
+      1.5,
+      z,
+      Math.PI / 2,
+      0,
+      0,
+      groups.left,
+    );
     const p = textPlane(0.96, 0.67, 400, 280, (c, w) => {
       c.textAlign = "center";
       c.fillStyle = "#111";
@@ -437,12 +668,34 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   box(0.04, 0.3, 0.04, M.dark, 0, H - 0.15, -2.3, 0, 0, 0, groups.ceil);
   box(0.34, 0.12, 0.26, M.white, 0, H - 0.36, -2.3, 0, 0, 0, groups.ceil);
   box(0.12, 0.08, 0.02, M.dark, 0, H - 0.35, -2.17, 0, 0, 0, groups.ceil);
+  // front wall with the door, so the room is closed when you stand inside (hidden from outside: cut-away)
+  const fw = new THREE.Mesh(new THREE.PlaneGeometry(W, H), wallM);
+  fw.position.set(0, H / 2, RL / 2);
+  fw.rotation.y = Math.PI;
+  groups.ceil.add(fw);
+  box(W, 0.08, 0.02, M.base, 0, 0.04, RL / 2 - 0.01, 0, 0, 0, groups.ceil);
+  box(
+    0.95,
+    2.05,
+    0.05,
+    M.door,
+    1.15,
+    1.025,
+    RL / 2 - 0.03,
+    0,
+    0,
+    0,
+    groups.ceil,
+  );
+  box(0.04, 0.14, 0.07, M.grey, 1.5, 1.0, RL / 2 - 0.07, 0, 0, 0, groups.ceil);
 
   // desk block with partitions: five places a side
   const deskLen = ROWS_PER_SIDE * ROW_GAP + 0.1,
     cz = rowZ(2);
   box(1.5, 0.04, deskLen, M.cream, 0, 0.73, cz);
-  [-0.7, 0, 0.7].forEach((x) => box(0.04, 0.72, deskLen - 0.1, M.black, x, 0.36, cz));
+  [-0.7, 0, 0.7].forEach((x) =>
+    box(0.04, 0.72, deskLen - 0.1, M.frame, x, 0.36, cz),
+  );
   box(0.03, 0.55, deskLen, M.cream, 0, 1.03, cz);
   for (const side of [-1, 1])
     for (let r = 0; r <= ROWS_PER_SIDE; r++) {
@@ -463,15 +716,28 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     ] as const
   ).forEach(([a, b]) => box(0.03, 0.7, 0.03, M.black, a, 0.36, PZ + b));
   box(0.28, 0.004, 0.2, M.paper, 0, 0.745, PZ);
-  put(new THREE.CylinderGeometry(0.07, 0.07, 0.34, 14), M.red, 1.78, 0.17, -2.75);
-  put(new THREE.CylinderGeometry(0.03, 0.03, 0.08, 10), M.dark, 1.78, 0.38, -2.75);
+  put(
+    new THREE.CylinderGeometry(0.07, 0.07, 0.34, 14),
+    M.red,
+    1.78,
+    0.17,
+    -2.75,
+  );
+  put(
+    new THREE.CylinderGeometry(0.03, 0.03, 0.08, 10),
+    M.dark,
+    1.78,
+    0.38,
+    -2.75,
+  );
 
   /* ----- per-seat objects ----- */
   const numTex: Record<string, THREE.Texture> = {};
   const T = (n: number, st: "free" | "taken" | "sel") =>
     numTex[n + st] ||
     (numTex[n + st] = tex(128, 128, (c, w, hh) => {
-      c.fillStyle = st === "taken" ? "#8b8b93" : st === "sel" ? "#ffffff" : "#ed1515";
+      c.fillStyle =
+        st === "taken" ? "#8b8b93" : st === "sel" ? "#ffffff" : "#ed1515";
       c.fillRect(0, 0, w, hh);
       if (st === "sel") {
         c.strokeStyle = "#ed1515";
@@ -485,25 +751,55 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       c.fillText(String(n), w / 2, hh / 2 + 6);
     }));
   const ringGeo = new THREE.RingGeometry(0.5, 0.58, 56);
-  const planeGeo = new THREE.PlaneGeometry(0.2, 0.2);
+  const tabGeo = (() => {
+    const back = new THREE.PlaneGeometry(0.2, 0.2).rotateY(Math.PI).translate(0, 0, -0.019);
+    const front = new THREE.PlaneGeometry(0.2, 0.2).translate(0, 0, 0.019);
+    return mergeGeos([back, front]);
+  })();
   const blobGeo = new THREE.PlaneGeometry(0.95, 0.95);
-  const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false });
+  const blobMat = new THREE.MeshBasicMaterial({
+    map: blobTex,
+    transparent: true,
+    depthWrite: false,
+  });
   const personMat = lit(0x8d9098, 0.9);
-  const hitGeo = new THREE.BoxGeometry(1.5, 1.4, 0.86);
+  const hitGeo = new THREE.BoxGeometry(1.5, 1.62, 0.86);
   const hitMeshes: THREE.Mesh[] = [];
+  // number tags get their own small pick boxes, tested first: from the entrance a nearer seat's
+  // volume would otherwise swallow a click on a number further down the room
+  const tagGeo = new THREE.BoxGeometry(0.36, 0.36, 0.36);
+  const tagHits: THREE.Mesh[] = [];
 
-  const add = (list: THREE.BufferGeometry[]) => (g: THREE.BufferGeometry, x: number, y: number, z: number, ry = 0, rx = 0, rz = 0) => {
-    _o.position.set(x, y, z);
-    _o.rotation.set(rx, ry, rz);
-    _o.updateMatrix();
-    g.applyMatrix4(_o.matrix);
-    list.push(g);
-  };
+  const add =
+    (list: THREE.BufferGeometry[]) =>
+    (
+      g: THREE.BufferGeometry,
+      x: number,
+      y: number,
+      z: number,
+      ry = 0,
+      rx = 0,
+      rz = 0,
+    ) => {
+      _o.position.set(x, y, z);
+      _o.rotation.set(rx, ry, rz);
+      _o.updateMatrix();
+      g.applyMatrix4(_o.matrix);
+      list.push(g);
+    };
   function buildChairGeo(sd: number) {
     const list: THREE.BufferGeometry[] = [];
     const a = add(list);
     a(new THREE.BoxGeometry(0.46, 0.07, 0.46), 0, 0.46, 0);
-    a(new THREE.BoxGeometry(0.05, 0.46, 0.44), sd * 0.22, 0.74, 0, 0, 0, sd * 0.12);
+    a(
+      new THREE.BoxGeometry(0.05, 0.46, 0.44),
+      sd * 0.22,
+      0.74,
+      0,
+      0,
+      0,
+      sd * 0.12,
+    );
     [-1, 1].forEach((k) => {
       a(new THREE.BoxGeometry(0.32, 0.03, 0.04), 0, 0.68, k * 0.25);
       a(new THREE.BoxGeometry(0.03, 0.22, 0.03), -sd * 0.1, 0.57, k * 0.25);
@@ -520,12 +816,20 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     a(new THREE.CylinderGeometry(0.17, 0.2, 0.5, 14), sd * 0.1, 0.82, 0);
     a(new THREE.SphereGeometry(0.11, 14, 10), sd * 0.1, 1.2, 0);
     a(new THREE.BoxGeometry(0.36, 0.13, 0.34), -sd * 0.02, 0.58, 0);
-    [-1, 1].forEach((k) => a(new THREE.BoxGeometry(0.34, 0.07, 0.07), -sd * 0.1, 0.76, k * 0.2));
+    [-1, 1].forEach((k) =>
+      a(new THREE.BoxGeometry(0.34, 0.07, 0.07), -sd * 0.1, 0.76, k * 0.2),
+    );
     return mergeGeos(list);
   }
   // one chair and one occupant geometry per side, shared by every seat on that side
-  const chairGeo = { [-1]: buildChairGeo(-1), [1]: buildChairGeo(1) } as Record<SeatSide, THREE.BufferGeometry>;
-  const personGeo = { [-1]: buildPersonGeo(-1), [1]: buildPersonGeo(1) } as Record<SeatSide, THREE.BufferGeometry>;
+  const chairGeo = { [-1]: buildChairGeo(-1), [1]: buildChairGeo(1) } as Record<
+    SeatSide,
+    THREE.BufferGeometry
+  >;
+  const personGeo = {
+    [-1]: buildPersonGeo(-1),
+    [1]: buildPersonGeo(1),
+  } as Record<SeatSide, THREE.BufferGeometry>;
 
   type SeatObj = {
     id: number;
@@ -548,34 +852,123 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       ry = (sd * Math.PI) / 2,
       mx = sd * 0.2;
     // all-in-one monitor with V-foot
-    putL(new THREE.BoxGeometry(0.34, 0.012, 0.04), M.white, mx, 0.77, z, ry, 0, 0.006, 0);
-    putL(new THREE.BoxGeometry(0.04, 0.012, 0.3), M.white, mx, 0.77, z, ry, 0, 0.006, -0.05);
-    putL(new THREE.BoxGeometry(0.03, 0.22, 0.02), M.white, mx, 0.77, z, ry, 0, 0.12, -0.02);
-    putL(new THREE.BoxGeometry(0.58, 0.35, 0.03), M.white, mx, 0.77, z, ry, 0, 0.4, 0);
-    putL(new THREE.PlaneGeometry(0.54, 0.31), MM.screen, mx, 0.77, z, ry, 0, 0.4, 0.0165);
-    putL(new THREE.BoxGeometry(0.07, 0.018, 0.025), M.white, mx, 0.77, z, ry, 0, 0.588, 0);
+    putL(
+      new THREE.BoxGeometry(0.34, 0.012, 0.04),
+      M.white,
+      mx,
+      0.77,
+      z,
+      ry,
+      0,
+      0.006,
+      0,
+    );
+    putL(
+      new THREE.BoxGeometry(0.04, 0.012, 0.3),
+      M.white,
+      mx,
+      0.77,
+      z,
+      ry,
+      0,
+      0.006,
+      -0.05,
+    );
+    putL(
+      new THREE.BoxGeometry(0.03, 0.22, 0.02),
+      M.white,
+      mx,
+      0.77,
+      z,
+      ry,
+      0,
+      0.12,
+      -0.02,
+    );
+    putL(
+      new THREE.BoxGeometry(0.58, 0.35, 0.03),
+      M.white,
+      mx,
+      0.77,
+      z,
+      ry,
+      0,
+      0.4,
+      0,
+    );
+    putL(
+      new THREE.PlaneGeometry(0.54, 0.31),
+      MM.screen,
+      mx,
+      0.77,
+      z,
+      ry,
+      0,
+      0.4,
+      0.0165,
+    );
+    putL(
+      new THREE.BoxGeometry(0.07, 0.018, 0.025),
+      M.white,
+      mx,
+      0.77,
+      z,
+      ry,
+      0,
+      0.588,
+      0,
+    );
     // desk mat, keyboard, mouse
-    put(new THREE.BoxGeometry(0.3, 0.004, 0.72), MM.deskMat, sd * 0.47, 0.752, z);
+    put(
+      new THREE.BoxGeometry(0.3, 0.004, 0.72),
+      MM.deskMat,
+      sd * 0.47,
+      0.752,
+      z,
+    );
     put(new THREE.BoxGeometry(0.13, 0.016, 0.42), MM.keys, sd * 0.5, 0.762, z);
-    put(new THREE.BoxGeometry(0.05, 0.022, 0.075), M.white, sd * 0.5, 0.765, z + 0.27);
+    put(
+      new THREE.BoxGeometry(0.05, 0.022, 0.075),
+      M.white,
+      sd * 0.5,
+      0.765,
+      z + 0.27,
+    );
     // headphones on the partition
     const zb = z + ROW_GAP / 2,
       hx = sd * 0.42;
-    put(new THREE.TorusGeometry(0.075, 0.013, 8, 22, Math.PI), M.black, hx, 1.305, zb, Math.PI / 2);
-    [-1, 1].forEach((k) => put(new THREE.CylinderGeometry(0.045, 0.045, 0.035, 14), M.black, hx, 1.29, zb + k * 0.075, 0, Math.PI / 2));
+    put(
+      new THREE.TorusGeometry(0.075, 0.013, 8, 22, Math.PI),
+      M.black,
+      hx,
+      1.305,
+      zb,
+      Math.PI / 2,
+    );
+    [-1, 1].forEach((k) =>
+      put(
+        new THREE.CylinderGeometry(0.045, 0.045, 0.035, 14),
+        M.black,
+        hx,
+        1.29,
+        zb + k * 0.075,
+        0,
+        Math.PI / 2,
+      ),
+    );
     // number tab on both faces of the partition + floating label
     const tabMat = new THREE.MeshBasicMaterial({ map: T(s.id, "free") });
-    const t1 = new THREE.Mesh(planeGeo, tabMat);
-    t1.position.set(sd * 0.62, 1.2, zb - 0.019);
-    t1.rotation.y = Math.PI;
-    scene.add(t1);
-    const t2 = new THREE.Mesh(planeGeo, tabMat);
-    t2.position.set(sd * 0.62, 1.2, zb + 0.019);
-    scene.add(t2);
-    const labelMat = new THREE.SpriteMaterial({ map: T(s.id, "free"), depthTest: false, transparent: true });
+    const tabs = new THREE.Mesh(tabGeo, tabMat); // both faces of the partition in one draw call
+    tabs.position.set(sd * 0.62, 1.2, zb);
+    scene.add(tabs);
+    const labelMat = new THREE.SpriteMaterial({
+      map: T(s.id, "free"),
+      depthTest: false,
+      transparent: true,
+    });
     const label = new THREE.Sprite(labelMat);
-    label.scale.set(0.3, 0.3, 1);
-    label.position.set(sd * 1.25, 1.5, z);
+    label.scale.set(0.2, 0.2, 1);
+    label.position.set(sd * 1.25, 1.42, z);
     label.renderOrder = 10;
     scene.add(label);
     // chair (colour per state), occupant, contact shadow, ring, pick volume
@@ -593,18 +986,43 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     blob.rotation.x = -Math.PI / 2;
     blob.position.set(sd * 1.25, 0.006, z);
     scene.add(blob);
-    const ringM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false });
+    const ringM = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.18,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
     const ring = new THREE.Mesh(ringGeo, ringM);
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(sd * 1.08, 0.012, z);
     scene.add(ring);
     const hit = new THREE.Mesh(hitGeo);
-    hit.position.set(sd * 0.75, 0.7, z);
+    hit.position.set(sd * 0.75, 0.81, z);
     hit.layers.set(1);
     hit.userData.seatId = s.id;
     scene.add(hit);
     hitMeshes.push(hit);
-    seatObjs.push({ id: s.id, side: sd, z, tabMat, labelMat, cm, person, ring, ringM, label, chair, blob });
+    const tagHit = new THREE.Mesh(tagGeo);
+    tagHit.position.copy(label.position);
+    tagHit.layers.set(1);
+    tagHit.userData.seatId = s.id;
+    scene.add(tagHit);
+    tagHits.push(tagHit);
+    seatObjs.push({
+      id: s.id,
+      side: sd,
+      z,
+      tabMat,
+      labelMat,
+      cm,
+      person,
+      ring,
+      ringM,
+      label,
+      chair,
+      blob,
+    });
   }
   // proctor chair behind the proctor desk
   {
@@ -615,34 +1033,109 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     scene.add(m);
   }
   flushBuckets();
-  const seatById = (id: number | null) => (id == null ? undefined : seatObjs.find((o) => o.id === id));
+  const seatById = (id: number | null) =>
+    id == null ? undefined : seatObjs.find((o) => o.id === id);
 
-  const marker = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 20), new THREE.MeshBasicMaterial({ color: 0xed1515 }));
+  const marker = new THREE.Mesh(
+    new THREE.ConeGeometry(0.1, 0.22, 20),
+    new THREE.MeshBasicMaterial({ color: 0xed1515 }),
+  );
   marker.rotation.x = Math.PI;
   marker.visible = false;
   scene.add(marker);
 
   /* ----- state → visuals ----- */
   let states = new Map<number, SeatVisual>();
-  let focusId: number | null = null;
+  let focusId: number | null = null; // the seat being chosen (or the student's own seat)
+  let sitAt: number | null = null; // the seat the camera sits at ("From my seat" / clicking a number)
   let hover: number | null = null;
   const stateOf = (id: number): SeatVisual => states.get(id) ?? "free";
 
-  /* ----- orbit camera ----- */
+  /* ----- cameras (ported from reference v4) -----
+   * fp: first person, inside the room. Default = standing at the entrance looking down the room.
+   *     Sitting at a seat = across the desk, looking at that seat's monitor. Drag looks around, wheel/pinch = fov.
+   * orbit: "Outside view" (dollhouse), framed by fitView so the room fills the stage.
+   * Position only changes through a seat click or the buttons; every move is an eased pose tween. */
+  type FpPose = {
+    mode: "fp";
+    pos: THREE.Vector3;
+    yaw: number;
+    pitch: number;
+    fov: number;
+  };
+  type OrbitPose = {
+    mode: "orbit";
+    theta: number;
+    phi: number;
+    radius: number;
+    target: THREE.Vector3;
+  };
+  type Pose = FpPose | OrbitPose;
+  type Look = { pos: THREE.Vector3; look: THREE.Vector3; fov: number };
   const aspect = () => stage.clientWidth / Math.max(1, stage.clientHeight);
-  const cam = { theta: -0.75, phi: 1.02, radius: 9.2, target: new THREE.Vector3(0, 0.7, 0) };
-  type Cam = typeof cam;
-  const PRESETS: Record<CameraPreset, () => Cam> = {
-    overview: () => fitView(OVERVIEW, aspect()),
-    top: () => fitView(TOP, aspect()),
-    seat: () => {
-      const o = seatById(focusId) ?? seatObjs[0];
-      return { theta: (o.side * Math.PI) / 2, phi: 1.38, radius: 1.95, target: new THREE.Vector3(o.side * 0.2, 0.92, o.z) };
+  let mode: Pose["mode"] = "fp";
+  const fp = {
+    pos: new THREE.Vector3(0, 1.75, 3.32),
+    yaw: 0,
+    pitch: -0.2,
+    fov: 74,
+  };
+  const cam = {
+    theta: OVERVIEW.theta,
+    phi: OVERVIEW.phi,
+    radius: 9.2,
+    target: new THREE.Vector3(0, 0.8, 0),
+  };
+  const _d = new THREE.Vector3();
+  const dirOf = (yaw: number, pitch: number, o: THREE.Vector3) =>
+    o.set(
+      -Math.sin(yaw) * Math.cos(pitch),
+      Math.sin(pitch),
+      -Math.cos(yaw) * Math.cos(pitch),
+    );
+  const lookOf = (p: Pose): Look => {
+    if (p.mode === "fp") {
+      dirOf(p.yaw, p.pitch, _d);
+      return {
+        pos: p.pos.clone(),
+        look: p.pos.clone().addScaledVector(_d, 4),
+        fov: p.fov,
+      };
+    }
+    const sp = Math.sin(p.phi);
+    return {
+      pos: new THREE.Vector3(
+        p.target.x + p.radius * sp * Math.sin(p.theta),
+        p.target.y + p.radius * Math.cos(p.phi),
+        p.target.z + p.radius * sp * Math.cos(p.theta),
+      ),
+      look: p.target.clone(),
+      fov: FOV,
+    };
+  };
+  const curLook = () =>
+    lookOf(mode === "fp" ? { mode: "fp", ...fp } : { mode: "orbit", ...cam });
+  const PRESETS = {
+    room: (): Pose => ({
+      mode: "fp",
+      pos: new THREE.Vector3(0, 1.75, 3.32),
+      yaw: 0,
+      pitch: -0.2,
+      fov: 74,
+    }),
+    overview: (): Pose => ({ mode: "orbit", ...fitView(OVERVIEW, aspect()) }),
+    seat: (id: number): Pose => {
+      const o = seatById(id) ?? seatObjs[0];
+      return {
+        mode: "fp",
+        pos: new THREE.Vector3(o.side * 1.4, 1.18, o.z),
+        yaw: (o.side * Math.PI) / 2,
+        pitch: -0.16,
+        fov: 62,
+      };
     },
   };
-  const far = () => cam.radius > 3.2;
-  let preset: CameraPreset = "overview";
-  let userMoved = false;
+  let preset: CameraPreset | null = "room";
 
   function paint() {
     for (const o of seatObjs) {
@@ -657,65 +1150,110 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
         o.labelMat.map = tab;
         o.labelMat.needsUpdate = true;
       }
-      o.cm.color.setHex(taken ? 0xc4c6cb : mine ? 0xed1515 : CHAIR);
+      o.cm.color.setHex(taken ? 0x6b6e77 : mine ? 0xed1515 : CHAIR);
       o.person.visible = taken;
-      o.ringM.color.setHex(mine || hov ? 0xed1515 : 0x6b6e76);
-      o.ringM.opacity = taken ? 0 : mine ? 0.95 : hov ? 0.8 : 0.22;
-      o.ring.visible = !taken && (focusId !== o.id || far());
+      o.ringM.color.setHex(mine || hov ? 0xed1515 : 0x4b5058);
+      o.ringM.opacity = taken ? 0 : mine ? 0.95 : hov ? 0.8 : 0.28;
+      o.ring.visible = !taken && sitAt !== o.id;
     }
     if (SHADOWS) renderer.shadowMap.needsUpdate = true;
   }
-  function applyCam() {
-    const sp = Math.sin(cam.phi);
-    camera.position.set(cam.target.x + cam.radius * sp * Math.sin(cam.theta), cam.target.y + cam.radius * Math.cos(cam.phi), cam.target.z + cam.radius * sp * Math.cos(cam.theta));
-    camera.lookAt(cam.target);
-    const p = camera.position,
-      inside = Math.abs(p.x) < W / 2 && Math.abs(p.z) < RL / 2 && p.y < H - 0.05;
-    groups.ceil.visible = inside;
-    groups.right.visible = p.x < W / 2;
-    groups.left.visible = p.x > -W / 2;
-    const isFar = far();
-    for (const o of seatObjs) {
-      o.label.visible = isFar;
-      const own = !isFar && focusId === o.id;
-      o.chair.visible = !own;
-      o.blob.visible = !own;
-    }
-    marker.visible = isFar && focusId != null;
-  }
 
-  type Tween = { t0: number; ms: number; from: Cam; dTheta: number; to: Cam };
+  type Tween = {
+    t0: number;
+    ms: number;
+    from: Look;
+    to: Look;
+    p: Pose;
+    k: number;
+  };
   let tween: Tween | null = null;
-  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  function flyToCam(p: Cam, ms = 900) {
-    if (REDUCED) {
-      Object.assign(cam, { theta: p.theta, phi: p.phi, radius: p.radius });
-      cam.target.copy(p.target);
+  let tLook: Look | null = null;
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function commit(p: Pose) {
+    mode = p.mode;
+    if (p.mode === "fp") {
+      fp.pos.copy(p.pos);
+      fp.yaw = p.yaw;
+      fp.pitch = p.pitch;
+      fp.fov = p.fov;
     } else {
-      let dt = p.theta - cam.theta;
-      dt = Math.atan2(Math.sin(dt), Math.cos(dt));
-      tween = { t0: performance.now(), ms, from: { theta: cam.theta, phi: cam.phi, radius: cam.radius, target: cam.target.clone() }, dTheta: dt, to: p };
+      cam.theta = p.theta;
+      cam.phi = p.phi;
+      cam.radius = p.radius;
+      cam.target.copy(p.target);
     }
+  }
+  function flyToPose(p: Pose, ms = 1000) {
+    if (REDUCED) commit(p);
+    else
+      tween = {
+        t0: performance.now(),
+        ms,
+        from: tLook ?? curLook(),
+        to: lookOf(p),
+        p,
+        k: 0,
+      };
     kick();
   }
-  function stepTween(now: number) {
+  function stopTween() {
     if (!tween) return;
+    commit(tween.p);
+    tween = null;
+    tLook = null;
+  }
+  function stepTween(now: number) {
+    if (!tween) {
+      tLook = null;
+      return;
+    }
     const k = Math.min(1, (now - tween.t0) / tween.ms),
       e = ease(k),
       f = tween.from,
       t = tween.to;
-    cam.theta = f.theta + tween.dTheta * e;
-    cam.phi = f.phi + (t.phi - f.phi) * e;
-    cam.radius = f.radius + (t.radius - f.radius) * e;
-    cam.target.lerpVectors(f.target, t.target, e);
-    if (k >= 1) tween = null;
+    tween.k = k;
+    tLook = {
+      pos: f.pos.clone().lerp(t.pos, e),
+      look: f.look.clone().lerp(t.look, e),
+      fov: f.fov + (t.fov - f.fov) * e,
+    };
+    if (k >= 1) {
+      commit(tween.p);
+      tween = null;
+      tLook = null;
+    }
+  }
+  function applyCam() {
+    const P = tLook ?? curLook();
+    camera.position.copy(P.pos);
+    camera.lookAt(P.look);
+    if (Math.abs(camera.fov - P.fov) > 0.01) {
+      camera.fov = P.fov;
+      camera.updateProjectionMatrix();
+    }
+    const p = camera.position,
+      inside =
+        Math.abs(p.x) < W / 2 && Math.abs(p.z) < RL / 2 && p.y < H - 0.05;
+    groups.ceil.visible = inside; // ceiling, front wall and door: only from inside
+    groups.right.visible = p.x < W / 2;
+    groups.left.visible = p.x > -W / 2;
+    const seated = sitAt != null && (!tween || tween.k > 0.55);
+    for (const o of seatObjs) {
+      const own = seated && sitAt === o.id; // your own chair and number hide once you sit down
+      o.label.visible = !own;
+      o.chair.visible = !own;
+      o.blob.visible = !own;
+    }
+    marker.visible = !seated && focusId != null;
   }
 
   /* ----- render on demand ----- */
   let dirty = true;
   let looping = false;
   let lastT = 0;
-  const pulsing = () => focusId != null && !REDUCED && far();
+  const pulsing = () => focusId != null && !REDUCED && marker.visible;
   function tick(now: number) {
     if (document.hidden) return stop();
     const moving = !!tween || pulsing();
@@ -726,7 +1264,11 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     applyCam();
     const so = seatById(focusId);
     if (so) {
-      marker.position.set(so.side * 1.25, 1.95 + (REDUCED ? 0 : Math.sin(now / 280) * 0.06), so.z);
+      marker.position.set(
+        so.side * 1.25,
+        1.75 + (REDUCED ? 0 : Math.sin(now / 280) * 0.05),
+        so.z,
+      );
       marker.rotation.y = REDUCED ? 0 : now / 600;
       if (!REDUCED) so.ringM.opacity = 0.65 + 0.3 * Math.sin(now / 260);
     }
@@ -745,7 +1287,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     renderer.setAnimationLoop(tick);
   }
 
-  /* ----- input: drag to rotate, pinch / wheel to zoom, tap to pick, arrow keys ----- */
+  /* ----- input: drag to look around, pinch / wheel to zoom, tap a seat number to sit there, arrow keys ----- */
   const pointers = new Map<number, { x: number; y: number }>();
   let moved = 0,
     lastPinch = 0;
@@ -754,19 +1296,29 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const ndc = new THREE.Vector2();
   function pickAt(cx: number, cy: number) {
     const r = canvas.getBoundingClientRect();
-    ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    ndc.set(
+      ((cx - r.left) / r.width) * 2 - 1,
+      -((cy - r.top) / r.height) * 2 + 1,
+    );
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObjects(hitMeshes, false)[0];
+    // skip the seat you are sitting at (the camera is inside its volume)
+    const first = (list: THREE.Mesh[]) => ray.intersectObjects(list, false).find((x) => x.object.userData.seatId !== sitAt);
+    const hit = first(tagHits) ?? first(hitMeshes);
     return hit ? (hit.object.userData.seatId as number) : null;
   }
+  const clampFov = (f: number) => Math.min(80, Math.max(35, f));
   const clampR = (r: number) => Math.min(30, Math.max(1.4, r));
+  const zoom = (factor: number) => {
+    if (mode === "fp") fp.fov = clampFov(fp.fov * factor);
+    else cam.radius = clampR(cam.radius * factor);
+  };
   canvas.addEventListener(
     "pointerdown",
     (e) => {
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       moved = 0;
-      tween = null;
+      stopTween();
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         lastPinch = Math.hypot(a.x - b.x, a.y - b.y);
@@ -786,7 +1338,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
           paint();
           kick();
         }
-        canvas.style.cursor = id != null && stateOf(id) === "free" ? "pointer" : "grab";
+        canvas.style.cursor =
+          id != null && stateOf(id) !== "taken" ? "pointer" : "grab";
         h.onHover(id, e.clientX, e.clientY);
         return;
       }
@@ -795,15 +1348,23 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       p.x = e.clientX;
       p.y = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
-      userMoved = true;
+      preset = null;
       if (pointers.size === 1) {
-        cam.theta -= dx * 0.006;
         // touch: vertical swipes scroll the page (touch-action: pan-y), so only the mouse tilts
-        if (e.pointerType === "mouse") cam.phi = Math.min(1.5, Math.max(0.05, cam.phi - dy * 0.006));
+        const tilt = e.pointerType === "mouse";
+        if (mode === "fp") {
+          fp.yaw += dx * 0.0045;
+          if (tilt)
+            fp.pitch = Math.min(1.1, Math.max(-1.1, fp.pitch + dy * 0.0045));
+        } else {
+          cam.theta -= dx * 0.006;
+          if (tilt)
+            cam.phi = Math.min(1.5, Math.max(0.05, cam.phi - dy * 0.006));
+        }
       } else if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (lastPinch) cam.radius = clampR((cam.radius * lastPinch) / d);
+        if (lastPinch) zoom(lastPinch / d);
         lastPinch = d;
       }
       kick();
@@ -842,15 +1403,15 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     },
     sig,
   );
-  // the wheel zooms only once the view is in use (clicked or focused) or with Ctrl, so the page still scrolls past it
+  // the wheel zooms once the view is in use (clicked or focused) or with Ctrl, so the page still scrolls past it
   canvas.addEventListener(
     "wheel",
     (e) => {
       if (!e.ctrlKey && document.activeElement !== canvas) return;
       e.preventDefault();
-      tween = null;
-      cam.radius = clampR(cam.radius * (1 + e.deltaY * 0.001));
-      userMoved = true;
+      stopTween();
+      if (mode === "fp") fp.fov = clampFov(fp.fov + e.deltaY * 0.03);
+      else cam.radius = clampR(cam.radius * (1 + e.deltaY * 0.001));
       kick();
     },
     { passive: false, signal: ac.signal },
@@ -859,21 +1420,35 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     "keydown",
     (e) => {
       const k = e.key;
-      if (k === "ArrowLeft") cam.theta -= 0.12;
-      else if (k === "ArrowRight") cam.theta += 0.12;
-      else if (k === "ArrowUp") cam.phi = Math.max(0.05, cam.phi - 0.08);
-      else if (k === "ArrowDown") cam.phi = Math.min(1.5, cam.phi + 0.08);
-      else if (k === "+" || k === "=") cam.radius = clampR(cam.radius * 0.9);
-      else if (k === "-") cam.radius = clampR(cam.radius * 1.1);
-      else return;
+      if (mode === "fp") {
+        if (k === "ArrowLeft") fp.yaw += 0.1;
+        else if (k === "ArrowRight") fp.yaw -= 0.1;
+        else if (k === "ArrowUp") fp.pitch = Math.min(1.1, fp.pitch + 0.07);
+        else if (k === "ArrowDown") fp.pitch = Math.max(-1.1, fp.pitch - 0.07);
+        else if (k === "+" || k === "=") fp.fov = clampFov(fp.fov - 4);
+        else if (k === "-") fp.fov = clampFov(fp.fov + 4);
+        else return;
+      } else {
+        if (k === "ArrowLeft") cam.theta -= 0.12;
+        else if (k === "ArrowRight") cam.theta += 0.12;
+        else if (k === "ArrowUp") cam.phi = Math.max(0.05, cam.phi - 0.08);
+        else if (k === "ArrowDown") cam.phi = Math.min(1.5, cam.phi + 0.08);
+        else if (k === "+" || k === "=") cam.radius = clampR(cam.radius * 0.9);
+        else if (k === "-") cam.radius = clampR(cam.radius * 1.1);
+        else return;
+      }
       e.preventDefault();
-      tween = null;
+      stopTween();
+      preset = null;
       kick();
-      userMoved = true;
     },
     sig,
   );
-  document.addEventListener("visibilitychange", () => !document.hidden && kick(), sig);
+  document.addEventListener(
+    "visibilitychange",
+    () => !document.hidden && kick(),
+    sig,
+  );
 
   function resize() {
     const w = stage.clientWidth,
@@ -882,13 +1457,13 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     renderer.setSize(w, hh, false);
     camera.aspect = w / hh;
     camera.updateProjectionMatrix();
-    if (!userMoved && preset !== "seat") Object.assign(cam, PRESETS[preset]());
+    if (preset === "overview" && mode === "orbit" && !tween)
+      commit(PRESETS.overview());
     kick();
   }
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
   resize();
-  Object.assign(cam, PRESETS.overview());
   paint();
   kick();
 
@@ -901,16 +1476,45 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     },
     flyTo(p) {
       preset = p;
-      userMoved = false;
-      flyToCam(PRESETS[p]());
+      if (p === "seat") {
+        const id = focusId ?? sitAt;
+        if (id == null) return;
+        sitAt = id;
+        paint();
+        flyToPose(PRESETS.seat(id), 1100);
+        return;
+      }
+      sitAt = null;
+      paint();
+      flyToPose(PRESETS[p]());
     },
     focusSeat(id) {
-      const o = seatById(id);
-      if (!o) return;
-      userMoved = true;
-      flyToCam({ theta: cam.theta, phi: Math.max(0.7, Math.min(cam.phi, 1.15)), radius: Math.min(cam.radius, 7), target: new THREE.Vector3(o.side * 0.5, 0.6, o.z * 0.6) }, 700);
+      if (!seatById(id)) return;
+      preset = "seat";
+      sitAt = id;
+      paint();
+      flyToPose(PRESETS.seat(id), 1100);
     },
-    stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),
+    stats: () => ({
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+    }),
+    screenOf(id) {
+      const o = seatById(id);
+      if (!o) return null;
+      const v = o.label.position.clone().project(camera);
+      const r = canvas.getBoundingClientRect();
+      return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
+    },
+    debug: () => ({
+      mode,
+      sitAt,
+      pos: camera.position.toArray().map((v) => +v.toFixed(2)),
+      fov: +camera.fov.toFixed(1),
+      ceil: groups.ceil.visible,
+    }),
     destroy() {
       ac.abort();
       ro.disconnect();
@@ -921,7 +1525,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.geometry) geos.add(m.geometry);
-        if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => mats.add(x));
+        if (m.material)
+          (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) =>
+            mats.add(x),
+          );
       });
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());

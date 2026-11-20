@@ -28,7 +28,7 @@ const SeatPicker3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="aspect-[4/3] animate-pulse rounded-xl bg-paper" />
+      <div className="-mx-5 -mt-5 h-[min(64svh,600px)] min-h-[320px] animate-pulse bg-[#eceef1] sm:-mx-8 sm:-mt-8" />
     ),
   },
 );
@@ -402,9 +402,7 @@ export function SeatBoard({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  <p className="mb-4 text-[12.5px] text-muted">{t.deadlines}</p>
-
-                  {/* the room: 3D when available, else the 2D map */}
+                  {/* the room: 3D (edge to edge in the card, you stand inside it) when available, else the 2D map */}
                   {noGL ? (
                     <SeatMap2D
                       seats={seats}
@@ -413,14 +411,17 @@ export function SeatBoard({
                       disabled={!picking || busy}
                     />
                   ) : (
-                    <SeatPicker3D
-                      seats={seats}
-                      selectedId={pick}
-                      onSelect={choose}
-                      disabled={!picking || busy}
-                      onUnsupported={() => setNoGL(true)}
-                    />
+                    <div className="-mx-5 -mt-5 sm:-mx-8 sm:-mt-8">
+                      <SeatPicker3D
+                        seats={seats}
+                        selectedId={pick}
+                        onSelect={choose}
+                        disabled={!picking || busy}
+                        onUnsupported={() => setNoGL(true)}
+                      />
+                    </div>
                   )}
+                  <p className="mt-3 text-[12.5px] text-muted">{t.deadlines}</p>
 
                   {/* the seat list: the primary, accessible control */}
                   <div className="mt-4">
