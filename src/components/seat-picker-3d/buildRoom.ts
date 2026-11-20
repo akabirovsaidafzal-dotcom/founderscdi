@@ -8,6 +8,8 @@
  *  - pick volumes live on raycaster layer 1 and are never rendered
  *  - destroy() releases everything (listeners, loop, geometries, materials, textures, the GL context)
  * No ceiling or front wall from outside (cut-away view); the ceiling and projector appear when the camera is inside.
+ * Transparent canvas, light palette: only the room is drawn. fitView() frames the room so it touches all four
+ * edges, and roomAspect() gives the box the room's own shape, so there is no empty space around it.
  */
 import * as THREE from "three";
 import { ROOM, ROW_GAP, ROWS_PER_SIDE, SEATS, rowZ, type SeatSide } from "./seatLayout";
@@ -28,7 +30,60 @@ type Handlers = {
   onHover(id: number | null, x: number, y: number): void;
 };
 
-const DARK = 0x111114;
+const CHAIR = 0x55585f;
+const OVERVIEW = { theta: -0.75, phi: 1.02 };
+const TOP = { theta: 0, phi: 0.06 };
+const FOV = 45;
+const CORNERS = (() => {
+  const v: THREE.Vector3[] = [];
+  for (const x of [-ROOM.W / 2, ROOM.W / 2]) for (const y of [0, ROOM.H]) for (const z of [-ROOM.L / 2, ROOM.L / 2]) v.push(new THREE.Vector3(x, y, z));
+  return v;
+})();
+type Framing = { theta: number; phi: number; radius: number; target: THREE.Vector3 };
+
+function place(c: THREE.PerspectiveCamera, f: Framing) {
+  const sp = Math.sin(f.phi);
+  c.position.set(f.target.x + f.radius * sp * Math.sin(f.theta), f.target.y + f.radius * Math.cos(f.phi), f.target.z + f.radius * sp * Math.cos(f.theta));
+  c.lookAt(f.target);
+  c.updateMatrixWorld();
+}
+/** Projected extent of the room's bounding box in NDC: centre and half-sizes. */
+function extent(c: THREE.PerspectiveCamera) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const p = new THREE.Vector3();
+  for (const k of CORNERS) {
+    p.copy(k).project(c);
+    x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+  }
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, ex: (x1 - x0) / 2, ey: (y1 - y0) / 2 };
+}
+/** Camera distance and target so the whole room exactly fills a view of this aspect, from this angle. */
+export function fitView(angle: { theta: number; phi: number }, aspect: number): Framing {
+  const c = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 100);
+  const f: Framing = { ...angle, radius: 10, target: new THREE.Vector3(0, ROOM.H / 2, 0) };
+  const right = new THREE.Vector3(), up = new THREE.Vector3();
+  for (let i = 0; i < 24; i++) {
+    place(c, f);
+    const e = extent(c);
+    const hh = f.radius * Math.tan(THREE.MathUtils.degToRad(FOV / 2)), hw = hh * aspect;
+    right.setFromMatrixColumn(c.matrixWorld, 0);
+    up.setFromMatrixColumn(c.matrixWorld, 1);
+    f.target.addScaledVector(right, e.cx * hw).addScaledVector(up, e.cy * hh);
+    f.radius *= Math.max(e.ex, e.ey);
+  }
+  return f;
+}
+/** Width / height of the room as seen from this angle: the 3D box takes this shape. */
+export function roomAspect(angle: { theta: number; phi: number } = OVERVIEW) {
+  let a = 1;
+  for (let i = 0; i < 4; i++) {
+    const c = new THREE.PerspectiveCamera(FOV, a, 0.1, 100);
+    place(c, fitView(angle, a));
+    const e = extent(c);
+    a *= e.ex / e.ey;
+  }
+  return a;
+}
 
 export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 700;
@@ -36,7 +91,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
 
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, alpha: true, powerPreference: "high-performance" });
     if (!renderer.getContext()) return null;
   } catch {
     return null;
@@ -59,8 +114,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const sig = { signal: ac.signal };
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(DARK);
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60);
+  renderer.setClearColor(0x000000, 0); // transparent: only the room shows
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
   // r155+ lights are physically based: the reference's intensities times PI give the same look
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9aa4, 0.85 * Math.PI));
   const sun = new THREE.DirectionalLight(0xffffff, (SHADOWS ? 0.6 : 0.55) * Math.PI);
@@ -99,8 +154,8 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     black: lit(0x15161a, 0.6),
     dark: lit(0x26272c, 0.8),
     gold: lit(0xc9a227, 0.35),
-    slatA: lit(0x2b2f36, 0.8),
-    slatB: lit(0x3a3f47, 0.8),
+    slatA: lit(0xa7adb5, 0.8),
+    slatB: lit(0xb9bec5, 0.8),
     window: lit(0xf4f4f4, 0.9),
     red: lit(0xcc1111, 0.5),
     paper: lit(0xf4efe2, 0.9),
@@ -172,10 +227,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   }
 
   const carpet = tex(256, 256, (c, w, hh) => {
-    c.fillStyle = "#34353a";
+    c.fillStyle = "#cfccc6";
     c.fillRect(0, 0, w, hh);
     for (let i = 0; i < 2600; i++) {
-      const v = 40 + ((rnd() * 28) | 0);
+      const v = 186 + ((rnd() * 30) | 0);
       c.fillStyle = `rgb(${v},${v},${v + 4})`;
       c.fillRect(rnd() * w, rnd() * hh, 2, 2);
     }
@@ -183,9 +238,9 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   carpet.wrapS = carpet.wrapT = THREE.RepeatWrapping;
   carpet.repeat.set(4, 7);
   const deskMatTex = tex(128, 300, (c, w, hh) => {
-    c.fillStyle = "#17191e";
+    c.fillStyle = "#5b5e66";
     c.fillRect(0, 0, w, hh);
-    c.fillStyle = "#2a2d34";
+    c.fillStyle = "#6d717a";
     [
       [30, 60, 26, 18],
       [78, 50, 30, 22],
@@ -321,12 +376,29 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   for (let i = 0; i < 11; i++) frame(-3.0 + i * 0.6, 1.55, scores[i % scores.length]);
   for (let i = 0; i < 5; i++) frame(-2.4 + i * 0.6, 0.95, scores[(i + 5) % scores.length]);
   box(0.2, 0.28, 0.9, M.white, W / 2 - 0.11, 2.25, -2.4, 0, 0, 0, groups.right);
-  const title = textPlane(3.9, 0.5, 1560, 200, (c, w, hh) => {
+  // measured so it always fits (it was clipped at the ends), centred, and redrawn once web fonts load
+  const drawTitle = (c: CanvasRenderingContext2D, w: number, hh: number) => {
+    const text = "TOP IELTS RESULTS";
+    const family = getComputedStyle(document.body).fontFamily || "Arial, sans-serif";
+    let size = 200;
+    c.font = `italic 900 ${size}px ${family}`;
+    const m = c.measureText(text);
+    size = Math.floor(size * Math.min((w * 0.94) / m.width, (hh * 0.8) / size));
+    c.clearRect(0, 0, w, hh);
+    c.font = `italic 900 ${size}px ${family}`;
     c.fillStyle = "#d6112b";
-    c.font = "italic 900 150px Arial";
-    c.textBaseline = "middle";
     c.textAlign = "center";
-    c.fillText("TOP IELTS RESULTS", w / 2, hh / 2 + 6);
+    c.textBaseline = "middle";
+    c.fillText(text, w / 2, hh / 2);
+  };
+  const title = textPlane(3.6, 0.45, 2048, 256, drawTitle);
+  const titleTex = (title.material as THREE.MeshBasicMaterial).map as THREE.CanvasTexture;
+  document.fonts?.ready.then(() => {
+    if (ac.signal.aborted) return;
+    const cv = titleTex.image as HTMLCanvasElement;
+    drawTitle(cv.getContext("2d")!, cv.width, cv.height);
+    titleTex.needsUpdate = true;
+    kick();
   });
   title.position.set(W / 2 - 0.01, 2.12, 0);
   title.rotation.y = -Math.PI / 2;
@@ -416,7 +488,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const planeGeo = new THREE.PlaneGeometry(0.2, 0.2);
   const blobGeo = new THREE.PlaneGeometry(0.95, 0.95);
   const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false });
-  const personMat = lit(0x8b8b93, 0.9);
+  const personMat = lit(0x8d9098, 0.9);
   const hitGeo = new THREE.BoxGeometry(1.5, 1.4, 0.86);
   const hitMeshes: THREE.Mesh[] = [];
 
@@ -507,7 +579,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     label.renderOrder = 10;
     scene.add(label);
     // chair (colour per state), occupant, contact shadow, ring, pick volume
-    const cm = lit(0x17181c, 0.7) as SeatObj["cm"];
+    const cm = lit(CHAIR, 0.7) as SeatObj["cm"];
     const chair = new THREE.Mesh(chairGeo[sd], cm);
     chair.position.set(sd * 1.25, 0, z);
     chair.castShadow = SHADOWS;
@@ -536,7 +608,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   }
   // proctor chair behind the proctor desk
   {
-    const m = new THREE.Mesh(chairGeo[-1], lit(0x17181c, 0.7));
+    const m = new THREE.Mesh(chairGeo[-1], lit(CHAIR, 0.7));
     m.position.set(0, 0, PZ + 0.48);
     m.rotation.y = -Math.PI / 2;
     m.castShadow = SHADOWS;
@@ -561,14 +633,16 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const cam = { theta: -0.75, phi: 1.02, radius: 9.2, target: new THREE.Vector3(0, 0.7, 0) };
   type Cam = typeof cam;
   const PRESETS: Record<CameraPreset, () => Cam> = {
-    overview: () => ({ theta: -0.75, phi: 1.02, radius: Math.min(16, Math.max(9.2, 13 / aspect())), target: new THREE.Vector3(0, 0.7, 0) }),
-    top: () => ({ theta: 0, phi: 0.06, radius: Math.min(18, Math.max(9.8, 2.5 / (0.414 * aspect()))), target: new THREE.Vector3(0, 0, 0) }),
+    overview: () => fitView(OVERVIEW, aspect()),
+    top: () => fitView(TOP, aspect()),
     seat: () => {
       const o = seatById(focusId) ?? seatObjs[0];
       return { theta: (o.side * Math.PI) / 2, phi: 1.38, radius: 1.95, target: new THREE.Vector3(o.side * 0.2, 0.92, o.z) };
     },
   };
   const far = () => cam.radius > 3.2;
+  let preset: CameraPreset = "overview";
+  let userMoved = false;
 
   function paint() {
     for (const o of seatObjs) {
@@ -583,10 +657,10 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
         o.labelMat.map = tab;
         o.labelMat.needsUpdate = true;
       }
-      o.cm.color.setHex(taken ? 0x4a4b52 : mine ? 0xed1515 : 0x17181c);
+      o.cm.color.setHex(taken ? 0xc4c6cb : mine ? 0xed1515 : CHAIR);
       o.person.visible = taken;
-      o.ringM.color.setHex(mine || hov ? 0xed1515 : 0xffffff);
-      o.ringM.opacity = taken ? 0 : mine ? 0.95 : hov ? 0.8 : 0.18;
+      o.ringM.color.setHex(mine || hov ? 0xed1515 : 0x6b6e76);
+      o.ringM.opacity = taken ? 0 : mine ? 0.95 : hov ? 0.8 : 0.22;
       o.ring.visible = !taken && (focusId !== o.id || far());
     }
     if (SHADOWS) renderer.shadowMap.needsUpdate = true;
@@ -685,7 +759,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     const hit = ray.intersectObjects(hitMeshes, false)[0];
     return hit ? (hit.object.userData.seatId as number) : null;
   }
-  const clampR = (r: number) => Math.min(18, Math.max(1.4, r));
+  const clampR = (r: number) => Math.min(30, Math.max(1.4, r));
   canvas.addEventListener(
     "pointerdown",
     (e) => {
@@ -721,6 +795,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       p.x = e.clientX;
       p.y = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
+      userMoved = true;
       if (pointers.size === 1) {
         cam.theta -= dx * 0.006;
         // touch: vertical swipes scroll the page (touch-action: pan-y), so only the mouse tilts
@@ -775,6 +850,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       e.preventDefault();
       tween = null;
       cam.radius = clampR(cam.radius * (1 + e.deltaY * 0.001));
+      userMoved = true;
       kick();
     },
     { passive: false, signal: ac.signal },
@@ -793,6 +869,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       e.preventDefault();
       tween = null;
       kick();
+      userMoved = true;
     },
     sig,
   );
@@ -805,6 +882,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
     renderer.setSize(w, hh, false);
     camera.aspect = w / hh;
     camera.updateProjectionMatrix();
+    if (!userMoved && preset !== "seat") Object.assign(cam, PRESETS[preset]());
     kick();
   }
   const ro = new ResizeObserver(resize);
@@ -821,12 +899,15 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
       paint();
       kick();
     },
-    flyTo(preset) {
-      flyToCam(PRESETS[preset]());
+    flyTo(p) {
+      preset = p;
+      userMoved = false;
+      flyToCam(PRESETS[p]());
     },
     focusSeat(id) {
       const o = seatById(id);
       if (!o) return;
+      userMoved = true;
       flyToCam({ theta: cam.theta, phi: Math.max(0.7, Math.min(cam.phi, 1.15)), radius: Math.min(cam.radius, 7), target: new THREE.Vector3(o.side * 0.5, 0.6, o.z * 0.6) }, 700);
     },
     stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),

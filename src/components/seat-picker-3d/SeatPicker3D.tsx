@@ -4,31 +4,33 @@
  * 3D view of the mock room. Loaded with next/dynamic({ ssr: false }) from the registration page only,
  * so three.js never enters other bundles. It is an enhancement: the seat buttons beside it are the
  * primary (accessible) control, and the page shows the 2D map instead when WebGL is missing.
+ * Only the room is drawn (transparent canvas), in a box with the room's own shape, so it fills it edge to edge.
  */
 import { useEffect, useRef, useState } from "react";
-import { buildRoom, type CameraPreset, type RoomApi, type SeatVisual } from "./buildRoom";
-import { STR, type Lang } from "./strings";
+import { buildRoom, roomAspect, type CameraPreset, type RoomApi, type SeatVisual } from "./buildRoom";
+import { STR } from "./strings";
 
 export type SeatStatus = "free" | "taken" | "held";
 export interface SeatPicker3DProps {
   seats: { id: number; status: SeatStatus }[];
   selectedId: number | null;
   onSelect: (id: number) => void; // only fires for free seats
-  lang: Lang;
   disabled?: boolean;
   onUnsupported?: () => void; // WebGL missing or failed
 }
 
-export default function SeatPicker3D({ seats, selectedId, onSelect, lang, disabled, onUnsupported }: SeatPicker3DProps) {
+const ASPECT = roomAspect();
+
+export default function SeatPicker3D({ seats, selectedId, onSelect, disabled, onUnsupported }: SeatPicker3DProps) {
   const stage = useRef<HTMLDivElement>(null);
   const api = useRef<RoomApi | null>(null);
-  const latest = useRef({ seats, onSelect, disabled, lang });
+  const latest = useRef({ seats, onSelect, disabled });
   useEffect(() => {
-    latest.current = { seats, onSelect, disabled, lang };
+    latest.current = { seats, onSelect, disabled };
   });
   const [tip, setTip] = useState<{ id: number; x: number; y: number } | null>(null);
   const [ready, setReady] = useState(false);
-  const t = STR[lang];
+  const t = STR;
 
   useEffect(() => {
     const el = stage.current;
@@ -90,11 +92,16 @@ export default function SeatPicker3D({ seats, selectedId, onSelect, lang, disabl
   const hasFocus = selectedId != null || seats.some((s) => s.status === "held");
 
   return (
-    <div className="relative h-[340px] overflow-hidden rounded-2xl bg-[#111114] sm:h-[440px]">
-      <div ref={stage} className="absolute inset-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full [&>canvas]:cursor-grab [&>canvas]:touch-pan-y [&>canvas]:outline-none [&>canvas:focus-visible]:ring-[3px] [&>canvas:focus-visible]:ring-red" />
+    <div>
+      <div
+        ref={stage}
+        // the room's own shape, and never taller than the screen below the header
+        style={{ aspectRatio: ASPECT, width: `min(100%, calc((100svh - 150px) * ${ASPECT.toFixed(4)}))` }}
+        className="relative mx-auto[&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full [&>canvas]:cursor-grab [&>canvas]:touch-pan-y [&>canvas]:rounded-xl [&>canvas]:outline-none [&>canvas:focus-visible]:ring-[3px] [&>canvas:focus-visible]:ring-red"
+      />
       {ready ? (
-        <>
-          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {(
               [
                 ["overview", t.overview],
@@ -107,17 +114,17 @@ export default function SeatPicker3D({ seats, selectedId, onSelect, lang, disabl
                 type="button"
                 disabled={p === "seat" && !hasFocus}
                 onClick={() => fly(p)}
-                className="rounded-lg bg-[#ffffff]/92 px-3 py-1.5 text-[12px] font-semibold text-[#1f2023] shadow-sm transition hover:bg-[#ffffff] disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-line bg-card px-3 py-1.5 text-[12px] font-semibold text-ink transition hover:border-line-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="pointer-events-none absolute bottom-2.5 left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-[11.5px] text-[#bdbdc6] sm:block">{t.hint}</div>
-        </>
+          <div className="hidden text-[11.5px] text-muted sm:block">{t.hint}</div>
+        </div>
       ) : null}
       {tip && tipSeat ? (
-        <div className="pointer-events-none fixed z-50 rounded-lg bg-[#1f2023] px-2.5 py-1.5 text-[12px] font-semibold text-[#ffffff]" style={{ left: tip.x + 14, top: tip.y + 14 }}>
+        <div className="pointer-events-none fixed z-50 rounded-lg bg-ink px-2.5 py-1.5 text-[12px] font-semibold text-card" style={{ left: tip.x + 14, top: tip.y + 14 }}>
           {t.seat} {tip.id} · {tip.id === selectedId ? t.selected : tipSeat.status === "held" ? t.yours : tipSeat.status === "taken" ? t.taken : t.free}
         </div>
       ) : null}

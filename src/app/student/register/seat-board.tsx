@@ -18,13 +18,8 @@ import {
 } from "lucide-react";
 import { Badge, Button, Card, cx, inputClass } from "@/components/ui";
 import { SeatMap2D } from "@/components/seat-picker-3d/SeatMap2D";
-import { seatSpot } from "@/components/seat-picker-3d/seatLayout";
-import {
-  LANGS,
-  LOCALE,
-  STR,
-  type Lang,
-} from "@/components/seat-picker-3d/strings";
+import { SEATS, seatSpot } from "@/components/seat-picker-3d/seatLayout";
+import { STR } from "@/components/seat-picker-3d/strings";
 import type { SeatStatus } from "@/components/seat-picker-3d/SeatPicker3D";
 
 // three.js is split into its own chunk and only fetched by this page
@@ -33,7 +28,7 @@ const SeatPicker3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[340px] animate-pulse rounded-2xl bg-[#111114] sm:h-[440px]" />
+      <div className="aspect-[4/3] animate-pulse rounded-xl bg-paper" />
     ),
   },
 );
@@ -58,13 +53,23 @@ type Session = {
 };
 type Msg = { tone: "green" | "red" | "amber"; text: string } | null;
 
-const fmt = (iso: string, lang: Lang, long = true) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString(
-    LOCALE[lang],
-    long
-      ? { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }
-      : { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" },
-  );
+const fmt = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+
+// which seats sit in each row comes from the room layout, not from a fixed count
+const span = (ids: number[]) =>
+  ids.length > 1
+    ? `${Math.min(...ids)}–${Math.max(...ids)}`
+    : `${ids[0] ?? "—"}`;
+const ROW_TEXT = {
+  left: span(SEATS.filter((x) => x.side < 0).map((x) => x.id)),
+  right: span(SEATS.filter((x) => x.side > 0).map((x) => x.id)),
+};
 
 export function SeatBoard({
   initial,
@@ -79,8 +84,7 @@ export function SeatBoard({
   linked: boolean;
   botReady: boolean;
 }) {
-  const [lang, setLang] = useState<Lang>("en");
-  const t = STR[lang];
+  const t = STR;
   const [telegram, setTelegram] = useState(initialTelegram);
   const [consent, setConsent] = useState(false);
   const [linked, setLinked] = useState(initialLinked);
@@ -97,23 +101,6 @@ export function SeatBoard({
   const [changing, setChanging] = useState(false);
   const [noGL, setNoGL] = useState(false);
   const [done, setDone] = useState<{ seat: number; date: string } | null>(null);
-
-  // language: saved choice, else the browser's, else English (after mount, so the server HTML matches)
-  useEffect(() => {
-    let l: string | null = null;
-    try {
-      l = localStorage.getItem("fcdi_lang");
-    } catch {}
-    l ??= navigator.language.slice(0, 2).toLowerCase();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (LANGS.includes(l as Lang)) setLang(l as Lang);
-  }, []);
-  const chooseLang = (l: Lang) => {
-    setLang(l);
-    try {
-      localStorage.setItem("fcdi_lang", l);
-    } catch {}
-  };
 
   const s = sessions.find((x) => x.id === selected);
   const mineSeated = s?.mine?.status === "registered" ? s.mine : null;
@@ -152,9 +139,9 @@ export function SeatBoard({
     const p = pickRef.current;
     if (cur && p != null && cur.taken.includes(p) && cur.mine?.seatNo !== p) {
       setPick(null);
-      setMsg({ tone: "amber", text: STR[lang].takenNow(p) });
+      setMsg({ tone: "amber", text: STR.takenNow(p) });
     }
-  }, [selected, lang]);
+  }, [selected]);
   useEffect(() => {
     const id = setInterval(
       () => document.visibilityState === "visible" && refresh(),
@@ -294,30 +281,6 @@ export function SeatBoard({
   return (
     <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)]">
       <div className="min-w-0">
-        <div className="mb-1 flex items-center justify-end">
-          <div
-            role="group"
-            aria-label={t.language}
-            className="flex rounded-[10px] bg-paper p-0.5"
-          >
-            {LANGS.map((l) => (
-              <button
-                key={l}
-                type="button"
-                aria-pressed={lang === l}
-                onClick={() => chooseLang(l)}
-                className={cx(
-                  "rounded-lg px-2.5 py-1 text-[11.5px] font-bold uppercase transition",
-                  lang === l
-                    ? "bg-card text-ink shadow-sm"
-                    : "text-muted hover:text-ink",
-                )}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-        </div>
         {/* dates: a swipeable row on phones and tablets, a column next to the room on wide screens */}
         <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 xl:mx-0 xl:block xl:space-y-2 xl:overflow-visible xl:px-0">
           {sessions.map((x) => (
@@ -333,9 +296,7 @@ export function SeatBoard({
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[14px] font-bold">
-                  {fmt(x.date, lang)}
-                </span>
+                <span className="text-[14px] font-bold">{fmt(x.date)}</span>
                 {x.mine ? (
                   <Badge
                     tone={x.mine.status === "registered" ? "green" : "amber"}
@@ -378,7 +339,7 @@ export function SeatBoard({
                   <CalendarDays size={14} /> {t.eyebrow}
                 </div>
                 <div className="mt-1 font-display text-[24px] font-extrabold">
-                  {fmt(s.date, lang)}
+                  {fmt(s.date)}
                 </div>
                 <div className="mt-2 flex flex-wrap gap-4 text-[13px] text-[#fff]/70">
                   <span className="flex items-center gap-1.5">
@@ -422,7 +383,7 @@ export function SeatBoard({
                     {t.okTitle}
                   </div>
                   <p className="mt-1 text-[14px] text-muted">
-                    {t.okSeat(done.seat, fmt(done.date, lang))} · {s.startTime}–
+                    {t.okSeat(done.seat, fmt(done.date))} · {s.startTime}–
                     {s.endTime}
                   </p>
                   <p className="mt-1 text-[13px] text-muted">{t.cancelNote}</p>
@@ -449,7 +410,6 @@ export function SeatBoard({
                       seats={seats}
                       selectedId={pick}
                       onSelect={choose}
-                      lang={lang}
                       disabled={!picking || busy}
                     />
                   ) : (
@@ -457,7 +417,6 @@ export function SeatBoard({
                       seats={seats}
                       selectedId={pick}
                       onSelect={choose}
-                      lang={lang}
                       disabled={!picking || busy}
                       onUnsupported={() => setNoGL(true)}
                     />
@@ -535,7 +494,7 @@ export function SeatBoard({
                       </span>
                     </div>
                     <p className="mt-1.5 text-[11.5px] text-muted">
-                      {t.rowHint}
+                      {t.rowHint(ROW_TEXT.left, ROW_TEXT.right)}
                     </p>
                     <div
                       aria-live="polite"
