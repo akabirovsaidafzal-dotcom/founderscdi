@@ -60,6 +60,8 @@ export function SessionGuard() {
 
   // a navigation is already activity on the server; just read the new deadline
   useEffect(() => {
+    // reading the server's deadline after each navigation is the point of this effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     sync("GET");
   }, [pathname, sync]);
 
@@ -104,6 +106,8 @@ export function SessionGuard() {
   }, [deadline, end, sync]);
 
   useEffect(() => {
+    // once the session has been extended past the warning window, a later warning must show again
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (left !== null && left > WARN_MS) setDismissed(false);
   }, [left]);
 

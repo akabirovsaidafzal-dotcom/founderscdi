@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cx } from "@/components/ui";
 
@@ -15,13 +15,13 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  */
 export function CambridgeBooks({ books, initial }: { books: Book[]; initial: string }) {
   const [active, setActive] = useState(initial);
-  const dir = useRef(0);
+  const [dir, setDir] = useState(0); // +1 = moving to a later book, -1 = earlier: the panel slides that way
   const idx = books.findIndex((b) => b.key === active);
   const current = books[idx] ?? books[0];
 
   const select = (key: string) => {
     if (key === active) return;
-    dir.current = books.findIndex((b) => b.key === key) > idx ? 1 : -1;
+    setDir(books.findIndex((b) => b.key === key) > idx ? 1 : -1);
     setActive(key);
     const url = new URL(window.location.href);
     url.searchParams.set("book", key);
@@ -53,11 +53,11 @@ export function CambridgeBooks({ books, initial }: { books: Book[]; initial: str
         })}
       </div>
 
-      <AnimatePresence mode="wait" initial={false} custom={dir.current}>
+      <AnimatePresence mode="wait" initial={false} custom={dir}>
         <motion.div
           key={current.key}
           role="tabpanel"
-          custom={dir.current}
+          custom={dir}
           variants={{
             enter: (d: number) => ({ opacity: 0, x: d * 28 }),
             center: { opacity: 1, x: 0 },
