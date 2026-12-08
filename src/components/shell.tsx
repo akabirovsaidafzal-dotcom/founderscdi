@@ -183,7 +183,7 @@ export function Shell({
             <div className="tabular text-[11.5px] text-[var(--sb-muted)]">ID {user.publicId}</div>
           </div>
           <form action={signOut} onSubmit={lockThisTab}>
-            <button className="grid h-8 w-8 place-items-center rounded-lg text-[var(--sb-muted)] hover:bg-[var(--sb-hover)] hover:text-[var(--accent)]" title="Sign out" aria-label="Sign out">
+            <button className="hit-44 grid h-8 w-8 place-items-center rounded-lg text-[var(--sb-muted)] hover:bg-[var(--sb-hover)] hover:text-[var(--accent)]" title="Sign out" aria-label="Sign out">
               <LogOut size={16} />
             </button>
           </form>
@@ -223,7 +223,7 @@ export function Shell({
             theme === "student" ? cx("glass rounded-none border-x-0 border-t-0", slim ? "h-12" : "h-16") : "h-16 border-b border-line/70 bg-paper lg:bg-paper/85 lg:backdrop-blur-md",
           )}
         >
-          <button className="grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
+          <button className="hit-44 grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu size={20} />
           </button>
           <Link href={nav[0]?.href ?? "/"} className="flex items-center gap-2 lg:hidden">
@@ -274,7 +274,7 @@ function Notifications({ items }: { items: Notif[] }) {
           setOpen((o) => !o);
           if (!open) markRead();
         }}
-        className="relative grid h-10 w-10 place-items-center rounded-xl text-ink-2 hover:bg-paper-2"
+        className="hit-44 relative grid h-10 w-10 place-items-center rounded-xl text-ink-2 hover:bg-paper-2"
         aria-label="Notifications"
       >
         <Bell size={19} />

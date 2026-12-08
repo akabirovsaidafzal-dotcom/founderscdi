@@ -370,6 +370,10 @@ html { -webkit-text-size-adjust: 100%; }
 @keyframes ai-check { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
 @media (prefers-reduced-motion: reduce) { .ai-check-bar { animation-duration: 3s; } }
 
+/* A 44x44 touch target around a small control, without changing how it looks (WCAG target size). */
+.hit-44:not(.absolute, .fixed, .sticky) { position: relative; } /* unlayered, so it must not override an element that is already positioned */
+.hit-44::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+
 /* ───────── student night mode (html[data-theme=dark], set by the header toggle) ─────────
    Raw tokens are swapped on the student shell; the theme is inlined, so every bg-card / text-ink follows.
    The exam screen and the answer review keep the light CDI look, like the real computer test. */

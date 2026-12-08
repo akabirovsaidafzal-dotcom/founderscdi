@@ -17,7 +17,7 @@ const btnVariants: Record<BtnVariant, string> = {
   soft: "bg-paper-deep text-ink hover:bg-line",
   danger: "bg-blush text-red-deep hover:bg-blush/70",
 };
-const btnSizes: Record<BtnSize, string> = { sm: "h-8 px-3 text-[13px]", md: "h-9 px-4 text-sm", lg: "h-11 px-5 text-[15px]" };
+const btnSizes: Record<BtnSize, string> = { sm: "hit-44 h-8 px-3 text-[13px]", md: "h-9 px-4 text-sm", lg: "h-11 px-5 text-[15px]" };
 
 export function buttonClass(variant: BtnVariant = "primary", size: BtnSize = "md", className?: string) {
   return cx(btnBase, btnVariants[variant], btnSizes[size], className);
@@ -171,7 +171,7 @@ export function Tabs({ items, active }: { items: { href: string; label: ReactNod
           href={t.href}
           scroll={false}
           className={cx(
-            "flex h-8 shrink-0 items-center gap-2 rounded-lg px-3.5 text-[13.5px] font-semibold transition",
+            "hit-44 flex h-8 shrink-0 items-center gap-2 rounded-lg px-3.5 text-[13.5px] font-semibold transition",
             active === t.key ? "bg-ink text-white" : "text-muted hover:bg-paper-2 hover:text-ink",
           )}
         >

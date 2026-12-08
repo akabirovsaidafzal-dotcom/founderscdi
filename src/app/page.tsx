@@ -43,11 +43,11 @@ function Nav({ home }: { home: string | null }) {
           <span className="font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
         </Link>
         <nav className="hidden items-center gap-6 text-[14px] font-medium text-ink-2 md:flex">
-          <a href="#seat" className="hover:text-ink">Free seat</a>
-          <a href="#features" className="hover:text-ink">Features</a>
-          <a href="#world" className="hover:text-ink">Learning world</a>
-          <a href="#tariffs" className="hover:text-ink">Tariffs</a>
-          <Link href="/news" className="hover:text-ink">News</Link>
+          <a href="#seat" className="hit-44 hover:text-ink">Free seat</a>
+          <a href="#features" className="hit-44 hover:text-ink">Features</a>
+          <a href="#world" className="hit-44 hover:text-ink">Learning world</a>
+          <a href="#tariffs" className="hit-44 hover:text-ink">Tariffs</a>
+          <Link href="/news" className="hit-44 hover:text-ink">News</Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {home ? (

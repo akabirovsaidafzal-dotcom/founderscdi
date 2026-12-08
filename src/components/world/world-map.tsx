@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { ArrowRight, BookOpen, Check, Flag, Flame, Headphones, Keyboard, Languages, Library, Maximize2, Minimize2, Mountain, PenLine, RotateCcw, Sparkles, Star } from "lucide-react";
@@ -501,15 +502,37 @@ function CheckpointDot({ cp, at, interactive, onClick }: { cp: Checkpoint; at: P
 /** Vocabulary, Typing and the Library on the island: calm glass pins that open the feature. */
 function FeaturePin({ k, interactive }: { k: FeatureKey; interactive: boolean }) {
   const f = FEATURE[k];
+  const router = useRouter();
+  const className = "absolute z-10 flex min-h-11 -translate-x-1/2 -translate-y-1/2 items-center";
+  const pill = (
+    <GlassSurface flat as="span" className="flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-[12px] font-bold text-[#1f2023]">
+      <span className="grid h-6 w-6 place-items-center rounded-full bg-[#3a3b40] text-[#fff]">
+        <f.icon size={13} />
+      </span>
+      {f.name}
+    </GlassSurface>
+  );
+  if (interactive)
+    return (
+      <Link href={f.href} className={className} style={pos(LANDMARK[k])} aria-label={f.name}>
+        {pill}
+      </Link>
+    );
+  // inside the dashboard card, which is itself a link: a link in a link is invalid HTML, so the pin
+  // is a plain element that still opens its page when clicked (keyboard users use the card's link)
   return (
-    <Link href={f.href} tabIndex={interactive ? 0 : -1} className="absolute z-10 flex min-h-11 -translate-x-1/2 -translate-y-1/2 items-center" style={pos(LANDMARK[k])} aria-label={f.name}>
-      <GlassSurface flat as="span" className="flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-[12px] font-bold text-[#1f2023]">
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-[#3a3b40] text-[#fff]">
-          <f.icon size={13} />
-        </span>
-        {f.name}
-      </GlassSurface>
-    </Link>
+    <span
+      className={cx(className, "cursor-pointer")}
+      style={pos(LANDMARK[k])}
+      aria-hidden="true"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        router.push(f.href);
+      }}
+    >
+      {pill}
+    </span>
   );
 }
 

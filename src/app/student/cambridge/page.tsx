@@ -132,7 +132,7 @@ function PaperRow({ r, total, best, countOf }: { r: CambridgeRow; total: number;
             <Link
               key={n}
               href={`/student/tests/${r.id}/start?scope=${partScope(r.skill, n)}`}
-              className={cx(buttonClass("outline", "sm"), "relative h-8 px-2.5 text-[12px]")}
+              className={cx(buttonClass("outline", "sm"), "hit-44 relative h-8 px-2.5 text-[12px]")}
               title={c ? `${c} attempt${c > 1 ? "s" : ""}` : `${partLabel(r.skill, n)} only`}
             >
               {r.skill === "writing" ? `T${n}` : r.skill === "reading" ? `P${n}` : `${n}`}

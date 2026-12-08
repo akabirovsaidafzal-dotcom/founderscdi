@@ -33,10 +33,10 @@ export function MonthCalendar({ month, events, basePath }: { month: string; even
       <div className="mb-3 flex items-center justify-between">
         <div className="font-display text-[17px] font-extrabold">{label}</div>
         <div className="flex gap-1">
-          <Link scroll={false} href={`${basePath}?m=${prev}`} className="grid h-8 w-8 place-items-center rounded-lg hover:bg-paper-2" aria-label="Previous month">
+          <Link scroll={false} href={`${basePath}?m=${prev}`} className="hit-44 grid h-8 w-8 place-items-center rounded-lg hover:bg-paper-2" aria-label="Previous month">
             <ChevronLeft size={16} />
           </Link>
-          <Link scroll={false} href={`${basePath}?m=${next}`} className="grid h-8 w-8 place-items-center rounded-lg hover:bg-paper-2" aria-label="Next month">
+          <Link scroll={false} href={`${basePath}?m=${next}`} className="hit-44 grid h-8 w-8 place-items-center rounded-lg hover:bg-paper-2" aria-label="Next month">
             <ChevronRight size={16} />
           </Link>
         </div>
