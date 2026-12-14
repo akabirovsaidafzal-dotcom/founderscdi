@@ -14,7 +14,9 @@ export async function uploadFile(file: File, blob: boolean, onPct?: (pct: number
   const fd = new FormData();
   fd.append("file", file);
   const r = await fetch("/api/admin/upload-local", { method: "POST", body: fd });
-  const d = await r.json();
+  // the web server itself can refuse a big file, and then the answer is a page rather than JSON
+  if (r.status === 413) throw new Error("This file is too large. Please keep it under 100 MB.");
+  const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(r.status === 501 ? "File storage isn’t connected yet. In Vercel: Storage → Blob → Create and connect it to this project, then redeploy. Until then, paste a link." : (d.error ?? "Upload failed"));
   return d.url;
 }

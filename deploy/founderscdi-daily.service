@@ -1,0 +1,7 @@
+[Unit]
+Description=Founders CDI daily job
+[Service]
+Type=oneshot
+User=founderscdi
+EnvironmentFile=/etc/founderscdi/app.env
+ExecStart=/bin/sh /opt/founderscdi/current/deploy/cron.sh daily

@@ -1,0 +1,26 @@
+[Unit]
+Description=Founders CDI (Next.js, 127.0.0.1:3200)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=founderscdi
+Group=founderscdi
+WorkingDirectory=/opt/founderscdi/current
+EnvironmentFile=/etc/founderscdi/app.env
+Environment=NODE_ENV=production
+ExecStart=/opt/founderscdi/node/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3200
+Restart=always
+RestartSec=3
+UMask=0022
+# this server also runs the speaking services: keep CDI inside its own share
+MemoryMax=3G
+CPUQuota=300%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/founderscdi /opt/founderscdi/releases
+
+[Install]
+WantedBy=multi-user.target

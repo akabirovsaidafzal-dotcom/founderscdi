@@ -1,0 +1,7 @@
+[Unit]
+Description=Founders CDI backup with restore test
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=/bin/bash /usr/local/sbin/founderscdi-backup

@@ -1,0 +1,7 @@
+[Unit]
+Description=Founders CDI reminders job
+[Service]
+Type=oneshot
+User=founderscdi
+EnvironmentFile=/etc/founderscdi/app.env
+ExecStart=/bin/sh /opt/founderscdi/current/deploy/cron.sh reminders

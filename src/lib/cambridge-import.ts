@@ -3,6 +3,7 @@ import path from "node:path";
 import { and, eq, sql } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { createTest } from "./testbank";
+import { uploadsDir } from "./uploads";
 import { CAMBRIDGE_KIND, bookTag, cambridgeNumber, cambridgeTags, cambridgeTitle, testTag, type CambridgeSkill } from "./cambridge";
 import type { TestContent } from "./tests/types";
 
@@ -19,7 +20,7 @@ export async function loadPdf(url: string): Promise<Uint8Array> {
   if (url.startsWith("/uploads/") && !process.env.VERCEL) {
     const name = path.basename(url);
     if (!/^[\w.-]+\.pdf$/i.test(name)) throw new Error("Not a PDF upload.");
-    return new Uint8Array(await fs.readFile(path.join(process.cwd(), "public", "uploads", name)));
+    return new Uint8Array(await fs.readFile(path.join(uploadsDir(), name)));
   }
   let u: URL;
   try {

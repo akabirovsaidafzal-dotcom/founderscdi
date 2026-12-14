@@ -196,7 +196,8 @@ let webhookOk = false;
 export async function ensureWebhook() {
   if (webhookOk || !process.env.TELEGRAM_BOT_TOKEN) return webhookOk;
   const host = process.env.SITE_URL?.replace(/^https?:\/\//, "").replace(/\/$/, "") || process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (!host || process.env.VERCEL_ENV !== "production") return false;
+  // SELF_HOSTED=1 is set only on the live server, so a test copy never takes the bot away from the real site
+  if (!host || (process.env.VERCEL_ENV !== "production" && process.env.SELF_HOSTED !== "1")) return false;
   const url = `https://${host}/api/telegram/webhook`;
   const info = await tg<{ url: string }>("getWebhookInfo");
   if (info?.url === url) return (webhookOk = true);

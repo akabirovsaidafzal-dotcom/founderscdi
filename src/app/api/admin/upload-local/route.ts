@@ -3,10 +3,11 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { apiUser } from "@/lib/auth";
 import { newId } from "@/lib/ids";
+import { uploadsDir } from "@/lib/uploads";
 
 const MAX_BYTES = 200 * 1024 * 1024; // a full Listening recording fits comfortably
 
-/** Fallback when Blob storage isn't configured: saves into /public/uploads. */
+/** Fallback when Blob storage isn't configured: saves into the uploads folder (lib/uploads). */
 export async function POST(req: Request) {
   if (process.env.VERCEL) return NextResponse.json({ error: "Connect Vercel Blob storage to upload files in production." }, { status: 501 });
   const u = await apiUser(["admin", "content_manager"]);
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
   if (![".mp3", ".m4a", ".wav", ".ogg", ".aac", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".pdf"].includes(ext))
     return NextResponse.json({ error: "This file type isn't allowed." }, { status: 400 });
   const name = `${newId("up")}${ext}`;
-  const dir = path.join(process.cwd(), "public", "uploads");
+  const dir = uploadsDir();
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
   return NextResponse.json({ url: `/uploads/${name}` });
