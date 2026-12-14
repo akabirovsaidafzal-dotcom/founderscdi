@@ -18,6 +18,7 @@ import { SESSION_COOKIE, TOUCH_EVERY, cookieOptions, nowSec, sessionState, signS
 
 function redirectTo(req: NextRequest, host: string, pathname: string, keepQuery = true) {
   const url = new URL(req.url);
+  url.port = ""; // behind a reverse proxy req.url carries the internal port, and setting host keeps it
   url.host = host; // includes the port locally
   url.pathname = pathname;
   if (!keepQuery) url.search = "";
