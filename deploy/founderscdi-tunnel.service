@@ -1,0 +1,18 @@
+[Unit]
+Description=Cloudflare tunnel for founderscdi.uz (to nginx on 127.0.0.1:8120)
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+User=founderscdi
+Group=founderscdi
+ExecStart=/usr/bin/env cloudflared --no-autoupdate --config /etc/founderscdi/tunnel.yml tunnel run
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
