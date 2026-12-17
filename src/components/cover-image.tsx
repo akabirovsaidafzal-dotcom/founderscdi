@@ -33,6 +33,8 @@ export function CoverImage({ src, blur, alt = "", sizes, className, priority }: 
         fill
         sizes={sizes}
         priority={priority}
+        // self-hosted uploads are served by nginx, which the image resizer can't reach; they're stored already small (WebP)
+        unoptimized={src.startsWith("/uploads/")}
         onLoad={() => setLoaded(true)}
         className={cx("object-cover transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105", loaded ? "opacity-100" : "opacity-0")}
       />
