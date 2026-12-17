@@ -62,7 +62,7 @@ export function Stage({ video, images }: { video: string; images: string[] }) {
 
       <div className="flex h-full flex-col">
         <div className="fade-in relative z-30 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 rounded-lg transition hover:opacity-80" aria-label="Founders CDI home">
+          <Link href="/" className="flex items-center gap-3 rounded-lg transition hover:opacity-80">
             <Image src="/brand/mark-white.png" alt="" width={30} height={32} priority />
             <div className="leading-tight">
               <div className="font-display text-[15px] font-extrabold tracking-[0.08em]">FOUNDERS CDI</div>
