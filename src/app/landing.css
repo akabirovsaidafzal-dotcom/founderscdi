@@ -1,0 +1,159 @@
+/*
+ * Landing page motion + surfaces (route "/" only; imported by app/page.tsx).
+ * Rules: animate transform and opacity; everything is readable with JS off and with reduced motion
+ * (the server renders every demo in its finished state, JS only rewinds it and plays it).
+ */
+
+.landing { --void: #0b0b0c; --void-2: #151517; --void-line: rgb(255 255 255 / 0.1); }
+
+/* ───────── focus: a branded ring that is visible on light and on black ───────── */
+.landing :focus-visible { outline: 2px solid #ed1515; outline-offset: 3px; box-shadow: 0 0 0 5px rgb(237 21 21 / 0.22); border-radius: 8px; }
+
+/* Lenis owns smooth scrolling when it runs; without it the browser does it (unless reduced motion). */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ───────── header: fixed, so shrinking it never moves the page ───────── */
+.l-header { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 64px; color: #fff; }
+.l-header-bg {
+  position: absolute; inset: 0; background: rgb(11 11 12 / 0.92);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08); transition: opacity .35s cubic-bezier(.22,1,.36,1);
+}
+.l-header-row, .l-header-logo { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.l-header-logo { transform-origin: left center; transform: scale(.92); }
+/* solid and compact by default (also without JS); JS marks the very top of the page, where it is roomy and clear */
+.l-header[data-top] .l-header-bg { opacity: 0; }
+.l-header[data-top] .l-header-row { transform: translateY(6px); }
+.l-header[data-top] .l-header-logo { transform: none; }
+
+.l-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; background: #ed1515; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* ───────── page-load intro: never covers content, so it never blocks LCP ───────── */
+@keyframes l-mask-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+@keyframes l-sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes l-fade-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+.l-line { display: block; overflow-x: visible; overflow-y: clip; padding-bottom: .08em; margin-bottom: -.08em; }
+.l-line > span { display: inline-block; animation: l-mask-up .7s cubic-bezier(.22,1,.36,1) both; }
+.l-line:nth-child(2) > span { animation-delay: .09s; }
+.l-line-u { padding-bottom: .26em; margin-bottom: -.18em; }
+.l-intro-bar { transform-origin: 0 50%; animation: l-sweep .7s cubic-bezier(.65,0,.35,1) both; }
+.l-rise { animation: l-fade-up .7s cubic-bezier(.22,1,.36,1) both; }
+.l-rise-2 { animation-delay: .12s; } .l-rise-3 { animation-delay: .2s; } .l-rise-4 { animation-delay: .28s; }
+
+/* hand-drawn underline under "Win a free seat." */
+.l-underline path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes l-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.l-underline path { animation: l-draw .9s cubic-bezier(.65,0,.35,1) .55s both; }
+
+/* ───────── hero glow ───────── */
+.l-hero { background: var(--void); color: #fff; }
+.l-hero-glow {
+  position: absolute; inset: -10% -10% auto -10%; height: 820px; pointer-events: none;
+  background: radial-gradient(42% 46% at 72% 34%, rgb(237 21 21 / 0.34), transparent 70%), radial-gradient(30% 30% at 12% 8%, rgb(237 21 21 / 0.12), transparent 70%);
+}
+.l-grid-lines {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
+}
+
+/* the live Reading card: final state is what the server renders */
+.l-sent { border-radius: 4px; padding: 1px 1px 0; margin: 0 -1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color .45s, box-shadow .45s; }
+.l-sent[data-on="ok"] { background: var(--ok-bg); box-shadow: inset 0 -2px 0 var(--ok); }
+.l-stamp { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; letter-spacing: .02em; }
+.l-strike { position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: var(--bad); transform-origin: 0 50%; }
+.l-q { border-color: var(--line); background: var(--card); }
+.l-q[data-state="ok"] { border-color: var(--ok-line); background: var(--ok-bg); }
+.l-q[data-state="bad"] { border-color: var(--bad); background: var(--card); box-shadow: inset 3px 0 0 var(--bad); }
+.l-q[data-state="skip"] { border-color: var(--line); background: var(--paper-2); }
+.l-sent[data-on="skip"] { background: var(--paper-2); box-shadow: inset 0 -2px 0 var(--mute); }
+@keyframes l-lift { from { transform: translate3d(0, 28px, 0); } to { transform: none; } }
+.l-lift { animation: l-lift .9s cubic-bezier(.22,1,.36,1) both; }
+.l-particle { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 99px; background: #ed1515; box-shadow: 0 0 12px rgb(237 21 21 / .7); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+
+.l-float { animation: l-float 7s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes l-float { 0%,100% { transform: translate3d(0,0,0) rotate(var(--rot,0deg)); } 50% { transform: translate3d(0,-10px,0) rotate(calc(var(--rot,0deg) + 3deg)); } }
+
+/* ───────── marquee (stats strip) ───────── */
+.l-marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.l-marquee-track { display: flex; flex-shrink: 0; gap: 2.5rem; padding-right: 2.5rem; animation: l-marquee 32s linear infinite; }
+.l-marquee:hover .l-marquee-track { animation-play-state: paused; }
+@keyframes l-marquee { to { transform: translate3d(-100%, 0, 0); } }
+
+/* ───────── free seat ───────── */
+.l-step { transition: background-color .4s, border-color .4s, color .4s, box-shadow .4s; }
+.l-step[data-active] { border-color: #ed1515; box-shadow: 0 24px 60px -30px rgb(237 21 21 / 0.55); }
+.l-step[data-active] .l-step-n { color: #fff; background: #c70f0f; }
+.l-stamp-booked { transform: rotate(-12deg); }
+
+/* ───────── bento ───────── */
+.l-tile { position: relative; isolation: isolate; overflow: hidden; }
+.l-tile-spot { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(237 21 21 / 0.10), transparent 60%); }
+.l-tile:hover .l-tile-spot { opacity: 1; }
+/* border beam: a red comet that orbits the tile edge (rotating layer under a border mask → transform only) */
+.l-beam { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l-beam::before { content: ""; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 78%, rgb(237 21 21 / 0.2) 86%, #ed1515 96%, transparent 100%); animation: l-spin 4s linear infinite; animation-play-state: paused; }
+.l-tile:hover .l-beam, .l-tile:focus-within .l-beam { opacity: 1; }
+.l-tile:hover .l-beam::before, .l-tile:focus-within .l-beam::before { animation-play-state: running; }
+@keyframes l-spin { to { transform: rotate(1turn); } }
+
+.l-flip { perspective: 900px; }
+.l-flip-inner { position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.l-flip-inner[data-flipped] { transform: rotateY(180deg); }
+.l-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.l-flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+/* bento demos: finished picture by default; loops only while the tile is on screen and motion is allowed */
+.d-hl-bg { position: absolute; inset: 0 -2px; z-index: -1; border-radius: 3px; background: var(--skip-bg); box-shadow: inset 0 -2px 0 var(--skip-line); transform-origin: 0 50%; }
+.d-hl { isolation: isolate; }
+.d-proof { border-radius: 3px; padding: 0 1px; background: linear-gradient(var(--ok-bg), var(--ok-bg)) no-repeat 0 0 / 100% 100%; box-shadow: inset 0 -2px 0 var(--ok); }
+.d-ul { background: linear-gradient(#c70f0f, #c70f0f) no-repeat 0 100% / 100% 2px; padding-bottom: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .l-tile[data-play] .d-hl-bg { animation: d-sweep 5s cubic-bezier(.65,0,.35,1) infinite; }
+  .l-tile[data-play] .d-flag-on { animation: d-blink 5s steps(1) infinite; }
+  .l-tile[data-play] .d-chip { animation: d-pop 6s cubic-bezier(.34,1.56,.64,1) infinite; animation-delay: calc(var(--i) * 70ms); }
+  .l-tile[data-play] .d-proof { animation: d-mark 6s cubic-bezier(.65,0,.35,1) infinite; }
+  .l-tile[data-play] .d-task { animation: d-slide 6s cubic-bezier(.22,1,.36,1) infinite; animation-delay: calc(var(--i) * 180ms); }
+  .l-tile[data-play] .d-check { animation: d-pop 6s cubic-bezier(.34,1.56,.64,1) infinite; animation-delay: calc(.5s + var(--i) * 180ms); }
+  .l-tile[data-play] .d-bar { animation: d-bar 6s cubic-bezier(.22,1,.36,1) infinite; animation-delay: calc(var(--i) * 120ms); }
+  .l-tile[data-play] .d-ul { animation: d-under 6s cubic-bezier(.65,0,.35,1) infinite; animation-delay: .9s; }
+  .l-tile[data-play] .d-ul-2 { animation-delay: 1.3s; }
+  .l-tile[data-play] .d-flip { animation: d-flip 6s cubic-bezier(.65,0,.35,1) infinite; }
+  .l-tile[data-play] .d-playhead { animation: d-play 7s linear infinite; }
+}
+@keyframes d-sweep { 0%, 8% { transform: scaleX(0); } 30%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes d-blink { 0%, 39% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes d-pop { 0%, 4% { transform: scale(.4); opacity: 0; } 14%, 88% { transform: none; opacity: 1; } 100% { transform: scale(.9); opacity: 0; } }
+@keyframes d-mark { 0%, 30% { background-size: 0 100%; } 50%, 90% { background-size: 100% 100%; } 100% { background-size: 0 100%; } }
+@keyframes d-under { 0%, 30% { background-size: 0 2px; } 50%, 90% { background-size: 100% 2px; } 100% { background-size: 0 2px; } }
+@keyframes d-slide { 0%, 6% { transform: translate3d(-14px, 0, 0); opacity: 0; } 18%, 88% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-bar { 0%, 6% { transform: scaleX(0); } 30%, 90% { transform: scaleX(var(--to)); } 100% { transform: scaleX(0); } }
+@keyframes d-flip { 0%, 40% { transform: none; } 50%, 90% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+@keyframes d-play { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+/* ───────── pricing ───────── */
+.l-vip { position: relative; isolation: isolate; border-radius: 1.5rem; padding: 2px; overflow: hidden; }
+.l-vip::before { content: ""; position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; translate: -50% -50%; z-index: -1;
+  background: conic-gradient(from 0deg, #ed1515, #0b0b0c 25%, #ed1515 50%, #0b0b0c 75%, #ed1515); animation: l-spin 8s linear infinite; }
+
+/* ───────── news ───────── */
+.l-news [class*="aspect-[16/10]"] img { transform: scale(1.12); transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.l-news[data-in] [class*="aspect-[16/10]"] img { transform: scale(1); }
+.l-news a:hover [class*="aspect-[16/10]"] img { transform: scale(1.04); }
+.l-read-pill { position: fixed; left: 0; top: 0; z-index: 45; pointer-events: none; }
+
+/* ───────── final CTA particles ───────── */
+.l-burst { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 99px; background: #ed1515; pointer-events: none; }
+
+/* ───────── reduced motion: fades only, no loops ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .l-line > span, .l-intro-bar, .l-lift, .l-rise, .l-underline path, .l-float, .l-marquee-track, .l-beam::before, .l-vip::before { animation: none !important; }
+  .l-marquee { overflow-x: auto; }
+  .l-flip-inner, .l-header-row, .l-header-logo { transition: none; }
+  .l-news [class*="aspect-[16/10]"] img { transform: none !important; }
+}
