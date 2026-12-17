@@ -12,6 +12,8 @@ import { Stage } from "./stage";
 import { StaffLogin } from "./staff-login";
 
 export const metadata = { title: "Sign in" };
+/* the phone keyboard shrinks the layout instead of covering the form, so the submit button stays reachable */
+export const viewport = { themeColor: "#ED1515", interactiveWidget: "resizes-content" as const };
 
 /** Every image placed in /public/login appears on the sign-in stage (sorted by file name). */
 function loginImages() {
