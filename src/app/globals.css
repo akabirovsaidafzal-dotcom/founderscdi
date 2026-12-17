@@ -76,6 +76,8 @@
      Surfaces use bg-card / text-ink, which follow the mode. */
   --color-white: #ffffff;
   --color-black: #1f2023;
+  /* true black surface, used by the landing page's hero, Learning world and final call to action */
+  --color-void: #0b0b0c;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-red: var(--red);
