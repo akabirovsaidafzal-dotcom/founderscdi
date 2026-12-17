@@ -7,7 +7,7 @@ import { VipBadge } from "@/components/vip";
 export const metadata = { title: "VIP" };
 
 const ROWS: [string, string, string][] = [
-  ["Full tests (Listening, Reading, Writing)", `First ${FREE.tests} of each`, "All"],
+  ["Full tests (Listening, Reading, Writing)", "All", "All"],
   ["Exam mocks", `${FREE.mocks}`, "All"],
   ["Vocabulary topics", `${FREE.vocab}`, "All 20"],
   ["Typing essays", `${FREE.typing}`, "All"],

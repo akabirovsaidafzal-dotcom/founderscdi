@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { ExpiredNotice } from "./expired-notice";
 import path from "node:path";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { getDb, schema } from "@/lib/db";
 import { currentSid, getUser, homeFor } from "@/lib/auth";
@@ -50,7 +50,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const teachers = await db
     .select({ id: schema.users.id, name: schema.users.fullName })
     .from(schema.users)
-    .where(eq(schema.users.role, "teacher"))
+    .where(and(eq(schema.users.role, "teacher"), eq(schema.users.status, "active")))
     .orderBy(asc(schema.users.fullName));
   const local = fs.existsSync(path.join(process.cwd(), "public", "videos", "login.mp4"));
   const video = local ? "/videos/login.mp4" : process.env.NEXT_PUBLIC_LOGIN_VIDEO_URL || "https://founderscdi.uz/videos/login.mp4";

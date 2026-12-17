@@ -1,4 +1,4 @@
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { fmtDate } from "@/lib/dates";
@@ -10,7 +10,7 @@ export const metadata = { title: "Profile" };
 export default async function ProfilePage() {
   const u = await requireUser(["student"]);
   const db = await getDb();
-  const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(eq(schema.users.role, "teacher")).orderBy(asc(schema.users.fullName));
+  const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(and(eq(schema.users.role, "teacher"), eq(schema.users.status, "active"))).orderBy(asc(schema.users.fullName));
   const changes = await db.select().from(schema.teacherChanges).where(eq(schema.teacherChanges.studentId, u.id)).orderBy(desc(schema.teacherChanges.createdAt));
   const tname = (id: string | null) => teachers.find((t) => t.id === id)?.name ?? "—";
   return (

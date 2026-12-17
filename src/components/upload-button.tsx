@@ -2,29 +2,24 @@
 
 import { useRef, useState } from "react";
 import { Loader2, Upload } from "lucide-react";
-import { upload } from "@vercel/blob/client";
 import { cx } from "./ui";
 
-/** Uploads one file and returns its public URL (Vercel Blob in production, /public/uploads locally). */
-export async function uploadFile(file: File, blob: boolean, onPct?: (pct: number) => void): Promise<string> {
-  if (blob) {
-    const r = await upload(`founders/${file.name}`, file, { access: "public", handleUploadUrl: "/api/admin/blob", onUploadProgress: (e) => onPct?.(Math.round(e.percentage)) });
-    return r.url;
-  }
+/** Uploads one file to the server's uploads folder and returns its public URL. (`blob` is no longer used: files live on our own server.) */
+export async function uploadFile(file: File, _blob: boolean, onPct?: (pct: number) => void): Promise<string> {
+  onPct?.(0);
   const fd = new FormData();
   fd.append("file", file);
   const r = await fetch("/api/admin/upload-local", { method: "POST", body: fd });
   // the web server itself can refuse a big file, and then the answer is a page rather than JSON
   if (r.status === 413) throw new Error("This file is too large. Please keep it under 100 MB.");
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(r.status === 501 ? "File storage isn’t connected yet. In Vercel: Storage → Blob → Create and connect it to this project, then redeploy. Until then, paste a link." : (d.error ?? "Upload failed"));
+  if (!r.ok) throw new Error(d.error ?? "Upload failed");
   return d.url;
 }
 
 /**
  * Upload a file and get back its public URL.
- * Production: straight to Vercel Blob (no size limit issues for MP3s).
- * Local development without Blob: saved into /public/uploads.
+ * Saved on the server (UPLOADS_DIR, served by nginx at /uploads/); locally into public/uploads.
  */
 export function UploadButton({ accept, onUploaded, label = "Upload", blob, className }: { accept: string; onUploaded: (url: string) => void; label?: string; blob: boolean; className?: string }) {
   const ref = useRef<HTMLInputElement>(null);

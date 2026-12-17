@@ -1,4 +1,3 @@
-import { put } from "@vercel/blob";
 import { getDb, schema } from "./db";
 import { newId } from "./ids";
 import { AiError, AiUnavailable } from "./ai";
@@ -7,7 +6,7 @@ import { AiError, AiUnavailable } from "./ai";
  * Library cover pictures (optional, admin-triggered) with OpenAI image generation.
  * Accounts differ in which image models they may use, so the models are tried in turn:
  * OPENAI_IMAGE_MODEL (if set) → gpt-image-1 → gpt-image-1-mini → dall-e-3, each with the parameters it accepts.
- * Saved to Vercel Blob when connected, otherwise into media_files and served by /api/media/[id].
+ * Saved into media_files and served by /api/media/[id].
  */
 
 type Attempt = { model: string; body: Record<string, unknown> };
@@ -76,10 +75,6 @@ async function compact(b64: string): Promise<{ data: Buffer; type: string }> {
 
 async function save(b64: string) {
   const { data, type } = await compact(b64);
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    const blob = await put(`founders/covers/${newId("cv")}.${type.split("/")[1]}`, data, { access: "public", contentType: type });
-    return blob.url;
-  }
   const id = newId("md");
   const db = await getDb();
   await db.insert(schema.mediaFiles).values({ id, contentType: type, data: data.toString("base64") });

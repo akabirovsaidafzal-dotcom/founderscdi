@@ -26,7 +26,7 @@ export default async function StudentProfile({ params, searchParams }: { params:
   const db = await getDb();
   const [s] = await db.select().from(schema.users).where(eq(schema.users.id, id));
   if (!s || s.role !== "student" || !canSeeStudent(viewer, s)) notFound();
-  const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(eq(schema.users.role, "teacher")).orderBy(asc(schema.users.fullName));
+  const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(and(eq(schema.users.role, "teacher"), eq(schema.users.status, "active"))).orderBy(asc(schema.users.fullName));
   const [bal, earned, plan, goal] = await Promise.all([balance(id), earnedTotal(id), activePlan(id), seatGoal()]);
   const base = `/teacher/students/${id}`;
 

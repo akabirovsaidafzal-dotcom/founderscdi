@@ -1,6 +1,6 @@
 import { FilePicker, SubmitButton } from "@/components/choice";
 import Link from "next/link";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { Download, Search, Upload, UserPlus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
@@ -16,7 +16,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
   const u = await requireUser(["admin"]);
   const sp = await searchParams;
   const db = await getDb();
-  const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(eq(schema.users.role, "teacher")).orderBy(asc(schema.users.fullName));
+  const teachers = await db.select({ id: schema.users.id, name: schema.users.fullName }).from(schema.users).where(and(eq(schema.users.role, "teacher"), eq(schema.users.status, "active"))).orderBy(asc(schema.users.fullName));
   let rows = await studentsFor(u, { q: sp.q, teacherId: sp.t || undefined });
   if (sp.type === "founders") rows = rows.filter((r) => r.isFounders);
   if (sp.type === "external") rows = rows.filter((r) => !r.isFounders);

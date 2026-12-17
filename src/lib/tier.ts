@@ -5,7 +5,7 @@ import type { SessionUser } from "./auth";
 
 /*
  * Tariffs.
- *   Standard (free): the first 3 tests of each section (full and parts), 1 exam mock, 3 vocabulary topics,
+ *   Standard (free): every practice test of each section (full and parts), 1 exam mock, 3 vocabulary topics,
  *                    3 typing essays, 3 items of each library kind. Question-type drills and teacher
  *                    practice assignments stay open.
  *   VIP:             everything.
@@ -13,7 +13,7 @@ import type { SessionUser } from "./auth";
  * "First" = the order students see in each list, so what's free never jumps around.
  */
 
-export const FREE = { tests: 3, mocks: 1, vocab: 3, typing: 3, library: 3 } as const;
+export const FREE = { tests: 1000, mocks: 1, vocab: 3, typing: 3, library: 3 } as const;
 
 export type Tier = "standard" | "vip";
 export const isVip = (u: Pick<SessionUser, "role" | "tier">) => u.role !== "student" || u.tier === "vip";

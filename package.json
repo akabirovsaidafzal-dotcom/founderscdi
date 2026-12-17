@@ -19,7 +19,6 @@
     "@anthropic-ai/sdk": "0.131.0",
     "@electric-sql/pglite": "^0.5.10",
     "@react-pdf/renderer": "^4.9.0",
-    "@vercel/blob": "^2.8.2",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",

@@ -280,7 +280,7 @@ function World() {
 
 function Tariffs() {
   const rows: [string, string, string][] = [
-    ["Full tests per section", `${FREE.tests}`, "All"],
+    ["Full tests per section", "All", "All"],
     ["Exam mocks", `${FREE.mocks}`, "All"],
     ["Vocabulary topics", `${FREE.vocab}`, "All 20"],
     ["Typing essays", `${FREE.typing}`, "All"],
