@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Speaking was removed: old links and bookmarks land on the map instead of a 404
   async redirects() {
+    // The site moved to its own server (founderscdi.uz). The old Vercel copy only forwards there, so nobody
+    // works in its stale database and its bot webhook and jobs stay off.
+    if (process.env.VERCEL) return [{ source: "/:path*", destination: "https://founderscdi.uz/:path*", permanent: false }];
     return [
       { source: "/student/speaking", destination: "/student/world", permanent: true },
       { source: "/student/speaking/:path*", destination: "/student/world", permanent: true },
