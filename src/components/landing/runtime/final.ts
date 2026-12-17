@@ -7,7 +7,7 @@ import type { RuntimeCtx } from "./index";
  * primary button is magnetic (desktop), and hovering or pressing it bursts red IELTSPoints (DOM dots, no canvas).
  */
 export function initFinal({ mm, caps }: RuntimeCtx) {
-  const root = document.querySelector<HTMLElement>("[data-final]");
+  const root = document.querySelector<HTMLElement>("[data-l-final]");
   if (!root) return;
   const title = root.querySelector<HTMLElement>("[data-final-title]");
   const btn = root.querySelector<HTMLElement>("[data-magnet]");

@@ -221,7 +221,7 @@ function LatestNews({ items }: { items: NewsItem[] }) {
 
 function Final() {
   return (
-    <section className="px-4 pb-16 sm:px-6" data-final>
+    <section className="px-4 pb-16 sm:px-6" data-l-final>
       <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[2rem] bg-void px-6 py-16 text-white sm:px-12 lg:py-24">
         <div className="pointer-events-none absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.35),transparent_65%)]" aria-hidden />
         <div className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto]">

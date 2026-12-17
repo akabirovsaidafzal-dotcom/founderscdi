@@ -23,7 +23,7 @@ export function Strip({ goal }: { goal: number }) {
       <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-y-6 px-4 pb-4 pt-8 sm:px-6 md:grid-cols-4">
         {facts.map((f) => (
           <div key={f.label} className="px-2">
-            <div className="tabular font-display text-[26px] font-extrabold tracking-[-0.02em]">{f.value}</div>
+            <div className="tabular whitespace-nowrap font-display text-[22px] font-extrabold tracking-[-0.02em] sm:text-[26px]">{f.value}</div>
             <div className="text-[13.5px] text-ink-2">{f.label}</div>
           </div>
         ))}
