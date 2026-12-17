@@ -13,7 +13,9 @@
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "tests:convert": "tsx scripts/convert-legacy.ts",
-    "setup": "npm run db:migrate && npm run db:seed"
+    "setup": "npm run db:migrate && npm run db:seed",
+    "render:hero": "npm --prefix remotion run render:hero",
+    "render:story": "npm --prefix remotion run render:story"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.131.0",

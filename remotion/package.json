@@ -1,0 +1,17 @@
+{
+  "name": "founders-cdi-remotion",
+  "private": true,
+  "description": "Video versions of the landing hero (HeroLoop) and a Telegram story (StoryTeaser). Not part of the Next.js bundle.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:hero": "node render.mjs hero",
+    "render:story": "node render.mjs story"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "remotion": "4.0.550"
+  }
+}

@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".data/**",
+    // the Remotion video package has its own toolchain
+    "remotion/**",
   ]),
 ]);
 
