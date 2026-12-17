@@ -39,7 +39,7 @@ export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/75">Free IELTS seat</span>
                 <span className="tabular text-[13px] font-bold">
-                  <span data-ticket-pts>{fmtPoints(goal)}</span> <span className="font-medium text-white/70">/ {fmtPoints(goal)}</span>
+                  <span data-ticket-pts className="inline-block min-w-[7.5ch] text-right">{fmtPoints(goal)}</span> <span className="font-medium text-white/70">/ {fmtPoints(goal)}</span>
                 </span>
               </div>
               <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/15">

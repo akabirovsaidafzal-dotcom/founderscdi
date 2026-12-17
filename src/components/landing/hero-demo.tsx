@@ -92,7 +92,7 @@ export function HeroDemo({ goal }: { goal: number }) {
           <div className="flex items-baseline justify-between gap-2">
             <span className="whitespace-nowrap text-[12.5px] font-semibold text-ink-2">Free IELTS seat</span>
             <span className="tabular whitespace-nowrap text-[12.5px] font-bold">
-              <span data-pts>{fmtPoints(to)}</span> <span className="font-medium text-ink-2">/ {fmtPoints(goal)}</span>
+              <span data-pts className="inline-block min-w-[7.5ch] text-right">{fmtPoints(to)}</span> <span className="font-medium text-ink-2">/ {fmtPoints(goal)}</span>
             </span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-2">
