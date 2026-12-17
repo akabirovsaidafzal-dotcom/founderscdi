@@ -24,7 +24,10 @@ export function initSeat({ mm }: RuntimeCtx) {
     });
     tl.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1 }, 0)
       .fromTo(q("[data-ticket-fill]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9 }, 0.05)
-      .fromTo(score, { v: 0 }, { v: goal, duration: 0.9, onUpdate: () => (count.textContent = fmtPoints(Math.round(score.v / 1000) * 1000)) }, 0.05)
+      .fromTo(score, { v: 0 }, { v: goal, duration: 0.9, onUpdate: () => {
+            const v = fmtPoints(Math.round(score.v / 10000) * 10000);
+            if (count.textContent !== v) count.textContent = v;
+          } }, 0.05)
       .fromTo(q("[data-booked]"), { autoAlpha: 0, scale: 2.2, rotate: -24 }, { autoAlpha: 1, scale: 1, rotate: -12, duration: 0.1, ease: "back.out(2)" }, 0.92);
     items.forEach((el, i) => tl.fromTo(el, { y: 18, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.15, ease: "power2.out" }, i * 0.33));
 

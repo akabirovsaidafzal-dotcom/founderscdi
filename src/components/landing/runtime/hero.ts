@@ -29,11 +29,15 @@ export function initHero({ mm, caps }: RuntimeCtx) {
     const start = 52 * 60 + 7;
     const clock = { s: start };
     const score = { v: from };
+    // text is written only when what is shown changes (a write per frame would force layout every frame)
+    const write = (el: Element, v: string) => {
+      if (el.textContent !== v) el.textContent = v;
+    };
     const paintClock = () => {
       const s = Math.max(0, Math.round(clock.s));
-      timer.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      write(timer, `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`);
     };
-    const paintScore = () => (pts.textContent = fmtPoints(Math.round(score.v / 1000) * 1000));
+    const paintScore = () => write(pts, fmtPoints(Math.round(score.v / 1000) * 1000));
     const rel = (el: Element) => {
       const a = el.getBoundingClientRect();
       const b = root.getBoundingClientRect();

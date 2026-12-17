@@ -3,28 +3,46 @@
 import { useEffect } from "react";
 import { whenIdle } from "./runtime/caps";
 
+const WAKE = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
+
 /**
- * Starts the landing page's motion runtime once the page has loaded and the main thread is idle.
- * Nothing here blocks the first paint or LCP: the runtime (GSAP, ScrollTrigger, Lenis) is a separate chunk.
+ * Starts the landing page's motion runtime (GSAP, ScrollTrigger, Lenis: a separate chunk) after the page has
+ * loaded, at the visitor's first interaction or after a few quiet seconds, whichever comes first. Until then
+ * the page is its finished server picture, so nothing is missing; the first paint, LCP and the main thread
+ * during start-up are left alone.
  */
 export function LandingBoot() {
   useEffect(() => {
     let stop: (() => void) | undefined;
+    let started = false;
     let cancelled = false;
     let cancelIdle = () => {};
-    const go = () => {
-      cancelIdle = whenIdle(() => {
-        import("./runtime").then((m) => {
-          if (!cancelled) stop = m.start();
-        });
-      }, 1500);
+    let quiet = 0;
+
+    const run = () => {
+      if (started || cancelled) return;
+      started = true;
+      unlisten();
+      import("./runtime").then((m) => {
+        if (!cancelled) stop = m.start();
+      });
     };
-    if (document.readyState === "complete") go();
-    else window.addEventListener("load", go, { once: true });
+    const unlisten = () => {
+      WAKE.forEach((e) => window.removeEventListener(e, run));
+      clearTimeout(quiet);
+      cancelIdle();
+    };
+    const armed = () => {
+      WAKE.forEach((e) => window.addEventListener(e, run, { once: true, passive: true }));
+      quiet = window.setTimeout(() => (cancelIdle = whenIdle(run, 2000)), 5000);
+    };
+    if (document.readyState === "complete") armed();
+    else window.addEventListener("load", armed, { once: true });
+
     return () => {
       cancelled = true;
-      cancelIdle();
-      window.removeEventListener("load", go);
+      window.removeEventListener("load", armed);
+      unlisten();
       stop?.();
     };
   }, []);

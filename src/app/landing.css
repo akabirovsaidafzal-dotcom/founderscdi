@@ -24,16 +24,19 @@ html.lenis, html.lenis body { height: auto; }
 .l-header-row, .l-header-logo { transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .l-header-logo { transform-origin: left center; transform: scale(.92); }
 /* solid and compact by default (also without JS); JS marks the very top of the page, where it is roomy and clear */
-.l-header[data-top] .l-header-bg { opacity: 0; }
+/* at the top it sits on the black hero: same black, no blur or border */
+.l-header[data-top] .l-header-bg { background: var(--void); border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .l-header[data-top] .l-header-row { transform: translateY(6px); }
 .l-header[data-top] .l-header-logo { transform: none; }
 
 .l-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; background: #ed1515; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 
 /* ───────── page-load intro: never covers content, so it never blocks LCP ───────── */
-@keyframes l-mask-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+/* starts partly visible, so the headline is painted (and is the LCP element) on the very first frame */
+@keyframes l-mask-up { from { transform: translate3d(0, 38%, 0); } to { transform: none; } }
 @keyframes l-sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes l-fade-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+/* transform only: an opacity fade would hold back LCP (the hero paragraph is the largest text on phones) */
+@keyframes l-fade-up { from { transform: translate3d(0, 18px, 0); } to { transform: none; } }
 .l-line { display: block; overflow-x: visible; overflow-y: clip; padding-bottom: .08em; margin-bottom: -.08em; }
 .l-line > span { display: inline-block; animation: l-mask-up .7s cubic-bezier(.22,1,.36,1) both; }
 .l-line:nth-child(2) > span { animation-delay: .09s; }

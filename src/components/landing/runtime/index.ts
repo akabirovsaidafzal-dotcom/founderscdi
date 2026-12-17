@@ -11,6 +11,8 @@ import { initNews } from "./news";
 import { initFinal } from "./final";
 
 gsap.registerPlugin(ScrollTrigger);
+// no re-measure on mobile address-bar resizes (keeps scroll steady); still on load, fonts and real resizes
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * The landing page's motion runtime. Loaded once, after the page has painted and hydrated (see boot.tsx),
@@ -73,23 +75,35 @@ export function start(): () => void {
   document.addEventListener("click", onClick);
   cleanups.push(() => document.removeEventListener("click", onClick));
 
+  // Sections start one per task (yielding in between), so starting the runtime never makes one long task.
+  // ScrollTrigger measures once at the end instead of after every section.
   const ctx = { mm, caps, cleanups };
-  for (const init of [initHero, initStats, initSeat, initBento, initWorld, initNews, initFinal]) {
+  const inits = [initHero, initStats, initSeat, initBento, initWorld, initNews, initFinal];
+  let stopped = false;
+  let timer = 0;
+  const next = () => {
+    if (stopped) return;
+    const init = inits.shift();
+    if (!init) {
+      // positions change once web fonts have arrived; images have fixed sizes
+      document.fonts?.ready.then(() => !stopped && ScrollTrigger.refresh());
+      return;
+    }
     try {
       init(ctx);
     } catch (err) {
       // one section's motion failing must never break the page: its static picture stays
       console.error(err);
     }
-  }
+    timer = window.setTimeout(next, 0);
+  };
+  next();
 
-  // positions change once web fonts and pictures arrive
-  const refresh = () => ScrollTrigger.refresh();
-  document.fonts?.ready.then(refresh);
-  if (document.readyState === "complete") requestAnimationFrame(refresh);
-  else window.addEventListener("load", refresh, { once: true });
-
-  return () => cleanups.splice(0).reverse().forEach((c) => c());
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+    cleanups.splice(0).reverse().forEach((c) => c());
+  };
 }
 
 export type RuntimeCtx = { mm: gsap.MatchMedia; caps: ReturnType<typeof readCaps>; cleanups: (() => void)[] };

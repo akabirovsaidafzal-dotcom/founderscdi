@@ -20,7 +20,6 @@
     "@electric-sql/pglite": "^0.5.10",
     "@gsap/react": "^2.1.2",
     "@react-pdf/renderer": "^4.9.0",
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",

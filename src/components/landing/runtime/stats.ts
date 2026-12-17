@@ -19,7 +19,10 @@ export function initStats({ mm }: RuntimeCtx) {
         trigger: el,
         start: "top 92%",
         once: true,
-        onEnter: () => gsap.to(o, { v: value, duration: 1.6, ease: "expo.out", onUpdate: () => (el.textContent = fmt(o.v)) }),
+        onEnter: () => gsap.to(o, { v: value, duration: 1.6, ease: "expo.out", onUpdate: () => {
+            const v = fmt(o.v);
+            if (el.textContent !== v) el.textContent = v;
+          } }),
       });
     });
     return () => els.forEach((el) => (el.textContent = `${el.dataset.prefix ?? ""}${Number(el.dataset.ticker).toLocaleString("en-US")}${el.dataset.suffix ?? ""}`));
