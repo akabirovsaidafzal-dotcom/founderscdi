@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     "/**": ["./drizzle/**/*", "./public/brand/**/*", "./assets/fonts/**/*"],
   },
   images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     remotePatterns: [
       { protocol: "https", hostname: "api.founderscdi.uz" },
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
