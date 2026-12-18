@@ -46,6 +46,8 @@ export type PlannerInput = {
   /** Current band estimate per area (placement test, recent results or self-assessment). */
   levels: Partial<Record<Area, number>>;
   weakest?: Area | null;
+  /** All areas the student marked as weak; each gets a smaller boost than `weakest`. */
+  weakAreas?: Area[];
   /** Vocabulary cards due today (spaced repetition). */
   vocabDue?: number;
   /** Question types that have drills, per skill, with display labels. */
@@ -77,13 +79,13 @@ export function planEnd(input: Pick<PlannerInput, "today" | "examDate" | "weeks"
 }
 
 /** How much each area matters this week. */
-export function areaWeights(input: Pick<PlannerInput, "target" | "levels" | "weakest">, daysLeft: number): Record<Area, number> {
+export function areaWeights(input: Pick<PlannerInput, "target" | "levels" | "weakest" | "weakAreas">, daysLeft: number): Record<Area, number> {
   const w = {} as Record<Area, number>;
   for (const a of AREAS) {
     const banded = BANDED.includes(a);
     const level = input.levels[a] ?? input.target - 1;
     const gap = banded ? Math.max(0, input.target - level) : 0;
-    w[a] = (banded ? 1 : 0.6) + gap * 2 + (input.weakest === a ? 1.5 : 0);
+    w[a] = (banded ? 1 : 0.6) + gap * 2 + (input.weakest === a ? 1.5 : input.weakAreas?.includes(a) ? 0.75 : 0);
     // in the last two weeks the exam skills take over: typing and the library pause
     if (daysLeft <= 14) w[a] = banded ? w[a] * 1.25 : 0;
   }

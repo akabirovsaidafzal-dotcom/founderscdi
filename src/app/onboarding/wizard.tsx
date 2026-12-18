@@ -110,6 +110,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
     track: "ielts",
     weeks: 12,
     weakest: null,
+    weakAreas: [],
   });
   const [placing, setPlacing] = useState(false);
   const [hard, setHard] = useState<string[]>([]);
@@ -335,20 +336,29 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
               {step === 3 && (
                 <>
                   <H title="What feels hardest?" sub="Your plan gives this area extra time. Your real results keep updating it." />
-                  <Label>Your weakest area</Label>
-                  <div className="flex flex-wrap gap-2">
+                  {/* several areas can be weak: the first one picked counts most (`weakest`), the rest get extra time too */}
+                  <Label hint={q.weakAreas?.length ? `${q.weakAreas.length} selected` : "Choose all that apply"}>Your weakest areas</Label>
+                  <div className="flex flex-wrap items-center gap-2">
                     {WEAKEST.map(([v, l]) => (
                       <Choice
                         key={v}
-                        active={q.weakest === v}
+                        multi
+                        active={!!q.weakAreas?.includes(v)}
                         onClick={() => {
-                          set("weakest", q.weakest === v ? null : v);
-                          if (["reading", "listening", "writing"].includes(v)) setHard([l]);
+                          const weakAreas = toggle(q.weakAreas, v);
+                          setQ((p) => ({ ...p, weakAreas, weakest: weakAreas[0] ?? null }));
+                          // picking a skill here also ticks it below (adds, never replaces what was already ticked)
+                          if (!q.weakAreas?.includes(v) && ["reading", "listening", "writing"].includes(v) && !hard.includes(l)) setHard([...hard, l]);
                         }}
                       >
                         {l}
                       </Choice>
                     ))}
+                    {q.weakAreas?.length ? (
+                      <button type="button" onClick={() => setQ((p) => ({ ...p, weakAreas: [], weakest: null }))} className="min-h-11 rounded-xl px-3 text-[13px] font-semibold text-muted hover:text-ink">
+                        Clear
+                      </button>
+                    ) : null}
                   </div>
                   <Label hint="Optional, choose all that apply">Skills that also feel hard</Label>
                   <div className="flex flex-wrap gap-2">
@@ -385,7 +395,7 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
                       ))}
                     </FollowUp>
                   ) : null}
-                  <Label hint="Choose all that apply">General</Label>
+                  <Label hint={q.struggles.length ? `${q.struggles.length} selected` : "Choose all that apply"}>General</Label>
                   <div className="flex flex-wrap gap-2">
                     {GENERAL.map(([id, label]) => (
                       <Choice key={id} multi active={q.struggles.includes(id)} onClick={() => set("struggles", toggle(q.struggles, id))}>
