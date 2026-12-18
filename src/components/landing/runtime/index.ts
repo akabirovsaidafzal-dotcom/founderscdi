@@ -5,10 +5,10 @@ import { readCaps } from "./caps";
 import { initHero } from "./hero";
 import { initStats } from "./stats";
 import { initSeat } from "./seat";
-import { initBento } from "./bento";
 import { initWorld } from "./world";
 import { initNews } from "./news";
 import { initFinal } from "./final";
+import { initPortal } from "./portal";
 
 gsap.registerPlugin(ScrollTrigger);
 // no re-measure on mobile address-bar resizes (keeps scroll steady); still on load, fonts and real resizes
@@ -53,6 +53,17 @@ export function start(): () => void {
     }
   });
 
+  // the header's exam clock counts down from 60:00 (text changes once a second; decorative, aria-hidden)
+  const clock = $("[data-l-clock]");
+  if (clock && !caps.reduce) {
+    let left = 3600;
+    const id = window.setInterval(() => {
+      left = left > 0 ? left - 1 : 3600;
+      clock.textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+    }, 1000);
+    cleanups.push(() => clearInterval(id));
+  }
+
   // in-page anchors: smooth with Lenis; focus moves to the section for keyboard and screen-reader users
   const onClick = (e: MouseEvent) => {
     const a = (e.target as HTMLElement).closest?.("a[href^='#']") as HTMLAnchorElement | null;
@@ -77,8 +88,8 @@ export function start(): () => void {
 
   // Sections start one per task (yielding in between), so starting the runtime never makes one long task.
   // ScrollTrigger measures once at the end instead of after every section.
-  const ctx = { mm, caps, cleanups };
-  const inits = [initHero, initStats, initSeat, initBento, initWorld, initNews, initFinal];
+  const ctx: RuntimeCtx = { mm, caps, cleanups, lenis };
+  const inits = [initHero, initStats, initSeat, initWorld, initNews, initFinal, initPortal];
   let stopped = false;
   let timer = 0;
   const next = () => {
@@ -106,4 +117,4 @@ export function start(): () => void {
   };
 }
 
-export type RuntimeCtx = { mm: gsap.MatchMedia; caps: ReturnType<typeof readCaps>; cleanups: (() => void)[] };
+export type RuntimeCtx = { mm: gsap.MatchMedia; caps: ReturnType<typeof readCaps>; cleanups: (() => void)[]; lenis: Lenis | null };

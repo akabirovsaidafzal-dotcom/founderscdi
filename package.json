@@ -15,13 +15,13 @@
     "tests:convert": "tsx scripts/convert-legacy.ts",
     "setup": "npm run db:migrate && npm run db:seed",
     "render:hero": "npm --prefix remotion run render:hero",
-    "render:story": "npm --prefix remotion run render:story"
+    "render:story": "npm --prefix remotion run render:story",
+    "render:posters": "node scripts/render-posters.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.131.0",
     "@electric-sql/pglite": "^0.5.10",
     "@react-pdf/renderer": "^4.9.0",
-    "@react-three/fiber": "^9.8.2",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
@@ -33,6 +33,7 @@
     "motion": "^14.3.0",
     "next": "^16.5.1",
     "pdf-lib": "^1.17.1",
+    "portalgl": "^0.2.1",
     "postgres": "^3.4.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -51,6 +52,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"
