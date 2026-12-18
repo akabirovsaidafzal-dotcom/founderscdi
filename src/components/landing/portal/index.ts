@@ -43,7 +43,9 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
 
   // light: a soft room environment for the metal/iridescent surfaces plus a warm key and a cool fill
   const pmrem = new PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const room = new RoomEnvironment();
+  const env = pmrem.fromScene(room, 0.04).texture;
+  room.dispose();
   scene.environment = env;
   scene.environmentIntensity = 0.6;
   scene.add(new AmbientLight(0xffffff, 0.3));
@@ -233,6 +235,11 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
     env.dispose();
     pmrem.dispose();
     renderer.dispose();
+    // let the browser free the GPU context now rather than whenever the canvas is collected
+    const backend = (renderer as unknown as { backend?: { gl?: WebGL2RenderingContext; device?: { destroy(): void } } }).backend;
+    backend?.gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    backend?.device?.destroy();
     canvas.remove();
+    if (debug) delete (window as unknown as { __portalAlign?: unknown }).__portalAlign;
   };
 }

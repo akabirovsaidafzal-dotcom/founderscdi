@@ -55,7 +55,15 @@ export function mountQuads(dom: ThreeDOM) {
     };
     quads.push(q);
   };
-  imgs.forEach((img) => img.decode().then(() => attach(img), () => {}));
+  // no img.decode() here: on a lazy image that never loads (the visitor leaves first) it stays pending for ever and
+  // keeps the old page alive. A load listener is removed on teardown.
+  const waiting: (() => void)[] = [];
+  imgs.forEach((img) => {
+    if (img.complete && img.naturalWidth) return attach(img);
+    const onLoad = () => attach(img);
+    img.addEventListener("load", onLoad, { once: true });
+    waiting.push(() => img.removeEventListener("load", onLoad));
+  });
 
 
   return {
@@ -74,6 +82,7 @@ export function mountQuads(dom: ThreeDOM) {
     },
     dispose() {
       dead = true;
+      waiting.splice(0).forEach((off) => off());
       quads.forEach((q) => {
         q.offs();
         q.img.removeAttribute("data-quad-ready");
