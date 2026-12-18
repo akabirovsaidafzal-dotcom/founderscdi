@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import type { RuntimeCtx } from "./index";
+import { whenNear } from "./caps";
 
 /**
  * Learning world: parallax layers, the character walking the route (MotionPathPlugin, imported on demand)
@@ -27,7 +28,8 @@ export function initWorld({ mm, caps }: RuntimeCtx) {
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     let alive = true;
     let undo = () => {};
-    import("gsap/MotionPathPlugin").then(({ MotionPathPlugin }) => {
+    // the plugin is loaded (and the walker placed) only when the island comes near
+    const cancel = whenNear(root, () => import("gsap/MotionPathPlugin").then(({ MotionPathPlugin }) => {
       if (!alive) return;
       gsap.registerPlugin(MotionPathPlugin);
       const raw = MotionPathPlugin.cacheRawPathMeasurements(MotionPathPlugin.getRawPath(trail));
@@ -68,9 +70,10 @@ export function initWorld({ mm, caps }: RuntimeCtx) {
         gsap.set(pins, { clearProps: "transform,opacity,visibility" });
         gsap.set(walker, { clearProps: "transform", left: "26.2%", top: "31%" });
       };
-    });
+    }));
     return () => {
       alive = false;
+      cancel();
       undo();
     };
   });

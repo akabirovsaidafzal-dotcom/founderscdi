@@ -1,5 +1,4 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { fmtPoints } from "./caps";
 import type { RuntimeCtx } from "./index";
 
@@ -101,10 +100,13 @@ export function initHero({ mm, caps }: RuntimeCtx) {
       .fromTo(sink, { scale: 1 }, { scale: 1.1, duration: 0.16, yoyo: true, repeat: 3, ease: "power1.inOut" }, 6.95)
       .to({}, { duration: 3.0 }); // hold the result, then loop
 
-    const st = ScrollTrigger.create({ trigger: root, start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
-    if (st.isActive) tl.play();
+    // play only while on screen; an IntersectionObserver needs no layout read at start-up (a ScrollTrigger here
+    // forced a full-page layout right after the timeline had written its first styles)
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause()));
+    io.observe(root);
 
     return () => {
+      io.disconnect();
       tl.kill();
       gsap.killTweensOf(parts);
       gsap.set(parts, { clearProps: "all" });

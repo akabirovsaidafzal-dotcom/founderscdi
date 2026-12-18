@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RuntimeCtx } from "./index";
+import { whenNear } from "./caps";
 
 /**
  * Final call to action: the big line reveals word by word (GSAP SplitText, imported on demand), the
@@ -16,7 +17,9 @@ export function initFinal({ mm, caps }: RuntimeCtx) {
     let alive = true;
     let split: { revert: () => void } | null = null;
     let st: ScrollTrigger | null = null;
-    if (title)
+    // SplitText is loaded and run only when the final section comes near (it splits and measures the headline)
+    const cancel = title
+      ? whenNear(title, () =>
       import("gsap/SplitText").then(({ SplitText }) => {
         if (!alive) return;
         gsap.registerPlugin(SplitText);
@@ -29,9 +32,12 @@ export function initFinal({ mm, caps }: RuntimeCtx) {
           once: true,
           onEnter: () => gsap.to(s.words, { yPercent: 0, duration: 1, stagger: 0.05, ease: "power4.out" }),
         });
-      });
+      }),
+        )
+      : () => {};
     return () => {
       alive = false;
+      cancel();
       st?.kill();
       split?.revert();
     };

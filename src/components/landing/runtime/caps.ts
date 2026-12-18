@@ -29,3 +29,14 @@ export function whenIdle(cb: () => void, timeout = 2500) {
 
 /** Same format as lib/points' fmtPoints (that module also holds database code, so it can't ship to the browser). */
 export const fmtPoints = (n: number) => n.toLocaleString("en-US");
+
+/** Run once `el` comes within a screen of the viewport (plugin imports and their DOM work wait until then). */
+export function whenNear(el: Element, cb: () => void, margin = "100% 0px") {
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    cb();
+  }, { rootMargin: margin });
+  io.observe(el);
+  return () => io.disconnect();
+}

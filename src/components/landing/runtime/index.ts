@@ -21,6 +21,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  * Returns a cleanup that reverts every tween, trigger, pin and listener.
  */
 export function start(): () => void {
+  const tStart = performance.now();
   const caps = readCaps();
   const cleanups: (() => void)[] = [];
   const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
@@ -88,6 +89,9 @@ export function start(): () => void {
 
   // Sections start one per task (yielding in between), so starting the runtime never makes one long task.
   // ScrollTrigger measures once at the end instead of after every section.
+  // ?rt-debug: how long each section's start takes (window.__rtTiming)
+  const timing: [string, number][] | null = location.search.includes("rt-debug") ? [] : null;
+  if (timing) (window as unknown as { __rtTiming: typeof timing }).__rtTiming = timing;
   const ctx: RuntimeCtx = { mm, caps, cleanups, lenis };
   const inits = [initHero, initStats, initSeat, initWorld, initNews, initFinal, initPortal];
   let stopped = false;
@@ -97,18 +101,27 @@ export function start(): () => void {
     const init = inits.shift();
     if (!init) {
       // positions change once web fonts have arrived; images have fixed sizes
-      document.fonts?.ready.then(() => !stopped && ScrollTrigger.refresh());
+      document.fonts?.ready.then(() => {
+        if (stopped) return;
+        const t0 = performance.now();
+        ScrollTrigger.refresh();
+        if (timing) timing.push(["refresh", Math.round(performance.now() - t0)]);
+      });
       return;
     }
     try {
+      const t0 = performance.now();
       init(ctx);
+      if (timing) timing.push([init.name, Math.round(performance.now() - t0)]);
     } catch (err) {
       // one section's motion failing must never break the page: its static picture stays
       console.error(err);
     }
     timer = window.setTimeout(next, 0);
   };
-  next();
+  if (timing) timing.push(["start", Math.round(performance.now() - tStart)]);
+  // the first section starts in its own task too, so loading the chunk + this setup stay one short task
+  timer = window.setTimeout(next, 0);
 
   return () => {
     stopped = true;
