@@ -10,9 +10,9 @@ export function readCaps(): Caps {
   const lowMem = typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4;
   const cores = navigator.hardwareConcurrency || 4;
   // the 3D layer: never with reduced motion, data saver or <= 4 GB; on touch devices only with a strong CPU
-  // (a rough stand-in for the GPU, which the browser doesn't expose before a context exists). ?3d=off|on forces it.
+  // (a rough stand-in for the GPU, which the browser doesn't expose before a context exists). ?3d=off|on forces it (?3d=gpu: on, with native WebGPU).
   const force = new URLSearchParams(location.search).get("3d");
-  const why3d = force === "off" ? "forced off" : force === "on" || force === "gl" ? "" : reduce ? "reduced motion" : saveData ? "data saver" : lowMem ? "low memory" : coarse && cores < 6 ? "low-end touch device" : "";
+  const why3d = force === "off" ? "forced off" : force === "on" || force === "gl" || force === "gpu" ? "" : reduce ? "reduced motion" : saveData ? "data saver" : lowMem ? "low memory" : coarse && cores < 6 ? "low-end touch device" : "";
   return { reduce, coarse, lowEnd: reduce || coarse || saveData || lowMem, desktop: mq("(min-width: 1024px)") && !coarse, can3d: !why3d, why3d };
 }
 

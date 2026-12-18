@@ -27,9 +27,11 @@ type Slot = { el: HTMLElement; built: Built; anchor: Object3D; binding: { tracke
  */
 export async function mountPortal(opts: PortalOptions): Promise<() => void> {
   const root = document.documentElement;
-  // no adapter (or no WebGPU at all): go straight to the WebGL2 backend instead of letting three try and warn
-  // ?3d=gl forces the WebGL2 backend (used by the poster renderer: headless screenshots stall on WebGPU canvases)
-  const gpu = new URLSearchParams(location.search).get("3d") === "gl" ? undefined : (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
+  // Backend: WebGL2 by default (three/webgpu's WebGL2 backend: one shared canvas). Native WebGPU hung the GPU
+  // intermittently in testing (AMD GCN-5, Chrome, D3D12: DXGI_ERROR_DEVICE_HUNG at start-up, not tied to one object),
+  // and a hung device can stall the visitor's whole browser. ?3d=gpu opts into WebGPU for testing.
+  const wantGpu = new URLSearchParams(location.search).get("3d") === "gpu";
+  const gpu = wantGpu ? (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu : undefined;
   const adapter = gpu ? await Promise.race([gpu.requestAdapter().catch(() => null), new Promise((r) => setTimeout(() => r(null), 1500))]) : null;
   const renderer = new WebGPURenderer({ alpha: true, antialias: opts.desktop, forceWebGL: !adapter });
   renderer.domElement.style.zIndex = "5";
@@ -41,10 +43,15 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.z = 0;
 
+  // ?3d-only=cd,book … and ?3d-no=env,quads,prepare: debug switches to isolate a GPU problem to one piece
+  const qs = new URLSearchParams(location.search);
+  const only = qs.get("3d-only")?.split(",");
+  const no = new Set(qs.get("3d-no")?.split(",") ?? []);
+
   // light: a soft room environment for the metal/iridescent surfaces plus a warm key and a cool fill
   const pmrem = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
-  const env = pmrem.fromScene(room, 0.04).texture;
+  const env = no.has("env") ? null : pmrem.fromScene(room, 0.04).texture;
   room.dispose();
   scene.environment = env;
   scene.environmentIntensity = 0.6;
@@ -66,7 +73,7 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
 
   for (const el of document.querySelectorAll<HTMLElement>("[data-3d]")) {
     const make = BUILDERS[el.dataset["3d"] as keyof typeof BUILDERS];
-    if (!make || !el.offsetWidth) continue;
+    if (!make || !el.offsetWidth || (only && !only.includes(el.dataset["3d"]!))) continue;
     const clip = el.dataset.clip !== "false";
     const built = make({ el, fonts });
     const anchor = clip ? new ClippingGroup() : new Group();
@@ -128,7 +135,7 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
     slots.push(slot);
   }
 
-  const quads = mountQuads(dom);
+  const quads = no.has("quads") ? { update() {}, refresh() {}, dispose() {} } : mountQuads(dom);
 
   // layout changes the trackers can't see (GSAP pin spacers, fonts): re-measure
   const refresh = () => {
@@ -152,7 +159,7 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
   (renderer as unknown as { onDeviceLost?: (info: unknown) => void }).onDeviceLost = () => fail("device lost");
 
   try {
-    await dom.prepare();
+    if (!no.has("prepare")) await dom.prepare();
   } catch (err) {
     console.warn(err);
   }
@@ -232,7 +239,7 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
     quads.dispose();
     shared.destroy();
     dom.destroy();
-    env.dispose();
+    env?.dispose();
     pmrem.dispose();
     renderer.dispose();
     // let the browser free the GPU context now rather than whenever the canvas is collected
