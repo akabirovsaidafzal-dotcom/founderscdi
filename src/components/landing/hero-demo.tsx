@@ -18,6 +18,8 @@ export function HeroDemo({ goal }: { goal: number }) {
   const to = Math.round(goal * 0.82);
   return (
     <div className="relative" data-hero-demo data-goal={goal}>
+      {/* 3D cluster (CD, pen, headphones) beside the card: an empty tracked slot, drawn by the 3D layer on capable devices */}
+      <div data-3d="hero" data-clip="false" data-fill="1" data-depth="4" aria-hidden className="pointer-events-auto absolute -left-24 -top-36 z-0 hidden h-56 w-56 lg:block" />
       <div data-float-a className="pointer-events-none absolute -left-10 -top-24 z-10 hidden w-24 sm:block" aria-hidden>
         <img src="/login/01-headphones.webp" alt="" width={96} height={96} className="l-float w-full" style={{ ["--rot" as string]: "-10deg" }} />
       </div>

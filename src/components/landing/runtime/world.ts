@@ -1,14 +1,12 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RuntimeCtx } from "./index";
-import { whenIdle } from "./caps";
 
 /**
  * Learning world: parallax layers, the character walking the route (MotionPathPlugin, imported on demand)
- * in step with the scroll, pins popping as it passes them, and, on capable devices only, one WebGL canvas
- * of fireflies and clouds (React Three Fiber, imported when the section comes near).
+ * in step with the scroll, pins popping as it passes them. (The island itself is left untransformed: on capable
+ * devices the 3D layer tracks it as an image plane, and PortalGL can't follow a transformed host.)
  */
-export function initWorld({ mm, caps, cleanups }: RuntimeCtx) {
+export function initWorld({ mm, caps }: RuntimeCtx) {
   const root = document.querySelector<HTMLElement>("[data-world]");
   if (!root) return;
   const q = gsap.utils.selector(root);
@@ -22,7 +20,6 @@ export function initWorld({ mm, caps, cleanups }: RuntimeCtx) {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const st = { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.5 };
       gsap.fromTo(q("[data-world-back]"), { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: st });
-      gsap.fromTo(q("[data-world-island]"), { yPercent: 4 }, { yPercent: -4, ease: "none", scrollTrigger: st });
       gsap.fromTo(q("[data-world-front]"), { yPercent: 18 }, { yPercent: -18, ease: "none", scrollTrigger: st });
     });
   }
@@ -76,28 +73,5 @@ export function initWorld({ mm, caps, cleanups }: RuntimeCtx) {
       alive = false;
       undo();
     };
-  });
-
-  // the one WebGL canvas: capable devices only, loaded when the section comes near, paused off-screen
-  if (caps.lowEnd) return;
-  const fx = q("[data-world-fx]")[0];
-  let unmount: (() => void) | undefined;
-  let cancelIdle = () => {};
-  const near = ScrollTrigger.create({
-    trigger: root,
-    start: "top 180%",
-    once: true,
-    onEnter: () => {
-      cancelIdle = whenIdle(() => {
-        import("./world-sky").then((m) => {
-          unmount = m.mountSky(fx, root);
-        });
-      }, 1200);
-    },
-  });
-  cleanups.push(() => {
-    near.kill();
-    cancelIdle();
-    unmount?.();
   });
 }

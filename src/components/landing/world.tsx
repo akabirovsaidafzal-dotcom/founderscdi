@@ -14,8 +14,8 @@ const PINS: { label: string; x: number; y: number; at: number }[] = [
 
 /**
  * Learning world: the existing island illustration with parallax layers, a character walking the route as you
- * scroll (MotionPathPlugin, loaded on demand) and checkpoint pins that pop as it passes. One optional WebGL
- * canvas adds fireflies and drifting clouds on capable devices. Without JS: the island, pins and route as a still.
+ * scroll (MotionPathPlugin, loaded on demand) and checkpoint pins that pop as it passes. On capable devices the island
+ * itself becomes an image plane on the page's one 3D canvas (a gentle wave, a ripple under the cursor). Without JS: the island, pins and route as a still.
  */
 export function World({ points }: { points: string[] }) {
   return (
@@ -47,22 +47,21 @@ export function World({ points }: { points: string[] }) {
           </div>
           <div className="relative" data-world-stage>
             <div data-world-island>
-              <Image src="/world/grand-island-800.webp" alt="The Founders learning world island" width={800} height={566} sizes="(max-width: 1024px) 100vw, 680px" className="relative h-auto w-full select-none" draggable={false} />
+              <Image src="/world/grand-island-800.webp" alt="The Founders learning world island" width={800} height={566} sizes="(max-width: 1024px) 100vw, 680px" className="relative h-auto w-full select-none" draggable={false} data-3d-quad="wave" />
             </div>
-            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 707" aria-hidden>
+            <svg className="absolute inset-0 z-[6] h-full w-full" viewBox="0 0 1000 707" aria-hidden>
               <path d={WORLD_PATH} fill="none" stroke="rgb(255 255 255 / 0.55)" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
               <path data-world-trail d={WORLD_PATH} fill="none" stroke="#ed1515" strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset="0" />
             </svg>
             {PINS.map((p) => (
-              <span key={p.label} data-pin data-at={p.at} className="absolute -translate-x-1/2 -translate-y-full" style={{ left: `${p.x / 10}%`, top: `${(p.y / 707) * 100}%` }}>
+              <span key={p.label} data-pin data-at={p.at} className="absolute z-[6] -translate-x-1/2 -translate-y-full" style={{ left: `${p.x / 10}%`, top: `${(p.y / 707) * 100}%` }}>
                 <span className="l-pin flex flex-col items-center">
                   <span className="whitespace-nowrap rounded-md bg-void/90 px-2 py-1 text-[11px] font-bold text-white shadow-[0_8px_20px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/15 sm:text-[12px]">{p.label}</span>
                   <span className="mt-1 h-3 w-3 rounded-full border-2 border-white bg-red shadow-[0_0_0_4px_rgb(237_21_21/0.3)]" />
                 </span>
               </span>
             ))}
-            <img data-walker src="/world/avatar-boy.webp" alt="" width={56} height={174} className="absolute w-[5.6%] min-w-7 origin-bottom drop-shadow-[0_6px_6px_rgb(0_0_0/0.45)] [translate:-50%_-100%]" style={{ left: "26.2%", top: "31%" }} aria-hidden />
-            <div data-world-fx className="pointer-events-none absolute inset-0" aria-hidden />
+            <img data-walker src="/world/avatar-boy.webp" alt="" width={56} height={174} className="absolute z-[6] w-[5.6%] min-w-7 origin-bottom drop-shadow-[0_6px_6px_rgb(0_0_0/0.45)] [translate:-50%_-100%]" style={{ left: "26.2%", top: "31%" }} aria-hidden />
           </div>
         </div>
       </div>

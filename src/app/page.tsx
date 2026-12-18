@@ -12,10 +12,15 @@ import { LandingBoot } from "@/components/landing/boot";
 import { HeroDemo } from "@/components/landing/hero-demo";
 import { Strip } from "@/components/landing/stats";
 import { SeatJourney } from "@/components/landing/seat-journey";
-import { Bento } from "@/components/landing/bento";
+import { Skills } from "@/components/landing/skills";
+import { today } from "@/components/landing/frame";
+import { JetBrains_Mono } from "next/font/google";
 import { World } from "@/components/landing/world";
 import { Pricing, type TariffRow } from "@/components/landing/pricing";
 import "./landing.css";
+
+// mono micro-labels only (frame tabs, timers, dates); self-hosted by next/font, not preloaded so it never competes with LCP
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-mono-l", display: "swap", preload: false });
 
 export const metadata = { title: { absolute: "Founders CDI — prepare for IELTS, win a free seat" } };
 
@@ -30,7 +35,7 @@ export default async function Home() {
   const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
 
   return (
-    <main className="landing min-h-svh overflow-x-clip bg-paper text-ink">
+    <main className={`landing ${mono.variable} min-h-svh overflow-x-clip bg-paper text-ink`}>
       {/* without JS, everything that would animate in is simply shown */}
       <noscript>
         <style>{`.landing [data-row]{opacity:1!important;transform:none!important}.landing .l-news li{opacity:1!important;transform:none!important}`}</style>
@@ -40,8 +45,8 @@ export default async function Home() {
       <Nav home={home} />
       <Hero goal={goal} />
       <Strip goal={goal} />
-      <Seat goal={goal} />
       <Features />
+      <Seat goal={goal} />
       <World points={["Checkpoints from your own study plan", "Mastered, completed and needs-practice at a glance", "Your next step always highlighted, with one Continue button"]} />
       <Tariffs />
       {news.length ? <LatestNews items={news} /> : null}
@@ -67,7 +72,12 @@ function Nav({ home }: { home: string | null }) {
           <a href="#tariffs" className="hit-44 hover:text-white">Tariffs</a>
           <Link href="/news" className="hit-44 hover:text-white">News</Link>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        {/* exam-screen stamp: a running test clock and today's date (decorative) */}
+        <span className="l-mono ml-auto hidden items-center gap-3 text-[11.5px] tracking-[0.06em] text-white/70 xl:flex" aria-hidden>
+          <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-red" /><span data-l-clock>60:00</span></span>
+          <span>DATE {today()}</span>
+        </span>
+        <div className="ml-auto flex items-center gap-2 xl:ml-4">
           {home ? (
             <Link href={home} className={buttonClass("primary", "sm")}>Open my dashboard</Link>
           ) : (
@@ -164,15 +174,8 @@ const FEATURES = [
 ];
 
 function Features() {
-  return (
-    <section id="features" className="mx-auto max-w-[1180px] scroll-mt-16 px-4 py-16 sm:px-6 lg:py-24">
-      <div className="max-w-2xl">
-        <Eyebrow>Why students choose it</Eyebrow>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Everything between you and your target band.</h2>
-      </div>
-      <Bento items={FEATURES} />
-    </section>
-  );
+  const [cdi, analysis, plan, writing, vocab, listening] = FEATURES;
+  return <Skills intro={[cdi, plan]} listening={listening} reading={analysis} writing={writing} vocab={vocab} />;
 }
 
 function Tariffs() {

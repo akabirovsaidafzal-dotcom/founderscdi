@@ -1,5 +1,6 @@
 import { Ticket } from "lucide-react";
 import { fmtPoints } from "@/lib/points";
+import { Frame, today } from "./frame";
 
 export type SeatStep = { n: string; title: string; body: string };
 
@@ -12,7 +13,15 @@ export type SeatStep = { n: string; title: string; body: string };
 export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal: number; children: React.ReactNode }) {
   return (
     <div data-seat data-goal={goal} className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 lg:flex lg:min-h-[calc(100svh-64px)] lg:flex-col lg:justify-center lg:py-12">
-      {children}
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+        {children}
+        {/* the seat pass in 3D; the counter on it is the HTML ticket below (same numbers) */}
+        <Frame kind="ticket" tab="FREE SEAT · PASS" meta={[["●", "ADMIT ONE"], ["DATE", today()]]} fill={0.88} className="mx-auto aspect-[2/1] w-full max-w-[520px]">
+          <div className="l-mono absolute bottom-3 right-4 text-[12px] tracking-[0.06em] text-ink-2">
+            <span data-ticket-mirror>{fmtPoints(goal)}</span> / {fmtPoints(goal)}
+          </div>
+        </Frame>
+      </div>
       <div className="relative mt-10">
         {/* the path the scroll draws through the three steps (desktop) */}
         <svg className="pointer-events-none absolute inset-x-0 -top-6 hidden h-[60px] w-full lg:block" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden>

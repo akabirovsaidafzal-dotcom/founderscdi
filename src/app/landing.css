@@ -160,3 +160,32 @@ html.lenis, html.lenis body { height: auto; }
   .l-flip-inner, .l-header-row, .l-header-logo { transition: none; }
   .l-news [class*="aspect-[16/10]"] img { transform: none !important; }
 }
+
+/* ───────── 3D slots dressed as exam documents (components/landing/frame.tsx) ───────── */
+.l-mono { font-family: var(--font-mono-l), ui-monospace, SFMono-Regular, Menlo, monospace; }
+.l-frame { --fl: #ed1515; color: #1f2023; }
+.l-frame[data-tone="dark"] { color: rgb(255 255 255 / .78); }
+.l-frame-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.l-frame-line polygon { fill: none; stroke: var(--fl); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l-crop { position: absolute; width: 12px; height: 12px; pointer-events: none; border-color: currentColor; opacity: .45; }
+.l-crop-tl { left: -10px; top: -10px; border-left: 1px solid; border-top: 1px solid; }
+.l-crop-tr { right: -10px; top: -10px; border-right: 1px solid; border-top: 1px solid; }
+.l-crop-bl { left: -10px; bottom: -10px; border-left: 1px solid; border-bottom: 1px solid; }
+.l-crop-br { right: -10px; bottom: -10px; border-right: 1px solid; border-bottom: 1px solid; }
+.l-frame-tab { position: absolute; left: -1px; top: -21px; height: 21px; padding: 3px 9px 0; border-radius: 4px 4px 0 0; background: #c70f0f; color: #fff; font-size: 11px; letter-spacing: .06em; white-space: nowrap; }
+.l-frame-meta { position: absolute; left: 12px; top: 10px; display: grid; gap: 2px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; pointer-events: none; }
+.l-frame-meta dt:first-child { color: #ed1515; }
+.l-frame-meta dd { margin: 0; }
+/* the still: shown until (and unless) the 3D layer draws the real object into the same frame */
+.l-poster { position: absolute; left: 50%; top: 50%; width: 78%; height: auto; translate: -50% -50%; pointer-events: none; user-select: none; transition: opacity .5s ease; }
+html[data-portal="on"] .l-poster { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-portal="on"]) .l-poster { animation: l-poster-float 7s ease-in-out infinite; }
+}
+@keyframes l-poster-float { 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+/* the seat block sits above the 3D canvas (z 5) so the HTML counter reads on top of the 3D pass, also while pinned */
+.landing [data-seat] { position: relative; z-index: 6; }
+/* the hero's flat headphones and pen give way to the 3D cluster */
+html[data-portal="on"] [data-float-a], html[data-portal="on"] [data-float-b] { opacity: 0; transition: opacity .4s; }
+/* an image handed over to its 3D plane keeps its layout, alt text and pointer input; only its pixels hide */
+img[data-quad-ready] { opacity: 0; }

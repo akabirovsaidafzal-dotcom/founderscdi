@@ -14,19 +14,25 @@ export function initSeat({ mm }: RuntimeCtx) {
     const path = q("[data-path]")[0];
     const items = q("[data-step]");
     const count = q("[data-ticket-pts]")[0];
+    const mirror = q("[data-ticket-mirror]")[0];
     const score = { v: 0 };
     const activate = (p: number) => items.forEach((el, i) => el.toggleAttribute("data-active", p >= i * 0.33 + 0.03));
     activate(0);
 
     const tl = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: root, start: "top top+=64", end: "+=140%", pin: true, scrub: 0.6, anticipatePin: 1, onUpdate: (s) => activate(s.progress) },
+      scrollTrigger: { trigger: root, start: "top top+=64", end: "+=140%", pin: true, scrub: 0.6, anticipatePin: 1, onUpdate: (s) => activate(s.progress),
+        // the 3D seat pass is tracked inside the pinned block: re-measure it when the pin starts and ends
+        onToggle: () => window.dispatchEvent(new Event("portal:refresh")) },
     });
     tl.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1 }, 0)
       .fromTo(q("[data-ticket-fill]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9 }, 0.05)
       .fromTo(score, { v: 0 }, { v: goal, duration: 0.9, onUpdate: () => {
             const v = fmtPoints(Math.round(score.v / 10000) * 10000);
-            if (count.textContent !== v) count.textContent = v;
+            if (count.textContent !== v) {
+              count.textContent = v;
+              if (mirror) mirror.textContent = v;
+            }
           } }, 0.05)
       .fromTo(q("[data-booked]"), { autoAlpha: 0, scale: 2.2, rotate: -24 }, { autoAlpha: 1, scale: 1, rotate: -12, duration: 0.1, ease: "back.out(2)" }, 0.92);
     items.forEach((el, i) => tl.fromTo(el, { y: 18, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.15, ease: "power2.out" }, i * 0.33));
@@ -34,6 +40,7 @@ export function initSeat({ mm }: RuntimeCtx) {
     return () => {
       items.forEach((el) => el.setAttribute("data-active", ""));
       count.textContent = fmtPoints(goal);
+      if (mirror) mirror.textContent = fmtPoints(goal);
     };
   });
 
