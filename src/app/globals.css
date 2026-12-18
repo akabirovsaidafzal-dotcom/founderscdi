@@ -163,7 +163,10 @@ h1, h2, h3, h4, .font-display {
 
 ::selection { background: rgb(237 21 21 / 0.18); }
 
-:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); border-radius: 6px; }
+/* keyboard focus: an outline follows each control's own corner radius (a box-shadow ring used to force 6px corners,
+   so round buttons turned square on Tab). Text fields keep their soft ring and animated border (see .field focus below). */
+:focus-visible { outline: 2px solid var(--focus-ring, var(--red)); outline-offset: 2px; }
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select):focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
 
 /* scrollbars that don't shout */
 .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
@@ -243,10 +246,7 @@ mark.ev-skip.active-ev { box-shadow: inset 0 -3px 0 var(--skip), 0 0 0 2px var(-
 @keyframes ring-draw { from { stroke-dashoffset: var(--ring-c); } }
 .ring-draw { animation: ring-draw 1.2s cubic-bezier(.22,1,.36,1) .1s both; }
 
-/* hover lift with a soft spring feel */
-.lift { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s cubic-bezier(.22,1,.36,1); }
-.lift:hover { transform: translate3d(0,-3px,0); box-shadow: 0 2px 4px rgb(31 32 35 / .04), 0 18px 40px -18px rgb(31 32 35 / .22); }
-.lift:active { transform: translate3d(0,-1px,0) scale(.995); }
+/* hover lift: see the interaction system at the end of this file */
 
 /* shine sweep for primary actions */
 .shine { position: relative; overflow: hidden; isolation: isolate; }
@@ -501,6 +501,10 @@ mark.rich-b { font-weight: 700; }
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
+/* full-width bars (the student header): the rim highlight drew a 1px box around the whole bar, which read as a
+   bright frame (most visible at night). Bars keep only their bottom hairline. */
+.glass-bar::after { display: none; }
+.glass-bar { box-shadow: 0 1px 2px rgb(31 32 35 / 0.06), 0 10px 30px -18px rgb(31 32 35 / 0.28); }
 /* lensing at the edges where the browser can do it (Chromium, not low-end) */
 html[data-glass-lens] .glass:not(.glass-flat) {
   -webkit-backdrop-filter: url(#fcdi-lens) blur(14px) saturate(1.7);
@@ -549,3 +553,75 @@ html[data-theme="dark"] [data-portal="student"] .glass::before { opacity: 0.25; 
 }
 .world-canvas[data-paused] .world-next-ring { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .world-next-ring { animation: none; opacity: 0.35; transform: scale(1.3); } }
+
+/* ───────── interaction system ─────────
+   One set of tokens for hover / press / focus / enter, used by Button, cards, chips, tabs, menus and fields.
+   transform + opacity only (no layout work); every rule is switched off for reduced motion further down.
+   Glows and lift shadows are tuned per theme: night mode needs a stronger red bloom and darker drop shadows. */
+:root {
+  --motion-fast: 150ms; --motion: 200ms; --motion-slow: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* small overshoot: the spring-back after a press */
+  --glow-red: 0 8px 20px -8px rgb(237 21 21 / 0.55);
+  --glow-ink: 0 8px 20px -10px rgb(31 32 35 / 0.45);
+  --lift-shadow: 0 2px 4px rgb(31 32 35 / 0.04), 0 16px 36px -18px rgb(31 32 35 / 0.26);
+  --focus-ring: var(--red);
+}
+html[data-theme="dark"] [data-portal="student"], [data-night] {
+  --glow-red: 0 8px 26px -6px rgb(237 21 21 / 0.7);
+  --glow-ink: 0 8px 22px -10px rgb(0 0 0 / 0.8);
+  --lift-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.75);
+  --focus-ring: #f5a3a3;
+}
+
+/* buttons (Button / LinkButton / buttonClass): lift on hover, red bloom on primary, quick squeeze on press that springs back */
+.btn {
+  transition: transform var(--motion) var(--ease-spring), box-shadow var(--motion) var(--ease-out), background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), filter var(--motion-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .btn:not(:disabled, [aria-disabled="true"]):hover { transform: translate3d(0, -1px, 0); }
+  .btn-primary:not(:disabled, [aria-disabled="true"]):hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--glow-red); filter: brightness(1.04); }
+  .btn-dark:not(:disabled, [aria-disabled="true"]):hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--glow-ink); }
+  .btn-outline:not(:disabled, [aria-disabled="true"]):hover { box-shadow: var(--lift-shadow); border-color: var(--line-2); }
+}
+.btn:not(:disabled, [aria-disabled="true"]):active { transform: scale(0.97); transition-duration: 90ms; transition-timing-function: var(--ease-out); }
+.btn:disabled, .btn[aria-disabled="true"] { transform: none; box-shadow: none; filter: none; }
+/* primary: a soft light sweep crosses the button on hover (a background layer: no overflow clipping, so 44px hit areas survive) */
+.btn-primary { background-image: linear-gradient(100deg, transparent 38%, rgb(255 255 255 / 0.22) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat; }
+@media (hover: hover) { .btn-primary:not(:disabled):hover { background-position: -30% 0; transition: transform var(--motion) var(--ease-spring), box-shadow var(--motion) var(--ease-out), background-position 0.7s var(--ease-out), filter var(--motion-fast) var(--ease-out); } }
+
+/* any other button or button-like control: the same press feel (no hover lift, they are often icons in toolbars).
+   Not inside the exam screen, which keeps the plain look of the real computer-delivered test. */
+:where(button, [role="button"], [role="tab"]):not(:disabled, [aria-disabled="true"], .btn, .world-cp, [data-no-press], .exam-root *, [class*="active:scale"], [class*="active:translate"]):active { transform: scale(0.96); transition-duration: 90ms; }
+
+/* cards that are links: lift and shadow on hover (Card + .lift, or any rounded link card marked .card-link) */
+.lift, .card-link { transition: transform var(--motion-slow) var(--ease-out), box-shadow var(--motion-slow) var(--ease-out), border-color var(--motion) var(--ease-out); }
+@media (hover: hover) {
+  .lift:hover, .card-link:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--lift-shadow); }
+}
+.lift:active, .card-link:active { transform: translate3d(0, 0, 0) scale(0.99); transition-duration: 90ms; }
+
+/* selected states: a tick or dot pops in, tabs settle into place */
+@keyframes pop-in { 0% { opacity: 0; transform: scale(0.4); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: scale(1); } }
+.pop-in { animation: pop-in var(--motion-slow) var(--ease-spring) both; }
+@keyframes tab-settle { from { opacity: 0.6; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+.tab-active { animation: tab-settle var(--motion) var(--ease-spring) both; }
+
+/* menus, popovers, dialogs, toasts that are not driven by motion/react */
+@keyframes pop-enter { from { opacity: 0; transform: translate3d(0, -4px, 0) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes sheet-enter { from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+.pop-enter { animation: pop-enter var(--motion) var(--ease-out) backwards; transform-origin: top right; }
+/* backwards fill only: once finished the animation leaves no transform behind (motion/react panels keep theirs) */
+.backdrop-enter, dialog::backdrop { animation: backdrop-enter var(--motion-slow) var(--ease-out) backwards; }
+.sheet-enter { animation: sheet-enter var(--motion-slow) var(--ease-out) backwards; }
+
+/* text fields: the border and soft ring fade in instead of snapping */
+:where(input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select) { transition: border-color var(--motion) var(--ease-out), box-shadow var(--motion) var(--ease-out), background-color var(--motion) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .btn:active, .lift, .lift:hover, .lift:active, .card-link, .card-link:hover, .card-link:active,
+  :where(button, [role="button"], [role="tab"]):active { transform: none !important; }
+  .pop-in, .tab-active, .pop-enter, .sheet-enter { animation: none !important; }
+}

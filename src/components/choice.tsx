@@ -52,10 +52,10 @@ export function OptionButton({
           state === "selected" ? "border-red bg-red text-[#fff]" : state === "right" ? "border-ok bg-ok text-[#fff]" : state === "wrong" ? "border-bad bg-bad text-[#fff]" : state === "missed" ? "border-ok text-ok" : "border-line-2 text-muted group-hover:border-ink/40",
         )}
       >
-        {state === "right" ? <Check size={13} strokeWidth={3} /> : state === "wrong" ? <X size={13} strokeWidth={3} /> : state === "selected" ? (letter ?? <span className="h-2 w-2 rounded-full bg-[#fff]" />) : (letter ?? null)}
+        {state === "right" ? <Check size={13} strokeWidth={3} className="pop-in" /> : state === "wrong" ? <X size={13} strokeWidth={3} className="pop-in" /> : state === "selected" ? (letter ?? <span className="pop-in h-2 w-2 rounded-full bg-[#fff]" />) : (letter ?? null)}
       </span>
       <span className="min-w-0 flex-1">{children}</span>
-      {state === "selected" ? <Check size={16} strokeWidth={2.5} className="shrink-0 text-red" /> : null}
+      {state === "selected" ? <Check size={16} strokeWidth={2.5} className="pop-in shrink-0 text-red" /> : null}
     </button>
   );
 }

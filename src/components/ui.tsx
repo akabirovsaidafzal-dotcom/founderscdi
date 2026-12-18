@@ -8,11 +8,11 @@ export const cx = clsx;
 type BtnVariant = "primary" | "dark" | "outline" | "ghost" | "soft" | "danger";
 type BtnSize = "sm" | "md" | "lg";
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 select-none whitespace-nowrap";
+  "btn inline-flex items-center justify-center gap-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap"; // hover / press / focus: .btn in globals.css
 const btnVariants: Record<BtnVariant, string> = {
-  primary: "bg-red text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.16),0_1px_2px_rgb(31_32_35_/_0.08)] hover:bg-red-deep",
-  dark: "bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.12)] hover:bg-ink-soft",
-  outline: "border border-line bg-card text-ink shadow-xs hover:bg-paper",
+  primary: "btn-primary bg-red text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.16),0_1px_2px_rgb(31_32_35_/_0.08)] hover:bg-red-deep",
+  dark: "btn-dark bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.12)] hover:bg-ink-soft",
+  outline: "btn-outline border border-line bg-card text-ink shadow-xs hover:bg-paper",
   ghost: "text-ink-soft hover:bg-paper-deep hover:text-ink",
   soft: "bg-paper-deep text-ink hover:bg-line",
   danger: "bg-blush text-red-deep hover:bg-blush/70",
@@ -170,9 +170,10 @@ export function Tabs({ items, active }: { items: { href: string; label: ReactNod
           key={t.key}
           href={t.href}
           scroll={false}
+          aria-current={active === t.key ? "page" : undefined}
           className={cx(
             "hit-44 flex h-8 shrink-0 items-center gap-2 rounded-lg px-3.5 text-[13.5px] font-semibold transition",
-            active === t.key ? "bg-ink text-white" : "text-muted hover:bg-paper-2 hover:text-ink",
+            active === t.key ? "tab-active bg-ink text-white" : "text-muted hover:bg-paper-2 hover:text-ink",
           )}
         >
           {t.label}

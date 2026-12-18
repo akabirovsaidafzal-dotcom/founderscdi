@@ -336,7 +336,7 @@ function RegisterForm({ teachers, f, set, pw, setPw, privacy, setPrivacy }: Form
         )}
       >
         <span aria-hidden className={cx("grid h-5 w-5 place-items-center rounded-md border-2 transition", f.founders ? "border-red bg-red text-white" : "border-line-2")}>
-          {f.founders ? <Check size={12} strokeWidth={3} /> : null}
+          {f.founders ? <Check size={12} strokeWidth={3} className="pop-in" /> : null}
         </span>
         <span className="block text-[14.5px] font-semibold">I study at Founders English School</span>
       </button>
@@ -409,7 +409,7 @@ function RegisterForm({ teachers, f, set, pw, setPw, privacy, setPrivacy }: Form
         />
         <p className={cx("mt-1.5 flex items-center gap-1.5 text-[13px] transition-colors", pw.length >= 6 ? "font-semibold text-ink" : "text-ink-2")}>
           <span aria-hidden className={cx("grid h-4 w-4 place-items-center rounded-full border transition-colors", pw.length >= 6 ? "border-ink bg-ink text-white" : "border-line-2")}>
-            {pw.length >= 6 ? <Check size={10} strokeWidth={3} /> : null}
+            {pw.length >= 6 ? <Check size={10} strokeWidth={3} className="pop-in" /> : null}
           </span>
           At least 6 characters.
         </p>

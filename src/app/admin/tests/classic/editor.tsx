@@ -489,8 +489,8 @@ function ImportModal({ onClose, onImport }: { onClose: () => void; onImport: (t:
     }
   };
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="w-full max-w-2xl rounded-2xl bg-card p-5 shadow-pop" onClick={(e) => e.stopPropagation()}>
+    <div className="backdrop-enter fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="sheet-enter w-full max-w-2xl rounded-2xl bg-card p-5 shadow-pop" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div className="font-display text-[18px] font-extrabold">Quick import</div>
           <button onClick={onClose} className="text-muted hover:text-ink" aria-label="Close">

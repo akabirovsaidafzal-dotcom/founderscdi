@@ -26,7 +26,7 @@ export function LevelPicker({ value, onChange, name, compact }: { value: string;
     <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Word levels">
       {name ? <input type="hidden" name={name} value={mixed ? "mixed" : picked.join(",")} /> : null}
       <button type="button" aria-pressed={mixed} onClick={() => onChange("mixed")} className={chip(mixed)}>
-        {mixed ? <Check size={12} strokeWidth={3} /> : null} Mixed
+        {mixed ? <Check size={12} strokeWidth={3} className="pop-in" /> : null} Mixed
       </button>
       {LEVELS.map((l) => (
         <button key={l} type="button" aria-pressed={picked.includes(l)} onClick={() => toggle(l)} className={chip(picked.includes(l))}>

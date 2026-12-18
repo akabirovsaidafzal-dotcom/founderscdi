@@ -67,7 +67,7 @@ export function StudyPackEditor({ quiz: q0, vocab: v0, ai }: { quiz: QuizQ[]; vo
                       aria-label={`Mark option ${String.fromCharCode(65 + oi)} correct`}
                       className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-full border-[1.5px] text-[11px] font-bold leading-none", q.answer === oi ? "border-ok bg-ok text-[#fff]" : "border-line-2 text-muted")}
                     >
-                      {q.answer === oi ? <Check size={12} strokeWidth={3} /> : String.fromCharCode(65 + oi)}
+                      {q.answer === oi ? <Check size={12} strokeWidth={3} className="pop-in" /> : String.fromCharCode(65 + oi)}
                     </button>
                     <input value={o} onChange={(e) => setQ(i, { options: q.options.map((x, k) => (k === oi ? e.target.value : x)) })} placeholder={`Option ${String.fromCharCode(65 + oi)}`} className="h-9 min-w-0 flex-1 bg-transparent text-[13.5px] outline-none" />
                     {q.options.length > 2 ? (

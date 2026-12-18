@@ -618,7 +618,7 @@ function Choice({ active, children, onClick, className, multi }: { active: boole
     >
       {multi ? (
         <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border transition-colors", active ? "border-white bg-white text-ink" : "border-line-2")}>
-          {active ? <Check size={11} strokeWidth={3.5} /> : null}
+          {active ? <Check size={11} strokeWidth={3.5} className="pop-in" /> : null}
         </span>
       ) : null}
       {children}

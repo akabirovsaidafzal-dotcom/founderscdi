@@ -91,7 +91,7 @@ export function AiChecking({ essay, task = 2, open }: { essay?: string; task?: 1
                 return (
                   <li key={c.id} className="flex items-center gap-3">
                     <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full transition-colors duration-300 ${done ? "bg-ok text-[#fff]" : active ? "bg-ink text-white" : "border border-line-2"}`}>
-                      {done ? <Check size={13} strokeWidth={3} /> : active ? <span className="h-2 w-2 animate-pulse rounded-full bg-current" /> : null}
+                      {done ? <Check size={13} strokeWidth={3} className="pop-in" /> : active ? <span className="h-2 w-2 animate-pulse rounded-full bg-current" /> : null}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
