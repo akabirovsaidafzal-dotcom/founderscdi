@@ -545,6 +545,14 @@ html[data-theme="dark"] [data-portal="student"] .glass::before { opacity: 0.25; 
 }
 }
 
+/* ───────── Learning world: fullscreen ─────────
+   The card fills the screen (native fullscreen, or pinned over the page where the browser has none, e.g. iPhone);
+   the map keeps its 1000:707 shape, as large as fits, centred, clear of notches and the home bar. */
+.world-fs { display: grid; place-items: center; width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; border: 0;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+.world-fs-pseudo { position: fixed; inset: 0; z-index: 80; }
+.world-fs .world-fs-map { width: min(100%, calc((100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1000 / 707)); border-radius: 18px; }
+
 /* ───────── Learning world: the next step ───────── */
 .world-next-ring { animation: world-next-ring 2.4s cubic-bezier(.22,1,.36,1) infinite; }
 @keyframes world-next-ring {
