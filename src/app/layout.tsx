@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${onest.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         {/* the student's light/dark choice, applied before the first paint so pages never flash */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("fcdi_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("fcdi_theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}` }} />
       </head>
       <body className="min-h-svh">
         <MotionProvider>{children}</MotionProvider>

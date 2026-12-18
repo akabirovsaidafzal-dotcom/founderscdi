@@ -33,7 +33,7 @@ export function WeakPasswordBanner({ href }: { href: string }) {
       <span>
         <b>You’re using the default password.</b> Change it now — anyone who knows the default could sign in as you.
       </span>
-      <a href={href} className="rounded-lg bg-bad px-3 py-1.5 text-[13px] font-semibold text-white">
+      <a href={href} className="hit-44 rounded-lg bg-red px-3 py-1.5 text-[13px] font-semibold text-white">
         Change password
       </a>
     </div>

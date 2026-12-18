@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useState, useTransition, type CSSProperties } from "react";
+import { useCallback, useEffect, useState, useTransition, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Check, Minus, Plus, ShieldCheck, Sparkles } from "lucide-react";
 import { buildPlan } from "./actions";
 import type { Questionnaire } from "@/lib/plan";
@@ -126,6 +126,12 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
   const [clock] = useState<Time>(() => nowScene());
   const picked: Time = lastTime && q.studyTimes?.includes(lastTime) ? lastTime : (q.studyTimes?.[q.studyTimes.length - 1] ?? clock);
   const scene: Time | null = step === 4 ? picked : null;
+  // site-wide night mode: the whole wizard uses its night look (the schedule step's sky still follows the picked time)
+  const [darkSite, setDarkSite] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setDarkSite(document.documentElement.dataset.theme === "dark"), []);
+  const night = scene === "night" || darkSite;
+  const tint: Time | null = darkSite && scene !== "night" ? "night" : scene;
   const canNext = step === 0 ? (q.goals?.length ?? 0) > 0 : step === 4 ? q.days.length > 0 : true;
 
   const submit = (override?: Questionnaire) => {
@@ -146,15 +152,15 @@ export function Wizard({ name, studentId, isRedo }: { name: string; studentId: s
   return (
     <main
       className="tok-fade relative min-h-svh overflow-hidden bg-paper text-ink"
-      style={scene === "night" ? NIGHT : undefined}
-      data-night={scene === "night" ? "" : undefined}
+      style={night ? NIGHT : undefined}
+      data-night={night ? "" : undefined}
     >
       {(Object.keys(PAGE_TINT) as Time[]).map((k) => (
-        <div key={k} aria-hidden className="pointer-events-none absolute inset-0 transition-opacity duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]" style={{ background: PAGE_TINT[k], opacity: scene === k ? 1 : 0 }} />
+        <div key={k} aria-hidden className="pointer-events-none absolute inset-0 transition-opacity duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]" style={{ background: PAGE_TINT[k], opacity: tint === k ? 1 : 0 }} />
       ))}
       <div className="relative mx-auto flex min-h-svh max-w-[760px] flex-col px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between gap-4">
-          <Image src={scene === "night" ? "/brand/logo-white.png" : "/brand/logo-red.png"} alt="Founders" width={96} height={64} className="h-auto w-[86px] shrink-0" />
+          <Image src={night ? "/brand/logo-white.png" : "/brand/logo-red.png"} alt="Founders" width={96} height={64} className="h-auto w-[86px] shrink-0" />
           <button type="button" onClick={() => submit()} disabled={pending} className="ml-auto min-h-11 whitespace-nowrap rounded-xl px-2 text-[13px] font-semibold text-muted hover:text-ink">
             Skip for now
           </button>
@@ -627,7 +633,7 @@ function Choice({ active, children, onClick, className, multi }: { active: boole
       )}
     >
       {multi ? (
-        <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border transition-colors", active ? "border-white bg-white text-ink" : "border-line-2")}>
+        <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border transition-colors", active ? "border-white bg-white text-[#1f2023]" : "border-line-2")}>
           {active ? <Check size={11} strokeWidth={3.5} className="pop-in" /> : null}
         </span>
       ) : null}
