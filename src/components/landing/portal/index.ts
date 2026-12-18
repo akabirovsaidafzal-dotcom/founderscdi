@@ -1,5 +1,5 @@
 import { ThreeDOM } from "portalgl/three";
-import { AmbientLight, ClippingGroup, DirectionalLight, Group, PMREMGenerator, PerspectiveCamera, Scene, WebGPURenderer, type Material, type Mesh, type Object3D } from "three/webgpu";
+import { AmbientLight, ClippingGroup, DirectionalLight, Group, PMREMGenerator, PerspectiveCamera, Scene, Vector3, WebGPURenderer, type Material, type Mesh, type Object3D } from "three/webgpu";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { BUILDERS } from "./objects";
 import { mountQuads } from "./quads";
@@ -186,9 +186,31 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
       fail("render error");
       return;
     }
+    if (debug) probe();
     if (!shown) {
       shown = true;
       root.dataset.portal = "on";
+    }
+  };
+  // ?3d-debug: each frame, project every visible anchor's centre through the camera onto the canvas and compare it
+  // with its placeholder's centre in the DOM (CSS px). window.__portalAlign holds the worst error seen per slot.
+  const debug = new URLSearchParams(location.search).has("3d-debug");
+  const v = new Vector3();
+  const worst: Record<string, { max: number; frames: number }> = {};
+  if (debug) (window as unknown as { __portalAlign: typeof worst }).__portalAlign = worst;
+  const probe = () => {
+    const c = canvas.getBoundingClientRect();
+    for (const s of slots) {
+      const r = s.el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      s.anchor.getWorldPosition(v).project(camera);
+      const x = c.left + ((v.x + 1) / 2) * c.width;
+      const y = c.top + ((1 - v.y) / 2) * c.height;
+      const err = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+      const k = s.el.dataset["3d"]!;
+      const w = (worst[k] ??= { max: 0, frames: 0 });
+      w.max = Math.max(w.max, err);
+      w.frames++;
     }
   };
   const offTick = opts.onTick(tick);
