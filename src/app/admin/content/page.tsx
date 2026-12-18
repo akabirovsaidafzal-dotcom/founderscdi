@@ -129,7 +129,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
                   {i.status !== "draft" ? (
                     <form action={deleteLibraryItem}>
                       <input type="hidden" name="id" value={i.id} />
-                      <button className="text-[12.5px] font-semibold text-muted hover:text-red">Unpublish</button>
+                      <button className="hit-44 text-[12.5px] font-semibold text-muted hover:text-red">Unpublish</button>
                     </form>
                   ) : null}
                 </Td>

@@ -391,7 +391,7 @@ function QuestionCard({ q, i, t, setQ, move, remove, blob }: { q: LegacyQ; i: nu
             <div key={k} className="flex items-center gap-2">
               <Input value={o.id} onChange={(e) => setQ(i, { options: options.map((x, j) => (j === k ? { ...x, id: e.target.value } : x)) })} className="w-16 text-center" aria-label="Option letter" />
               <Input value={o.text} onChange={(e) => setOpt(k, e.target.value)} placeholder={`Option ${o.id}`} />
-              <button onClick={() => setQ(i, { options: options.filter((_, j) => j !== k) })} className="text-muted hover:text-bad" aria-label="Remove option">
+              <button onClick={() => setQ(i, { options: options.filter((_, j) => j !== k) })} className="hit-44 text-muted hover:text-bad" aria-label="Remove option">
                 <X size={15} />
               </button>
             </div>

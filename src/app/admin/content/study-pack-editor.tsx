@@ -71,7 +71,7 @@ export function StudyPackEditor({ quiz: q0, vocab: v0, ai }: { quiz: QuizQ[]; vo
                     </button>
                     <input value={o} onChange={(e) => setQ(i, { options: q.options.map((x, k) => (k === oi ? e.target.value : x)) })} placeholder={`Option ${String.fromCharCode(65 + oi)}`} className="h-9 min-w-0 flex-1 bg-transparent text-[13.5px] outline-none" />
                     {q.options.length > 2 ? (
-                      <button type="button" aria-label="Remove option" onClick={() => setQ(i, { options: q.options.filter((_, k) => k !== oi), answer: q.answer === oi ? 0 : q.answer > oi ? q.answer - 1 : q.answer })} className="text-muted hover:text-bad">
+                      <button type="button" aria-label="Remove option" onClick={() => setQ(i, { options: q.options.filter((_, k) => k !== oi), answer: q.answer === oi ? 0 : q.answer > oi ? q.answer - 1 : q.answer })} className="hit-44 text-muted hover:text-bad">
                         <Trash2 size={13} />
                       </button>
                     ) : null}

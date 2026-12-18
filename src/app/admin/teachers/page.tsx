@@ -67,7 +67,7 @@ export default async function StaffPage() {
                     <form action={setUserStatus}>
                       <input type="hidden" name="id" value={u.id} />
                       <input type="hidden" name="status" value={u.status === "active" ? "suspended" : "active"} />
-                      <button className="text-[12px] font-semibold text-red-600">{u.status === "active" ? "Suspend" : "Reactivate"}</button>
+                      <button className="hit-44 text-[12px] font-semibold text-red-600">{u.status === "active" ? "Suspend" : "Reactivate"}</button>
                     </form>
                   </div>
                 </Td>

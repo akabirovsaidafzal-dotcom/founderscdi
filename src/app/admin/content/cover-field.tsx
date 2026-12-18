@@ -11,6 +11,8 @@ import { generateCover } from "./cover-actions";
 export function CoverField({ name, defaultValue, defaultBlur, blob, ai }: { name: string; defaultValue?: string; defaultBlur?: string; blob: boolean; ai: boolean }) {
   const [v, setV] = useState(defaultValue ?? "");
   const [blurUrl, setBlurUrl] = useState(defaultBlur ?? "");
+  // sites that send no CORS headers refuse an anonymous-CORS load: show the picture plainly then (no blur copy)
+  const [noCors, setNoCors] = useState<string | null>(null);
   // 16 px wide copy of the cover, stored with the item and shown blurred while the real picture loads
   const makeBlur = (img: HTMLImageElement) => {
     try {
@@ -58,7 +60,14 @@ export function CoverField({ name, defaultValue, defaultBlur, blob, ai }: { name
       {err ? <p className="text-[12.5px] font-semibold text-bad">{err}</p> : null}
       {v ? (
         <div className="relative w-full max-w-[320px] overflow-hidden rounded-xl border border-line bg-paper-2">
-          <img key={v} src={v} alt="Cover preview" crossOrigin="anonymous" onLoad={(e) => makeBlur(e.currentTarget)} className="aspect-[16/8] w-full object-cover" />
+          <img
+            key={v + (noCors === v ? "#plain" : "")}
+            src={v}
+            alt="Cover preview"
+            crossOrigin={noCors === v ? undefined : "anonymous"}
+            onLoad={(e) => (noCors === v ? setBlurUrl("") : makeBlur(e.currentTarget))}
+            onError={() => (noCors === v ? setErr("This picture could not be loaded. Check the link.") : setNoCors(v))}
+            className="aspect-[16/8] w-full object-cover" />
           <button type="button" onClick={() => setV("")} aria-label="Remove cover" className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-[#1f2023]/70 text-[#fff] hover:bg-[#1f2023]">
             <X size={14} />
           </button>

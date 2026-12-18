@@ -346,6 +346,7 @@ function RegisterForm({ teachers, f, set, pw, setPw, privacy, setPrivacy }: Form
           id={`${id}-name`}
           icon={<UserRound size={16} />}
           name="fullName"
+          maxLength={80}
           value={f.fullName}
           onChange={(e) => (set("fullName", e.target.value), touched("fullName"))}
           onBlur={() => {
@@ -378,6 +379,7 @@ function RegisterForm({ teachers, f, set, pw, setPw, privacy, setPrivacy }: Form
           id={`${id}-phone`}
           icon={<Phone size={16} />}
           name="phone"
+          maxLength={25}
           type="tel"
           inputMode="tel"
           autoComplete="tel"
@@ -398,6 +400,7 @@ function RegisterForm({ teachers, f, set, pw, setPw, privacy, setPrivacy }: Form
         <PasswordInput
           id={`${id}-pw`}
           name="password"
+          maxLength={72}
           autoComplete="new-password"
           enterKeyHint="go"
           value={pw}

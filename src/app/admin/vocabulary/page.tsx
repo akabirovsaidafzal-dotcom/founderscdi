@@ -138,7 +138,7 @@ export default async function VocabAdmin({ searchParams }: { searchParams: Promi
                   </form>
                   <form action={deleteWord} className="-mt-8 flex justify-end">
                     <input type="hidden" name="id" value={w.id} />
-                    <button className="flex items-center gap-1 text-[12px] font-semibold text-muted hover:text-red">
+                    <button className="hit-44 flex items-center gap-1 text-[12px] font-semibold text-muted hover:text-red">
                       <Trash2 size={13} /> Delete word
                     </button>
                   </form>

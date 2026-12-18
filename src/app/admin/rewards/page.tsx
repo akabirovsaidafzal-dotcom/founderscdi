@@ -71,13 +71,13 @@ export default async function RewardsAdmin() {
               <form action={saveReward} className="grid gap-2">
                 <input type="hidden" name="id" value={r.id} />
                 <div className="grid grid-cols-[minmax(0,1fr)_100px] gap-2">
-                  <Input name="title" defaultValue={r.title} />
-                  <Input name="cost" type="number" defaultValue={r.cost} />
+                  <Input name="title" aria-label="Reward title" defaultValue={r.title} />
+                  <Input name="cost" type="number" aria-label="Cost (points)" defaultValue={r.cost} />
                 </div>
-                <Input name="description" defaultValue={r.description} />
+                <Input name="description" aria-label="Description" defaultValue={r.description} />
                 <div className="grid grid-cols-2 gap-2">
-                  <Input name="stock" type="number" placeholder="Stock (empty = unlimited)" defaultValue={r.stock ?? ""} />
-                  <Input name="perStudentLimit" type="number" placeholder="Limit per student" defaultValue={r.perStudentLimit ?? ""} />
+                  <Input name="stock" type="number" aria-label="Stock" placeholder="Stock (empty = unlimited)" defaultValue={r.stock ?? ""} />
+                  <Input name="perStudentLimit" type="number" aria-label="Limit per student" placeholder="Limit per student" defaultValue={r.perStudentLimit ?? ""} />
                 </div>
                 <div className="flex flex-wrap items-center gap-4 text-[13px]">
                   <label className="flex items-center gap-1.5">

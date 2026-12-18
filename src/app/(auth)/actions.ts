@@ -114,14 +114,16 @@ const RegisterSchema = z.object({
     .string()
     .trim()
     .min(4, "Please type your full name.")
+    .max(80, "That name is too long (80 characters at most).")
     .refine((s) => s.split(/\s+/).length >= 2, "Please type your first and last name."),
   isFounders: z.enum(["yes", "no"]),
   teacherId: z.string().optional(),
   phone: z
     .string()
     .trim()
+    .max(25, "Enter a valid phone number, e.g. +998 90 123 45 67.")
     .regex(/^\+?[\d\s()-]{9,}$/, "Enter a valid phone number, e.g. +998 90 123 45 67."),
-  password: z.string().min(6, "Use at least 6 characters."),
+  password: z.string().min(6, "Use at least 6 characters.").max(72, "Use 72 characters at most."),
   privacy: z.literal("on", { message: "Please accept the Privacy Policy." }),
 });
 
