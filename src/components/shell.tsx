@@ -220,7 +220,7 @@ export function Shell({
           ref={bar}
           className={cx(
             "sticky top-0 z-30 flex items-center gap-3 px-4 transition-[height,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] sm:px-6 lg:px-8",
-            theme === "student" ? cx("glass rounded-none border-x-0 border-t-0", slim ? "h-12" : "h-16") : "h-16 border-b border-line/70 bg-paper lg:bg-paper/85 lg:backdrop-blur-md",
+            theme === "student" ? cx("glass glass-bar rounded-none border-x-0 border-t-0", slim ? "h-12" : "h-16") : "h-16 border-b border-line/70 bg-paper lg:bg-paper/85 lg:backdrop-blur-md",
           )}
         >
           <button className="hit-44 grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
