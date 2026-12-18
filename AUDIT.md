@@ -1,8 +1,23 @@
 # UI / functional audit (branch `final-audit`, 2026-12-18)
 
-Scope: steps 4–6 of the brief: click-everything functional check, micro-animations, general UI/UX review.
-Steps 1–3 (dark mode for every portal, vocabulary multi-select, fullscreen) were not part of the brief
-handed over in this session, so they are listed under **Questions** rather than guessed at.
+Scope: steps 1–6 of the brief: dark mode for every portal, the plan wizard's multi-select, the fullscreen map,
+the click-everything functional check, micro-animations and a general UI/UX review.
+
+## Steps 1–3
+
+| # | Area | Issue and root cause | Status |
+|---|---|---|---|
+| A | Plan wizard › "What feels hardest?" | **Vocabulary multi-select.** "Your weakest area" (Reading, Listening, Writing, Vocabulary, Typing) stored a single value (`questionnaire.weakest`) and showed radio chips, so Vocabulary could not be chosen together with anything else. Choosing a skill there also ran `setHard([skill])`, which *replaced* everything ticked under "Skills that also feel hard". | **Fixed**: real multi-select (checkbox chips, "N selected", Clear). New optional `weakAreas` array, stored in the existing plan JSON (no DB migration); `weakest` stays the first pick so older plans keep working; the planner gives every marked area extra time. A skill picked there now *adds* to the list below. Checked: picks survive Back/Next, the server receives `weakAreas: [vocabulary, reading, typing]` and the plan builds. The wizard's other multi-selects (goals, skills, question types, writing focus, general, study times) were checked and already toggled correctly. |
+| B | Learning world map | **Fullscreen did not work.** There was no fullscreen: the only map control used the standard "maximize" icon but was "Whole map", which zooms the camera out inside the same card. | **Fixed**: a Fullscreen button (enter/exit icon + label) asks for native fullscreen on the map card straight from the click (webkit prefix for older Safari). Where the browser has none (iPhone Safari) the card is pinned over the page (fixed, 100dvh, safe-area padding, page scroll locked, Esc closes). Leaving via Esc or the browser is followed through `fullscreenchange`. The map keeps its shape, as large as fits, and stays clickable. "Whole map" keeps its job with a locate icon. Tested: native in Chromium, fallback with fullscreen removed at phone size. Not tested on a real iPhone or in Firefox. |
+| C | Teacher, admin, studio portals | **No night mode at all**: the night tokens were scoped to the student area only, and staff headers had no toggle. | **Fixed**: night mode applies to every portal; toggle in every header; the teacher sidebar now uses tokens instead of fixed light hex. |
+| D | Sign-in / sign-up | At night the heading and the "I study at Founders" label were dark-on-dark: the page didn't follow night mode, and text inherited the light body colour. | **Fixed**: the form follows night mode; the brand panel stays near-black. |
+| E | Plan wizard | Ignored site night mode (only its own "night" study-time scene was dark); the tick inside selected chips was white-on-white in the night scene. | **Fixed**. |
+| F | Default-password banner (staff) | Button was white text on light pink at night. | **Fixed**: red with white text, 44 px hit area. |
+| G | Theme on first load | Only a saved choice was applied; `prefers-color-scheme` was ignored. | **Fixed**: the system setting is used on the first visit; a saved choice wins; applied before paint (no flash). |
+
+Hardcoded colours: staff pages already use theme tokens almost everywhere (8 fixed hex values, all on intentionally dark
+or white surfaces). The exam screen and answer review keep the light CDI look in every portal, as before.
+Before/after night screenshots: `../platform-review/dark-mode/` (teacher, admin, account creation, sign-up, plan wizard), plus the fullscreen map.
 
 ## How it was checked
 
@@ -63,13 +78,10 @@ Already in place and kept: route fade (`template.tsx`), sliding sidebar highligh
 
 ## Questions
 
-1. **Steps 1–3**: this session received the brief from step 4 onward. The final output asks for the root cause of the
-   *vocabulary multi-select* bug and the *fullscreen* bug, and for dark-mode before/after shots of the teacher panel,
-   admin panel, account creation and the plan wizard's Vocabulary step. Dark mode currently exists only in the student
-   area (teacher and admin have no toggle), and in this check the plan wizard's multi-select chips toggled correctly.
-   Please send steps 1–3 (or describe the two bugs) so they can be reproduced and fixed rather than guessed.
-2. **Staff dark mode**: should teacher and admin get the same day/night toggle as students? It is a larger change
-   (every staff screen's colours), so it was not started without a decision.
+1. **Which "vocabulary" picker did students report?** The fix covers the plan wizard, where Vocabulary sat in a
+   single-choice row. If the report was about a different screen, please say which one.
+2. **Planner weighting**: each additional weak area now gets +0.75 extra weight (the first gets +1.5, as before).
+   This is a small change to how plans are built; adjust it if Founders wants a different balance.
 
 ## Files changed
 
@@ -81,4 +93,6 @@ Already in place and kept: route fade (`template.tsx`), sliding sidebar highligh
 `src/app/admin/rewards/page.tsx`, `src/app/admin/sessions/page.tsx`, `src/app/admin/teachers/page.tsx`,
 `src/app/admin/content/page.tsx`, `src/app/admin/content/cover-field.tsx`, `src/app/admin/content/study-pack-editor.tsx`,
 `src/app/admin/tests/classic/editor.tsx`, `src/app/admin/vocabulary/page.tsx`, `src/app/admin/vocabulary/unit-details.tsx`,
-`e2e/smoke.spec.ts` (new). No backend or database schema changes.
+`e2e/smoke.spec.ts` (new); steps 1–3 also: `src/components/world/world-map.tsx`, `src/components/password-form.tsx`,
+`src/app/layout.tsx`, `src/app/(auth)/login/page.tsx`, `src/app/onboarding/actions.ts`, `src/lib/plan.ts`, `src/lib/planner.ts`.
+No database schema change: `weakAreas` is an optional field inside the plan's existing questionnaire JSON.
