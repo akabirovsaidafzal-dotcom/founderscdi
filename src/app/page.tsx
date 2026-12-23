@@ -6,6 +6,7 @@ import { getUser, homeFor } from "@/lib/auth";
 import { fmtPoints, seatGoal } from "@/lib/points";
 import { listNews, type NewsItem } from "@/lib/news";
 import { NewsGrid } from "@/components/news";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { FREE } from "@/lib/tier";
 import { buttonClass } from "@/components/ui";
 import { LandingBoot } from "@/components/landing/boot";
@@ -62,12 +63,12 @@ function Nav({ home }: { home: string | null }) {
   return (
     <header data-l-header className="l-header">
       <div className="l-header-bg" aria-hidden />
-      <div className="l-header-row relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
+      <div className="l-header-row relative mx-auto flex h-16 max-w-[1240px] items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-6">
         <Link href="/" className="l-header-logo flex items-center gap-2.5">
           <Image src="/brand/mark-red.png" alt="" width={26} height={28} priority />
-          <span className="font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
+          <span className="l-header-name whitespace-nowrap font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
         </Link>
-        <nav aria-label="Sections" className="hidden items-center gap-6 text-[14px] font-medium text-white/80 md:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-4 whitespace-nowrap text-[14px] font-medium text-white/80 md:flex lg:gap-6">
           <a href="#seat" className="l-nav hit-44 hover:text-white">Free seat</a>
           <a href="#features" className="l-nav hit-44 hover:text-white">Features</a>
           <a href="#world" className="l-nav hit-44 hover:text-white">Learning world</a>
@@ -80,11 +81,12 @@ function Nav({ home }: { home: string | null }) {
           <span>DATE {today()}</span>
         </span>
         <div className="ml-auto flex items-center gap-2 xl:ml-4">
+          <span className="l-theme"><ThemeToggle /></span>
           {home ? (
             <Link href={home} className={buttonClass("primary", "sm")}>Open my dashboard</Link>
           ) : (
             <>
-              <Link href="/login" className="hit-44 inline-flex h-8 items-center rounded-lg px-3 text-[13px] font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white">Sign in</Link>
+              <Link href="/login" className="hit-44 inline-flex h-8 items-center whitespace-nowrap rounded-lg px-2 text-[13px] sm:px-3 font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white">Sign in</Link>
               <Link href="/login?tab=register" className={buttonClass("primary", "sm")}>Start free</Link>
             </>
           )}

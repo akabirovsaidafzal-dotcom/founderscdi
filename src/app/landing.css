@@ -36,6 +36,14 @@ html.lenis, html.lenis body { height: auto; }
 .l-header[data-top] .l-header-row { transform: translateY(6px); }
 .l-header[data-top] .l-header-logo { transform: none; }
 
+/* where the header has no room for the name, the mark stands alone (the name stays for screen readers) */
+@media (max-width: 379px), (min-width: 768px) and (max-width: 899px) {
+  .l-header-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* the site's day / night button, on the always-black header */
+.l-theme button { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.2); color: #fff; box-shadow: none; }
+@media (hover: hover) { .l-theme button:hover { background: rgb(255 255 255 / 0.16); color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .l-theme button, .l-theme svg { transition: none; } }
 .l-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; background: #ed1515; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 
 /* ───────── page-load intro: never covers content, so it never blocks LCP ───────── */
