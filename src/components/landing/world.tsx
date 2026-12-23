@@ -24,7 +24,7 @@ export function World({ points }: { points: string[] }) {
       <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.35fr)] lg:py-32">
         <div>
           <Eyebrow dark>Learning world</Eyebrow>
-          <Title>Your progress is a journey across one island.</Title>
+          <Title className="l-title-md">Your progress is a journey across one island.</Title>
           <p data-r="" className="mt-5 max-w-md text-[17px] leading-relaxed text-white/75">
             Reading jungle, Listening coast and Writing peaks, with Vocabulary, Typing and the Library on the way. Your character moves only when you finish real tasks, and the summit is your IELTS result.
           </p>

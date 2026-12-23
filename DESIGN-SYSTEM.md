@@ -13,7 +13,7 @@ Tailwind's default palette is switched off (`--color-*: initial`), so `bg-green-
 
 | Token | Hex | Use |
 |---|---|---|
-| `red` | `#ED1515` | Primary actions, current step, brand accent |
+| `red` | `#EB1515` | Primary actions, current step, brand accent |
 | `red-deep` | `#C70F0F` | Primary hover, errors, destructive |
 | `ink` | `#1F2023` | Text, dark surfaces, success/done |
 | `ink-soft` | `#3A3B40` | Secondary text, secondary dark fills |

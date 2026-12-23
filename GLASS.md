@@ -47,7 +47,7 @@ Component: `src/components/ui/glass.tsx` (`<GlassSurface>`, `<GlassDefs>`). Styl
 | Muted grey #6B6A70 | light, 62 % (first version) | 2.3 : 1 | ❌ **fixed:** muted becomes ink-soft inside glass, and the fill went 62 → 72 % |
 | Paper #F7F6F4 | night (80 % #2C2D31) over white | **6.7 : 1** | ✅ (was 4.3 : 1 at 66 %, fixed) |
 | White | dark toast (72 % ink) over white | **6.4 : 1** | ✅ |
-| White on brand red #ED1515 (primary buttons; existing brand style) | n/a | 4.45 : 1 | ⚠️ just under 4.5 for normal-size text. This is site-wide and pre-existing; the bold 15 px labels pass the 3:1 large-text rule only if counted as large (they are not). Flagged, not changed: it's a brand decision. |
+| White on red #EB1515 (primary buttons) | n/a | **4.51 : 1** | ✅ (was 4.45 : 1 on #ED1515; darkened by a hair, owner approved) |
 
 ## Performance (measured, `platform-review/tools/throttle.cjs`, local **dev** build, map page while scrolling)
 | | 1× CPU | 6× CPU |

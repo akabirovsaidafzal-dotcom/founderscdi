@@ -7,7 +7,7 @@
  */
 :root {
   /* brand palette */
-  --red: #ed1515;
+  --red: #eb1515; /* a hair under the brand #ed1515, so white text on it passes WCAG AA (4.51:1) */
   --red-deep: #c70f0f;
   --ink: #1f2023;
   --ink-soft: #3a3b40;

@@ -101,7 +101,7 @@ function Hero({ goal }: { goal: number }) {
     <section className="l-hero relative overflow-clip pt-16">
       <div className="l-hero-glow" aria-hidden />
       <div className="l-grid-lines" aria-hidden />
-      <div className="relative mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-28 pt-12 sm:px-6 lg:min-h-[min(calc(100svh-7rem),820px)] lg:grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] lg:pb-32 lg:pt-14">
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-28 pt-12 sm:px-6 lg:min-h-[min(calc(100svh-7rem),820px)] lg:grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] lg:pb-32 lg:pt-28">
         <div className="l-hero-copy">
           <span className="l-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12.5px] font-semibold text-white/90">
             <Gift size={14} className="text-red" aria-hidden /> {fmtPoints(goal)} IELTSPoints = a free official IELTS seat
@@ -156,7 +156,7 @@ function Seat({ goal }: { goal: number }) {
       <SeatJourney steps={SEAT_STEPS} goal={goal}>
         <div className="max-w-2xl">
           <Eyebrow>The free seat</Eyebrow>
-          <Title>The more you practise, the less you pay.</Title>
+          <Title className="l-title-md">The more you practise, the less you pay.</Title>
           <p data-r="" className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink-2">Points are added automatically, and your dashboard always shows how close you are.</p>
         </div>
       </SeatJourney>

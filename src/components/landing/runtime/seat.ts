@@ -10,7 +10,8 @@ export function initSeat({ mm }: RuntimeCtx) {
   const q = gsap.utils.selector(root);
   const goal = Number(root.dataset.goal) || 1_000_000;
 
-  mm.add("(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
+  // pinned only where the whole block fits under the header; shorter screens get the simple reveal
+  mm.add("(min-width: 1024px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)", () => {
     const path = q("[data-path]")[0];
     const items = q("[data-step]");
     const count = q("[data-ticket-pts]")[0];
@@ -45,7 +46,7 @@ export function initSeat({ mm }: RuntimeCtx) {
     };
   });
 
-  mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 699px) and (prefers-reduced-motion: no-preference)", () => {
+  mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 819px) and (prefers-reduced-motion: no-preference)", () => {
     const els = q("[data-step], [data-ticket]");
     gsap.set(els, { y: 32, autoAlpha: 0 });
     ScrollTrigger.batch(els, {

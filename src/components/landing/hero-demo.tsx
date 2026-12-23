@@ -19,8 +19,8 @@ export function HeroDemo({ goal }: { goal: number }) {
   return (
     <div className="relative" data-hero-demo data-goal={goal}>
       {/* 3D cluster (CD, pen, headphones) beside the card: an empty tracked slot, drawn by the 3D layer on capable devices */}
-      <div data-3d="hero" data-clip="false" data-fill="1" data-depth="4" aria-hidden className="pointer-events-auto absolute -left-24 -top-36 z-0 hidden h-56 w-56 lg:block" />
-      <div data-float-a className="pointer-events-none absolute -left-10 -top-24 z-10 hidden w-24 sm:block" aria-hidden>
+      <div data-3d="hero" data-clip="false" data-fill="1" data-depth="4" aria-hidden className="pointer-events-auto absolute -left-12 -top-28 z-0 hidden h-32 w-32 lg:block" />
+      <div data-float-a className="pointer-events-none absolute -top-20 right-0 z-10 hidden w-24 sm:block lg:-left-10 lg:-top-24 lg:right-auto" aria-hidden>
         <img src="/login/01-headphones.webp" alt="" width={96} height={96} className="l-float w-full" style={{ ["--rot" as string]: "-10deg" }} />
       </div>
       <div data-float-b className="pointer-events-none absolute -bottom-14 -right-6 z-10 hidden w-24 sm:block" aria-hidden>

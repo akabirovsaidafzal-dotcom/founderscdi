@@ -18,9 +18,9 @@ export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal
         {/* the seat pass in 3D; the counter on it is the HTML ticket below (same numbers) */}
         <Frame kind="ticket" tab="FREE SEAT · PASS" meta={[["●", "ADMIT ONE"], ["DATE", today()]]} fill={1.5} className="mx-auto aspect-[2/1] w-full max-w-[540px]" note={<><span data-ticket-mirror>{fmtPoints(goal)}</span> / {fmtPoints(goal)}</>} />
       </div>
-      <div className="relative mt-16">
+      <div className="relative mt-16 lg:mt-20">
         {/* the path the scroll draws through the three steps (desktop) */}
-        <svg className="pointer-events-none absolute inset-x-0 -top-10 hidden h-[60px] w-full lg:block" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden>
+        <svg className="pointer-events-none absolute inset-x-0 -top-[66px] hidden h-[60px] w-full lg:block" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden>
           <path d="M40 40 C 200 -10, 260 70, 400 30 S 640 -6, 720 34 S 900 60, 980 18" fill="none" stroke="var(--line-2)" strokeWidth="2" strokeDasharray="4 8" />
           <path data-path d="M40 40 C 200 -10, 260 70, 400 30 S 640 -6, 720 34 S 900 60, 980 18" fill="none" stroke="#ed1515" strokeWidth="3" strokeLinecap="round" pathLength={1000} strokeDasharray="1000 1000" strokeDashoffset="0" />
         </svg>
