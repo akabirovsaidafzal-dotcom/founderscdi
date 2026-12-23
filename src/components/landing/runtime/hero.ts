@@ -5,7 +5,7 @@ import type { RuntimeCtx } from "./index";
 /**
  * Hero: the live Reading test, a ~12 s loop. Timer runs, evidence lights up, Q1–3 resolve with stamps,
  * IELTSPoints fly into the free-seat bar which counts up, then a soft reset. Paused while off-screen.
- * Cursor parallax on the headphones and pen (desktop, fine pointer).
+ * Cursor parallax on the headphones and pen, and the exam screen leans toward the cursor (desktop, fine pointer).
  */
 export function initHero({ mm, caps }: RuntimeCtx) {
   const root = document.querySelector<HTMLElement>("[data-hero-demo]");
@@ -124,7 +124,15 @@ export function initHero({ mm, caps }: RuntimeCtx) {
     const ay = gsap.quickTo(a, "y", { duration: 1.1, ease: "elastic.out(1, 0.55)" });
     const bx = gsap.quickTo(b, "x", { duration: 1.3, ease: "elastic.out(1, 0.5)" });
     const by = gsap.quickTo(b, "y", { duration: 1.3, ease: "elastic.out(1, 0.5)" });
+    const card = root.querySelector<HTMLElement>("[data-tilt]");
     mm.add("(min-width: 1024px) and (pointer: fine)", () => {
+      // same resting angle as .l-demo in landing.css
+      const tilt = { x: 3, y: -7 };
+      const paint = () => {
+        if (card) card.style.transform = `perspective(1400px) rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg)`;
+      };
+      const rx = gsap.quickTo(tilt, "x", { duration: 0.9, ease: "power3.out", onUpdate: paint });
+      const ry = gsap.quickTo(tilt, "y", { duration: 0.9, ease: "power3.out", onUpdate: paint });
       const onMove = (e: PointerEvent) => {
         const nx = e.clientX / window.innerWidth - 0.5;
         const ny = e.clientY / window.innerHeight - 0.5;
@@ -132,9 +140,14 @@ export function initHero({ mm, caps }: RuntimeCtx) {
         ay(ny * 28);
         bx(nx * -24);
         by(ny * -20);
+        rx(3 - ny * 7);
+        ry(-7 + nx * 10);
       };
       window.addEventListener("pointermove", onMove, { passive: true });
-      return () => window.removeEventListener("pointermove", onMove);
+      return () => {
+        window.removeEventListener("pointermove", onMove);
+        card?.style.removeProperty("transform");
+      };
     });
   }
 }

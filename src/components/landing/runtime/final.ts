@@ -1,47 +1,13 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RuntimeCtx } from "./index";
-import { whenNear } from "./caps";
 
 /**
- * Final call to action: the big line reveals word by word (GSAP SplitText, imported on demand), the
- * primary button is magnetic (desktop), and hovering or pressing it bursts red IELTSPoints (DOM dots, no canvas).
+ * Final call to action: the primary button is magnetic (desktop), and hovering or pressing it bursts red IELTSPoints (DOM dots, no canvas).
  */
 export function initFinal({ mm, caps }: RuntimeCtx) {
   const root = document.querySelector<HTMLElement>("[data-l-final]");
   if (!root) return;
-  const title = root.querySelector<HTMLElement>("[data-final-title]");
   const btn = root.querySelector<HTMLElement>("[data-magnet]");
-
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    let alive = true;
-    let split: { revert: () => void } | null = null;
-    let st: ScrollTrigger | null = null;
-    // SplitText is loaded and run only when the final section comes near (it splits and measures the headline)
-    const cancel = title
-      ? whenNear(title, () =>
-      import("gsap/SplitText").then(({ SplitText }) => {
-        if (!alive) return;
-        gsap.registerPlugin(SplitText);
-        const s = SplitText.create(title, { type: "words,lines", mask: "lines", aria: "auto" });
-        split = s;
-        gsap.set(s.words, { yPercent: 110 });
-        st = ScrollTrigger.create({
-          trigger: title,
-          start: "top 85%",
-          once: true,
-          onEnter: () => gsap.to(s.words, { yPercent: 0, duration: 1, stagger: 0.05, ease: "power4.out" }),
-        });
-      }),
-        )
-      : () => {};
-    return () => {
-      alive = false;
-      cancel();
-      st?.kill();
-      split?.revert();
-    };
-  });
 
   if (!btn) return;
   const burst = (n: number) => {

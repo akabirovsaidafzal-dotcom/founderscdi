@@ -25,7 +25,8 @@ export function initSeat({ mm }: RuntimeCtx) {
         // the 3D seat pass is tracked inside the pinned block: re-measure it when the pin starts and ends
         onToggle: () => window.dispatchEvent(new Event("portal:refresh")) },
     });
-    tl.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1 }, 0)
+    // 0-1000, not 0-1: GSAP rounds this property to whole px, so a unit path would jump instead of draw
+    tl.fromTo(path, { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1 }, 0)
       .fromTo(q("[data-ticket-fill]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9 }, 0.05)
       .fromTo(score, { v: 0 }, { v: goal, duration: 0.9, onUpdate: () => {
             const v = fmtPoints(Math.round(score.v / 10000) * 10000);

@@ -9,6 +9,7 @@ import { initWorld } from "./world";
 import { initNews } from "./news";
 import { initFinal } from "./final";
 import { initPortal } from "./portal";
+import { initReveal } from "./reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 // no re-measure on mobile address-bar resizes (keeps scroll steady); still on load, fonts and real resizes
@@ -49,7 +50,7 @@ export function start(): () => void {
     if (bar) gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: caps.reduce ? true : 0.3 } });
     if (header) {
       header.setAttribute("data-top", "");
-      ScrollTrigger.create({ start: 24, end: "max", onToggle: (s) => header.toggleAttribute("data-top", !s.isActive) });
+      ScrollTrigger.create({ start: 24, end: "max", onToggle: (s) => header.toggleAttribute("data-top", !s.isActive && s.progress < 1) });
       return () => header.removeAttribute("data-top");
     }
   });
@@ -93,7 +94,7 @@ export function start(): () => void {
   const timing: [string, number][] | null = location.search.includes("rt-debug") ? [] : null;
   if (timing) (window as unknown as { __rtTiming: typeof timing }).__rtTiming = timing;
   const ctx: RuntimeCtx = { mm, caps, cleanups, lenis };
-  const inits = [initHero, initStats, initSeat, initWorld, initNews, initFinal, initPortal];
+  const inits = [initReveal, initHero, initStats, initSeat, initWorld, initNews, initFinal, initPortal];
   let stopped = false;
   let timer = 0;
   const next = () => {
