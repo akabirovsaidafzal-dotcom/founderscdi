@@ -38,7 +38,13 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
   renderer.domElement.setAttribute("aria-hidden", "true");
   await renderer.init();
 
-  const dom = new ThreeDOM({ renderer, container: document.body, maxPixelRatio: opts.desktop ? 1.5 : 1 });
+  // the canvas is taller than the screen (overscan). In a clipped layer as big as the page it can't hang past the
+  // footer; directly in <body> it kept making the page longer as you scrolled down.
+  const layer = document.createElement("div");
+  layer.className = "l-gl";
+  layer.setAttribute("aria-hidden", "true");
+  (document.querySelector(".landing") ?? document.body).appendChild(layer);
+  const dom = new ThreeDOM({ renderer, container: layer, maxPixelRatio: opts.desktop ? 1.5 : 1 });
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.z = 0;
@@ -247,6 +253,7 @@ export async function mountPortal(opts: PortalOptions): Promise<() => void> {
     backend?.gl?.getExtension("WEBGL_lose_context")?.loseContext();
     backend?.device?.destroy();
     canvas.remove();
+    layer.remove();
     if (debug) delete (window as unknown as { __portalAlign?: unknown }).__portalAlign;
   };
 }

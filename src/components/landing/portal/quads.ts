@@ -20,7 +20,15 @@ export function mountQuads(dom: ThreeDOM) {
   // lazy images decode only once the browser loads them (near the viewport): attach each plane when ready, never block
   const attach = (img: HTMLImageElement) => {
     if (dead) return;
-    const tex = new Texture(img);
+    // through a canvas: with srcset, naturalWidth is the layout size, not the file's pixel size, and WebGL refuses
+    // an <img> upload when the two differ (the island then vanished: its <img> hidden, its plane empty)
+    const src = document.createElement("canvas");
+    src.width = img.naturalWidth;
+    src.height = img.naturalHeight;
+    const pen = src.getContext("2d");
+    if (!pen) return; // no plane: the <img> simply stays
+    pen.drawImage(img, 0, 0, src.width, src.height);
+    const tex = new Texture(src);
     tex.colorSpace = SRGBColorSpace;
     tex.needsUpdate = true;
     const geo = new PlaneGeometry(1, 1, 48, 34);
