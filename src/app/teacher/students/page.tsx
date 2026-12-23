@@ -17,9 +17,9 @@ export default async function TeacherStudents({ searchParams }: { searchParams: 
       <form className="mb-4 flex flex-wrap gap-2">
         <div className="relative w-full sm:w-80">
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-          <input name="q" defaultValue={sp.q} placeholder="Name, student ID, group or phone" className="h-11 w-full rounded-2xl border border-line bg-card pl-10 pr-3 text-[14px] outline-none focus:border-ink" />
+          <input name="q" type="search" aria-label="Search students" defaultValue={sp.q} placeholder="Name, student ID, group or phone" className="h-11 w-full rounded-2xl border border-line bg-card pl-10 pr-3 text-[14px] outline-none focus:border-ink" />
         </div>
-        <select name="f" defaultValue={sp.f ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
+        <select name="f" aria-label="Filter students" defaultValue={sp.f ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
           <option value="">All students</option>
           <option value="declining">Declining</option>
           <option value="inactive">Inactive 7d+</option>

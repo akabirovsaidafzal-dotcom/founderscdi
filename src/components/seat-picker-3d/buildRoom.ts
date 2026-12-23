@@ -166,7 +166,7 @@ export function buildRoom(stage: HTMLElement, h: Handlers): RoomApi | null {
   const SHADOWS = !IS_MOBILE;
   renderer.shadowMap.enabled = SHADOWS;
   if (SHADOWS) {
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
   }
   const canvas = renderer.domElement;

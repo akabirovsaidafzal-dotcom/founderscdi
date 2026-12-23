@@ -87,11 +87,23 @@ export default async function SessionsAdmin({ searchParams }: { searchParams: Pr
           <Card className="p-4">
             <div className="mb-2 text-[13px] font-bold">Extra session</div>
             <form action={saveSession} className="grid gap-2">
-              <Input type="date" name="date" required />
-              <Input name="startTime" defaultValue="10:00" />
-              <Input name="endTime" defaultValue="13:00" />
-              <Input name="location" defaultValue="Founders English School — main branch" />
-              <Input type="number" name="capacity" defaultValue={10} min={1} />
+              <Field label="Date">
+                <Input type="date" name="date" required />
+              </Field>
+              <div className="grid grid-cols-2 gap-2">
+                <Field label="Start">
+                  <Input name="startTime" defaultValue="10:00" />
+                </Field>
+                <Field label="End">
+                  <Input name="endTime" defaultValue="13:00" />
+                </Field>
+              </div>
+              <Field label="Location">
+                <Input name="location" defaultValue="Founders English School — main branch" />
+              </Field>
+              <Field label="Capacity">
+                <Input type="number" name="capacity" defaultValue={10} min={1} />
+              </Field>
               <Button size="sm" variant="dark">Create</Button>
             </form>
           </Card>

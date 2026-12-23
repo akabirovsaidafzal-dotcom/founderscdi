@@ -89,9 +89,9 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
       <form className="mb-4 flex flex-wrap gap-2">
         <div className="relative w-full sm:w-72">
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-          <input name="q" defaultValue={sp.q} placeholder="Name, ID, group, phone" className="h-11 w-full rounded-2xl border border-line bg-card pl-10 pr-3 text-[14px] outline-none focus:border-ink" />
+          <input name="q" type="search" aria-label="Search students" defaultValue={sp.q} placeholder="Name, ID, group, phone" className="h-11 w-full rounded-2xl border border-line bg-card pl-10 pr-3 text-[14px] outline-none focus:border-ink" />
         </div>
-        <select name="t" defaultValue={sp.t ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
+        <select name="t" aria-label="Teacher" defaultValue={sp.t ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
           <option value="">All teachers</option>
           {teachers.map((t) => (
             <option key={t.id} value={t.id}>
@@ -99,12 +99,12 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
             </option>
           ))}
         </select>
-        <select name="type" defaultValue={sp.type ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
+        <select name="type" aria-label="Student type" defaultValue={sp.type ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
           <option value="">Founders & external</option>
           <option value="founders">Founders students</option>
           <option value="external">External users</option>
         </select>
-        <select name="s" defaultValue={sp.s ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
+        <select name="s" aria-label="Status" defaultValue={sp.s ?? ""} className="h-11 rounded-2xl border border-line bg-card px-3 text-[14px]">
           <option value="">Any status</option>
           <option value="active">Active</option>
           <option value="suspended">Suspended</option>

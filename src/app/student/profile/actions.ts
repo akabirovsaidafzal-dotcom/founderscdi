@@ -37,6 +37,9 @@ export async function updateProfile(_: FormState, form: FormData): Promise<FormS
   const phone = String(form.get("phone") ?? "").trim();
   const examDate = String(form.get("examDate") ?? "") || null;
   const target = Number(form.get("targetBand")) || null;
+  if (phone && (phone.length > 25 || !/^\+?[\d\s()-]{9,}$/.test(phone))) return { error: "Enter a valid phone number, e.g. +998 90 123 45 67." };
+  if (examDate && (!/^\d{4}-\d{2}-\d{2}$/.test(examDate) || Number.isNaN(Date.parse(examDate)))) return { error: "Choose a valid exam date." };
+  if (target !== null && (target < 4 || target > 9 || target * 2 !== Math.round(target * 2))) return { error: "Choose a target band between 4.0 and 9.0." };
   const db = await getDb();
   await db.update(schema.users).set({ phone: phone || null, examDate, targetBand: target }).where(eq(schema.users.id, u.id));
   revalidatePath("/student/profile");
@@ -49,6 +52,7 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
   const next = String(form.get("next") ?? "");
   const staff = u.role !== "student";
   if (next.length < (staff ? 8 : 6)) return { error: `Use at least ${staff ? 8 : 6} characters.` };
+  if (next.length > 72) return { error: "Use 72 characters at most." };
   if (staff && /^(superadmin|teacher|creator|admin)\d*$/i.test(next)) return { error: "Choose a password that isn’t based on your role." };
   if (next === cur) return { error: "The new password is the same as the current one." };
   if (!(await verifyPassword(cur, u.passwordHash))) return { error: "Current password is not correct." };

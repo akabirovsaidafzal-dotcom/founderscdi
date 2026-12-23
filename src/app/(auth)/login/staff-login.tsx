@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { useActionState, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Fingerprint, GraduationCap, Loader2, LockKeyhole, PenTool, ShieldCheck, UserRound } from "lucide-react";
 import { signIn, type AuthState } from "../actions";
+import { useAuthSubmit } from "./use-auth-submit";
 import { useFinishSignIn } from "@/components/tab-lock";
 
 export type Portal = "admin" | "teacher" | "studio";
@@ -59,7 +60,11 @@ export const themeVars = (p: (typeof PORTAL)[Portal]) =>
 
 export function StaffLogin({ portal, showBack, studentHref = "/login" }: { portal: Portal; showBack: boolean; studentHref?: string }) {
   const p = PORTAL[portal];
-  const [state, action, pending] = useActionState<AuthState, FormData>(signIn, undefined);
+  const [noJsState, action] = useActionState<AuthState, FormData>(signIn, undefined); // only used when JavaScript is off
+  // submitted from onSubmit, not <form action>: React 19 resets a form after an action, wiping what was typed
+  const submit = useAuthSubmit(signIn);
+  const state = submit.state ?? noJsState;
+  const pending = submit.pending;
   const [show, setShow] = useState(false);
   useFinishSignIn(state);
 
@@ -113,7 +118,7 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
               <Image src={p.dark ? "/brand/mark-white.png" : "/brand/mark-red.png"} alt="" width={22} height={24} className="ml-auto opacity-50" />
             </div>
 
-            <form action={action} className="mt-7">
+            <form action={action} onSubmit={(e) => (e.preventDefault(), submit.run(new FormData(e.currentTarget)))} className="mt-7">
               <input type="hidden" name="mode" value="id" />
               <input type="hidden" name="portal" value={portal} />
               <label className="block">
@@ -124,6 +129,7 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
                     name="identifier"
                     autoComplete="username"
                     autoCapitalize="none"
+                    autoCorrect="off"
                     spellCheck={false}
                     required
                     autoFocus
@@ -139,16 +145,19 @@ export function StaffLogin({ portal, showBack, studentHref = "/login" }: { porta
                     name="password"
                     type={show ? "text" : "password"}
                     autoComplete="current-password"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     required
                     className="h-12 w-full rounded-xl border border-[var(--ln)] bg-[var(--fld)] pl-10 pr-11 text-base text-[var(--fg)] outline-none transition focus:border-[var(--acc)] sm:text-[15px]"
                   />
-                  <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[var(--fg-3)] transition hover:text-[var(--fg)]" aria-label={show ? "Hide password" : "Show password"}>
+                  <button type="button" onPointerDown={(e) => e.preventDefault()} onClick={() => setShow((s) => !s)} className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[var(--fg-3)] transition hover:text-[var(--fg)]" aria-label={show ? "Hide password" : "Show password"}>
                     {show ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </span>
               </label>
               {state?.error ? (
-                <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} role="alert" className="mt-4 rounded-xl px-3 py-2 text-[13px] leading-snug" style={{ background: p.dark ? "rgb(237 21 21 / 0.16)" : "#f6dcd6", color: p.dark ? "#f6dcd6" : "#c70f0f" }}>
+                <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} role="alert" className="mt-4 rounded-xl px-3 py-2 text-[13px] leading-snug" style={{ background: p.dark ? "rgb(237 21 21 / 0.16)" : "#ffffff", color: p.dark ? "#ffffff" : "#c70f0f", border: "1px solid rgb(237 21 21 / 0.35)" }}>
                   {state.error}
                 </motion.p>
               ) : null}

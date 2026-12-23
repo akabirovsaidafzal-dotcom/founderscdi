@@ -58,6 +58,8 @@ export type Questionnaire = {
   /** Band estimates from the placement check. */
   placement?: Partial<Record<"reading" | "listening" | "writing" | "vocabulary", number>>;
   weakest?: Area | null;
+  /** Every area the student marked as weak (the first is `weakest`). Optional so older plans stay valid. */
+  weakAreas?: Area[];
 };
 
 const SELF_LEVEL_BAND = { beginner: 4.5, intermediate: 5.5, upper: 6.0, advanced: 6.5 } as const;
@@ -147,6 +149,7 @@ async function plannerInput(studentId: string, q: Questionnaire, today: string):
     target: q.targetBand,
     levels: levels as PlannerInput["levels"],
     weakest,
+    weakAreas: q.weakAreas ?? (weakest ? [weakest] : []),
     vocabDue: Number(due),
     drills: { reading: readWanted.slice(0, 4), listening: listenWanted.slice(0, 3) },
     labels: CATEGORY_LABEL,

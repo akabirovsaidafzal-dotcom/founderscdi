@@ -25,6 +25,7 @@ const Q = z.object({
   weeks: z.number().int().min(1).max(52).nullable().optional(),
   placement: z.object({ reading: z.number(), listening: z.number(), writing: z.number(), vocabulary: z.number() }).partial().optional(),
   weakest: z.enum(["vocabulary", "reading", "listening", "writing", "typing", "library"]).nullable().optional(),
+  weakAreas: z.array(z.enum(["vocabulary", "reading", "listening", "writing", "typing", "library"])).max(6).optional(),
 });
 
 export async function buildPlan(input: Questionnaire) {

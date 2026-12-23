@@ -391,7 +391,7 @@ function QuestionCard({ q, i, t, setQ, move, remove, blob }: { q: LegacyQ; i: nu
             <div key={k} className="flex items-center gap-2">
               <Input value={o.id} onChange={(e) => setQ(i, { options: options.map((x, j) => (j === k ? { ...x, id: e.target.value } : x)) })} className="w-16 text-center" aria-label="Option letter" />
               <Input value={o.text} onChange={(e) => setOpt(k, e.target.value)} placeholder={`Option ${o.id}`} />
-              <button onClick={() => setQ(i, { options: options.filter((_, j) => j !== k) })} className="text-muted hover:text-bad" aria-label="Remove option">
+              <button onClick={() => setQ(i, { options: options.filter((_, j) => j !== k) })} className="hit-44 text-muted hover:text-bad" aria-label="Remove option">
                 <X size={15} />
               </button>
             </div>
@@ -489,8 +489,8 @@ function ImportModal({ onClose, onImport }: { onClose: () => void; onImport: (t:
     }
   };
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="w-full max-w-2xl rounded-2xl bg-card p-5 shadow-pop" onClick={(e) => e.stopPropagation()}>
+    <div className="backdrop-enter fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="sheet-enter w-full max-w-2xl rounded-2xl bg-card p-5 shadow-pop" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div className="font-display text-[18px] font-extrabold">Quick import</div>
           <button onClick={onClose} className="text-muted hover:text-ink" aria-label="Close">

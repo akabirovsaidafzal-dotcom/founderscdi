@@ -12,6 +12,8 @@ import { Stage } from "./stage";
 import { StaffLogin } from "./staff-login";
 
 export const metadata = { title: "Sign in" };
+/* the phone keyboard shrinks the layout instead of covering the form, so the submit button stays reachable */
+export const viewport = { themeColor: "#ED1515", interactiveWidget: "resizes-content" as const };
 
 /** Every image placed in /public/login appears on the sign-in stage (sorted by file name). */
 function loginImages() {
@@ -56,7 +58,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const video = local ? "/videos/login.mp4" : process.env.NEXT_PUBLIC_LOGIN_VIDEO_URL || "https://founderscdi.uz/videos/login.mp4";
 
   return (
-    <main className="relative grid min-h-svh bg-paper lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
+    // data-portal: the sign-in / sign-up form follows night mode like the rest of the site
+    <main data-portal="auth" className="relative grid min-h-svh bg-paper text-ink lg:grid-cols-[minmax(0,1.15fr)_minmax(440px,1fr)]">
       {resume}
       {expired}
       <Stage video={video} images={loginImages()} />

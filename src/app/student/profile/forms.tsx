@@ -41,7 +41,7 @@ export function ProfileForms({ teachers, current }: { teachers: { id: string; na
         <CardHeader title="Goal & contact" action={<Link href="/onboarding?redo=1" className="text-[13px] font-semibold text-red">Rebuild plan →</Link>} />
         <form action={pAction} className="grid gap-4 p-5 sm:grid-cols-3">
           <Field label="Phone">
-            <Input name="phone" defaultValue={current.phone} />
+            <Input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={25} placeholder="+998 90 123 45 67" defaultValue={current.phone} />
           </Field>
           <Field label="Exam date">
             <Input name="examDate" type="date" defaultValue={current.examDate} />

@@ -20,7 +20,10 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
   const plan = await activePlan(u.id);
   if (!plan)
     return (
-      <EmptyState title="No plan yet" body="Answer a few questions to build your plan." action={<LinkButton href="/onboarding?redo=1">Build my plan</LinkButton>} />
+      <div>
+        <PageHeader title="My plan" />
+        <EmptyState title="No plan yet" body="Answer a few questions to build your plan." action={<LinkButton href="/onboarding?redo=1">Build my plan</LinkButton>} />
+      </div>
     );
   const offset = Number(sp.w ?? 0) || 0;
   const today = isoDay();

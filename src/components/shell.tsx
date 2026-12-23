@@ -75,7 +75,8 @@ export type ShellTheme = "student" | "teacher" | "admin" | "studio";
 /* Each portal has its own identity; the student site keeps the warm Founders paper look. */
 const THEMES: Record<ShellTheme, Record<string, string>> = {
   student: { "--sb": "var(--paper)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--paper-2)", "--sb-active": "var(--card)", "--sb-line": "var(--line)", "--accent": "var(--red)", "--accent-soft": "var(--red-50)" },
-  teacher: { "--sb": "#eeecea", "--sb-fg": "#1f2023", "--sb-muted": "#6b6a70", "--sb-hover": "#e2dfdb", "--sb-active": "#ffffff", "--sb-line": "#e2dfdb", "--accent": "#c70f0f", "--accent-soft": "#f6dcd6", "--on-accent": "#ffffff", "--pill-bg": "#f6dcd6", "--pill-fg": "#c70f0f" },
+  // tokens, not fixed hex: the teacher sidebar follows day / night like the page (admin and studio sidebars are dark in both)
+  teacher: { "--sb": "var(--paper-2)", "--sb-fg": "var(--ink)", "--sb-muted": "var(--muted)", "--sb-hover": "var(--line)", "--sb-active": "var(--card)", "--sb-line": "var(--line)", "--accent": "var(--accent-ink)", "--accent-soft": "var(--red-50)", "--on-accent": "#ffffff", "--pill-bg": "var(--red-50)", "--pill-fg": "var(--accent-ink)" },
   admin: { "--sb": "#1f2023", "--sb-fg": "#f7f6f4", "--sb-muted": "rgb(255 255 255 / 0.55)", "--sb-hover": "rgb(255 255 255 / 0.06)", "--sb-active": "rgb(255 255 255 / 0.10)", "--sb-line": "rgb(255 255 255 / 0.08)", "--accent": "#ed1515", "--accent-soft": "rgb(237 21 21 / 0.16)", "--on-accent": "#ffffff", "--pill-bg": "#1f2023", "--pill-fg": "#ed1515" },
   studio: { "--sb": "#3a3b40", "--sb-fg": "#ffffff", "--sb-muted": "rgb(255 255 255 / 0.6)", "--sb-hover": "rgb(255 255 255 / 0.07)", "--sb-active": "rgb(255 255 255 / 0.12)", "--sb-line": "rgb(255 255 255 / 0.10)", "--accent": "#f6dcd6", "--accent-soft": "rgb(246 220 214 / 0.16)", "--on-accent": "#1f2023", "--pill-bg": "#3a3b40", "--pill-fg": "#f6dcd6" },
 };
@@ -220,7 +221,7 @@ export function Shell({
           ref={bar}
           className={cx(
             "sticky top-0 z-30 flex items-center gap-3 px-4 transition-[height,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] sm:px-6 lg:px-8",
-            theme === "student" ? cx("glass rounded-none border-x-0 border-t-0", slim ? "h-12" : "h-16") : "h-16 border-b border-line/70 bg-paper lg:bg-paper/85 lg:backdrop-blur-md",
+            theme === "student" ? cx("glass glass-bar rounded-none border-x-0 border-t-0", slim ? "h-12" : "h-16") : "h-16 border-b border-line/70 bg-paper lg:bg-paper/85 lg:backdrop-blur-md",
           )}
         >
           <button className="hit-44 grid h-10 w-10 place-items-center rounded-xl hover:bg-paper-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
@@ -246,7 +247,7 @@ export function Shell({
               <span className="hidden text-muted sm:inline">IELTSPoints</span>
             </Link>
           ) : null}
-          {theme === "student" ? <ThemeToggle /> : null}
+          <ThemeToggle />
           <Notifications items={notifications} />
         </header>
         {theme === "student" ? <GlassDefs /> : null}

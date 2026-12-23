@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { ArrowRight, BookOpen, Check, Flag, Flame, Headphones, Keyboard, Languages, Library, Maximize2, Minimize2, Mountain, PenLine, RotateCcw, Sparkles, Star } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Flag, Flame, Headphones, Keyboard, Languages, Library, Locate, Maximize, Minimize, Mountain, PenLine, RotateCcw, Sparkles, Star } from "lucide-react";
 import type { Checkpoint, FeatureKey, IeltsResult, IslandKey, Journey, TodayTask } from "@/lib/journey";
 import { recordIeltsResult } from "@/app/student/world/actions";
 import { CHARACTERS, Character, DEFAULT_CHARACTER } from "./avatar";
@@ -93,6 +93,45 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   const [toast, setToast] = useState<string | null>(journey.replanned);
   const [summit, setSummit] = useState<IeltsResult | null>(null);
   const [whole, setWhole] = useState(false);
+  /* Fullscreen: native where the browser allows it on an element (Chrome, Firefox, desktop Safari via webkit*),
+     otherwise (iPhone Safari) the card is pinned over the page as a CSS pseudo-fullscreen. */
+  const fsRef = useRef<HTMLDivElement>(null);
+  const [fs, setFs] = useState<"off" | "native" | "pseudo">("off");
+  type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> | void };
+  type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+  const enterFs = async () => {
+    const el = fsRef.current as FsEl | null;
+    if (!el) return;
+    const req = el.requestFullscreen?.bind(el) ?? el.webkitRequestFullscreen?.bind(el);
+    try {
+      if (!req) throw new Error("no fullscreen");
+      await req(); // must run straight from the click (user gesture)
+      setFs("native");
+    } catch {
+      setFs("pseudo");
+    }
+  };
+  const exitFs = () => {
+    const d = document as FsDoc;
+    if (fs === "native" && (d.fullscreenElement || d.webkitFullscreenElement)) (d.exitFullscreen?.bind(d) ?? d.webkitExitFullscreen?.bind(d))?.();
+    setFs("off");
+  };
+  useEffect(() => {
+    const d = document as FsDoc;
+    // Esc / the browser's own exit leave native fullscreen: follow it
+    const onChange = () => { if (!d.fullscreenElement && !d.webkitFullscreenElement) setFs((s) => (s === "native" ? "off" : s)); };
+    document.addEventListener("fullscreenchange", onChange);
+    document.addEventListener("webkitfullscreenchange", onChange);
+    return () => { document.removeEventListener("fullscreenchange", onChange); document.removeEventListener("webkitfullscreenchange", onChange); };
+  }, []);
+  useEffect(() => {
+    if (fs !== "pseudo") return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFs("off");
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // the page behind must not scroll
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [fs]);
   const zoom = useZoom(compact);
   const mapRef = useRef<HTMLDivElement>(null);
   const [offscreen, setOffscreen] = useState(false);
@@ -159,7 +198,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   const cam = { width: `${z * 100}%`, height: `${z * 100}%`, left: `${clamp(50 - fx * z * 100, 100 - z * 100)}%`, top: `${clamp(50 - fy * z * 100, 100 - z * 100)}%` };
 
   const map = (
-    <div ref={mapRef} data-paused={offscreen || undefined} className={cx("world-canvas relative w-full select-none overflow-hidden", compact && "pointer-events-none")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
+    <div ref={mapRef} data-paused={offscreen || undefined} className={cx("world-canvas relative w-full select-none overflow-hidden", compact && "pointer-events-none", fs !== "off" && "world-fs-map")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
       <motion.div className="absolute" initial={compact || reduce ? cam : { width: "100%", height: "100%", left: "0%", top: "0%" }} animate={cam} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 70, damping: 18, mass: 1, delay: 0.25 }}>
         {/* background only: the picture and the paths may be soft, nothing interactive is */}
         <IslandArt priority={!compact} />
@@ -242,12 +281,29 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         {next && heroAt && !compact ? <HeroNode at={heroAt} title={next.title} minutes={next.minutes} href={next.href} place={next.place} /> : null}
       </motion.div>
 
-      {!compact && heroAt ? (
-        <GlassSurface flat interactive className="absolute right-2 top-2 z-30 rounded-full sm:right-3 sm:top-3">
-          <button type="button" onClick={() => setWhole((w) => !w)} className="flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold text-ink" aria-pressed={whole}>
-            {whole ? <Minimize2 size={15} /> : <Maximize2 size={15} />} {whole ? "Focus next step" : "Whole map"}
-          </button>
-        </GlassSurface>
+      {!compact ? (
+        <div className="absolute right-2 top-2 z-30 flex gap-2 sm:right-3 sm:top-3">
+          {heroAt ? (
+            <GlassSurface flat interactive className="rounded-full">
+              <button type="button" onClick={() => setWhole((w) => !w)} className="flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold text-ink" aria-pressed={whole}>
+                <Locate size={15} /> {whole ? "Focus next step" : "Whole map"}
+              </button>
+            </GlassSurface>
+          ) : null}
+          <GlassSurface flat interactive className="rounded-full">
+            <button
+              type="button"
+              onClick={() => (fs === "off" ? enterFs() : exitFs())}
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-ink"
+              aria-pressed={fs !== "off"}
+              aria-label={fs === "off" ? "Fullscreen map" : "Exit fullscreen"}
+              title={fs === "off" ? "Fullscreen" : "Exit fullscreen (Esc)"}
+            >
+              {fs === "off" ? <Maximize size={15} /> : <Minimize size={15} />}
+              <span className="hidden sm:inline">{fs === "off" ? "Fullscreen" : "Exit"}</span>
+            </button>
+          </GlassSurface>
+        </div>
       ) : null}
       <AnimatePresence>
         {toast && !compact ? (
@@ -266,7 +322,11 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="relative min-w-0">
-        <div className="on-color relative overflow-hidden rounded-3xl border border-line bg-cover bg-center p-1 shadow-soft sm:p-2" style={{ backgroundImage: `url(/world/sky-900.webp), url(${SKY_LQIP})` }}>
+        <div
+          ref={fsRef}
+          className={cx("on-color relative overflow-hidden rounded-3xl border border-line bg-cover bg-center p-1 shadow-soft sm:p-2", fs !== "off" && "world-fs", fs === "pseudo" && "world-fs-pseudo")}
+          style={{ backgroundImage: `url(/world/sky-900.webp), url(${SKY_LQIP})` }}
+        >
           {map}
         </div>
         <NextCard journey={journey} />

@@ -49,7 +49,7 @@ export function UnitDetails({ description, icon, ai }: { description: string; ic
         {open ? (
           <>
             <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-            <div className="absolute right-0 z-40 mt-1.5 grid w-[288px] grid-cols-6 gap-1 rounded-2xl border border-line bg-card p-2 shadow-pop">
+            <div className="pop-enter absolute right-0 z-40 mt-1.5 grid w-[288px] grid-cols-6 gap-1 rounded-2xl border border-line bg-card p-2 shadow-pop">
               {VOCAB_ICON_NAMES.map((n) => (
                 <button
                   key={n}
@@ -63,7 +63,7 @@ export function UnitDetails({ description, icon, ai }: { description: string; ic
                   className={cx("relative grid h-10 w-10 place-items-center rounded-xl transition", ic === n ? "bg-ink text-white" : "text-ink-2 hover:bg-paper-2")}
                 >
                   <VocabIcon name={n} className="h-[18px] w-[18px]" />
-                  {ic === n ? <Check size={10} strokeWidth={3} className="absolute right-1 top-1" /> : null}
+                  {ic === n ? <Check size={10} strokeWidth={3} className="pop-in absolute right-1 top-1" /> : null}
                 </button>
               ))}
             </div>

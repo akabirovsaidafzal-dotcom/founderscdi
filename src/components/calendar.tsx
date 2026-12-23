@@ -55,7 +55,7 @@ export function MonthCalendar({ month, events, basePath }: { month: string; even
             <div
               key={i}
               className={cx(
-                "min-h-[74px] rounded-xl border p-1.5 text-left",
+                "relative min-h-[74px] rounded-xl border p-1.5 text-left",
                 d ? "border-line bg-card" : "border-transparent",
                 d === today && "ring-2 ring-red/60",
               )}
@@ -64,12 +64,14 @@ export function MonthCalendar({ month, events, basePath }: { month: string; even
               <div className="mt-1 space-y-1">
                 {ev.slice(0, 2).map((e, k) =>
                   e.href ? (
-                    <Link key={k} href={e.href} className={cx("block truncate rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold", TONE[e.tone])} title={e.label}>
-                      {e.label}
+                    // phones: a day cell is ~45px wide, so the label would truncate to one letter. The event shows as a
+                    // coloured bar, the whole day cell is the tap target, and the label is read out / shown on hover.
+                    <Link key={k} href={e.href} aria-label={e.label} className={cx("block h-2 truncate rounded-md text-[10.5px] font-semibold sm:h-auto sm:px-1.5 sm:py-0.5", k === 0 && "max-sm:after:absolute max-sm:after:inset-0", TONE[e.tone])} title={e.label}>
+                      <span className="max-sm:sr-only">{e.label}</span>
                     </Link>
                   ) : (
-                    <div key={k} className={cx("truncate rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold", TONE[e.tone])} title={e.label}>
-                      {e.label}
+                    <div key={k} className={cx("h-2 truncate rounded-md text-[10.5px] font-semibold sm:h-auto sm:px-1.5 sm:py-0.5", TONE[e.tone])} title={e.label}>
+                      <span className="max-sm:sr-only">{e.label}</span>
                     </div>
                   ),
                 )}
