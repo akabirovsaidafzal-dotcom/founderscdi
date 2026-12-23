@@ -29,7 +29,11 @@ type Props = {
   durationMin: number;
 };
 
-type Phase = "running" | "submitting" | "done";
+type Phase = "running" | "submitting" | "unsent" | "done";
+type SubmitOpts = { auto?: boolean; forfeit?: boolean };
+/** How long one submit request may hang, and how often an unsent exam is tried again. */
+const SUBMIT_TIMEOUT_MS = 20_000;
+const RESEND_EVERY_MS = 8_000;
 type NavQ = { qid: string; number: number; partIndex: number };
 
 const SKILL_LABEL: Record<string, string> = { listening: "IELTS Listening", reading: "IELTS Reading", writing: "IELTS Writing" };
@@ -61,6 +65,10 @@ export function ExamRunner(p: Props) {
   const [audioError, setAudioError] = useState(false);
   const [doneInfo, setDoneInfo] = useState<{ band: number | null; status: string } | null>(null);
   const submittedRef = useRef(false);
+  // submitted by the student (or the clock) but not yet confirmed by the server
+  const unsent = useRef<SubmitOpts | null>(null);
+  const sending = useRef(false);
+  const [signedOut, setSignedOut] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const skill = p.content.skill;
   const isWriting = skill === "writing";
@@ -137,44 +145,78 @@ export function ExamRunner(p: Props) {
     router.replace(`/student/history/${p.attemptId}?just=1`);
   }, [p.attemptId, router]);
 
-  const submit = useCallback(
-    async (opts: { auto?: boolean; forfeit?: boolean }) => {
-      if (submittedRef.current) return;
-      submittedRef.current = true;
-      setPhase("submitting");
-      audioRef.current?.pause();
-      let info = { band: null as number | null, status: opts.forfeit ? "forfeited" : "submitted" };
-      for (let i = 0; i < 4; i++) {
-        try {
-          const r = await fetch(`/api/attempts/${p.attemptId}/submit`, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ answers: latest.current.answers, annotations: latest.current.annotations, ...opts }),
-          });
-          if (r.ok) {
-            info = await r.json();
-            break;
-          }
-        } catch {
-          await new Promise((res) => setTimeout(res, 1500 * (i + 1)));
-        }
+  /** One submit request. True only when the server confirmed it: the exam never says "submitted" before that. */
+  const send = useCallback(
+    async (opts: SubmitOpts) => {
+      if (sending.current) return false;
+      sending.current = true;
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), SUBMIT_TIMEOUT_MS);
+      let info: { band: number | null; status: string };
+      try {
+        const r = await fetch(`/api/attempts/${p.attemptId}/submit`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ answers: latest.current.answers, annotations: latest.current.annotations, ...opts }),
+          signal: abort.signal,
+        });
+        setSignedOut(r.status === 401);
+        if (!r.ok) return false;
+        info = await r.json();
+      } catch {
+        setSignedOut(false);
+        return false;
+      } finally {
+        clearTimeout(timer);
+        sending.current = false;
       }
+      unsent.current = null;
       setDoneInfo(info);
       setPhase("done");
       if (opts.forfeit) {
         if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
         router.replace(`/student/history/${p.attemptId}?left=1`);
-        return;
+        return true;
       }
       setModal(opts.auto ? "timeup" : null);
       if (!opts.auto && !p.next) finish();
+      return true;
     },
     [p.attemptId, p.next, finish, router],
   );
 
+  const submit = useCallback(
+    async (opts: SubmitOpts) => {
+      if (submittedRef.current) return;
+      submittedRef.current = true;
+      unsent.current = opts;
+      setPhase("submitting");
+      audioRef.current?.pause();
+      for (let i = 0; i < 3; i++) {
+        if (i) await new Promise((res) => setTimeout(res, 1500 * i));
+        if (await send(opts)) return;
+      }
+      setModal(null);
+      setPhase("unsent");
+    },
+    [send],
+  );
+
+  // not confirmed yet: the answers stay locked on this page and are sent again until the server has them
+  useEffect(() => {
+    if (phase !== "unsent") return;
+    const again = () => unsent.current && send(unsent.current);
+    const t = setInterval(again, RESEND_EVERY_MS);
+    window.addEventListener("online", again);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener("online", again);
+    };
+  }, [phase, send]);
 
   useEffect(() => {
     // time is up: submit automatically, even if the student never presses Submit
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (left <= 0 && phase === "running") submit({ auto: true });
   }, [left, phase, submit]);
 
@@ -224,7 +266,7 @@ export function ExamRunner(p: Props) {
       if (!submittedRef.current && p.requireFullscreen) leaveScreen();
     };
     const onBefore = (e: BeforeUnloadEvent) => {
-      if (submittedRef.current) return;
+      if (submittedRef.current && !unsent.current) return;
       e.preventDefault();
       e.returnValue = "";
     };
@@ -592,6 +634,22 @@ export function ExamRunner(p: Props) {
           <Overlay>
             <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-[3px] border-[#e2dfdb] border-t-[#ed1515]" />
             <h2 className="text-[18px] font-bold">Submitting your answers…</h2>
+          </Overlay>
+        ) : null}
+
+        {phase === "unsent" ? (
+          <Overlay solid>
+            <div role="alert">
+              <WifiOff size={28} className="mx-auto mb-3 text-[#c70f0f]" />
+              <h2 className="text-[20px] font-bold">Your answers are not submitted yet</h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-[#3a3b40]">
+                {signedOut ? "You have been signed out. Sign in again in another tab, then come back here." : "We can’t reach the server. Check your internet connection."} <b>Keep this page open:</b> your answers are here and we keep trying to send them.
+              </p>
+              {left <= 0 ? <p className="mt-2 text-[14.5px] text-[#c70f0f]">Time is up. Answers that arrive too late may not be counted.</p> : null}
+            </div>
+            <button onClick={() => unsent.current && send(unsent.current)} className="mt-5 h-11 w-full rounded-md bg-[#1f2023] text-[15px] font-bold text-white">
+              Try again now
+            </button>
           </Overlay>
         ) : null}
 
