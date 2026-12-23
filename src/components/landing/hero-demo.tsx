@@ -27,7 +27,9 @@ export function HeroDemo({ goal }: { goal: number }) {
         <img src="/login/03-pen.webp" alt="" width={96} height={96} className="l-float w-full" style={{ ["--rot" as string]: "8deg", animationDelay: "-3s" }} />
       </div>
 
-      <div className="l-lift relative mx-auto w-full max-w-[520px] overflow-hidden rounded-3xl border border-white/10 bg-card text-ink shadow-[0_40px_120px_-40px_rgb(237_21_21/0.55),0_24px_60px_-24px_rgb(0_0_0/0.8)]">
+      {/* l-paper: the exam screen keeps its light look at night, like the real test */}
+      <div className="l-demo relative mx-auto w-full max-w-[540px]" data-tilt>
+      <div className="l-lift l-paper relative overflow-hidden rounded-3xl border border-white/10 bg-card text-ink shadow-[0_40px_120px_-40px_rgb(237_21_21/0.55),0_24px_60px_-24px_rgb(0_0_0/0.8)]">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Image src="/brand/mark-red.png" alt="" width={18} height={20} />
           <span className="text-[12.5px] font-bold tracking-wide">READING · PASSAGE 1</span>
@@ -84,14 +86,15 @@ export function HeroDemo({ goal }: { goal: number }) {
           </div>
         </div>
       </div>
+      </div>
 
       {/* the free-seat goal, overlapping the exam screen on wider screens */}
-      <div className="l-lift relative z-20 mx-auto mt-4 flex w-full max-w-[340px] items-center gap-4 rounded-2xl border border-line bg-card p-4 text-ink shadow-pop sm:absolute sm:-bottom-12 sm:-left-6 sm:mt-0 sm:w-[350px] lg:-left-10" style={{ animationDelay: ".15s" }}>
+      <div className="l-lift l-lift-2 l-paper relative z-20 mx-auto mt-4 flex w-full max-w-[340px] items-center gap-4 rounded-2xl border border-line bg-card p-4 text-ink shadow-pop sm:absolute sm:-bottom-12 sm:-left-6 sm:mt-0 sm:w-[350px] lg:-left-10">
         <span data-sink className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red text-white">
           <Ticket size={20} aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <span className="whitespace-nowrap text-[12.5px] font-semibold text-ink-2">Free IELTS seat</span>
             <span className="tabular whitespace-nowrap text-[12.5px] font-bold">
               <span data-pts className="inline-block min-w-[7.5ch] text-right">{fmtPoints(to)}</span> <span className="font-medium text-ink-2">/ {fmtPoints(goal)}</span>

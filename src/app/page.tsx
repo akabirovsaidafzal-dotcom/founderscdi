@@ -14,6 +14,7 @@ import { Strip } from "@/components/landing/stats";
 import { SeatJourney } from "@/components/landing/seat-journey";
 import { Skills } from "@/components/landing/skills";
 import { today } from "@/components/landing/frame";
+import { Eyebrow, Title } from "@/components/landing/heading";
 import { JetBrains_Mono } from "next/font/google";
 import { World } from "@/components/landing/world";
 import { Pricing, type TariffRow } from "@/components/landing/pricing";
@@ -35,7 +36,8 @@ export default async function Home() {
   const home = u ? (u.role === "student" && !u.onboarded ? "/onboarding" : homeFor(u.role)) : null;
 
   return (
-    <main className={`landing ${mono.variable} min-h-svh overflow-x-clip bg-paper text-ink`}>
+    // data-portal: the page follows day / night like the rest of the site
+    <main data-portal="landing" className={`landing ${mono.variable} min-h-svh overflow-x-clip bg-paper text-ink`}>
       {/* without JS, everything that would animate in is simply shown */}
       <noscript>
         <style>{`.landing [data-row]{opacity:1!important;transform:none!important}.landing .l-news li{opacity:1!important;transform:none!important}`}</style>
@@ -60,17 +62,17 @@ function Nav({ home }: { home: string | null }) {
   return (
     <header data-l-header className="l-header">
       <div className="l-header-bg" aria-hidden />
-      <div className="l-header-row relative mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6">
+      <div className="l-header-row relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
         <Link href="/" className="l-header-logo flex items-center gap-2.5">
           <Image src="/brand/mark-red.png" alt="" width={26} height={28} priority />
           <span className="font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
         </Link>
         <nav aria-label="Sections" className="hidden items-center gap-6 text-[14px] font-medium text-white/80 md:flex">
-          <a href="#seat" className="hit-44 hover:text-white">Free seat</a>
-          <a href="#features" className="hit-44 hover:text-white">Features</a>
-          <a href="#world" className="hit-44 hover:text-white">Learning world</a>
-          <a href="#tariffs" className="hit-44 hover:text-white">Tariffs</a>
-          <Link href="/news" className="hit-44 hover:text-white">News</Link>
+          <a href="#seat" className="l-nav hit-44 hover:text-white">Free seat</a>
+          <a href="#features" className="l-nav hit-44 hover:text-white">Features</a>
+          <a href="#world" className="l-nav hit-44 hover:text-white">Learning world</a>
+          <a href="#tariffs" className="l-nav hit-44 hover:text-white">Tariffs</a>
+          <Link href="/news" className="l-nav hit-44 hover:text-white">News</Link>
         </nav>
         {/* exam-screen stamp: a running test clock and today's date (decorative) */}
         <span className="l-mono ml-auto hidden items-center gap-3 text-[11.5px] tracking-[0.06em] text-white/70 xl:flex" aria-hidden>
@@ -94,15 +96,15 @@ function Nav({ home }: { home: string | null }) {
 
 function Hero({ goal }: { goal: number }) {
   return (
-    <section className="l-hero relative overflow-hidden pt-16">
+    <section className="l-hero relative overflow-clip pt-16">
       <div className="l-hero-glow" aria-hidden />
       <div className="l-grid-lines" aria-hidden />
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-32 lg:pt-20">
-        <div>
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-28 pt-12 sm:px-6 lg:min-h-[min(calc(100svh-7rem),820px)] lg:grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] lg:pb-32 lg:pt-14">
+        <div className="l-hero-copy">
           <span className="l-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12.5px] font-semibold text-white/90">
             <Gift size={14} className="text-red" aria-hidden /> {fmtPoints(goal)} IELTSPoints = a free official IELTS seat
           </span>
-          <h1 className="mt-5 font-display text-[clamp(28px,calc(10.4vw-4px),60px)] font-extrabold uppercase leading-[0.98] tracking-[-0.025em] lg:text-[clamp(40px,calc(5.3vw-6px),58px)]">
+          <h1 className="mt-5 font-display text-[clamp(28px,calc(10.4vw-4px),60px)] font-extrabold uppercase leading-[0.96] tracking-[-0.035em] lg:text-[clamp(46px,4.95vw,72px)]">
             <span className="l-line whitespace-nowrap">
               <span>Prepare for IELTS.</span>
             </span>
@@ -110,19 +112,19 @@ function Hero({ goal }: { goal: number }) {
               <span className="relative text-red">
                 Win a free seat.
                 <svg className="l-underline pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.22em] w-full overflow-visible" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden>
-                  <path d="M3 9 C 60 3, 120 12, 180 6 S 270 4, 297 8" fill="none" stroke="#ed1515" strokeWidth="5" strokeLinecap="round" pathLength={1} vectorEffect="non-scaling-stroke" />
+                  <path d="M3 9 C 60 3, 120 12, 180 6 S 270 4, 297 8" fill="none" stroke="#ed1515" strokeWidth="5" strokeLinecap="round" pathLength={1} />
                 </svg>
               </span>
             </span>
           </h1>
-          <p className="l-rise l-rise-2 mt-6 max-w-lg text-[17px] leading-relaxed text-white/80">
+          <p className="l-rise l-rise-2 mt-7 max-w-[35rem] text-pretty text-[17px] leading-relaxed text-white/80 lg:text-[19px]">
             Every test, drill and essay you finish earns IELTSPoints. Collect {fmtPoints(goal)} and Founders pays for your official IELTS exam.
           </p>
           <div className="l-rise l-rise-3 mt-7 flex flex-wrap gap-3">
-            <Link href="/login?tab=register" className={buttonClass("primary", "lg", "shadow-[0_12px_32px_-12px_rgb(237_21_21/0.8)]")}>
-              Create free account <ArrowRight size={17} aria-hidden />
+            <Link href="/login?tab=register" className={buttonClass("primary", "lg", "l-cta h-12 px-6 shadow-[0_12px_32px_-12px_rgb(237_21_21/0.8)]")}>
+              Create free account <ArrowRight size={17} className="l-arrow" aria-hidden />
             </Link>
-            <Link href="/login" className="inline-flex h-11 items-center justify-center rounded-lg border border-white/20 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
+            <Link href="/login" className="btn inline-flex h-12 items-center justify-center rounded-lg border border-white/25 px-6 text-[15px] font-semibold text-white hover:border-white/50 hover:bg-white/10">
               I have an account
             </Link>
           </div>
@@ -140,10 +142,6 @@ function Hero({ goal }: { goal: number }) {
   );
 }
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-red-deep">{children}</div>;
-}
-
 const SEAT_STEPS = [
   { n: "01", title: "Practise", body: "Full tests, single parts, drills, essays and vocabulary — on the real CDI screen." },
   { n: "02", title: "Earn IELTSPoints", body: "Points for every finished test, plan task, improved score and Sunday mock." },
@@ -156,8 +154,8 @@ function Seat({ goal }: { goal: number }) {
       <SeatJourney steps={SEAT_STEPS} goal={goal}>
         <div className="max-w-2xl">
           <Eyebrow>The free seat</Eyebrow>
-          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">The more you practise, the less you pay.</h2>
-          <p className="mt-3 text-[16px] leading-relaxed text-ink-2">Points are added automatically, and your dashboard always shows how close you are.</p>
+          <Title>The more you practise, the less you pay.</Title>
+          <p data-r="" className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink-2">Points are added automatically, and your dashboard always shows how close you are.</p>
         </div>
       </SeatJourney>
     </section>
@@ -188,10 +186,10 @@ function Tariffs() {
     ["Analysis, plan, drills, Learning world", "Yes", "Yes"],
   ];
   return (
-    <section id="tariffs" className="mx-auto max-w-[1180px] scroll-mt-16 px-4 py-16 sm:px-6 lg:py-24">
-      <div className="max-w-2xl">
+    <section id="tariffs" className="mx-auto max-w-[1240px] scroll-mt-16 px-4 py-20 sm:px-6 lg:py-32">
+      <div>
         <Eyebrow>Tariffs</Eyebrow>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Start free. Open everything with VIP.</h2>
+        <Title>Start free. Open everything with VIP.</Title>
       </div>
       <Pricing rows={rows} />
     </section>
@@ -200,16 +198,16 @@ function Tariffs() {
 
 function LatestNews({ items }: { items: NewsItem[] }) {
   return (
-    <section id="news" className="mx-auto max-w-[1180px] scroll-mt-16 px-4 pb-16 sm:px-6 lg:pb-24">
+    <section id="news" className="mx-auto max-w-[1240px] scroll-mt-16 px-4 pb-20 sm:px-6 lg:pb-32">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Eyebrow>News</Eyebrow>
-          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
+          <Title>
             Hot <span className="inline-block rounded-md bg-red px-2 pb-0.5 text-[#fff]">news</span> from the school
-          </h2>
+          </Title>
         </div>
-        <Link href="/news" className={buttonClass("outline", "md")}>
-          All news <ArrowRight size={16} aria-hidden />
+        <Link href="/news" className={buttonClass("outline", "md", "l-cta")}>
+          All news <ArrowRight size={16} className="l-arrow" aria-hidden />
         </Link>
       </div>
       <div className="l-news" data-l-news data-in="">
@@ -225,19 +223,19 @@ function LatestNews({ items }: { items: NewsItem[] }) {
 function Final() {
   return (
     <section className="px-4 pb-16 sm:px-6" data-l-final>
-      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[2rem] bg-void px-6 py-16 text-white sm:px-12 lg:py-24">
-        <div className="pointer-events-none absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgb(237_21_21/0.35),transparent_65%)]" aria-hidden />
+      <div className="l-final relative mx-auto max-w-[1240px] overflow-clip rounded-[2rem] bg-void px-6 py-16 text-white ring-1 ring-white/10 sm:px-12 lg:py-28">
+        <div className="l-final-glow" aria-hidden />
         <div className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div>
-            <h2 data-final-title className="max-w-[16ch] font-display text-[clamp(34px,6vw,76px)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+            <h2 data-r="title" className="max-w-[16ch] font-display text-[clamp(34px,6vw,76px)] font-extrabold leading-[1.02] tracking-[-0.035em]">
               Your free IELTS seat starts with one test.
             </h2>
             <p className="mt-5 flex items-center gap-2 text-[16px] text-white/80">
               <Timer size={17} className="text-red" aria-hidden /> Free account, no card needed.
             </p>
           </div>
-          <div className="relative grid h-40 w-full place-items-center lg:w-64">
-            <Link href="/login?tab=register" data-magnet className="relative z-10 inline-flex h-14 items-center gap-2 rounded-full bg-red px-8 text-[17px] font-bold text-white shadow-[0_16px_40px_-12px_rgb(237_21_21/0.9)] transition-colors hover:bg-red-deep">
+          <div className="relative grid w-full place-items-center py-6 max-lg:place-items-start lg:h-40 lg:w-64 lg:py-0">
+            <Link href="/login?tab=register" data-magnet className="relative z-10 inline-flex h-14 items-center gap-2 rounded-full bg-red px-9 text-[17px] font-bold text-white shadow-[0_16px_40px_-12px_rgb(237_21_21/0.9)] transition-colors hover:bg-red-deep active:bg-red-deep">
               <Sparkles size={18} aria-hidden /> Start free
             </Link>
           </div>
@@ -250,7 +248,7 @@ function Final() {
 function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-[13px] text-ink-2 sm:px-6">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-[13px] text-ink-2 sm:px-6">
         <div className="flex items-center gap-2.5">
           <Image src="/brand/mark-red.png" alt="" width={20} height={22} />
           Founders English School · Tashkent

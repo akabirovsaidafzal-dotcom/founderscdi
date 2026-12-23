@@ -1,4 +1,6 @@
+import { ListChecks, MonitorCheck } from "lucide-react";
 import { Frame, today } from "./frame";
+import { Eyebrow, Title } from "./heading";
 
 export type Feature = { title: string; body: string };
 
@@ -13,50 +15,59 @@ export function Skills({ intro, listening, reading, writing, vocab }: { intro: F
   const big = [
     { f: listening, n: "01", skill: "Listening", kind: "cd", clip: false, tone: "light" as const, tab: "LISTENING · SECTION 1", meta: [["●", "TRACK 01"], ["TIME", "30:00"], ["DATE", date]] as [string, string][] },
     { f: reading, n: "02", skill: "Reading", kind: "book", clip: true, tone: "dark" as const, tab: "READING · PASSAGE 1", meta: [["●", "Q 1–13"], ["TIME", "60:00"], ["DATE", date]] as [string, string][] },
-    { f: writing, n: "03", skill: "Writing", kind: "pen", clip: true, tone: "light" as const, tab: "WRITING · TASK 2", meta: [["●", "250 WORDS"], ["TIME", "40:00"], ["DATE", date]] as [string, string][] },
+    { f: writing, n: "03", skill: "Writing", kind: "pen", clip: true, tone: "red" as const, tab: "WRITING · TASK 2", meta: [["●", "250 WORDS"], ["TIME", "40:00"], ["DATE", date]] as [string, string][] },
   ];
   return (
     <section id="features" className="scroll-mt-16">
-      <div className="mx-auto max-w-[1180px] px-4 pt-16 sm:px-6 lg:pt-24">
-        <div className="l-mono text-[12px] font-medium uppercase tracking-[0.14em] text-red-deep">Why students choose it</div>
-        <h2 className="mt-2 max-w-2xl font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Everything between you and your target band.</h2>
-        <div className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
-          {intro.map((f) => (
-            <div key={f.title}>
-              <div className="font-display text-[17px] font-extrabold">{f.title}</div>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{f.body}</p>
-            </div>
-          ))}
+      <div className="mx-auto max-w-[1240px] px-4 pt-20 sm:px-6 lg:pt-32">
+        <Eyebrow>Why students choose it</Eyebrow>
+        <Title className="max-w-[18ch]">Everything between you and your target band.</Title>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {intro.map((f, i) => {
+            const Icon = i ? ListChecks : MonitorCheck;
+            return (
+              <div key={f.title} data-r="" style={{ ["--i" as string]: i }}>
+                <div className="l-card h-full rounded-2xl border border-line bg-card p-6 shadow-xs sm:p-8">
+                  <span className="l-card-icon grid h-11 w-11 place-items-center rounded-xl bg-red text-white">
+                    <Icon size={21} aria-hidden />
+                  </span>
+                  <div className="mt-5 font-display text-[22px] font-extrabold tracking-[-0.02em]">{f.title}</div>
+                  <p className="mt-2 max-w-md text-[16px] leading-relaxed text-ink-2">{f.body}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {big.map((s) => (
+      {big.map((s, i) => (
         <div key={s.n} className={`l-skill ${s.tone === "dark" ? "bg-void text-white" : ""}`} data-skill={s.kind}>
-          <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-4 py-16 sm:px-6 lg:min-h-[88svh] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-20">
-            <div>
-              <div className={`l-mono text-[12.5px] font-medium tracking-[0.12em] ${s.tone === "dark" ? "text-white/70" : "text-ink-2"}`}>
-                <span className="text-red">{s.n}</span> / {s.skill.toUpperCase()}
-              </div>
-              <h3 className="mt-3 font-display text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">{s.f.title}</h3>
-              <p className={`mt-4 max-w-md text-[17px] leading-relaxed ${s.tone === "dark" ? "text-white/80" : "text-ink-2"}`}>{s.f.body}</p>
+          <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 py-20 sm:px-6 lg:min-h-[88svh] lg:grid-cols-2 lg:gap-20 lg:py-28">
+            {/* the sides alternate on desktop; on phones the copy always comes first */}
+            <div className={i % 2 ? "lg:order-2" : ""}>
+              <Eyebrow dark={s.tone === "dark"} className="l-mono">
+                {s.n} / {s.skill}
+              </Eyebrow>
+              <h3 data-r="title" className="l-title l-title-xl mt-5 font-display font-extrabold">{s.f.title}</h3>
+              <p data-r="" className={`mt-6 max-w-md text-[18px] leading-relaxed ${s.tone === "dark" ? "text-white/80" : "text-ink-2"}`}>{s.f.body}</p>
             </div>
-            <Frame kind={s.kind} tab={s.tab} meta={s.meta} clip={s.clip} fill={s.kind === "cd" ? 0.8 : s.kind === "book" ? 0.66 : 0.78} tone={s.tone} className="mx-auto aspect-square w-full max-w-[540px]" />
+            <Frame kind={s.kind} tab={s.tab} meta={s.meta} clip={s.clip} fill={s.kind === "cd" ? 0.8 : s.kind === "book" ? 0.66 : 0.78} tone={s.tone} className="mx-auto aspect-square w-full max-w-[560px]" />
           </div>
         </div>
       ))}
 
       <div className="bg-void text-white">
-        <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 lg:py-24">
-          <div className="grid gap-8 md:grid-cols-3">
+        <div className="mx-auto max-w-[1240px] px-4 py-20 sm:px-6 lg:py-32">
+          <div className="grid gap-x-8 gap-y-16 md:grid-cols-3">
             {[
               { kind: "cards", tab: "VOCABULARY · TOPIC 1", title: vocab.title, body: vocab.body, meta: [["●", "UZ · RU"], ["DATE", date]] },
               { kind: "keys", tab: "TYPING · ESSAY", title: "Typing essays", body: null, meta: [["●", "WPM"], ["DATE", date]] },
               { kind: "library", tab: "LIBRARY · SHELF A", title: "Library", body: null, meta: [["●", "BOOKS"], ["DATE", date]] },
             ].map((c) => (
               <div key={c.kind}>
-                <Frame kind={c.kind} tab={c.tab} meta={c.meta as [string, string][]} tone="dark" fill={c.kind === "keys" ? 1.05 : c.kind === "library" ? 0.72 : 0.86} className="aspect-[4/3] w-full" />
-                <div className="mt-4 font-display text-[19px] font-extrabold">{c.title}</div>
-                {c.body ? <p className="mt-1 text-[14.5px] leading-relaxed text-white/75">{c.body}</p> : null}
+                <Frame kind={c.kind} tab={c.tab} meta={c.meta as [string, string][]} tone="dark" fill={c.kind === "keys" ? 1.2 : c.kind === "library" ? 1 : 1.1} className="aspect-[4/3] w-full" />
+                <div data-r="" className="mt-14 font-display text-[24px] font-extrabold tracking-[-0.02em]">{c.title}</div>
+                {c.body ? <p data-r="" className="mt-2 text-[15.5px] leading-relaxed text-white/75">{c.body}</p> : null}
               </div>
             ))}
           </div>

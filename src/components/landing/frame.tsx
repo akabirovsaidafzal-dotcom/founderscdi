@@ -17,6 +17,7 @@ export function Frame({
   fill = 1,
   depth = 4,
   tone = "light",
+  note,
   className = "",
   children,
 }: {
@@ -26,12 +27,14 @@ export function Frame({
   clip?: boolean;
   fill?: number;
   depth?: number;
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "red";
+  /** right end of the metadata line under the frame */
+  note?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <div className={`l-frame relative ${className}`} data-tone={tone}>
+    <div className={`l-frame relative ${className}`} data-tone={tone} data-r="frame">
       <svg className="l-frame-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
         <polygon points="0.5,0.5 86,0.5 99.5,11 99.5,99.5 0.5,99.5" />
       </svg>
@@ -47,6 +50,7 @@ export function Frame({
             <dd data-meta={k}>{v}</dd>
           </div>
         ))}
+        {note ? <div className="ml-auto">{note}</div> : null}
       </dl>
       <img data-3d-poster src={`/media/3d/${kind}.webp`} alt="" width={640} height={640} loading="lazy" decoding="async" className="l-poster" />
       <div data-3d={kind} data-clip={clip ? undefined : "false"} data-fill={fill} data-depth={depth} aria-hidden className="absolute inset-0" />

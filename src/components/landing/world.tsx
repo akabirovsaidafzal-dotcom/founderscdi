@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import { Map } from "lucide-react";
+import { Eyebrow, Title } from "./heading";
 
 /* Route across the island, in the artwork's own 1000×707 frame (same frame as the student Learning world map):
    Reading jungle → Listening coast → central plaza → Writing peaks → the IELTS summit. */
@@ -20,18 +21,16 @@ const PINS: { label: string; x: number; y: number; at: number }[] = [
 export function World({ points }: { points: string[] }) {
   return (
     <section id="world" className="scroll-mt-16 overflow-hidden bg-void text-white">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:py-28">
+      <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.35fr)] lg:py-32">
         <div>
-          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-white/80">
-            <span className="h-[3px] w-5 rounded bg-red" aria-hidden /> Learning world
-          </div>
-          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">Your progress is a journey across one island.</h2>
-          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/75">
+          <Eyebrow dark>Learning world</Eyebrow>
+          <Title>Your progress is a journey across one island.</Title>
+          <p data-r="" className="mt-5 max-w-md text-[17px] leading-relaxed text-white/75">
             Reading jungle, Listening coast and Writing peaks, with Vocabulary, Typing and the Library on the way. Your character moves only when you finish real tasks, and the summit is your IELTS result.
           </p>
           <ul className="mt-6 space-y-2 text-[14.5px] text-white/85">
-            {points.map((t) => (
-              <li key={t} className="flex items-center gap-2">
+            {points.map((t, i) => (
+              <li key={t} data-r="" style={{ ["--i" as string]: i }} className="flex items-center gap-2">
                 <Map size={15} className="shrink-0 text-red" aria-hidden /> {t}
               </li>
             ))}
@@ -47,7 +46,7 @@ export function World({ points }: { points: string[] }) {
           </div>
           <div className="relative" data-world-stage>
             <div data-world-island>
-              <Image src="/world/grand-island-800.webp" alt="The Founders learning world island" width={800} height={566} sizes="(max-width: 1024px) 100vw, 680px" className="relative h-auto w-full select-none" draggable={false} data-3d-quad="wave" />
+              <Image src="/world/grand-island-1400.webp" alt="The Founders learning world island" width={1400} height={990} sizes="(max-width: 1024px) 100vw, 800px" className="relative h-auto w-full select-none" draggable={false} data-3d-quad="wave" />
             </div>
             <svg className="absolute inset-0 z-[6] h-full w-full" viewBox="0 0 1000 707" aria-hidden>
               <path d={WORLD_PATH} fill="none" stroke="rgb(255 255 255 / 0.55)" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />

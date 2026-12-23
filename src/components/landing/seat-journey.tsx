@@ -12,26 +12,22 @@ export type SeatStep = { n: string; title: string; body: string };
  */
 export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal: number; children: React.ReactNode }) {
   return (
-    <div data-seat data-goal={goal} className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 lg:flex lg:min-h-[calc(100svh-64px)] lg:flex-col lg:justify-center lg:py-12">
+    <div data-seat data-goal={goal} className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:flex lg:min-h-[calc(100svh-64px)] lg:flex-col lg:justify-center lg:py-12">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         {children}
         {/* the seat pass in 3D; the counter on it is the HTML ticket below (same numbers) */}
-        <Frame kind="ticket" tab="FREE SEAT · PASS" meta={[["●", "ADMIT ONE"], ["DATE", today()]]} fill={0.88} className="mx-auto aspect-[2/1] w-full max-w-[520px]">
-          <div className="l-mono absolute bottom-3 right-4 text-[12px] tracking-[0.06em] text-ink-2">
-            <span data-ticket-mirror>{fmtPoints(goal)}</span> / {fmtPoints(goal)}
-          </div>
-        </Frame>
+        <Frame kind="ticket" tab="FREE SEAT · PASS" meta={[["●", "ADMIT ONE"], ["DATE", today()]]} fill={1.5} className="mx-auto aspect-[2/1] w-full max-w-[540px]" note={<><span data-ticket-mirror>{fmtPoints(goal)}</span> / {fmtPoints(goal)}</>} />
       </div>
-      <div className="relative mt-10">
+      <div className="relative mt-16">
         {/* the path the scroll draws through the three steps (desktop) */}
-        <svg className="pointer-events-none absolute inset-x-0 -top-6 hidden h-[60px] w-full lg:block" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden>
-          <path d="M40 40 C 200 -10, 260 70, 400 30 S 640 -6, 720 34 S 900 60, 980 18" fill="none" stroke="rgb(31 32 35 / 0.12)" strokeWidth="2" strokeDasharray="4 8" vectorEffect="non-scaling-stroke" />
-          <path data-path d="M40 40 C 200 -10, 260 70, 400 30 S 640 -6, 720 34 S 900 60, 980 18" fill="none" stroke="#ed1515" strokeWidth="3" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset="0" />
+        <svg className="pointer-events-none absolute inset-x-0 -top-10 hidden h-[60px] w-full lg:block" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden>
+          <path d="M40 40 C 200 -10, 260 70, 400 30 S 640 -6, 720 34 S 900 60, 980 18" fill="none" stroke="var(--line-2)" strokeWidth="2" strokeDasharray="4 8" />
+          <path data-path d="M40 40 C 200 -10, 260 70, 400 30 S 640 -6, 720 34 S 900 60, 980 18" fill="none" stroke="#ed1515" strokeWidth="3" strokeLinecap="round" pathLength={1000} strokeDasharray="1000 1000" strokeDashoffset="0" />
         </svg>
         <ol className="grid gap-4 md:grid-cols-3">
           {steps.map((s) => (
             <li key={s.n} data-step data-active="" className="l-step relative rounded-2xl border border-line bg-card p-6 shadow-xs">
-              <div className="l-step-n tabular inline-grid h-9 min-w-9 place-items-center rounded-lg bg-paper-2 px-2 font-display text-[13px] font-extrabold tracking-[0.1em] text-red-deep transition-colors duration-300">{s.n}</div>
+              <div className="l-step-n tabular inline-grid h-9 min-w-9 place-items-center rounded-lg bg-paper-2 px-2 font-display text-[13px] font-extrabold tracking-[0.1em] text-ink transition-colors duration-300">{s.n}</div>
               <div className="mt-3 font-display text-[20px] font-extrabold">{s.title}</div>
               <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">{s.body}</p>
             </li>
@@ -39,7 +35,7 @@ export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal
         </ol>
 
         {/* the ticket that fills as you scroll */}
-        <div data-ticket className="relative mx-auto mt-6 flex max-w-[640px] items-stretch overflow-hidden rounded-2xl bg-void text-white shadow-pop">
+        <div data-ticket className="relative mx-auto mt-6 flex max-w-[640px] items-stretch overflow-hidden rounded-2xl bg-void text-white shadow-pop ring-1 ring-white/10">
           <div className="flex flex-1 items-center gap-4 p-5">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red">
               <Ticket size={20} aria-hidden />

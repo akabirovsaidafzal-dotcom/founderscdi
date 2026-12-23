@@ -21,11 +21,11 @@ export function Pricing({ rows }: { rows: TariffRow[] }) {
     { name: "VIP", note: "No limits", vip: true, col: 2 as const },
   ];
   return (
-    <div className="mt-10 grid gap-4 md:grid-cols-2" onPointerLeave={() => setHover(null)}>
+    <div className="mt-12 grid gap-5 md:grid-cols-2" onPointerLeave={() => setHover(null)}>
       {plans.map((p) => {
         const card = (
           <div
-            className={cx("relative h-full rounded-[1.4rem] p-7", p.vip ? "l-tile bg-void text-white" : "border border-line bg-card shadow-xs")}
+            className={cx("relative h-full rounded-[1.4rem] p-6 sm:p-9", p.vip ? "l-tile bg-void text-white" : "border border-line bg-card shadow-xs")}
             onPointerMove={
               p.vip
                 ? (e) => {
@@ -37,11 +37,11 @@ export function Pricing({ rows }: { rows: TariffRow[] }) {
             }
           >
             {p.vip ? <span className="l-tile-spot" aria-hidden /> : null}
-            <h3 className="flex items-center gap-2 font-display text-[22px] font-extrabold">
+            <h3 className="flex items-center gap-2 font-display text-[28px] font-extrabold tracking-[-0.02em]">
               {p.vip ? <Crown size={20} className="text-red" aria-hidden /> : null} {p.name}
             </h3>
             <div className={cx("text-[13.5px]", p.vip ? "text-white/75" : "text-ink-2")}>{p.note}</div>
-            <ul className="mt-6 space-y-1 text-[14px]">
+            <ul className="mt-6 space-y-1 text-[15px]">
               {rows.map((r, i) => {
                 const yes = r[p.col] === "Yes" || r[p.col].startsWith("All");
                 return (
