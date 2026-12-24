@@ -39,13 +39,14 @@ type NavQ = { qid: string; number: number; partIndex: number };
 
 const SKILL_LABEL: Record<string, string> = { listening: "IELTS Listening", reading: "IELTS Reading", writing: "IELTS Writing" };
 
-/** Length of a recording in seconds, or null if it can't be loaded. */
+/** Length of a recording in seconds, or null if it can't be loaded within 20 seconds. */
 const audioLength = (src: string) =>
   new Promise<number | null>((res) => {
     const a = new Audio();
     a.preload = "metadata";
     a.onloadedmetadata = () => res(Number.isFinite(a.duration) ? a.duration : null);
     a.onerror = () => res(null);
+    setTimeout(() => res(null), 20_000);
     a.src = src;
   });
 
@@ -322,10 +323,16 @@ export function ExamRunner(p: Props) {
       const elapsed = () => (Date.now() + skew.current - new Date(p.startedAt).getTime()) / 1000;
       if (elapsed() <= 3) return start(0);
       if (list.length === 1) return start(Number.isFinite(a.duration) && elapsed() < a.duration ? elapsed() : 0);
-      const lengths = await Promise.all(list.map(audioLength));
-      if (stale) return;
-      if (lengths.some((x) => x === null)) return setAudioError(true);
-      const pos = positionAt(lengths as number[], elapsed());
+      // start at once when still in the first part; measure later parts only when they are needed
+      const lengths = [a.duration];
+      let pos = positionAt(lengths, elapsed());
+      while (!pos && lengths.length < list.length) {
+        const next = await audioLength(list[lengths.length]);
+        if (stale) return;
+        if (next === null) return setAudioError(true);
+        lengths.push(next);
+        pos = positionAt(lengths, elapsed());
+      }
       if (!pos) return; // every part has already been played
       if (pos.track === play.track) start(pos.at);
       else setPlay({ list: play.list, ...pos });
