@@ -7,6 +7,7 @@ import { AlertTriangle, ChevronLeft, ChevronRight, Flag, Maximize, Settings2, St
 import type { Annotation, Answers, Part, TestContent } from "@/lib/tests/types";
 import { AnnotationProvider, AnnotText, Rich } from "./annotate";
 import { GroupView } from "./questions";
+import { playlists, positionAt } from "@/lib/tests/playback";
 import { enterFullscreen } from "./ready-screen";
 
 type Props = {
@@ -37,6 +38,16 @@ const RESEND_EVERY_MS = 8_000;
 type NavQ = { qid: string; number: number; partIndex: number };
 
 const SKILL_LABEL: Record<string, string> = { listening: "IELTS Listening", reading: "IELTS Reading", writing: "IELTS Writing" };
+
+/** Length of a recording in seconds, or null if it can't be loaded. */
+const audioLength = (src: string) =>
+  new Promise<number | null>((res) => {
+    const a = new Audio();
+    a.preload = "metadata";
+    a.onloadedmetadata = () => res(Number.isFinite(a.duration) ? a.duration : null);
+    a.onerror = () => res(null);
+    a.src = src;
+  });
 
 export function ExamRunner(p: Props) {
   const router = useRouter();
@@ -74,6 +85,11 @@ export function ExamRunner(p: Props) {
   const isWriting = skill === "writing";
   const parts = p.content.parts;
   const part: Part | undefined = parts[partIndex];
+  // the recordings to play, best first, and the file playing now; `at` is null until the clock says where to start
+  const lists = playlists(p.content, p.audioUrl, p.fullScope, part);
+  const [play, setPlay] = useState<{ list: number; track: number; at: number | null }>({ list: 0, track: 0, at: null });
+  const audioSrc = lists[play.list]?.[play.track] ?? null;
+  const nextSrc = lists[play.list]?.[play.track + 1] ?? null;
 
   const nav: NavQ[] = useMemo(() => {
     const out: NavQ[] = [];
@@ -290,25 +306,55 @@ export function ExamRunner(p: Props) {
   }, [volume, skill]);
   useEffect(() => {
     const a = audioRef.current;
-    if (!a || skill !== "listening") return;
-    const startAt = part?.audioStartSec ?? 0;
-    const go = () => {
-      // in a full test the recording plays once from where it should be given elapsed time
-      if (p.fullScope) {
-        const elapsed = (Date.now() + skew.current - new Date(p.startedAt).getTime()) / 1000;
-        if (elapsed > 3 && Number.isFinite(a.duration) && elapsed < a.duration) a.currentTime = elapsed;
-      } else if (startAt) a.currentTime = startAt;
-      a.play().catch(() => setAudioBlocked(true));
+    if (!a || !audioSrc) return;
+    const list = lists[play.list];
+    let stale = false;
+    const start = (at: number) => {
+      if (at) a.currentTime = at;
+      a.play()
+        .then(() => !stale && setAudioBlocked(false))
+        .catch(() => !stale && setAudioBlocked(true));
     };
-    // the file may already have failed before hydration attached onError
-    const fail = () => setAudioError(true);
-    if (a.error) fail();
+    const go = async () => {
+      if (play.at !== null) return start(play.at);
+      if (!p.fullScope) return start(part?.audioStartSec ?? 0);
+      // in a full test the recording plays once from where it should be given elapsed time
+      const elapsed = () => (Date.now() + skew.current - new Date(p.startedAt).getTime()) / 1000;
+      if (elapsed() <= 3) return start(0);
+      if (list.length === 1) return start(Number.isFinite(a.duration) && elapsed() < a.duration ? elapsed() : 0);
+      const lengths = await Promise.all(list.map(audioLength));
+      if (stale) return;
+      if (lengths.some((x) => x === null)) return setAudioError(true);
+      const pos = positionAt(lengths as number[], elapsed());
+      if (!pos) return; // every part has already been played
+      if (pos.track === play.track) start(pos.at);
+      else setPlay({ list: play.list, ...pos });
+    };
+    const fail = () => {
+      if (stale) return;
+      if (play.list + 1 < lists.length) setPlay({ list: play.list + 1, track: 0, at: null });
+      else setAudioError(true);
+    };
+    const ended = () => {
+      if (!submittedRef.current && play.track + 1 < list.length) setPlay({ list: play.list, track: play.track + 1, at: 0 });
+    };
     a.addEventListener("error", fail);
-    if (a.readyState >= 1) go();
-    else a.addEventListener("loadedmetadata", go, { once: true });
-    return () => a.removeEventListener("error", fail);
+    a.addEventListener("ended", ended);
+    a.addEventListener("loadedmetadata", go, { once: true });
+    // the file may already have loaded or failed before hydration attached the listeners
+    if (a.error) fail();
+    else if (a.readyState >= 1) {
+      a.removeEventListener("loadedmetadata", go);
+      void go();
+    }
+    return () => {
+      stale = true;
+      a.removeEventListener("error", fail);
+      a.removeEventListener("ended", ended);
+      a.removeEventListener("loadedmetadata", go);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skill]);
+  }, [audioSrc, play]);
 
   /* ───────── navigation ───────── */
   const goTo = (qid: string) => {
@@ -385,9 +431,9 @@ export function ExamRunner(p: Props) {
           </IconBtn>
         </header>
 
-        {skill === "listening" && p.audioUrl && !p.fullScope ? (
+        {audioSrc && !p.fullScope ? (
           <div className="exam-panel shrink-0 border-b border-[#e2dfdb] bg-[#eeecea] px-4 py-1.5">
-            <audio ref={audioRef} src={part?.audioUrl ?? p.audioUrl} preload="auto" controls controlsList="nodownload noplaybackrate" className="h-9 w-full" onError={() => setAudioError(true)} />
+            <audio ref={audioRef} src={audioSrc} preload="auto" controls controlsList="nodownload noplaybackrate" className="h-9 w-full" />
           </div>
         ) : null}
 
@@ -418,7 +464,7 @@ export function ExamRunner(p: Props) {
             <div className="exam-panel thin-scroll h-full overflow-y-auto bg-white">
               <div className="mx-auto max-w-[920px] px-5 py-5 sm:px-8">
                 <PartBox title={`Part ${part.number}`}>Listen and answer {range}.</PartBox>
-                {audioError || (skill === "listening" && !p.audioUrl) ? (
+                {audioError || !audioSrc ? (
                   <div className="mb-5 flex items-center gap-2 rounded-md border border-[#ed1515] bg-[#f6dcd6] px-4 py-3 text-[14px] text-[#c70f0f]">
                     <AlertTriangle size={18} /> The recording couldn’t load. Tell your teacher; you can submit and retake later.
                   </div>
@@ -735,7 +781,9 @@ export function ExamRunner(p: Props) {
           </Overlay>
         ) : null}
 
-        {skill === "listening" && p.audioUrl && p.fullScope ? <audio ref={audioRef} src={p.audioUrl} preload="auto" className="hidden" onError={() => setAudioError(true)} /> : null}
+        {audioSrc && p.fullScope ? <audio ref={audioRef} src={audioSrc} preload="auto" className="hidden" /> : null}
+        {/* fetch the next part early so there is no gap between parts */}
+        {nextSrc && p.fullScope ? <audio key={nextSrc} src={nextSrc} preload="auto" className="hidden" /> : null}
       </div>
     </AnnotationProvider>
   );

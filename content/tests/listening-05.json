@@ -166,7 +166,7 @@
      "id": "g3",
      "render": "MCQ_SINGLE",
      "category": "MULTIPLE_CHOICE",
-     "instruction": "Label the map below. Write the correct letter, A-H, next to questions 11-15.",
+     "instruction": "Choose the correct letter, **A, B or C**.",
      "title": "Home Improvement Store",
      "questions": [
       {
@@ -282,7 +282,7 @@
      "id": "g4",
      "render": "MCQ_SINGLE",
      "category": "MULTIPLE_CHOICE",
-     "instruction": "Label the map below. Write the correct letter, A-H, next to questions 11-15.",
+     "instruction": "Choose the correct letter, **A, B or C**.",
      "title": "Report on Geography Field Trip",
      "questions": [
       {
