@@ -36,6 +36,8 @@ export type LegacyQ = {
   tableData?: { headers: string[]; rows: string[][] };
   flowchartData?: { title?: string; steps: { text: string; isQuestion?: boolean }[] };
   partAudioUrl?: string;
+  /** where this part begins in the shared recording, in seconds */
+  partAudioStartSec?: number;
 };
 
 export type LegacyTest = {
@@ -255,6 +257,7 @@ export function convertLegacy(raw: LegacyTest): TestContent {
         parts.push(part);
       }
       if (skill === "listening" && q.partAudioUrl && q.partAudioUrl !== raw.audioUrl) part.audioUrl = q.partAudioUrl;
+      if (skill === "listening" && typeof q.partAudioStartSec === "number") part.audioStartSec = q.partAudioStartSec;
       part.groups.push(group);
       current = { group, first: q, partId: pid };
     }

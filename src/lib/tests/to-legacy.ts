@@ -101,6 +101,7 @@ export function toLegacy(c: TestContent): LegacyTest {
           if (g.table) lq.tableData = g.table;
           if (g.flowchart) lq.flowchartData = g.flowchart;
           if (firstOfPart && p.audioUrl) lq.partAudioUrl = p.audioUrl;
+          if (firstOfPart && typeof p.audioStartSec === "number") lq.partAudioStartSec = p.audioStartSec;
           firstOfPart = false;
         }
         questions.push(lq);

@@ -67,6 +67,10 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
   const set = (patch: Partial<LegacyTest>) => setT((x) => ({ ...x, ...patch }));
   const setQ = (i: number, patch: Partial<LegacyQ>) => setT((x) => ({ ...x, questions: x.questions.map((q, k) => (k === i ? { ...q, ...patch } : q)) }));
 
+  // a different recording has its parts in different places, so the old start points are dropped
+  const setMainAudio = (audioUrl: string) =>
+    setT((x) => (audioUrl === (x.audioUrl ?? "") ? x : { ...x, audioUrl, questions: x.questions.map((q) => ({ ...q, partAudioStartSec: undefined })) }));
+
   // live check with the same converter the server uses
   const check = useMemo(() => {
     try {
@@ -170,12 +174,12 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
               <Field label="Audio (whole test) — paste a link or upload an MP3" className="sm:col-span-2">
                 <AudioField
                   value={t.audioUrl ?? ""}
-                  onChange={(v) => set({ audioUrl: v })}
+                  onChange={setMainAudio}
                   blob={blob}
                   placeholder="https://…/listening-21.mp3"
                   onDuration={(sec) => set({ duration: listeningMinutes(sec) })}
                 />
-                <JoinParts blob={blob} onJoined={(url) => set({ audioUrl: url })} />
+                <JoinParts blob={blob} onJoined={setMainAudio} />
               </Field>
             ) : null}
           </div>
@@ -239,8 +243,12 @@ export function ClassicEditor({ testId, initial, advancedHref, blob = false }: {
                   <Textarea rows={5} value={q.questionText ?? ""} onChange={(e) => setQ(i, { questionText: e.target.value })} placeholder={t.type === "WRITING" ? "The task prompt…" : "Questions / cue card…"} />
                   <div className="mt-2 grid gap-2 sm:grid-cols-2">
                     <Input value={q.instruction ?? ""} onChange={(e) => setQ(i, { instruction: e.target.value })} placeholder={t.type === "WRITING" ? "e.g. Write at least 150 words." : "Instruction"} />
-                    {t.type === "WRITING" ? <Input value={q.imageUrl ?? ""} onChange={(e) => setQ(i, { imageUrl: e.target.value })} placeholder="Chart / diagram image URL (Task 1)" /> : null}
-                  </div>
+                    </div>
+                  {t.type === "WRITING" ? (
+                    <div className="mt-2">
+                      <ImageField value={q.imageUrl ?? ""} onChange={(v) => setQ(i, { imageUrl: v || undefined })} blob={blob} placeholder="Chart / diagram for Task 1 (optional): link or upload" />
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -360,7 +368,9 @@ function QuestionCard({ q, i, t, setQ, move, remove, blob }: { q: LegacyQ; i: nu
           <Input value={q.questionRange ?? ""} onChange={(e) => setQ(i, { questionRange: e.target.value })} placeholder="Range 1-5" aria-label="Question range" />
           <Input value={q.title ?? ""} onChange={(e) => setQ(i, { title: e.target.value })} placeholder="Group title (optional), e.g. Poppy Reserve" aria-label="Group title" />
           <Textarea rows={2} className="sm:col-span-2" value={q.instruction ?? ""} onChange={(e) => setQ(i, { instruction: e.target.value })} placeholder="Instruction, e.g. Write NO MORE THAN TWO WORDS from the passage for each answer." />
-          <Input className="sm:col-span-2" value={q.imageUrl ?? ""} onChange={(e) => setQ(i, { imageUrl: e.target.value || undefined })} placeholder="Image URL (map, plan, diagram — optional)" aria-label="Image URL" />
+          <div className="sm:col-span-2">
+            <ImageField value={q.imageUrl ?? ""} onChange={(v) => setQ(i, { imageUrl: v || undefined })} blob={blob} placeholder="Map, plan or diagram (optional): link or upload" />
+          </div>
           {t.type === "LISTENING" ? (
             <div className="sm:col-span-2">
               <AudioField value={q.partAudioUrl ?? ""} onChange={(v) => setQ(i, { partAudioUrl: v || undefined })} blob={blob} placeholder="Part audio (optional, if each part has its own MP3): link or upload" />
@@ -525,6 +535,24 @@ function ImportModal({ onClose, onImport }: { onClose: () => void; onImport: (t:
 function toRoman(n: number) {
   const r = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
   return r[n] ?? String(n);
+}
+
+/** Picture: paste a link or upload a file; it is shown below so it can be checked before publishing. */
+function ImageField({ value, onChange, blob, placeholder }: { value: string; onChange: (v: string) => void; blob: boolean; placeholder: string }) {
+  const [broken, setBroken] = useState<string | null>(null);
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-start gap-2">
+        <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label="Picture link" className="min-w-0 flex-1" />
+        <UploadButton accept=".png,.jpg,.jpeg,.webp,.gif" blob={blob} onUploaded={onChange} label="Upload picture" />
+      </div>
+      {value && broken === value ? <p className="text-[12.5px] font-medium text-bad">This picture doesn’t load. Upload it again.</p> : null}
+      {value && broken !== value ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={value} alt="Picture students will see" onError={() => setBroken(value)} className="max-h-64 max-w-full rounded-lg border border-line bg-white" />
+      ) : null}
+    </div>
+  );
 }
 
 /** Listening time = the recording, rounded up to whole minutes, + 5 minutes to check the answers. */
