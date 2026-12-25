@@ -98,16 +98,17 @@ export function HeroLaptop() {
 }
 
 /**
- * The room around the laptop: our own 3D model, rendered once by day and once in the evening (scripts/room3d), wide for
- * desktop and tall for phones. Both light versions are small (under 50 KB each), so they load at once.
+ * The room around the laptop: a 3D scene rendered once in Blender (scripts/room-blender; furniture and textures from
+ * polyhaven.com, CC0), by day and in the evening, wide for desktop and tall for phones. The page only ever shows a
+ * finished picture, already faded into the page colour at the top.
  */
 function Room() {
   return (
     <>
       {["day", "night"].map((t) => (
         <picture key={t} className={`r-room r-${t}`}>
-          <source media="(max-width: 1023px)" srcSet={`/room/room-tall-${t}.webp`} width={1300} height={2167} />
-          <img src={`/room/room-${t}.webp`} alt="" width={2880} height={1800} decoding="async" draggable={false} />
+          <source media="(max-width: 1023px)" srcSet={`/room/room-tall-${t}.webp`} width={1080} height={1800} />
+          <img src={`/room/room-${t}.webp`} alt="" width={2400} height={1500} loading="lazy" decoding="async" draggable={false} />
         </picture>
       ))}
     </>

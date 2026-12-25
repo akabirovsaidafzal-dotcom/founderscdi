@@ -30,7 +30,7 @@ export function Hero() {
         </div>
       </div>
       <HeroLaptop />
-      <span className="r-door" aria-hidden />
+      <span className="r-door" aria-hidden><i /><i /><i /></span>
     </section>
   );
 }

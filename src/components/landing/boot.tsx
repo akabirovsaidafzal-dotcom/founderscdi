@@ -13,6 +13,9 @@ const WAKE = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "s
  */
 export function LandingBoot() {
   useEffect(() => {
+    // weak phones and data saver: the finished server page is all they get, so nothing ever competes with scrolling
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    if ((nav.deviceMemory ?? 8) <= 4 || nav.connection?.saveData) return;
     let stop: (() => void) | undefined;
     let started = false;
     let cancelled = false;

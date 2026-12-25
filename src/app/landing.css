@@ -112,9 +112,9 @@ html[data-theme="dark"] .landing .m-tab[aria-selected="true"] { color: #fff; }
 @media (min-width: 1024px) { .m-stage { --w: clamp(500px, calc((100svh - 380px) * 1.5), 960px); } }
 .m-lap { position: relative; width: var(--w); height: calc(var(--u) * 744); margin-inline: auto; isolation: isolate; }
 .m-mac { position: absolute; inset: 0; perspective: calc(var(--w) * 2.2); perspective-origin: 50% 60%; transform-origin: 50% 99%; animation: m-near 2.3s cubic-bezier(.35,.1,.2,1) .3s backwards; }
-@keyframes m-near { from { transform: scale(.62); } to { transform: none; } }
+@keyframes m-near { from { transform: scale(.8); } to { transform: none; } }
 html[data-theme="dark"] .m-deck { filter: brightness(.78) sepia(.18); }
-.m-mac::before { content: ""; position: absolute; left: 1%; right: 1%; bottom: calc(var(--u) * -26); height: calc(var(--u) * 52); border-radius: 50%; background: radial-gradient(closest-side, rgb(13 13 13 / .55), rgb(13 13 13 / .18) 60%, transparent); }
+.m-mac::before { content: ""; position: absolute; left: 1%; right: 1%; bottom: calc(var(--u) * -10); height: calc(var(--u) * 22); border-radius: 50%; background: radial-gradient(closest-side, rgb(13 13 13 / .5), transparent); }
 .m-lid { position: absolute; left: calc(var(--u) * 80); top: 0; width: calc(var(--u) * 940); height: calc(var(--u) * 616); transform-origin: 50% 100%; animation: m-open 1.6s cubic-bezier(.3,.05,.15,1) 1.3s backwards; }
 @keyframes m-open { from { transform: rotateX(-86deg); } to { transform: none; } }
 .m-lid > img, .m-deck { display: block; width: 100%; height: 100%; user-select: none; }
@@ -123,16 +123,26 @@ html[data-theme="dark"] .m-deck { filter: brightness(.78) sepia(.18); }
 
 /* the room (hero-laptop.tsx, Room): hung on the laptop, so the desk is under it at every size. Its contact line is 16% (tall
    picture: 10%) above its lower edge; wide enough to stay full-bleed while the visitor is still walking in */
-.r-room { --rw: max(128vw, 570px); --rh: calc(var(--rw) / .6); position: absolute; z-index: -1; left: 50%; bottom: calc(var(--rh) * -.1); width: var(--rw); height: var(--rh); margin-left: calc(var(--rw) / -2); transform-origin: 50% 90%; pointer-events: none; animation: r-walk 2.3s cubic-bezier(.35,.1,.2,1) .3s backwards;
-  -webkit-mask-image: linear-gradient(transparent 20%, #000 62%); mask-image: linear-gradient(transparent 20%, #000 62%); }
+.r-room { --rw: max(128vw, 570px); --rh: calc(var(--rw) / .6); position: absolute; z-index: -1; left: 50%; bottom: calc(var(--rh) * -.1); width: var(--rw); height: var(--rh); margin-left: calc(var(--rw) / -2); transform-origin: 50% 90%; pointer-events: none; animation: r-walk 2.3s cubic-bezier(.35,.1,.2,1) .3s backwards; }
 .r-room img { display: block; width: 100%; height: 100%; }
-@media (min-width: 1024px) { .r-room { --rw: max(123vw, 221svh); --rh: calc(var(--rw) / 1.6); bottom: calc(var(--rh) * -.16); transform-origin: 50% 84%; -webkit-mask-image: linear-gradient(transparent 12%, #000 38%); mask-image: linear-gradient(transparent 12%, #000 38%); } }
+@media (min-width: 1024px) { .r-room { --rw: max(123vw, 221svh); --rh: calc(var(--rw) / 1.6); bottom: calc(var(--rh) * -.16); transform-origin: 50% 84%; } }
 html:not([data-theme="dark"]) .r-night, html[data-theme="dark"] .r-day { display: none; }
 @keyframes r-walk { from { transform: scale(.8); } to { transform: none; } }
-/* the doorway the visitor comes through: a wall with an opening that grows past the edges of the screen */
-.r-door { position: absolute; z-index: 1; left: 50%; bottom: 0; width: min(64vw, 820px); height: 86%; margin-left: calc(min(64vw, 820px) / -2); border: 12px solid #fff; border-bottom: 0; box-shadow: 0 0 0 1px var(--line), 0 0 0 200vmax #eeecea, inset 0 0 40px rgb(13 13 13 / .3); transform-origin: 50% 78%; pointer-events: none; opacity: 0; animation: r-door 2.1s cubic-bezier(.55,.05,.4,1) backwards; }
-html[data-theme="dark"] .r-door { border-color: var(--l-black-2); box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 200vmax var(--l-black), inset 0 0 60px #000; }
-@keyframes r-door { from, 16% { opacity: 1; transform: none; } 78% { opacity: 1; } to { opacity: 0; transform: scale(3.4); } }
+/* the doorway the visitor comes through: two walls and a lintel that slide out past the edges of the screen. Transforms only,
+   each no bigger than the screen, so it stays smooth on weak phones */
+.r-door { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; visibility: hidden; animation: r-door 1.75s step-end; }
+@keyframes r-door { from { visibility: visible; } to { visibility: hidden; } }
+.r-door i { position: absolute; background: #f1efec; animation-duration: 1.4s; animation-timing-function: cubic-bezier(.45,.02,.35,1); animation-delay: .15s; animation-fill-mode: both; --gap: min(64vw, 820px); }
+.r-door i:nth-child(1), .r-door i:nth-child(2) { top: 0; bottom: 0; width: calc((100% - var(--gap)) / 2); }
+.r-door i:nth-child(1) { left: 0; border-right: 12px solid #fff; box-shadow: 1px 0 0 var(--line); animation-name: r-left; }
+.r-door i:nth-child(2) { right: 0; border-left: 12px solid #fff; box-shadow: -1px 0 0 var(--line); animation-name: r-right; }
+.r-door i:nth-child(3) { left: calc((100% - var(--gap)) / 2 - 12px); right: calc((100% - var(--gap)) / 2 - 12px); top: 0; height: 13%; border-bottom: 12px solid #fff; animation-name: r-top; }
+html[data-theme="dark"] .r-door i { background: var(--l-black); border-color: var(--l-black-2); }
+@keyframes r-left { to { transform: translate3d(-102%, 0, 0); } }
+@keyframes r-right { to { transform: translate3d(102%, 0, 0); } }
+@keyframes r-top { to { transform: translate3d(0, -102%, 0) scaleX(1.6); } }
+/* at night the lamp warms the wall behind the section list */
+html[data-theme="dark"] .landing .m-tabs { text-shadow: 0 0 10px rgb(13 13 13 / .7); }
 
 .m-screen { container-type: inline-size; overflow: hidden; border-radius: 2px; background: #fff; color: var(--ink); text-align: left; }
 /* dark glass until the lid is up, then the screen lights */
@@ -204,6 +214,9 @@ html[data-theme="dark"] .r-door { border-color: var(--l-black-2); box-shadow: 0 
 @keyframes m-wave { from { transform: scaleY(.35); } to { transform: none; } }
 
 .l-final-glow { position: absolute; right: -14rem; top: -14rem; width: 46rem; height: 46rem; pointer-events: none; background: radial-gradient(circle, rgb(237 21 21 / 0.5), rgb(237 21 21 / 0.12) 45%, transparent 68%); }
+
+/* until the motion runtime starts, sections below the screen are not laid out (each web font used to lay out the whole page again) */
+html:not([data-motion]) .landing > section:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* ───────── marquee (stats strip) ───────── */
 .l-marquee { display: flex; overflow: hidden; }
@@ -288,7 +301,7 @@ html[data-theme="dark"] .l-vip { --edge: var(--l-black); }
 @media (prefers-reduced-motion: reduce) {
   .l-line > span, .l-intro-bar, .l-rise, .l-marquee-track, .l-beam::before, .l-vip::before { animation: none !important; }
   .l-marquee { overflow-x: auto; }
-  .h-line1, .h-ink path, .r-room, .r-door, .m-mac, .m-lid, .m-screen::after { animation: none !important; }
+  .h-line1, .h-ink path, .r-room, .r-door, .r-door i, .m-mac, .m-lid, .m-screen::after { animation: none !important; }
   .m-panel, .m-panel[data-on], .m-tab, .m-tab::after, .m-ico { transition: none; }
   .l-flip-inner, .l-header-row, .l-header-logo, .l-nav, .l-card, .l-card-icon, .l-arrow, .l-crop { transition: none; }
   .l-news [class*="aspect-[16/10]"] img { transform: none !important; }

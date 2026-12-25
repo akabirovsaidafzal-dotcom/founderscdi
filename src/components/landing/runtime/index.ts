@@ -22,12 +22,15 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  */
 export function start(): () => void {
   const tStart = performance.now();
+  // from here on everything is measured and pinned: lay the whole page out (landing.css, content-visibility)
+  document.documentElement.dataset.motion = "on";
   const caps = readCaps();
   const cleanups: (() => void)[] = [];
   const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
 
   let lenis: Lenis | null = null;
-  if (!caps.reduce) {
+  // smooth wheel scrolling runs on the main thread: touch screens and weak computers keep the browser's own, lighter scrolling
+  if (!caps.lowEnd) {
     lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (t: number) => lenis!.raf(t * 1000);

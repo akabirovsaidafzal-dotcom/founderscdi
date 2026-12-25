@@ -8,12 +8,12 @@ export function readCaps(): Caps {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   const saveData = !!nav.connection?.saveData;
   const lowMem = typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4;
-  const cores = navigator.hardwareConcurrency || 4;
-  // the 3D layer: never with reduced motion, data saver or <= 4 GB; on touch devices only with a strong CPU
-  // (a rough stand-in for the GPU, which the browser doesn't expose before a context exists). ?3d=off|on forces it (?3d=gpu: on, with native WebGPU).
+  const fewCores = (navigator.hardwareConcurrency || 4) <= 4;
+  // the live 3D layer is off for visitors: starting it froze the page for 1.5 s on a normal laptop and up to 8 s on a weak
+  // phone. The frames show sharp stills of the same objects. ?3d=on brings it back (for new stills); ?3d=gpu: native WebGPU.
   const force = new URLSearchParams(location.search).get("3d");
-  const why3d = force === "off" ? "forced off" : force === "on" || force === "gl" || force === "gpu" ? "" : reduce ? "reduced motion" : saveData ? "data saver" : lowMem ? "low memory" : coarse && cores < 6 ? "low-end touch device" : "";
-  return { reduce, coarse, lowEnd: reduce || coarse || saveData || lowMem, desktop: mq("(min-width: 1024px)") && !coarse, can3d: !why3d, why3d };
+  const why3d = force === "off" ? "forced off" : force === "on" || force === "gl" || force === "gpu" ? "" : reduce ? "reduced motion" : saveData ? "data saver" : lowMem ? "low memory" : "stills by default";
+  return { reduce, coarse, lowEnd: reduce || coarse || saveData || lowMem || fewCores, desktop: mq("(min-width: 1024px)") && !coarse, can3d: !why3d, why3d };
 }
 
 /** Run once the browser is idle (or after `timeout` ms), so heavy extras never compete with the first paint. */
