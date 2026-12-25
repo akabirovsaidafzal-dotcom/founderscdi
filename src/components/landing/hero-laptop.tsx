@@ -20,7 +20,7 @@ const ALT: Record<Tab, string> = {
  * The section list and the laptop. The screen changes by itself until a section is chosen (click or arrow keys);
  * it waits while the pointer or focus is on it, while it is out of view, and never turns with reduced motion.
  */
-export function HeroLaptop() {
+export function HeroLaptop({ children }: { children: React.ReactNode }) {
   const [tab, setTab] = useState<Tab>("Listening");
   const [auto, setAuto] = useState(true);
   const root = useRef<HTMLDivElement>(null);
@@ -32,15 +32,26 @@ export function HeroLaptop() {
     let seen = true;
     const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
     io.observe(el);
+    // the first turn waits until the lid is open and the screen is on
+    let ready = false;
+    const first = setTimeout(() => (ready = true), 3000);
     const id = setInterval(() => {
-      if (still.matches || !seen || document.hidden || el.matches(":hover") || el.querySelector(":focus-visible")) return;
+      if (!ready || still.matches || !seen || document.hidden || el.matches(":hover") || el.querySelector(":focus-visible")) return;
       setTab((t) => TABS[(TABS.indexOf(t) + 1) % TABS.length]);
     }, TURN);
     return () => {
       clearInterval(id);
+      clearTimeout(first);
       io.disconnect();
     };
   }, [auto]);
+
+  // the whole laptop leans a little towards the cursor (mouse only)
+  const lean = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const b = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--ry", `${(((e.clientX - b.left) / b.width - 0.5) * 9).toFixed(2)}deg`);
+  };
 
   const choose = (t: Tab) => {
     setAuto(false);
@@ -57,6 +68,9 @@ export function HeroLaptop() {
 
   return (
     <div ref={root}>
+      {/* the button and the section list: one row on desktop, so the whole laptop fits on the first screen */}
+      <div className="m-row">
+      {children}
       <div role="tablist" aria-label="IELTS sections" className="m-tabs" onKeyDown={onKey}>
         {TABS.map((t) => {
           const Icon = ICONS[t];
@@ -68,9 +82,14 @@ export function HeroLaptop() {
           );
         })}
       </div>
-      <div className="m-stage">
+      </div>
+      <div className="m-stage" onPointerMove={lean} onPointerLeave={(e) => e.currentTarget.style.setProperty("--ry", "0deg")}>
         <div className="m-lap">
+          <div className="m-body3">
           <div className="m-lid">
+            <span className="m-lid-back" aria-hidden />
+            <div className="m-lid-front">
+            <span className="m-cam" aria-hidden />
             <div className="m-screen l-paper">
               {TABS.map((t) => (
                 <div key={t} role="tabpanel" id={`m-panel-${t}`} aria-labelledby={`m-tab-${t}`} data-on={t === tab || undefined} className="m-panel">
@@ -79,10 +98,40 @@ export function HeroLaptop() {
                 </div>
               ))}
             </div>
+            </div>
           </div>
-          <div className="m-base" aria-hidden />
+          <Deck />
+          </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** [label, width] for each key, back row first. */
+const KEYS: [string, number][][] = [
+  [["esc", 1.5], ...Array.from({ length: 12 }, (_, i): [string, number] => [`F${i + 1}`, 1]), ["", 1]],
+  [..."`1234567890-=".split("").map((k): [string, number] => [k, 1]), ["delete", 1.5]],
+  [["tab", 1.5], ..."QWERTYUIOP[]\\".split("").map((k): [string, number] => [k, 1])],
+  [["caps", 1.75], ..."ASDFGHJKL;'".split("").map((k): [string, number] => [k, 1]), ["return", 1.75]],
+  [["shift", 2.25], ..."ZXCVBNM,./".split("").map((k): [string, number] => [k, 1]), ["shift", 2.25]],
+  [["fn", 1], ["ctrl", 1], ["alt", 1], ["cmd", 1.25], ["", 5.25], ["cmd", 1.25], ["alt", 1], ["◂", 1], ["▴", 1], ["▸", 1]],
+];
+
+/** The lower half: hinge, speakers, keyboard, trackpad and the front edge with its thumb notch. */
+function Deck() {
+  return (
+    <div className="m-deck" aria-hidden>
+      <span className="m-hinge" />
+      <span className="m-speaker" />
+      <div className="m-keys">
+        {KEYS.map((row, i) => (
+          <div key={i}>{row.map(([k, w], j) => <span key={j} style={{ flexGrow: w }}>{k}</span>)}</div>
+        ))}
+      </div>
+      <span className="m-speaker" />
+      <span className="m-pad" />
+      <span className="m-front" />
     </div>
   );
 }
