@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Mic, Play, Volume2 } from "lucide-react";
+import { BookOpen, FileText, Headphones, Mic, Play, Volume2 } from "lucide-react";
 
 const TABS = ["Listening", "Reading", "Writing", "Speaking"] as const;
 type Tab = (typeof TABS)[number];
+/** One set (Lucide), one size and stroke; shown in front of the section that is open. */
+const ICONS = { Listening: Headphones, Reading: BookOpen, Writing: FileText, Speaking: Mic };
 const TURN = 4500;
 
 /** What each screen shows, for screen readers (the drawn screen itself is hidden from them). */
@@ -56,11 +58,15 @@ export function HeroLaptop() {
   return (
     <div ref={root}>
       <div role="tablist" aria-label="IELTS sections" className="m-tabs" onKeyDown={onKey}>
-        {TABS.map((t) => (
+        {TABS.map((t) => {
+          const Icon = ICONS[t];
+          return (
           <button key={t} type="button" role="tab" id={`m-tab-${t}`} aria-selected={t === tab} aria-controls={`m-panel-${t}`} tabIndex={t === tab ? 0 : -1} onClick={() => choose(t)} className="m-tab">
+            <span className="m-ico" aria-hidden><Icon size={16} strokeWidth={2.25} /></span>
             {t}
           </button>
-        ))}
+          );
+        })}
       </div>
       <div className="m-stage">
         <div className="m-lap">

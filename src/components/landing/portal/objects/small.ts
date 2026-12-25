@@ -1,5 +1,5 @@
 import { BackSide, BoxGeometry, ExtrudeGeometry, Group, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, ShapeGeometry, TorusGeometry, CylinderGeometry } from "three/webgpu";
-import { Bin, canvasTex, clamp, damp, EDGE, RED, roundRect, VOID, type Builder } from "../kit";
+import { Bin, canvasTex, clamp, damp, EDGE, RED, roundRect, VOID, VOID_CSS, type Builder } from "../kit";
 import { makeDisc } from "./cd";
 import { makePen } from "./pen";
 
@@ -40,7 +40,7 @@ export const cards: Builder = ({ fonts }) => {
     c.fillText("TOPIC 1 · WORD 07", 42, h - 36);
   });
   const back = face((c, w, h) => {
-    c.fillStyle = "#0b0b0c";
+    c.fillStyle = VOID_CSS;
     c.fillRect(0, 0, w, h);
     c.fillStyle = "#ed1515";
     c.fillRect(0, 0, w, 10);
@@ -242,7 +242,7 @@ export const ticket: Builder = ({ el, fonts }) => {
   for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + W / 2) / W, (uv.getY(i) + H / 2) / H);
   const face = bin.add(
     canvasTex(1024, 472, (c, w, h) => {
-      c.fillStyle = "#0b0b0c";
+      c.fillStyle = VOID_CSS;
       c.fillRect(0, 0, w, h);
       const stub = w * 0.72;
       c.fillStyle = "#ed1515";

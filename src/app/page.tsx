@@ -176,7 +176,7 @@ function LatestNews({ items }: { items: NewsItem[] }) {
 function Final() {
   return (
     <section className="px-4 pb-16 sm:px-6" data-l-final>
-      <div className="l-final relative mx-auto max-w-[1240px] overflow-clip rounded-[2rem] bg-void px-6 py-16 text-white ring-1 ring-white/10 sm:px-12 lg:py-28">
+      <div className="l-final relative mx-auto max-w-[1240px] overflow-clip rounded-[2rem] l-block px-6 py-16 ring-1 ring-white/10 sm:px-12 lg:py-28">
         <div className="l-final-glow" aria-hidden />
         <div className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div>

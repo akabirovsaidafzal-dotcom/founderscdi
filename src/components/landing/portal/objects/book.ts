@@ -1,5 +1,5 @@
 import { BoxGeometry, DoubleSide, Group, Mesh, MeshStandardNodeMaterial, PlaneGeometry } from "three/webgpu";
-import { Bin, canvasTex, clamp, damp, RED, type Builder, type Fonts } from "../kit";
+import { Bin, canvasTex, clamp, damp, EDGE, RED, type Builder, type Fonts } from "../kit";
 
 /** A page of passage text: a heading bar and grey lines, with one line highlighted (the answer's evidence). */
 export function pageTexture(bin: Bin, fonts: Fonts, seed = 0, title = "PASSAGE 1") {
@@ -7,6 +7,10 @@ export function pageTexture(bin: Bin, fonts: Fonts, seed = 0, title = "PASSAGE 1
     canvasTex(384, 512, (c, w, h) => {
       c.fillStyle = "#fbfaf7";
       c.fillRect(0, 0, w, h);
+      // a thin grey edge: by day the book lies on white paper
+      c.strokeStyle = `#${EDGE.toString(16)}`;
+      c.lineWidth = 6;
+      c.strokeRect(2, 2, w - 4, h - 4);
       c.fillStyle = "#1f2023";
       c.font = `500 18px ${fonts.mono}`;
       c.fillText(title, 34, 52);

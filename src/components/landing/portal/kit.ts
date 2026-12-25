@@ -80,6 +80,8 @@ export function roundRect(w: number, h: number, r: number, holes: { x: number; y
 /** The grey edge of white things that stand on white paper. */
 export const EDGE = 0x8f8d92;
 export const RED = 0xed1515;
-export const VOID = 0x0b0b0c;
+/** The page's one black (--l-black in landing.css), for materials and for canvas drawings. */
+export const VOID = 0x0d0d0d;
+export const VOID_CSS = "#0d0d0d";
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));

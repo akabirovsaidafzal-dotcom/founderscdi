@@ -1,6 +1,6 @@
 import { DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, MeshStandardNodeMaterial, RingGeometry, Shape, Path } from "three/webgpu";
 import { atan, cos, length, mix, normalView, positionLocal, sin, vec3, fract, float, step } from "three/tsl";
-import { Bin, canvasTex, clamp, damp, type Builder, type Fonts } from "../kit";
+import { Bin, canvasTex, clamp, damp, VOID_CSS, type Builder, type Fonts } from "../kit";
 
 /** The disc itself, reusable (Listening slot and the hero cluster). Unit diameter, faces +z. */
 export function makeDisc(bin: Bin, fonts: Fonts, track = "TRACK 01") {
@@ -44,7 +44,7 @@ export function makeDisc(bin: Bin, fonts: Fonts, track = "TRACK 01") {
       c.font = `800 34px ${fonts.display}`;
       c.textAlign = "center";
       c.fillText("FOUNDERS", w / 2, w * 0.16);
-      c.fillStyle = "#0b0b0c";
+      c.fillStyle = VOID_CSS;
       c.font = `800 30px ${fonts.display}`;
       c.fillText("CDI", w / 2, w * 0.8);
       c.font = `500 20px ${fonts.mono}`;

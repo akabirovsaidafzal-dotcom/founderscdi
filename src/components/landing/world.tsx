@@ -19,7 +19,7 @@ const PINS: { label: string; x: number; y: number; at: number }[] = [
  */
 export function World({ points }: { points: string[] }) {
   return (
-    <section id="world" className="scroll-mt-16 overflow-hidden bg-void text-white">
+    <section id="world" className="scroll-mt-16 overflow-hidden l-block">
       <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.35fr)] lg:py-32">
         <div>
           <Eyebrow dark>Learning world</Eyebrow>
@@ -66,7 +66,7 @@ export function World({ points }: { points: string[] }) {
             {PINS.map((p) => (
               <span key={p.label} data-pin data-at={p.at} className="absolute z-[6] -translate-x-1/2 -translate-y-full" style={{ left: `${p.x / 10}%`, top: `${(p.y / 707) * 100}%` }}>
                 <span className="l-pin flex flex-col items-center">
-                  <span className="whitespace-nowrap rounded-md bg-void/90 px-2 py-1 text-[11px] font-bold text-white shadow-[0_8px_20px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/15 sm:text-[12px]">{p.label}</span>
+                  <span className="whitespace-nowrap rounded-md bg-(--l-black) px-2 py-1 text-[11px] font-bold text-white shadow-[0_8px_20px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/15 sm:text-[12px]">{p.label}</span>
                   <span className="mt-1 h-3 w-3 rounded-full border-2 border-white bg-red shadow-[0_0_0_4px_rgb(237_21_21/0.3)]" />
                 </span>
               </span>

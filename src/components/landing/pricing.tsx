@@ -25,7 +25,7 @@ export function Pricing({ rows }: { rows: TariffRow[] }) {
       {plans.map((p) => {
         const card = (
           <div
-            className={cx("relative h-full rounded-[1.4rem] p-6 sm:p-9", p.vip ? "l-tile bg-void text-white" : "border border-line bg-card shadow-xs")}
+            className={cx("relative h-full rounded-[1.4rem] p-6 sm:p-9", p.vip ? "l-tile l-block l-block-card" : "border border-line bg-card shadow-xs")}
             onPointerMove={
               p.vip
                 ? (e) => {

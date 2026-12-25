@@ -35,7 +35,7 @@ export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal
         </ol>
 
         {/* the ticket that fills as you scroll */}
-        <div data-ticket className="relative mx-auto mt-6 flex max-w-[640px] items-stretch overflow-hidden rounded-2xl bg-void text-white shadow-pop ring-1 ring-white/10">
+        <div data-ticket className="relative mx-auto mt-6 flex max-w-[640px] items-stretch overflow-hidden rounded-2xl l-block l-block-card shadow-pop ring-1 ring-white/10">
           <div className="flex flex-1 items-center gap-4 p-5">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red">
               <Ticket size={20} aria-hidden />

@@ -41,7 +41,7 @@ export function Skills({ intro, listening, reading, writing, vocab }: { intro: F
       </div>
 
       {big.map((s, i) => (
-        <div key={s.n} id={s.skill.toLowerCase()} className={`l-skill ${s.tone === "dark" ? "bg-void text-white" : ""}`} data-skill={s.kind}>
+        <div key={s.n} id={s.skill.toLowerCase()} className={`l-skill ${s.tone === "dark" ? "l-block" : ""}`} data-skill={s.kind}>
           <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 py-20 sm:px-6 lg:min-h-[88svh] lg:grid-cols-2 lg:gap-20 lg:py-28">
             {/* the sides alternate on desktop; on phones the copy always comes first */}
             <div className={i % 2 ? "lg:order-2" : ""}>
