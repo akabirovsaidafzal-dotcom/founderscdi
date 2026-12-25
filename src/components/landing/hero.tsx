@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { buttonClass } from "@/components/ui";
 import { HeroLaptop } from "./hero-laptop";
 
-/** The first screen, red on white by day and by night: text on top, the section list, and a laptop that shows each section. */
+/** The first screen, red on white by day and on near-black at night: text on top, the section list, and a laptop that shows each section. */
 export function Hero() {
   return (
     <section className="h-hero relative overflow-clip bg-card pt-16 text-ink">

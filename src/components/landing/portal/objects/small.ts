@@ -1,5 +1,5 @@
-import { BoxGeometry, ExtrudeGeometry, Group, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, ShapeGeometry, TorusGeometry, CylinderGeometry } from "three/webgpu";
-import { Bin, canvasTex, clamp, damp, RED, roundRect, VOID, type Builder } from "../kit";
+import { BackSide, BoxGeometry, ExtrudeGeometry, Group, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, ShapeGeometry, TorusGeometry, CylinderGeometry } from "three/webgpu";
+import { Bin, canvasTex, clamp, damp, EDGE, RED, roundRect, VOID, type Builder } from "../kit";
 import { makeDisc } from "./cd";
 import { makePen } from "./pen";
 
@@ -15,9 +15,18 @@ export const cards: Builder = ({ fonts }) => {
   const uv = geo.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + 0.39) / 0.78, (uv.getY(i) + 0.25) / 0.5);
   const face = (draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) => bin.mats(new MeshBasicNodeMaterial({ map: bin.add(canvasTex(512, 328, draw)) }));
+  // a thin grey edge: the cards lie on white paper
+  const edge = (c: CanvasRenderingContext2D, w: number, h: number) => {
+    c.strokeStyle = `#${EDGE.toString(16)}`;
+    c.lineWidth = 7;
+    c.beginPath();
+    c.roundRect(2, 2, w - 4, h - 4, 32);
+    c.stroke();
+  };
   const front = face((c, w, h) => {
     c.fillStyle = "#fff";
     c.fillRect(0, 0, w, h);
+    edge(c, w, h);
     c.fillStyle = "#ed1515";
     c.fillRect(0, 0, w, 10);
     c.fillStyle = "#1f2023";
@@ -44,7 +53,11 @@ export const cards: Builder = ({ fonts }) => {
     c.fillText("zarur, muhim", 100, 116);
     c.fillText("необходимый", 100, 206);
   });
-  const plain = bin.mats(new MeshStandardNodeMaterial({ color: 0xf3f2ee, roughness: 0.9 }));
+  const plain = face((c, w, h) => {
+    c.fillStyle = "#f3f2ee";
+    c.fillRect(0, 0, w, h);
+    edge(c, w, h);
+  });
   const root = new Group();
   const stack: Group[] = [];
   for (let i = 0; i < 3; i++) {
@@ -88,6 +101,8 @@ export const keys: Builder = ({ fonts }) => {
   const capGeo = bin.add(new ExtrudeGeometry(roundRect(0.11, 0.11, 0.02), { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3, curveSegments: 6 }));
   const body = bin.mats(new MeshStandardNodeMaterial({ color: 0xf5f4f0, roughness: 0.6 }));
   const bodyRed = bin.mats(new MeshStandardNodeMaterial({ color: RED, roughness: 0.55 }));
+  // a slightly bigger grey shell seen from inside: a thin outline on the white paper
+  const shell = bin.mats(new MeshBasicNodeMaterial({ color: EDGE, side: BackSide }));
   const topGeo = bin.add(new PlaneGeometry(0.1, 0.1));
   const base = new Mesh(bin.add(new BoxGeometry(0.98, 0.2, 0.04)), bin.mats(new MeshStandardNodeMaterial({ color: VOID, roughness: 0.45, metalness: 0.2 })));
   base.position.z = -0.03;
@@ -115,7 +130,9 @@ export const keys: Builder = ({ fonts }) => {
       ),
     );
     label.position.z = 0.0625;
-    k.add(cap, label);
+    const line = new Mesh(capGeo, shell);
+    line.scale.setScalar(1.05);
+    k.add(line, cap, label);
     k.position.x = (i - (word.length - 1) / 2) * 0.15;
     row.add(k);
     caps.push(k);
@@ -151,6 +168,7 @@ export const library: Builder = ({ fonts }) => {
     { w: 0.1, h: 0.66, c: 0xc70f0f, t: "VOCAB" },
     { w: 0.12, h: 0.6, c: 0x2a2b2f, t: "MOCKS" },
   ];
+  const shell = bin.mats(new MeshBasicNodeMaterial({ color: EDGE, side: BackSide }));
   const shelf = new Mesh(bin.add(new BoxGeometry(0.86, 0.035, 0.36)), bin.mats(new MeshStandardNodeMaterial({ color: 0x3a3b40, roughness: 0.7 })));
   shelf.position.y = -0.33;
   const rowG = new Group();
@@ -186,6 +204,8 @@ export const library: Builder = ({ fonts }) => {
     const b = new Mesh(bin.add(new BoxGeometry(s.w, s.h, 0.3)), [side, side, pages, pages, spine, pages]);
     b.position.set(x + s.w / 2, -0.3125 + s.h / 2, 0);
     x += s.w + 0.012;
+    // the grey outline that keeps the white book and its pages visible on white paper
+    if (light) b.add(new Mesh(bin.add(new BoxGeometry(s.w + 0.011, s.h + 0.011, 0.311)), shell));
     b.userData = { i, h: s.h };
     rowG.add(b);
     books.push(b);

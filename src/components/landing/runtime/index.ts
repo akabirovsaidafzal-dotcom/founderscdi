@@ -50,8 +50,6 @@ export function start(): () => void {
     if (header) {
       header.setAttribute("data-top", "");
       ScrollTrigger.create({ start: 24, end: "max", onToggle: (s) => header.toggleAttribute("data-top", !s.isActive && s.progress < 1) });
-      // white over the first screen, then the colours of the page (matters at night)
-      ScrollTrigger.create({ trigger: ".h-hero", start: "bottom 64px", end: "max", onToggle: (s) => header.toggleAttribute("data-past", s.isActive || s.progress === 1) });
       return () => header.removeAttribute("data-top");
     }
   });

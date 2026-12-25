@@ -65,7 +65,7 @@ export function HeroLaptop() {
       <div className="m-stage">
         <div className="m-lap">
           <div className="m-lid">
-            <div className="m-screen">
+            <div className="m-screen l-paper">
               {TABS.map((t) => (
                 <div key={t} role="tabpanel" id={`m-panel-${t}`} aria-labelledby={`m-tab-${t}`} data-on={t === tab || undefined} className="m-panel">
                   <p className="sr-only">{ALT[t]}</p>

@@ -27,7 +27,7 @@ export function Frame({
   clip?: boolean;
   fill?: number;
   depth?: number;
-  tone?: "light" | "dark" | "red";
+  tone?: "light" | "dark" | "red" | "white";
   /** right end of the metadata line under the frame */
   note?: React.ReactNode;
   className?: string;

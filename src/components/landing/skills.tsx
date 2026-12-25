@@ -8,7 +8,7 @@ export type Feature = { title: string; body: string };
  * The skills chapter (replaces the features bento; same copy). Listening, Reading and Writing each get a
  * full-height section, copy on the left and their 3D object in an exam-document frame on the right; then
  * Vocabulary, Typing and the Library as a row of three smaller frames. Black and white alternate so the red
- * frames carry. Everything here is real HTML; the 3D layer only fills the frames.
+ * frames carry; the last row is white frames on brand red, by day and by night. Everything here is real HTML; the 3D layer only fills the frames.
  */
 export function Skills({ intro, listening, reading, writing, vocab }: { intro: Feature[]; listening: Feature; reading: Feature; writing: Feature; vocab: Feature }) {
   const date = today();
@@ -56,7 +56,7 @@ export function Skills({ intro, listening, reading, writing, vocab }: { intro: F
         </div>
       ))}
 
-      <div className="bg-void text-white">
+      <div className="bg-red text-white">
         <div className="mx-auto max-w-[1240px] px-4 py-20 sm:px-6 lg:py-32">
           <div className="grid gap-x-8 gap-y-16 md:grid-cols-3">
             {[
@@ -65,9 +65,9 @@ export function Skills({ intro, listening, reading, writing, vocab }: { intro: F
               { kind: "library", tab: "LIBRARY · SHELF A", title: "Library", body: null, meta: [["●", "BOOKS"], ["DATE", date]] },
             ].map((c) => (
               <div key={c.kind}>
-                <Frame kind={c.kind} tab={c.tab} meta={c.meta as [string, string][]} tone="dark" fill={c.kind === "keys" ? 1.2 : c.kind === "library" ? 1 : 1.1} className="aspect-[4/3] w-full" />
+                <Frame kind={c.kind} tab={c.tab} meta={c.meta as [string, string][]} tone="white" fill={c.kind === "keys" ? 1.2 : c.kind === "library" ? 1 : 1.1} className="aspect-[4/3] w-full" />
                 <div data-r="" className="mt-14 font-display text-[24px] font-extrabold tracking-[-0.02em]">{c.title}</div>
-                {c.body ? <p data-r="" className="mt-2 text-[15.5px] leading-relaxed text-white/75">{c.body}</p> : null}
+                {c.body ? <p data-r="" className="mt-2 text-[15.5px] leading-relaxed text-white">{c.body}</p> : null}
               </div>
             ))}
           </div>

@@ -77,6 +77,8 @@ export function roundRect(w: number, h: number, r: number, holes: { x: number; y
   return s;
 }
 
+/** The grey edge of white things that stand on white paper. */
+export const EDGE = 0x8f8d92;
 export const RED = 0xed1515;
 export const VOID = 0x0b0b0c;
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
