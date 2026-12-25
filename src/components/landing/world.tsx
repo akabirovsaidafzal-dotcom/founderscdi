@@ -46,8 +46,8 @@ export function World({ points }: { points: string[] }) {
           <div className="relative" data-world-stage>
             <div data-world-island>
               <img
-                src="/world/island-4k-1800.webp"
-                srcSet="/world/island-4k-900.webp 900w, /world/island-4k-1800.webp 1800w, /world/island-4k-3200.webp 3200w"
+                src="/world/island-3d-1800.webp"
+                srcSet="/world/island-3d-900.webp 900w, /world/island-3d-1800.webp 1800w, /world/island-3d-3200.webp 3200w"
                 sizes="(max-width: 640px) 100vw, 1300px"
                 alt="The Founders learning world island"
                 width={1800}
