@@ -5,7 +5,7 @@ import { HeroLaptop } from "./hero-laptop";
 
 /**
  * The first screen, follows the theme. One centred column at every size: headline, sentence, button, then (set apart by a
- * hairline) the section list and the laptop on its desk.
+ * hairline) the section list and the laptop on a desk in a room, which the visitor walks into through a doorway.
  */
 export function Hero() {
   return (
@@ -30,6 +30,7 @@ export function Hero() {
         </div>
       </div>
       <HeroLaptop />
+      <span className="r-door" aria-hidden />
     </section>
   );
 }

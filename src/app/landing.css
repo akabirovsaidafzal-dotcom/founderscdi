@@ -99,6 +99,9 @@ html[data-theme="dark"] .landing > section.bg-card { background-color: var(--pap
 .m-tab:hover { color: var(--ink); }
 .m-tab[aria-selected="true"] { color: var(--red); font-weight: 700; }
 .m-tab[aria-selected="true"]::after { transform: none; }
+/* at night the lamp warms the wall: white reads better there than red */
+html[data-theme="dark"] .landing .m-tab { color: rgb(247 246 244 / .82); }
+html[data-theme="dark"] .landing .m-tab[aria-selected="true"] { color: #fff; }
 .m-ico { display: inline-flex; width: 0; opacity: 0; overflow: hidden; transform: scale(.4); transition: width .3s var(--ease-out), opacity .25s, transform .35s var(--ease-out); }
 .m-ico svg { flex: none; }
 .m-tab[aria-selected="true"] .m-ico { width: 22px; opacity: 1; transform: none; }
@@ -107,48 +110,33 @@ html[data-theme="dark"] .landing > section.bg-card { background-color: var(--pap
 /* the laptop: a photo in two pieces. --w is the width of the keyboard half, --u one of its 1100 units */
 .m-stage { --w: min(97vw, 760px); --u: calc(var(--w) / 1100); position: relative; padding: 1.5rem 0 5.5rem; }
 @media (min-width: 1024px) { .m-stage { --w: clamp(500px, calc((100svh - 380px) * 1.5), 960px); } }
-.m-lap { position: relative; width: var(--w); height: calc(var(--u) * 744); margin-inline: auto; perspective: calc(var(--w) * 2.2); perspective-origin: 50% 60%; }
-.m-lap::before { content: ""; position: absolute; left: 1%; right: 1%; bottom: calc(var(--u) * -26); height: calc(var(--u) * 52); border-radius: 50%; background: radial-gradient(closest-side, rgb(13 13 13 / .55), rgb(13 13 13 / .18) 60%, transparent); }
-.m-lid { position: absolute; left: calc(var(--u) * 80); top: 0; width: calc(var(--u) * 940); height: calc(var(--u) * 616); transform-origin: 50% 100%; animation: m-open 1.6s cubic-bezier(.3,.05,.15,1) .25s backwards; }
+.m-lap { position: relative; width: var(--w); height: calc(var(--u) * 744); margin-inline: auto; isolation: isolate; }
+.m-mac { position: absolute; inset: 0; perspective: calc(var(--w) * 2.2); perspective-origin: 50% 60%; transform-origin: 50% 99%; animation: m-near 2.3s cubic-bezier(.35,.1,.2,1) .3s backwards; }
+@keyframes m-near { from { transform: scale(.62); } to { transform: none; } }
+html[data-theme="dark"] .m-deck { filter: brightness(.78) sepia(.18); }
+.m-mac::before { content: ""; position: absolute; left: 1%; right: 1%; bottom: calc(var(--u) * -26); height: calc(var(--u) * 52); border-radius: 50%; background: radial-gradient(closest-side, rgb(13 13 13 / .55), rgb(13 13 13 / .18) 60%, transparent); }
+.m-lid { position: absolute; left: calc(var(--u) * 80); top: 0; width: calc(var(--u) * 940); height: calc(var(--u) * 616); transform-origin: 50% 100%; animation: m-open 1.6s cubic-bezier(.3,.05,.15,1) 1.3s backwards; }
 @keyframes m-open { from { transform: rotateX(-86deg); } to { transform: none; } }
 .m-lid > img, .m-deck { display: block; width: 100%; height: 100%; user-select: none; }
 .m-deck { position: absolute; left: 0; top: calc(var(--u) * 610); height: calc(var(--u) * 134); }
 .m-lid .m-screen { position: absolute; left: calc(var(--u) * 26.5); top: calc(var(--u) * 30); width: calc(var(--u) * 887); height: calc(var(--u) * 554); }
 
-/* the desk: photo objects standing beside and behind the laptop, a card above each. Sizes follow the laptop (--u) */
-.d-desk { display: none; }
-@media (min-width: 1024px) {
-  /* a light table top that fades up into the white wall */
-  .m-stage::before { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, #eeecea 62%); }
-  html[data-theme="dark"] .m-stage::before { inset: 0; background: radial-gradient(60% 62% at 50% 58%, rgb(255 255 255 / .11), transparent); }
-  .m-lid, .m-deck { z-index: 1; }
-  .d-desk { display: block; position: absolute; inset: 0; }
-  .d-obj { position: absolute; height: auto; user-select: none; filter: drop-shadow(0 calc(var(--u) * 14) calc(var(--u) * 16) rgb(13 13 13 / .32)); animation: d-in .9s var(--ease-out) backwards; }
-  .d-headphones { width: calc(var(--u) * 330); right: calc(100% - var(--u) * 62); bottom: calc(var(--u) * -6); --x: 40px; animation-delay: .35s; }
-  .d-notebook { width: calc(var(--u) * 290); left: calc(100% - var(--u) * 28); bottom: calc(var(--u) * 14); rotate: 9deg; --x: -50px; animation-delay: .5s; }
-  .d-book { width: calc(var(--u) * 278); left: calc(100% - var(--u) * 92); bottom: calc(var(--u) * 2); rotate: 3deg; --x: -40px; animation-delay: .4s; }
-}
-@keyframes d-in { from { opacity: 0; transform: translate3d(var(--x, 0), 24px, 0); } to { opacity: 1; transform: none; } }
-.d-card { display: none; }
-@media (min-width: 1200px) {
-  .d-card { display: block; position: absolute; z-index: 2; width: 18.8em; padding: 1.15em 1.25em 1.2em; border: 1px solid var(--line); border-radius: 1.2em; background: var(--card); color: var(--ink); box-shadow: 0 24px 48px -24px rgb(31 32 35 / .38), 0 2px 6px rgb(31 32 35 / .05); font-size: clamp(11px, calc(var(--u) * 20), 15.5px); line-height: 1.4; text-align: left; animation: d-in .8s var(--ease-out) backwards; }
-  .d-card-l { right: calc(100% - var(--u) * 44); top: calc(var(--u) * 26); --x: 30px; animation-delay: 1.5s; }
-  .d-card-r { left: calc(100% - var(--u) * 44); top: calc(var(--u) * 40); --x: -30px; animation-delay: 1.65s; }
-}
-.d-head { display: flex; align-items: center; gap: .65em; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
-.d-head span { display: grid; place-items: center; width: 2em; height: 2em; flex: none; border-radius: .6em; background: var(--red); color: #fff; }
-.d-card ul { margin-top: .95em; display: grid; gap: .55em; }
-.d-card li { display: grid; grid-template-columns: 7.4em 1fr; align-items: center; font-size: .92em; color: var(--ink-2); }
-.d-card li i { height: .42em; border-radius: 9px; background: var(--line); overflow: hidden; }
-.d-card li b { display: block; height: 100%; border-radius: inherit; background: var(--red); transform: scaleX(var(--v)); transform-origin: 0 50%; animation: d-grow 1s var(--ease-out) calc(1.9s + var(--i) * .1s) backwards; }
-@keyframes d-grow { from { transform: scaleX(0); } }
-.d-word { margin-top: .5em; font-family: var(--font-manrope), sans-serif; font-size: 1.9em; font-weight: 800; letter-spacing: -.04em; line-height: 1.15; }
-.d-tr { margin-top: .3em; color: var(--ink-2); }
-.d-tr em { display: inline-block; width: 2.3em; font-style: normal; font-weight: 700; font-size: .85em; color: var(--red); }
+/* the room (hero-laptop.tsx, Room): hung on the laptop, so the desk is under it at every size. Its contact line is 16% (tall
+   picture: 10%) above its lower edge; wide enough to stay full-bleed while the visitor is still walking in */
+.r-room { --rw: max(128vw, 570px); --rh: calc(var(--rw) / .6); position: absolute; z-index: -1; left: 50%; bottom: calc(var(--rh) * -.1); width: var(--rw); height: var(--rh); margin-left: calc(var(--rw) / -2); transform-origin: 50% 90%; pointer-events: none; animation: r-walk 2.3s cubic-bezier(.35,.1,.2,1) .3s backwards;
+  -webkit-mask-image: linear-gradient(transparent 20%, #000 62%); mask-image: linear-gradient(transparent 20%, #000 62%); }
+.r-room img { display: block; width: 100%; height: 100%; }
+@media (min-width: 1024px) { .r-room { --rw: max(123vw, 221svh); --rh: calc(var(--rw) / 1.6); bottom: calc(var(--rh) * -.16); transform-origin: 50% 84%; -webkit-mask-image: linear-gradient(transparent 12%, #000 38%); mask-image: linear-gradient(transparent 12%, #000 38%); } }
+html:not([data-theme="dark"]) .r-night, html[data-theme="dark"] .r-day { display: none; }
+@keyframes r-walk { from { transform: scale(.8); } to { transform: none; } }
+/* the doorway the visitor comes through: a wall with an opening that grows past the edges of the screen */
+.r-door { position: absolute; z-index: 1; left: 50%; bottom: 0; width: min(64vw, 820px); height: 86%; margin-left: calc(min(64vw, 820px) / -2); border: 12px solid #fff; border-bottom: 0; box-shadow: 0 0 0 1px var(--line), 0 0 0 200vmax #eeecea, inset 0 0 40px rgb(13 13 13 / .3); transform-origin: 50% 78%; pointer-events: none; opacity: 0; animation: r-door 2.1s cubic-bezier(.55,.05,.4,1) backwards; }
+html[data-theme="dark"] .r-door { border-color: var(--l-black-2); box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 200vmax var(--l-black), inset 0 0 60px #000; }
+@keyframes r-door { from, 16% { opacity: 1; transform: none; } 78% { opacity: 1; } to { opacity: 0; transform: scale(3.4); } }
 
 .m-screen { container-type: inline-size; overflow: hidden; border-radius: 2px; background: #fff; color: var(--ink); text-align: left; }
 /* dark glass until the lid is up, then the screen lights */
-.m-screen::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #060607; opacity: 0; animation: m-wake .55s ease-out 1.7s backwards; }
+.m-screen::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #060607; opacity: 0; animation: m-wake .55s ease-out 2.7s backwards; }
 @keyframes m-wake { from { opacity: 1; } to { opacity: 0; } }
 .m-panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
 .m-panel[data-on] { opacity: 1; visibility: visible; transition: opacity .35s; }
@@ -300,7 +288,7 @@ html[data-theme="dark"] .l-vip { --edge: var(--l-black); }
 @media (prefers-reduced-motion: reduce) {
   .l-line > span, .l-intro-bar, .l-rise, .l-marquee-track, .l-beam::before, .l-vip::before { animation: none !important; }
   .l-marquee { overflow-x: auto; }
-  .h-line1, .h-ink path, .d-obj, .d-card, .d-card b, .m-lid, .m-screen::after { animation: none !important; }
+  .h-line1, .h-ink path, .r-room, .r-door, .m-mac, .m-lid, .m-screen::after { animation: none !important; }
   .m-panel, .m-panel[data-on], .m-tab, .m-tab::after, .m-ico { transition: none; }
   .l-flip-inner, .l-header-row, .l-header-logo, .l-nav, .l-card, .l-card-icon, .l-arrow, .l-crop { transition: none; }
   .l-news [class*="aspect-[16/10]"] img { transform: none !important; }
