@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import Image from "next/image";
 import { Map } from "lucide-react";
 import { Eyebrow, Title } from "./heading";
 
@@ -46,7 +45,19 @@ export function World({ points }: { points: string[] }) {
           </div>
           <div className="relative" data-world-stage>
             <div data-world-island>
-              <Image src="/world/grand-island-1400.webp" alt="The Founders learning world island" width={1400} height={990} sizes="(max-width: 1024px) 100vw, 800px" className="relative h-auto w-full select-none" draggable={false} data-3d-quad="wave" />
+              <img
+                src="/world/grand-island-hd-1600.webp"
+                srcSet="/world/grand-island-hd-1000.webp 1000w, /world/grand-island-hd-1600.webp 1600w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                alt="The Founders learning world island"
+                width={1600}
+                height={1131}
+                loading="lazy"
+                decoding="async"
+                className="relative h-auto w-full select-none"
+                draggable={false}
+                data-3d-quad="/world/grand-island-hd-1600.webp"
+              />
             </div>
             <svg className="absolute inset-0 z-[6] h-full w-full" viewBox="0 0 1000 707" aria-hidden>
               <path d={WORLD_PATH} fill="none" stroke="rgb(255 255 255 / 0.55)" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />

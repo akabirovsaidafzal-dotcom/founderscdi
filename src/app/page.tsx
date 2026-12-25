@@ -1,16 +1,15 @@
-/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gift, Phone, Sparkles, Timer } from "lucide-react";
+import { ArrowRight, Phone, Sparkles, Timer } from "lucide-react";
 import { getUser, homeFor } from "@/lib/auth";
-import { fmtPoints, seatGoal } from "@/lib/points";
+import { seatGoal } from "@/lib/points";
 import { listNews, type NewsItem } from "@/lib/news";
 import { NewsGrid } from "@/components/news";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FREE } from "@/lib/tier";
 import { buttonClass } from "@/components/ui";
 import { LandingBoot } from "@/components/landing/boot";
-import { HeroDemo } from "@/components/landing/hero-demo";
+import { Hero } from "@/components/landing/hero";
 import { Strip } from "@/components/landing/stats";
 import { SeatJourney } from "@/components/landing/seat-journey";
 import { Skills } from "@/components/landing/skills";
@@ -93,54 +92,6 @@ function Nav({ home }: { home: string | null }) {
         </div>
       </div>
     </header>
-  );
-}
-
-function Hero({ goal }: { goal: number }) {
-  return (
-    <section className="l-hero relative overflow-clip pt-16">
-      <div className="l-hero-glow" aria-hidden />
-      <div className="l-grid-lines" aria-hidden />
-      <div className="relative mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-28 pt-12 sm:px-6 lg:min-h-[min(calc(100svh-7rem),820px)] lg:grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] lg:pb-32 lg:pt-28">
-        <div className="l-hero-copy">
-          <span className="l-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12.5px] font-semibold text-white/90">
-            <Gift size={14} className="text-red" aria-hidden /> {fmtPoints(goal)} IELTSPoints = a free official IELTS seat
-          </span>
-          <h1 className="mt-5 font-display text-[clamp(28px,calc(10.4vw-4px),60px)] font-extrabold uppercase leading-[0.96] tracking-[-0.035em] lg:text-[clamp(46px,4.95vw,72px)]">
-            <span className="l-line whitespace-nowrap">
-              <span>Prepare for IELTS.</span>
-            </span>
-            <span className="l-line l-line-u whitespace-nowrap">
-              <span className="relative text-red">
-                Win a free seat.
-                <svg className="l-underline pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.22em] w-full overflow-visible" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden>
-                  <path d="M3 9 C 60 3, 120 12, 180 6 S 270 4, 297 8" fill="none" stroke="#ed1515" strokeWidth="5" strokeLinecap="round" pathLength={1} />
-                </svg>
-              </span>
-            </span>
-          </h1>
-          <p className="l-rise l-rise-2 mt-7 max-w-[35rem] text-pretty text-[17px] leading-relaxed text-white/80 lg:text-[19px]">
-            Every test, drill and essay you finish earns IELTSPoints. Collect {fmtPoints(goal)} and Founders pays for your official IELTS exam.
-          </p>
-          <div className="l-rise l-rise-3 mt-7 flex flex-wrap gap-3">
-            <Link href="/login?tab=register" className={buttonClass("primary", "lg", "l-cta h-12 px-6 shadow-[0_12px_32px_-12px_rgb(237_21_21/0.8)]")}>
-              Create free account <ArrowRight size={17} className="l-arrow" aria-hidden />
-            </Link>
-            <Link href="/login" className="btn inline-flex h-12 items-center justify-center rounded-lg border border-white/25 px-6 text-[15px] font-semibold text-white hover:border-white/50 hover:bg-white/10">
-              I have an account
-            </Link>
-          </div>
-          <div className="l-rise l-rise-4 mt-6 flex items-center gap-3 text-[13px] text-white/75">
-            <span className="flex -space-x-2">
-              <img src="/world/avatar-boy-head.webp" alt="" width={32} height={32} className="h-8 w-8 rounded-full border-2 border-void bg-white/10 object-cover object-top" />
-              <img src="/world/avatar-girl-head.webp" alt="" width={32} height={32} className="h-8 w-8 rounded-full border-2 border-void bg-white/10 object-cover object-top" />
-            </span>
-            Made by Founders English School, Tashkent
-          </div>
-        </div>
-        <HeroDemo goal={goal} />
-      </div>
-    </section>
   );
 }
 

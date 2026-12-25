@@ -18,18 +18,19 @@ export function mountQuads(dom: ThreeDOM) {
 
   let dead = false;
   // lazy images decode only once the browser loads them (near the viewport): attach each plane when ready, never block
-  const attach = (img: HTMLImageElement) => {
+  const attach = (img: HTMLImageElement, full: HTMLImageElement) => {
     if (dead) return;
-    // through a canvas: with srcset, naturalWidth is the layout size, not the file's pixel size, and WebGL refuses
-    // an <img> upload when the two differ (the island then vanished: its <img> hidden, its plane empty)
+    // `full` is a plain Image of the full-size file: on the <img> itself, with srcset, naturalWidth is the layout size,
+    // so a texture made from it was a shrunken copy stretched back up (a blurry island)
     const src = document.createElement("canvas");
-    src.width = img.naturalWidth;
-    src.height = img.naturalHeight;
+    src.width = full.naturalWidth;
+    src.height = full.naturalHeight;
     const pen = src.getContext("2d");
     if (!pen) return; // no plane: the <img> simply stays
-    pen.drawImage(img, 0, 0, src.width, src.height);
+    pen.drawImage(full, 0, 0);
     const tex = new Texture(src);
     tex.colorSpace = SRGBColorSpace;
+    tex.anisotropy = 8;
     tex.needsUpdate = true;
     const geo = new PlaneGeometry(1, 1, 48, 34);
     const pointer = uniform(new Vector2(0.5, 0.5));
@@ -67,12 +68,16 @@ export function mountQuads(dom: ThreeDOM) {
   // keeps the old page alive. A load listener is removed on teardown.
   const waiting: (() => void)[] = [];
   imgs.forEach((img) => {
-    if (img.complete && img.naturalWidth) return attach(img);
-    const onLoad = () => attach(img);
-    img.addEventListener("load", onLoad, { once: true });
-    waiting.push(() => img.removeEventListener("load", onLoad));
+    const start = () => {
+      const full = new Image();
+      full.onload = () => attach(img, full);
+      full.src = img.dataset["3dQuad"] || img.currentSrc;
+      waiting.push(() => (full.onload = null));
+    };
+    if (img.complete && img.naturalWidth) return start();
+    img.addEventListener("load", start, { once: true });
+    waiting.push(() => img.removeEventListener("load", start));
   });
-
 
   return {
     update(dt: number) {
