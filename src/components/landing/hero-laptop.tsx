@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, FileText, Headphones, Mic, Play, Volume2 } from "lucide-react";
 
@@ -17,10 +18,11 @@ const ALT: Record<Tab, string> = {
 };
 
 /**
- * The section list and the laptop. The screen changes by itself until a section is chosen (click or arrow keys);
+ * The section list and the laptop: a real MacBook photo (Pixabay Content License, photo 5904176; lid and keyboard cut
+ * apart so the lid can open) with our exam screen laid into it. The screen changes by itself until a section is chosen (click or arrow keys);
  * it waits while the pointer or focus is on it, while it is out of view, and never turns with reduced motion.
  */
-export function HeroLaptop({ children }: { children: React.ReactNode }) {
+export function HeroLaptop() {
   const [tab, setTab] = useState<Tab>("Listening");
   const [auto, setAuto] = useState(true);
   const root = useRef<HTMLDivElement>(null);
@@ -46,13 +48,6 @@ export function HeroLaptop({ children }: { children: React.ReactNode }) {
     };
   }, [auto]);
 
-  // the whole laptop leans a little towards the cursor (mouse only)
-  const lean = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const b = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--ry", `${(((e.clientX - b.left) / b.width - 0.5) * 9).toFixed(2)}deg`);
-  };
-
   const choose = (t: Tab) => {
     setAuto(false);
     setTab(t);
@@ -68,9 +63,6 @@ export function HeroLaptop({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={root}>
-      {/* the button and the section list: one row on desktop, so the whole laptop fits on the first screen */}
-      <div className="m-row">
-      {children}
       <div role="tablist" aria-label="IELTS sections" className="m-tabs" onKeyDown={onKey}>
         {TABS.map((t) => {
           const Icon = ICONS[t];
@@ -82,14 +74,10 @@ export function HeroLaptop({ children }: { children: React.ReactNode }) {
           );
         })}
       </div>
-      </div>
-      <div className="m-stage" onPointerMove={lean} onPointerLeave={(e) => e.currentTarget.style.setProperty("--ry", "0deg")}>
+      <div className="m-stage">
         <div className="m-lap">
-          <div className="m-body3">
           <div className="m-lid">
-            <span className="m-lid-back" aria-hidden />
-            <div className="m-lid-front">
-            <span className="m-cam" aria-hidden />
+            <img src="/hero/macbook-lid.webp" alt="" width={1880} height={1232} decoding="async" fetchPriority="high" draggable={false} />
             <div className="m-screen l-paper">
               {TABS.map((t) => (
                 <div key={t} role="tabpanel" id={`m-panel-${t}`} aria-labelledby={`m-tab-${t}`} data-on={t === tab || undefined} className="m-panel">
@@ -98,40 +86,10 @@ export function HeroLaptop({ children }: { children: React.ReactNode }) {
                 </div>
               ))}
             </div>
-            </div>
           </div>
-          <Deck />
-          </div>
+          <img className="m-deck" src="/hero/macbook-deck.webp" alt="" width={2200} height={268} decoding="async" fetchPriority="high" draggable={false} />
         </div>
       </div>
-    </div>
-  );
-}
-
-/** [label, width] for each key, back row first. */
-const KEYS: [string, number][][] = [
-  [["esc", 1.5], ...Array.from({ length: 12 }, (_, i): [string, number] => [`F${i + 1}`, 1]), ["", 1]],
-  [..."`1234567890-=".split("").map((k): [string, number] => [k, 1]), ["delete", 1.5]],
-  [["tab", 1.5], ..."QWERTYUIOP[]\\".split("").map((k): [string, number] => [k, 1])],
-  [["caps", 1.75], ..."ASDFGHJKL;'".split("").map((k): [string, number] => [k, 1]), ["return", 1.75]],
-  [["shift", 2.25], ..."ZXCVBNM,./".split("").map((k): [string, number] => [k, 1]), ["shift", 2.25]],
-  [["fn", 1], ["ctrl", 1], ["alt", 1], ["cmd", 1.25], ["", 5.25], ["cmd", 1.25], ["alt", 1], ["◂", 1], ["▴", 1], ["▸", 1]],
-];
-
-/** The lower half: hinge, speakers, keyboard, trackpad and the front edge with its thumb notch. */
-function Deck() {
-  return (
-    <div className="m-deck" aria-hidden>
-      <span className="m-hinge" />
-      <span className="m-speaker" />
-      <div className="m-keys">
-        {KEYS.map((row, i) => (
-          <div key={i}>{row.map(([k, w], j) => <span key={j} style={{ flexGrow: w }}>{k}</span>)}</div>
-        ))}
-      </div>
-      <span className="m-speaker" />
-      <span className="m-pad" />
-      <span className="m-front" />
     </div>
   );
 }
