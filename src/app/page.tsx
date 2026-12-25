@@ -45,7 +45,7 @@ export default async function Home() {
       <div data-l-progress className="l-progress" aria-hidden />
       <LandingBoot />
       <Nav home={home} />
-      <Hero goal={goal} />
+      <Hero />
       <Strip goal={goal} />
       <Features />
       <Seat goal={goal} />
@@ -67,15 +67,15 @@ function Nav({ home }: { home: string | null }) {
           <Image src="/brand/mark-red.png" alt="" width={26} height={28} priority />
           <span className="l-header-name whitespace-nowrap font-display text-[15px] font-extrabold tracking-[0.06em]">FOUNDERS CDI</span>
         </Link>
-        <nav aria-label="Sections" className="hidden items-center gap-4 whitespace-nowrap text-[14px] font-medium text-white/80 md:flex lg:gap-6">
-          <a href="#seat" className="l-nav hit-44 hover:text-white">Free seat</a>
-          <a href="#features" className="l-nav hit-44 hover:text-white">Features</a>
-          <a href="#world" className="l-nav hit-44 hover:text-white">Learning world</a>
-          <a href="#tariffs" className="l-nav hit-44 hover:text-white">Tariffs</a>
-          <Link href="/news" className="l-nav hit-44 hover:text-white">News</Link>
+        <nav aria-label="Sections" className="hidden items-center gap-4 whitespace-nowrap text-[14px] font-medium text-ink-2 md:flex lg:gap-6">
+          <a href="#seat" className="l-nav hit-44 hover:text-ink">Free seat</a>
+          <a href="#features" className="l-nav hit-44 hover:text-ink">Features</a>
+          <a href="#world" className="l-nav hit-44 hover:text-ink">Learning world</a>
+          <a href="#tariffs" className="l-nav hit-44 hover:text-ink">Tariffs</a>
+          <Link href="/news" className="l-nav hit-44 hover:text-ink">News</Link>
         </nav>
         {/* exam-screen stamp: a running test clock and today's date (decorative) */}
-        <span className="l-mono ml-auto hidden items-center gap-3 text-[11.5px] tracking-[0.06em] text-white/70 xl:flex" aria-hidden>
+        <span className="l-mono ml-auto hidden items-center gap-3 text-[11.5px] tracking-[0.06em] text-ink-2 xl:flex" aria-hidden>
           <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-red" /><span data-l-clock>60:00</span></span>
           <span>DATE {today()}</span>
         </span>
@@ -85,7 +85,7 @@ function Nav({ home }: { home: string | null }) {
             <Link href={home} className={buttonClass("primary", "sm")}>Open my dashboard</Link>
           ) : (
             <>
-              <Link href="/login" className="hit-44 inline-flex h-8 items-center whitespace-nowrap rounded-lg px-2 text-[13px] sm:px-3 font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white">Sign in</Link>
+              <Link href="/login" className="hit-44 inline-flex h-8 items-center whitespace-nowrap rounded-lg px-2 text-[13px] sm:px-3 font-semibold text-ink transition-colors hover:bg-ink/[0.07] hover:text-ink">Sign in</Link>
               <Link href="/login?tab=register" className={buttonClass("primary", "sm")}>Start free</Link>
             </>
           )}

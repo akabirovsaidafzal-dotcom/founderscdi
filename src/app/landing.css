@@ -15,16 +15,16 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 /* ───────── header: fixed, so shrinking it never moves the page ───────── */
-.l-header { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 64px; color: #fff; }
+.l-header { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 64px; color: var(--ink); }
 .l-header-bg {
-  position: absolute; inset: 0; background: rgb(11 11 12 / 0.92);
+  position: absolute; inset: 0; background: color-mix(in srgb, var(--paper) 93%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid rgb(255 255 255 / 0.08); transition: opacity .35s cubic-bezier(.22,1,.36,1);
+  border-bottom: 1px solid var(--line); transition: opacity .35s cubic-bezier(.22,1,.36,1);
 }
 .l-header-row, .l-header-logo { transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .l-header-logo { transform-origin: left center; transform: scale(.92); }
 /* solid and compact by default (also without JS); JS marks the very top of the page, where it is roomy and clear */
-/* at the top it sits on the black hero: same black, no blur or border */
+/* at the top it sits on the hero: no blur or border */
 .l-header[data-top] .l-header-bg { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* before the runtime starts, the same thing straight from the scroll position (no seam between header and hero glow) */
 @supports (animation-timeline: scroll()) {
@@ -40,9 +40,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 379px), (min-width: 768px) and (max-width: 899px) {
   .l-header-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-/* the site's day / night button, on the always-black header */
-.l-theme button { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.2); color: #fff; box-shadow: none; }
-@media (hover: hover) { .l-theme button:hover { background: rgb(255 255 255 / 0.16); color: #fff; } }
 @media (prefers-reduced-motion: reduce) { .l-theme button, .l-theme svg { transition: none; } }
 .l-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; background: #ed1515; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 
@@ -59,64 +56,25 @@ html.lenis, html.lenis body { height: auto; }
 .l-rise { animation: l-fade-up .9s var(--ease-out) both; }
 .l-rise-2 { animation-delay: .12s; } .l-rise-3 { animation-delay: .2s; } .l-rise-4 { animation-delay: .28s; }
 
-/* ───────── first screen: giant headline, exam clock, ticket and pop-ups (components/landing/hero*.tsx) ───────── */
-.h-hero { background: var(--void); color: #fff; }
-.h-title { font-size: clamp(38px, 10.8vw, 76px); line-height: .92; letter-spacing: -.045em; }
-@media (min-width: 1024px) { .h-title { font-size: min(7.9vw, 17svh, 142px); line-height: .88; max-width: calc(100% - 14vw); } }
-.h-red { color: #ff2a2a; }
-.h-cluster { display: none; }
-@media (min-width: 1024px) { .h-cluster { position: absolute; right: 0; bottom: -7%; display: block; width: min(17vw, 36svh, 340px); aspect-ratio: 1; animation: h-pop .9s cubic-bezier(.3,1.4,.5,1) .35s both; } }
-/* hung from the game, not from the page: its rim always passes just above the ticket, clear of the text and buttons */
-.h-dial { position: absolute; left: 50%; top: -34px; z-index: -1; width: max(1180px, 88vw); max-width: none; aspect-ratio: 1; translate: -50% 0; pointer-events: none; animation: h-dial-in 1.3s var(--ease-out) both; }
-.h-face { fill: #c70f0f; }
-.h-ticks { fill: none; stroke: rgb(255 255 255 / .5); }
-.h-hand { stroke: #0b0b0c; stroke-width: 5; stroke-linecap: round; }
-@keyframes h-dial-in { from { transform: translate3d(0, 26%, 0) rotate(-24deg); } to { transform: none; } }
-/* phones keep the clock still: a turning picture this big costs them battery and speed */
-@media (min-width: 1024px) { .h-ticks { animation: l-spin 240s linear infinite; } .h-hand { animation: l-spin 60s steps(60) infinite; } }
-@media (max-width: 1023px) { .h-dial { animation: none; } .h-hand { transform: rotate(24deg); } }
-
-/* the ticket is two pieces with half-round notches where they meet, so the stub can really tear off */
-.h-ticket-in { animation: h-ticket-in 1.1s var(--ease-out) .25s both; }
-@keyframes h-ticket-in { from { transform: perspective(1100px) translate3d(0, 190px, 0) rotateX(-38deg) scale(.86); } to { transform: none; } }
-.h-ticket { display: flex; min-height: 288px; color: var(--ink); filter: drop-shadow(0 26px 26px rgb(11 11 12 / .5)); }
-.h-main, .h-stub { background: #fff; --n: radial-gradient(circle 13px at var(--nx) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--nx) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; -webkit-mask: var(--n); mask: var(--n); }
-.h-main { --nx: 100%; border-radius: 18px 0 0 18px; }
-.h-stub { --nx: 0%; position: relative; display: grid; place-items: center; width: 76px; flex: none; border-radius: 0 18px 18px 0; color: #c70f0f; transform-origin: 0 100%; transition: transform .9s cubic-bezier(.3,1.3,.5,1) .1s; }
-.h-stub::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; border-left: 3px dashed rgb(31 32 35 / .32); }
-.h-stub span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-family: var(--font-manrope), sans-serif; font-weight: 800; font-size: 27px; letter-spacing: -.03em; }
-.h-ticket[data-won] .h-stub { transform: translate3d(13px, 6px, 0) rotate(11deg); }
-@media (max-width: 639px) { .h-ticket[data-won] .h-stub { transform: translate3d(4px, 5px, 0) rotate(4deg); } }
-.h-slot { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 99px; border: 2px dashed var(--mute); color: var(--ink-2); font-weight: 800; font-size: 15px; }
-.h-slot[data-on] { border: 0; background: #c70f0f; color: #fff; animation: h-stamp .5s cubic-bezier(.2,1.4,.4,1) .55s both; }
-@keyframes h-stamp { from { transform: scale(2.8) rotate(-30deg); opacity: 0; } to { transform: rotate(-9deg); opacity: 1; } }
-.h-dot, .h-scrap { position: absolute; left: 0; top: 0; z-index: 40; pointer-events: none; }
-.h-dot { width: 13px; height: 13px; margin: -6px; border-radius: 99px; background: #ff2a2a; border: 2px solid #fff; }
-.h-scrap { width: 9px; height: 13px; border-radius: 2px; }
-
-/* a window springs open, then rests at its own small angle; it straightens under the cursor */
-.h-pop { rotate: var(--rot, 0deg); animation: h-pop .75s cubic-bezier(.3,1.5,.5,1) var(--d, .5s) both; transition: rotate .4s var(--ease-out); }
-.h-pop:hover, .h-pop:focus-within { rotate: 0deg; }
-@keyframes h-pop { from { transform: translate3d(0, 46px, 0) scale(.55); opacity: 0; } 45% { opacity: 1; } to { transform: none; opacity: 1; } }
-.h-card { padding: 10px 15px; border-radius: 12px; background: #fff; color: #1f2023; white-space: nowrap; box-shadow: 0 16px 30px -14px rgb(11 11 12 / .75); }
-.h-card .text-ink-2 { color: #3a3b40; }
-.h-card-dark { background: #1e1e21; color: #fff; }
-.h-window { overflow: hidden; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 44px -18px rgb(11 11 12 / .8); }
-.h-bar { display: flex; justify-content: space-between; gap: 12px; padding: 11px 20px; background: #e9e6e3; font-size: 13.5px; font-weight: 700; }
-.h-key { min-height: 44px; padding: 0 14px; border-radius: 9px; border: 1.5px solid rgb(31 32 35 / .45); background: #fff; font-size: 13px; font-weight: 800; transition: background-color .15s, border-color .15s, transform .15s; }
-.h-key:not([aria-disabled="true"]):hover { border-color: #c70f0f; background: #fff1f0; }
-.h-key:not([aria-disabled="true"]):active { transform: scale(.95); }
-.h-key[aria-disabled="true"] { cursor: default; }
-.h-key[data-state="ok"] { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); animation: h-bump .4s var(--ease-out); }
-.h-key[data-state="bad"] { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); animation: h-shake .4s linear; }
-.h-key[data-state="off"] { border-color: var(--line); color: var(--mute); }
-@keyframes h-bump { 40% { transform: scale(1.12); } }
-@keyframes h-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
-.h-next { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 17px; border-radius: 9px; background: #c70f0f; color: #fff; font-size: 13.5px; font-weight: 700; transition: background-color .15s; }
-.h-next:hover { background: #a50c0c; }
-.h-ghost { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transform: translate3d(230px, 120px, 0); transition: transform 1s cubic-bezier(.5,0,.2,1), opacity .3s; }
-.h-ghost[data-ghost="move"] { opacity: 1; transform: translate3d(38px, 24px, 0); }
-.h-ghost[data-ghost="press"] { opacity: 1; transform: translate3d(36px, 22px, 0) scale(.82); transition-duration: .12s; }
+/* ───────── first screen: a headline and three objects (components/landing/hero.tsx) ───────── */
+.h-title { font-size: clamp(50px, 15vw, 96px); line-height: .94; letter-spacing: -.05em; }
+@media (min-width: 1024px) { .h-title { font-size: min(11.2vw, 21svh, 150px); } }
+.h-item { animation: h-rise .9s var(--ease-out) calc(.2s + var(--i) * .12s) both; }
+@keyframes h-rise { from { transform: translate3d(0, 60px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+.h-red { color: #c70f0f; }
+html[data-theme="dark"] .landing .h-red { color: #ff2a2a; }
+/* one plain tile per object, dark enough or light enough for it to stand out, by day and by night */
+.h-object { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; background: #131315; transition: transform var(--motion-slow) var(--ease-out); }
+.h-object[data-kind="book"] { background: #dcd8d2; }
+.h-object[data-kind="pen"] { background: #ed1515; }
+html[data-theme="dark"] .landing .h-object[data-kind="cd"] { background: #2b2c31; }
+@media (min-width: 1024px) { .h-object { aspect-ratio: auto; height: clamp(220px, 36svh, 400px); border-radius: 22px; } }
+.h-object .l-poster { width: auto; height: 80%; }
+.h-line { display: block; margin-top: 14px; width: min(100%, 118px); height: auto; overflow: visible; fill: none; stroke: #ed1515; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.h-line path { stroke-dasharray: 1; animation: l-draw 1.4s cubic-bezier(.65,0,.35,1) calc(.8s + var(--i) * .25s) both; }
+@keyframes l-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes l-draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (hover: hover) { .h-item a:hover .h-line path { animation: l-draw-again 1s cubic-bezier(.65,0,.35,1) both; } }
 
 .l-final-glow { position: absolute; right: -14rem; top: -14rem; width: 46rem; height: 46rem; pointer-events: none; background: radial-gradient(circle, rgb(237 21 21 / 0.5), rgb(237 21 21 / 0.12) 45%, transparent 68%); }
 
@@ -202,8 +160,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .l-line > span, .l-intro-bar, .l-rise, .l-marquee-track, .l-beam::before, .l-vip::before { animation: none !important; }
   .l-marquee { overflow-x: auto; }
-  .h-dial, .h-ticks, .h-hand, .h-cluster, .h-ticket-in, .h-pop, .h-slot, .h-key { animation: none !important; }
-  .h-pop, .h-key, .h-stub { transition: none; }
+  .h-item, .h-line path { animation: none !important; }
   .l-flip-inner, .l-header-row, .l-header-logo, .l-nav, .l-card, .l-card-icon, .l-arrow, .l-crop { transition: none; }
   .l-news [class*="aspect-[16/10]"] img { transform: none !important; }
 }
@@ -246,8 +203,6 @@ html[data-portal="on"] .l-poster { opacity: 0; }
 .l-gl { position: absolute; inset: 0; z-index: 5; overflow: clip; pointer-events: none; }
 /* the seat block sits above the 3D canvas (z 5) so the HTML counter reads on top of the 3D pass, also while pinned */
 .landing [data-seat] { position: relative; z-index: 6; }
-/* the hero's still headphones give way to the 3D cluster */
-html[data-portal="on"] [data-float-a] { opacity: 0; transition: opacity .4s; }
 /* an image handed over to its 3D plane keeps its layout, alt text and pointer input; only its pixels hide */
 img[data-quad-ready] { opacity: 0; }
 
@@ -303,7 +258,6 @@ img[data-quad-ready] { opacity: 0; }
 @keyframes l-final-in { from { transform: scale(.88); } to { transform: none; } }
 
 /* ───────── night (html[data-theme=dark]; tokens from globals.css) ───────── */
-/* the ticket and windows in the hero stay on white paper, like the real test */
 html[data-theme="dark"] .landing .l-paper {
   color-scheme: light;
   --paper: #f7f6f4; --paper-2: #eeecea; --card: #ffffff; --ink: #1f2023; --ink-2: #3a3b40; --mute: #6b6a70; --line: #e2dfdb; --line-2: rgb(31 32 35 / 0.16); --red-deep: #c70f0f;
