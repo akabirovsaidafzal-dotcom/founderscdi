@@ -56,25 +56,32 @@ html.lenis, html.lenis body { height: auto; }
 .l-rise { animation: l-fade-up .9s var(--ease-out) both; }
 .l-rise-2 { animation-delay: .12s; } .l-rise-3 { animation-delay: .2s; } .l-rise-4 { animation-delay: .28s; }
 
-/* ───────── first screen: a headline and three objects (components/landing/hero.tsx) ───────── */
+/* ───────── first screen: text above, three real objects rising from the bottom edge (components/landing/hero.tsx) ───────── */
 .h-title { font-size: clamp(50px, 15vw, 96px); line-height: .94; letter-spacing: -.05em; }
-@media (min-width: 1024px) { .h-title { font-size: min(11.2vw, 21svh, 150px); } }
-.h-item { animation: h-rise .9s var(--ease-out) calc(.2s + var(--i) * .12s) both; }
-@keyframes h-rise { from { transform: translate3d(0, 60px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 1024px) { .h-title { font-size: min(10.4vw, 19svh, 150px); } }
 .h-red { color: #c70f0f; }
 html[data-theme="dark"] .landing .h-red { color: #ff2a2a; }
-/* one plain tile per object, dark enough or light enough for it to stand out, by day and by night */
-.h-object { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; background: #131315; transition: transform var(--motion-slow) var(--ease-out); }
-.h-object[data-kind="book"] { background: #dcd8d2; }
-.h-object[data-kind="pen"] { background: #ed1515; }
-html[data-theme="dark"] .landing .h-object[data-kind="cd"] { background: #2b2c31; }
-@media (min-width: 1024px) { .h-object { aspect-ratio: auto; height: clamp(220px, 36svh, 400px); border-radius: 22px; } }
-.h-object .l-poster { width: auto; height: 80%; }
-.h-line { display: block; margin-top: 14px; width: min(100%, 118px); height: auto; overflow: visible; fill: none; stroke: #ed1515; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.h-line path { stroke-dasharray: 1; animation: l-draw 1.4s cubic-bezier(.65,0,.35,1) calc(.8s + var(--i) * .25s) both; }
-@keyframes l-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes l-draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (hover: hover) { .h-item a:hover .h-line path { animation: l-draw-again 1s cubic-bezier(.65,0,.35,1) both; } }
+/* every object is sized and placed in parts of --h, the height of the stage, so the group keeps its shape everywhere */
+.h-stage { --h: min(56vw, 420px); position: relative; height: calc(var(--h) + 1.5rem); margin-top: 2.6rem; }
+@media (min-width: 1024px) { .h-stage { --h: clamp(330px, 56svh, 600px); height: var(--h); margin-top: 1.5rem; } }
+/* soft studio light behind the group: it lets the black headphones stand out at night */
+.h-stage::before { content: ""; position: absolute; left: 50%; bottom: -30%; width: calc(var(--h) * 3.6); height: calc(var(--h) * 1.5); translate: -50% 0; background: radial-gradient(closest-side, #fff, transparent); pointer-events: none; }
+html[data-theme="dark"] .landing .h-stage::before { background: radial-gradient(closest-side, #5b5d67, #33343b 45%, transparent); }
+.h-obj { position: absolute; display: block; }
+.h-up { position: relative; display: block; animation: h-up 1.2s cubic-bezier(.16,1,.3,1) var(--d, .2s) both; }
+.h-up img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgb(11 11 12 / .32)); transition: transform .6s cubic-bezier(.16,1,.3,1); }
+@keyframes h-up { from { transform: translate3d(0, 75%, 0) rotate(var(--from, 0deg)); } to { transform: none; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .h-obj:hover img { transform: translate3d(0, -14px, 0); } }
+.h-headphones { left: calc(50% - var(--h) * 1.2); top: calc(var(--h) * .08); width: calc(var(--h) * .86); --d: .3s; --from: -14deg; }
+.h-book { left: calc(50% - var(--h) * .46); top: 0; z-index: 2; width: calc(var(--h) * .92); --d: .15s; }
+.h-pen { left: calc(50% + var(--h) * .5); top: calc(var(--h) * .06); width: calc(var(--h) * .62); --d: .45s; --from: 14deg; }
+.h-name { position: absolute; font-family: var(--font-manrope), sans-serif; font-weight: 800; font-size: clamp(15px, calc(var(--h) * .062), 34px); letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+.h-headphones .h-name { left: 47%; top: 30%; translate: -50% 0; }
+/* printed on the cover, along its own tilt */
+.h-book .h-name { left: 20%; top: 12%; color: #fff; font-size: clamp(24px, calc(var(--h) * .125), 74px); rotate: 6.5deg; transform-origin: 0 0; }
+.h-pen .h-name { left: 46%; top: 3%; }
+/* phones: beside the nib there is no room, so the name stands above it */
+@media (max-width: 639px) { .h-headphones { left: calc(50% - var(--h) * 1.02); } .h-pen { left: calc(50% + var(--h) * .4); top: calc(var(--h) * .16); } .h-pen .h-name { left: -4%; top: -13%; } }
 
 .l-final-glow { position: absolute; right: -14rem; top: -14rem; width: 46rem; height: 46rem; pointer-events: none; background: radial-gradient(circle, rgb(237 21 21 / 0.5), rgb(237 21 21 / 0.12) 45%, transparent 68%); }
 
@@ -160,7 +167,7 @@ html[data-theme="dark"] .landing .h-object[data-kind="cd"] { background: #2b2c31
 @media (prefers-reduced-motion: reduce) {
   .l-line > span, .l-intro-bar, .l-rise, .l-marquee-track, .l-beam::before, .l-vip::before { animation: none !important; }
   .l-marquee { overflow-x: auto; }
-  .h-item, .h-line path { animation: none !important; }
+  .h-up { animation: none !important; }
   .l-flip-inner, .l-header-row, .l-header-logo, .l-nav, .l-card, .l-card-icon, .l-arrow, .l-crop { transition: none; }
   .l-news [class*="aspect-[16/10]"] img { transform: none !important; }
 }

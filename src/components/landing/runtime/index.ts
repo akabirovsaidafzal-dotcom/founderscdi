@@ -2,6 +2,7 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { readCaps } from "./caps";
+import { initHero } from "./hero";
 import { initStats } from "./stats";
 import { initSeat } from "./seat";
 import { initWorld } from "./world";
@@ -93,7 +94,7 @@ export function start(): () => void {
   const timing: [string, number][] | null = location.search.includes("rt-debug") ? [] : null;
   if (timing) (window as unknown as { __rtTiming: typeof timing }).__rtTiming = timing;
   const ctx: RuntimeCtx = { mm, caps, cleanups, lenis };
-  const inits = [initReveal, initStats, initSeat, initWorld, initNews, initFinal, initPortal];
+  const inits = [initReveal, initHero, initStats, initSeat, initWorld, initNews, initFinal, initPortal];
   let stopped = false;
   let timer = 0;
   const next = () => {
