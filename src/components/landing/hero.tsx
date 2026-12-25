@@ -4,8 +4,8 @@ import { buttonClass } from "@/components/ui";
 import { HeroLaptop } from "./hero-laptop";
 
 /**
- * The first screen, follows the theme. Desktop: headline on the left, sentence and button on the right, then the section
- * list and the laptop. Phones: one centred column.
+ * The first screen, follows the theme. One centred column at every size: headline, sentence, button, then (set apart by a
+ * hairline) the section list and the laptop on its desk.
  */
 export function Hero() {
   return (

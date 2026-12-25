@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, FileText, Headphones, Mic, Play, Volume2 } from "lucide-react";
+import { BookA, BookOpen, FileText, Headphones, Mic, Play, Volume2 } from "lucide-react";
 
 const TABS = ["Listening", "Reading", "Writing", "Speaking"] as const;
 type Tab = (typeof TABS)[number];
@@ -76,6 +76,7 @@ export function HeroLaptop() {
       </div>
       <div className="m-stage">
         <div className="m-lap">
+          <Desk />
           <div className="m-lid">
             <img src="/hero/macbook-lid.webp" alt="" width={1880} height={1232} decoding="async" fetchPriority="high" draggable={false} />
             <div className="m-screen l-paper">
@@ -89,6 +90,37 @@ export function HeroLaptop() {
           </div>
           <img className="m-deck" src="/hero/macbook-deck.webp" alt="" width={2200} height={268} decoding="async" fetchPriority="high" draggable={false} />
         </div>
+      </div>
+    </div>
+  );
+}
+
+const CRITERIA: [string, number][] = [["Task response", 0.82], ["Coherence", 0.68], ["Vocabulary", 0.76], ["Grammar", 0.6]];
+
+/**
+ * What stands around the laptop on wide screens: real photo objects (Unsplash License: headphones
+ * photo-1628116709703-c1c9ad550d36, books photo-1721134555977-81f5aeb8fbed) and two small cards. Decoration only:
+ * the cards repeat the features told further down the page.
+ */
+function Desk() {
+  return (
+    <div className="d-desk" aria-hidden>
+      <img className="d-obj d-headphones" src="/hero/headphones.webp" alt="" width={620} height={752} loading="lazy" decoding="async" draggable={false} />
+      <img className="d-obj d-notebook" src="/hero/notebook.webp" alt="" width={560} height={723} loading="lazy" decoding="async" draggable={false} />
+      <img className="d-obj d-book" src="/hero/book.webp" alt="" width={560} height={723} loading="lazy" decoding="async" draggable={false} />
+      <div className="d-card d-card-l">
+        <p className="d-head"><span><FileText size="1.15em" strokeWidth={2.25} /></span>Writing checked in minutes</p>
+        <ul>
+          {CRITERIA.map(([name, v], i) => (
+            <li key={name}>{name}<i><b style={{ ["--v" as string]: v, ["--i" as string]: i }} /></i></li>
+          ))}
+        </ul>
+      </div>
+      <div className="d-card d-card-r">
+        <p className="d-head"><span><BookA size="1.15em" strokeWidth={2.25} /></span>Vocabulary that sticks</p>
+        <p className="d-word">essential</p>
+        <p className="d-tr"><em>UZ</em>zarur, muhim</p>
+        <p className="d-tr"><em>RU</em>необходимый</p>
       </div>
     </div>
   );
