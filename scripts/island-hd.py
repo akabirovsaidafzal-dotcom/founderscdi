@@ -1,4 +1,4 @@
-"""Clean the Learning world island: patch the holes left by background removal, then sharpen lightly.
+"""Clean the Learning world island: patch the holes left by background removal, then hand over to island-4k.py.
 Usage: python scripts/island-hd.py <1600px original.webp>   (original: git show 17fbb62:public/world/grand-island.webp)"""
 import sys
 import numpy as np
@@ -38,7 +38,4 @@ idx = nd.distance_transform_edt(edge, return_distances=False, return_indices=Tru
 for c in range(3):
     A[..., c] = np.where(edge, A[..., c][tuple(idx)], A[..., c])
 img = Image.fromarray(np.clip(A, 0, 255).astype("uint8"), "RGBA")
-rgb = img.convert("RGB").filter(ImageFilter.UnsharpMask(1.1, 45, 2))
-rgb.putalpha(img.getchannel("A"))
-rgb.save("public/world/grand-island-hd-1600.webp", quality=88, method=6)
-rgb.resize((1000, 707), Image.LANCZOS).save("public/world/grand-island-hd-1000.webp", quality=86, method=6)
+img.save(".data/esr/work/clean.png")

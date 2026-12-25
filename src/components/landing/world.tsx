@@ -14,8 +14,8 @@ const PINS: { label: string; x: number; y: number; at: number }[] = [
 
 /**
  * Learning world: the existing island illustration with parallax layers, a character walking the route as you
- * scroll (MotionPathPlugin, loaded on demand) and checkpoint pins that pop as it passes. On capable devices the island
- * itself becomes an image plane on the page's one 3D canvas (a gentle wave, a ripple under the cursor). Without JS: the island, pins and route as a still.
+ * scroll (MotionPathPlugin, loaded on demand) and checkpoint pins that pop as it passes. The picture is drawn by the browser at full
+ * sharpness, not through the 3D canvas (which is capped below the resolution of dense screens). Without JS: the island, pins and route as a still.
  */
 export function World({ points }: { points: string[] }) {
   return (
@@ -46,17 +46,16 @@ export function World({ points }: { points: string[] }) {
           <div className="relative" data-world-stage>
             <div data-world-island>
               <img
-                src="/world/grand-island-hd-1600.webp"
-                srcSet="/world/grand-island-hd-1000.webp 1000w, /world/grand-island-hd-1600.webp 1600w"
-                sizes="(max-width: 1024px) 100vw, 860px"
+                src="/world/island-4k-1800.webp"
+                srcSet="/world/island-4k-900.webp 900w, /world/island-4k-1800.webp 1800w, /world/island-4k-3200.webp 3200w"
+                sizes="(max-width: 640px) 100vw, 1300px"
                 alt="The Founders learning world island"
-                width={1600}
-                height={1131}
+                width={1800}
+                height={1272}
                 loading="lazy"
                 decoding="async"
                 className="relative h-auto w-full select-none"
                 draggable={false}
-                data-3d-quad="/world/grand-island-hd-1600.webp"
               />
             </div>
             <svg className="absolute inset-0 z-[6] h-full w-full" viewBox="0 0 1000 707" aria-hidden>
