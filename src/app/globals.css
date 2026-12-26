@@ -540,6 +540,8 @@ html[data-theme="dark"] [data-portal] .glass:not(.glass-dark) {
 html[data-theme="dark"] [data-portal] .glass-flat:not(.glass-dark) {
   --glass-fill: linear-gradient(160deg, rgb(52 53 58 / 0.97), rgb(40 41 45 / 0.9));
 }
+/* on the island map (always a daylight picture) the small pills stay light with dark text, by night too */
+html[data-theme="dark"] [data-portal] .world-canvas .glass-flat:not(.glass-dark) { --glass-fill: linear-gradient(160deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.86)); --glass-rim: rgb(255 255 255 / 0.85); --glass-edge: rgb(31 32 35 / 0.1); color: #1f2023; }
 html[data-theme="dark"] [data-portal] .glass::before { opacity: 0.25; }
 @media (prefers-reduced-transparency: reduce) {
   .glass, html[data-glass-lens] .glass:not(.glass-flat) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); }

@@ -61,13 +61,13 @@ export function Skills({ intro, listening, reading, writing, vocab }: { intro: F
           <div className="grid gap-x-8 gap-y-16 md:grid-cols-3">
             {[
               { kind: "cards", tab: "VOCABULARY · TOPIC 1", title: vocab.title, body: vocab.body, meta: [["●", "UZ · RU"], ["DATE", date]] },
-              { kind: "keys", tab: "TYPING · ESSAY", title: "Typing essays", body: null, meta: [["●", "WPM"], ["DATE", date]] },
-              { kind: "library", tab: "LIBRARY · SHELF A", title: "Library", body: null, meta: [["●", "BOOKS"], ["DATE", date]] },
+              { kind: "keys", tab: "TYPING · ESSAY", title: "Typing essays", body: "Type model essays at your target band and build speed for the computer test.", meta: [["●", "WPM"], ["DATE", date]] },
+              { kind: "library", tab: "LIBRARY · SHELF A", title: "Library", body: "Articles, videos, podcasts and sample essays in one place.", meta: [["●", "BOOKS"], ["DATE", date]] },
             ].map((c) => (
               <div key={c.kind}>
                 <Frame kind={c.kind} tab={c.tab} meta={c.meta as [string, string][]} tone="white" fill={c.kind === "keys" ? 1.2 : c.kind === "library" ? 1 : 1.1} className="aspect-[4/3] w-full" />
                 <div data-r="" className="mt-14 font-display text-[24px] font-extrabold tracking-[-0.02em]">{c.title}</div>
-                {c.body ? <p data-r="" className="mt-2 text-[15.5px] leading-relaxed text-white">{c.body}</p> : null}
+                <p data-r="" className="mt-2 text-[15.5px] leading-relaxed text-white">{c.body}</p>
               </div>
             ))}
           </div>

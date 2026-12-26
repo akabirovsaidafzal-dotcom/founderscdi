@@ -36,15 +36,15 @@ export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal
 
         {/* the ticket that fills as you scroll */}
         <div data-ticket className="relative mx-auto mt-6 flex max-w-[640px] items-stretch overflow-hidden rounded-2xl l-block l-block-card shadow-pop ring-1 ring-white/10">
-          <div className="flex flex-1 items-center gap-4 p-5">
+          <div className="flex min-w-0 flex-1 items-center gap-3 p-4 sm:gap-4 sm:p-5">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red">
               <Ticket size={20} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/75">Free IELTS seat</span>
-                <span className="tabular text-[13px] font-bold">
-                  <span data-ticket-pts className="inline-block min-w-[7.5ch] text-right">{fmtPoints(goal)}</span> <span className="font-medium text-white/70">/ {fmtPoints(goal)}</span>
+              <div className="flex flex-col gap-x-3 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75 sm:text-[12px] sm:tracking-[0.14em]">Free IELTS seat</span>
+                <span className="tabular whitespace-nowrap text-[12px] font-bold sm:text-[13px]">
+                  <span data-ticket-pts className="inline-block min-w-[7.5ch] sm:text-right">{fmtPoints(goal)}</span> <span className="font-medium text-white/70">/ {fmtPoints(goal)}</span>
                 </span>
               </div>
               <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/15">
@@ -52,10 +52,10 @@ export function SeatJourney({ steps, goal, children }: { steps: SeatStep[]; goal
               </div>
             </div>
           </div>
-          <div className="relative grid w-[120px] shrink-0 place-items-center border-l-2 border-dashed border-white/20">
+          <div className="relative grid w-[98px] shrink-0 sm:w-[120px] place-items-center border-l-2 border-dashed border-white/20">
             <span className="absolute -left-[9px] -top-[9px] h-4 w-4 rounded-full bg-paper" aria-hidden />
             <span className="absolute -bottom-[9px] -left-[9px] h-4 w-4 rounded-full bg-paper" aria-hidden />
-            <span data-booked className="l-stamp-booked rounded-md border-2 border-red px-2 py-0.5 font-display text-[19px] font-extrabold uppercase tracking-[0.1em] text-red">
+            <span data-booked className="l-stamp-booked rounded-md border-2 border-red px-2 py-0.5 font-display text-[15px] font-extrabold uppercase sm:text-[19px] tracking-[0.1em] text-red">
               Booked
             </span>
           </div>

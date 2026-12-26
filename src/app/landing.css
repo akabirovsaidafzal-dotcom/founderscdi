@@ -148,8 +148,9 @@ html[data-theme="dark"] .landing .m-tabs { text-shadow: 0 0 10px rgb(13 13 13 / 
 /* dark glass until the lid is up, then the screen lights */
 .m-screen::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #060607; opacity: 0; animation: m-wake .55s ease-out 2.7s backwards; }
 @keyframes m-wake { from { opacity: 1; } to { opacity: 0; } }
-.m-panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
-.m-panel[data-on] { opacity: 1; visibility: visible; transition: opacity .35s; }
+.m-panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .12s, visibility 0s .12s; }
+/* the old screen is gone before the new one comes in: two texts never lie on top of each other */
+.m-panel[data-on] { opacity: 1; visibility: visible; transition: opacity .3s .12s; }
 .m-ui { display: flex; flex-direction: column; height: 100%; font-size: 1.95cqw; line-height: 1.5; }
 .m-ui h3 { margin: 0 0 .5em; font-size: 1.25em; font-weight: 800; }
 .m-ui p { margin: 0 0 .75em; }
@@ -196,7 +197,9 @@ html[data-theme="dark"] .landing .m-tabs { text-shadow: 0 0 10px rgb(13 13 13 / 
   .m-ui { font-size: 3.35cqw; line-height: 1.36; }
   .m-bar, .m-nav { padding-inline: .9em; } .m-body { padding: .9em .9em 0; }
   .m-wide, .m-wide-in, .m-vol { display: none; }
-  .m-audio { margin-bottom: .8em; }
+  .m-audio { margin-bottom: .6em; padding-block: .45em; } .m-body .m-rule { margin-bottom: .5em; } .m-notes li { margin-bottom: .4em; }
+  /* nothing is cut in half at the edge of the small screen */
+  .m-notes li:nth-child(n+3), .m-split:not(.m-write) > :first-child p:nth-of-type(n+2), .m-q:nth-of-type(n+3) { display: none; }
   .m-split > :first-child { padding-right: .8em; } .m-split > :last-child { padding-left: .8em; }
   .m-opts { gap: .25em; } .m-opts span { padding: 0 .45em; } .m-q { margin-bottom: .6em; }
   .m-split { grid-template-columns: 1fr 1.3fr; }

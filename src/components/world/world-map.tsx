@@ -14,7 +14,7 @@ import { GlassSurface } from "@/components/ui/glass";
 import { ISLAND_LQIP, SKY_LQIP } from "./placeholders";
 
 /*
- * Founders Learning World — one island (a static illustration) with three skill regions (Reading jungle,
+ * Founders Learning World — one island (a still rendered from our own 3D model, scripts/island3d) with three skill regions (Reading jungle,
  * Listening coast, Writing peaks) and landmarks for Vocabulary, Typing and the Library.
  *
  * One focal point: the student's NEXT step from the plan is the largest, brightest node, gently pulsing,
@@ -32,13 +32,13 @@ const pos = ([x, y]: P) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%
 /** Checkpoint routes, starting at the central plaza and winding into each region. */
 const PATHS: Record<IslandKey, P[]> = {
   reading: [[445, 285], [395, 255], [345, 232], [290, 212], [235, 222], [180, 250], [150, 195], [200, 160]],
-  listening: [[440, 352], [392, 380], [338, 376], [288, 362], [240, 395], [298, 437], [352, 478], [405, 520]],
+  listening: [[440, 352], [392, 380], [335, 372], [262, 358], [292, 408], [345, 437], [402, 468], [455, 512]],
   writing: [[550, 285], [600, 255], [650, 228], [700, 212], [755, 232], [805, 205], [770, 155], [715, 135]],
 };
 const PLAZA: P = [495, 310];
 const SUMMIT: P = [662, 78];
 const LANDMARK: Record<FeatureKey, P> = { vocabulary: [640, 405], typing: [700, 525], library: [820, 312] };
-const FEATURE_ROUTE: P[] = [[548, 340], [598, 380], [640, 405], [700, 398], [760, 392]];
+const FEATURE_ROUTE: P[] = [[548, 340], [598, 380], [640, 405], [700, 392], [752, 360]];
 const TYPING_ROUTE: P[] = [[640, 405], [668, 465], [700, 525]];
 const LABELS: [IslandKey, P][] = [
   ["reading", [250, 108]],
@@ -201,7 +201,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
     <div ref={mapRef} data-paused={offscreen || undefined} className={cx("world-canvas relative w-full select-none overflow-hidden", compact && "pointer-events-none", fs !== "off" && "world-fs-map")} style={{ aspectRatio: `${W} / ${H}` }} role={compact ? "img" : undefined} aria-label="Founders Learning World map">
       <motion.div className="absolute" initial={compact || reduce ? cam : { width: "100%", height: "100%", left: "0%", top: "0%" }} animate={cam} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 70, damping: 18, mass: 1, delay: 0.25 }}>
         {/* background only: the picture and the paths may be soft, nothing interactive is */}
-        <IslandArt priority={!compact} />
+        <IslandArt priority={!compact} compact={compact} full={fs !== "off"} />
         <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
           <Route pts={FEATURE_ROUTE} color="#3a3b40" done={0} />
           <Route pts={TYPING_ROUTE} color="#3a3b40" done={0} />
@@ -212,7 +212,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
         </svg>
         {/* everything except the next step recedes a little */}
         {heroAt && !compact ? (
-          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(circle at ${fx * 100}% ${fy * 100}%, transparent 0 8%, rgb(247 246 244 / 0.18) 30%, rgb(247 246 244 / 0.26) 100%)` }} />
+          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(circle at ${fx * 100}% ${fy * 100}%, transparent 0 8%, rgb(247 246 244 / 0.18) 30%, rgb(247 246 244 / 0.26) 100%)`, maskImage: "radial-gradient(closest-side, #000 70%, transparent)" }} />
         ) : null}
 
         {!compact
@@ -282,7 +282,7 @@ export function WorldMap({ journey, studentId, compact = false }: { journey: Jou
       </motion.div>
 
       {!compact ? (
-        <div className="absolute right-2 top-2 z-30 flex gap-2 sm:right-3 sm:top-3">
+        <div className="absolute right-2 top-2 z-30 flex gap-2 sm:left-3 sm:right-auto sm:top-3">
           {heroAt ? (
             <GlassSurface flat interactive className="rounded-full">
               <button type="button" onClick={() => setWhole((w) => !w)} className="flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold text-ink" aria-pressed={whole}>
@@ -826,7 +826,7 @@ function ComponentScores({ r }: { r: IeltsResult }) {
 }
 
 /** The island picture: a blurred 1 KB preview first, then the right size for the screen, faded in once decoded. */
-function IslandArt({ priority }: { priority: boolean }) {
+function IslandArt({ priority, compact, full }: { priority: boolean; compact: boolean; full: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const [ready, setReady] = useState(false);
   const [gone, setGone] = useState(false);
@@ -843,12 +843,13 @@ function IslandArt({ priority }: { priority: boolean }) {
       {gone ? null : <div className={cx("absolute inset-0 bg-contain bg-center bg-no-repeat blur-md transition-opacity duration-500", ready && "opacity-0")} style={{ backgroundImage: `url(${ISLAND_LQIP})` }} aria-hidden />}
       <img
         ref={ref}
-        src="/world/grand-island-1400.webp"
-        srcSet="/world/grand-island-800.webp 800w, /world/grand-island-1400.webp 1400w"
-        sizes="(max-width: 640px) 160vw, (max-width: 1024px) 130vw, 1100px"
+        src="/world/island-3d-900.webp"
+        /* the 1.2 MB file only for fullscreen, where it is needed */
+        srcSet={`/world/island-3d-900.webp 900w, /world/island-3d-1800.webp 1800w${full ? ", /world/island-3d-3200.webp 3200w" : ""}`}
+        sizes={full ? "100vw" : compact ? "(max-width: 768px) 100vw, 640px" : "(max-width: 640px) 160vw, (max-width: 1024px) 130vw, 1100px"}
         alt=""
-        width={1400}
-        height={990}
+        width={1800}
+        height={1272}
         decoding="async"
         draggable={false}
         onLoad={() => setReady(true)}

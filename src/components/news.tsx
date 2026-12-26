@@ -46,7 +46,7 @@ export function NewsGrid({ items, base }: { items: NewsItem[]; base: string }) {
               {/* the picture fades into the card */}
               <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-[linear-gradient(to_bottom,rgb(255_255_255/0)_0%,rgb(255_255_255/0.28)_30%,rgb(255_255_255/0.7)_62%,rgb(255_255_255/0.93)_84%,var(--card)_100%)]" />
             </div>
-            <div className="relative -mt-5 flex flex-1 flex-col gap-2 p-5 pt-0 sm:p-6 sm:pt-0">
+            <div className="relative mt-2 flex flex-1 flex-col gap-2 p-5 pt-0 sm:p-6 sm:pt-0">
               <time className="text-[0.86rem] font-medium text-muted">{fmtNewsDate(n.publishedAt)}</time>
               <h3 className="line-clamp-3 font-display text-[1.15rem] font-bold leading-tight tracking-tight text-ink transition-colors duration-300 group-hover/card:text-red sm:text-[1.25rem]">{n.title}</h3>
               {n.summary ? <p className="line-clamp-2 text-[0.94rem] leading-snug text-ink-2">{n.summary}</p> : null}
